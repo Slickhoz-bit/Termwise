@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Termwise</title>
+<meta name="theme-color" content="#0b6e75">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, encouraging — a study tool for med and nursing students.
+   IDEA: the specimen label — every term is cut into its parts like a labelled slide.
+   PICTURE: the live review card, the term split into coloured prefix / root / suffix segments.
+   COLOUR and TYPE: scrub teal field, white ground, violet prefixes, teal roots, rose suffixes; Atkinson Hyperlegible.
+   LAYOUT: teal band with stats, one calm column of work, tab bar fixed at the bottom on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1718);--soft:light-dark(#f1f6f6,#152325);--line:light-dark(#d5e2e2,#25393b);
+--ink:light-dark(#10292b,#e7f1f1);--mute:light-dark(#4d6567,#9db3b4);
+--teal:light-dark(#0b6e75,#0f7d85);--tealT:light-dark(#0b6e75,#5fd0d7);
+--pre:light-dark(#6d3fd6,#b49cff);--root:light-dark(#0b6e75,#5fd0d7);--suf:light-dark(#d3204f,#ff7d9c);--vow:light-dark(#7b8b8c,#8ea2a3);
+--ok:light-dark(#137a3a,#5fd38b);--bad:light-dark(#c0263f,#ff7d8f);--warn:light-dark(#9a5b00,#f3b65b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pre);outline-offset:2px}
+header{background:var(--teal);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 18px}
+.hrow{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;justify-content:space-between}
+h1{margin:0;font-size:32px;line-height:1.05}
+h1 span{font-weight:400;opacity:.8;font-size:17px;margin-left:8px}
+.stats{display:flex;gap:18px;font-size:15px}
+.stats b{font-size:22px;display:block;line-height:1.1}
+.sync{font-size:13px;opacity:.85;width:100%}
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,14px)}
+h2{font-size:26px;line-height:1.15;margin:4px 0 12px;text-wrap:balance}
+.sub{color:var(--mute);margin:-6px 0 16px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{flex:1;max-width:150px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
+nav a svg{width:24px;height:24px}
+nav a[aria-current=page]{color:var(--tealT)}
+@media(min-width:900px){nav{position:sticky;top:0;bottom:auto;border:0;border-bottom:1px solid var(--line)}body{padding-bottom:0}nav a{flex-direction:row;gap:8px;font-size:15px}}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(11,110,117,.45)}
+.kind{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.term{font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:700;margin:14px 0 6px;overflow-wrap:anywhere}
+.seg .p{color:var(--pre)}.seg .r{color:var(--root)}.seg .s{color:var(--suf)}.seg .v{color:var(--vow);font-weight:400}
+.seg i{font-style:normal}
+.seg i+i{margin-left:1px}
+.split i{border-bottom:4px solid currentColor;padding:0 1px}
+.split i.v{border-bottom-style:dotted}
+.pron{color:var(--mute);font-size:17px}
+.pron b{color:var(--ink)}
+.parts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.parts li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.parts li b{font-size:18px}
+.parts .t{font-size:13px;color:var(--mute);display:block}
+.def{font-size:19px;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.grades button{min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;line-height:1.15}
+.grades small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.grades .g0{color:var(--bad)}.grades .g3{color:var(--ok)}
+.icon{display:inline-flex;align-items:center;gap:6px}
+.icon svg{width:20px;height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+label.f{display:block;font-size:15px;color:var(--mute);margin:12px 0 6px}
+input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.list{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 4px;cursor:pointer}
+.list button:focus-visible{outline:3px solid var(--pre)}
+.list .nm{font-weight:700;font-size:18px}
+.list .dd{color:var(--mute);font-size:15px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{text-align:left;min-height:54px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:17px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 14px}
+.meter i{display:block;height:100%;background:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.slots{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.pc{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:17px}
+.pc.p{color:var(--pre)}.pc.r{color:var(--root)}.pc.s{color:var(--suf)}
+.empty{color:var(--mute);padding:26px 0;text-align:center}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.big{font-size:44px;font-weight:700;line-height:1}
+.dlg{margin-top:12px;padding:14px;border:1px solid var(--bad);border-radius:12px}
+.hide{display:none!important}
+@media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.flip{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:.4}}}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+<h1>Termwise<span>medical terminology</span></h1>
+<div class="stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>day streak</div></div>
+<div class="sync" id="sync">Progress saves on this device.</div>
+</div></header>
+<nav id="nav">
+<a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
+<a href="#build" data-v="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/></svg>Build</a>
+<a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz</a>
+<a href="#say" data-v="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Say</a>
+<a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
+</nav>
+<main id="app"></main>
+
+<script>
+{
+/* ---------- DATA ---------- */
+const SYS=[["gen","Foundations"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"]];
+const SYSN=Object.fromEntries(SYS);
+const PARTS_RAW=`a|p|a-|without, absence of
+an|p|an-|without, absence of
+brady|p|brady-|slow
+tachy|p|tachy-|fast, rapid
+dys|p|dys-|painful, difficult, abnormal
+endo|p|endo-|within, inside
+epi|p|epi-|upon, above
+hyper|p|hyper-|above, excessive
+hypo|p|hypo-|below, deficient
+hyp|p|hypo-|below, deficient
+inter|p|inter-|between
+intra|p|intra-|within
+peri|p|peri-|around, surrounding
+poly|p|poly-|many, much
+sub|p|sub-|below, under
+hemi|p|hemi-|half
+neo|p|neo-|new
+dia|p|dia-|through, complete
+pro|p|pro-|before, forward
+algia|s|-algia|pain
+itis|s|-itis|inflammation
+ectomy|s|-ectomy|surgical removal, excision
+tomy|s|-tomy|incision, cutting into
+stomy|s|-stomy|surgical creation of an opening
+logy|s|-logy|study of
+logist|s|-logist|specialist in the study of
+scopy|s|-scopy|visual examination
+gram|s|-gram|record, image
+megaly|s|-megaly|enlargement
+oma|s|-oma|tumor, mass
+osis|s|-osis|abnormal condition
+pathy|s|-pathy|disease
+plasty|s|-plasty|surgical repair
+rrhea|s|-rrhea|flow, discharge
+emia|s|-emia|blood condition
+ia|s|-ia|condition
+al|s|-al|pertaining to
+ar|s|-ar|pertaining to
+ous|s|-ous|pertaining to
+ion|s|-ion|process, condition
+penia|s|-penia|deficiency, decrease
+plegia|s|-plegia|paralysis
+pnea|s|-pnea|breathing
+cyte|s|-cyte|cell
+uria|s|-uria|urine condition
+sclerosis|s|-sclerosis|hardening
+malacia|s|-malacia|softening
+trophy|s|-trophy|development, nourishment
+ism|s|-ism|condition, state
+iasis|s|-iasis|abnormal condition (presence of)
+lysis|s|-lysis|breakdown, destruction
+metry|s|-metry|measurement
+ptysis|s|-ptysis|spitting
+emesis|s|-emesis|vomiting
+opsy|s|-opsy|viewing
+gnosis|s|-gnosis|knowledge
+genic|s|-genic|produced by, originating in
+plasm|s|-plasm|formation, growth
+opia|s|-opia|vision condition
+derma|s|-derma|skin condition
+path|r|path/o|disease
+bi|r|bi/o|life, living tissue
+eti|r|eti/o|cause
+carcin|r|carcin/o|cancer
+iatr|r|iatr/o|physician, treatment
+cyt|r|cyt/o|cell
+necr|r|necr/o|death
+cardi|r|cardi/o|heart
+card|r|cardi/o|heart
+arteri|r|arteri/o|artery
+ather|r|ather/o|fatty plaque
+phleb|r|phleb/o|vein
+thromb|r|thromb/o|blood clot
+angi|r|angi/o|vessel
+electr|r|electr/o|electricity
+my|r|my/o|muscle
+tens|r|tens/o|pressure, stretching
+pneumon|r|pneumon/o|lung
+bronch|r|bronch/o|bronchus (airway)
+rhin|r|rhin/o|nose
+laryng|r|laryng/o|larynx (voice box)
+pharyng|r|pharyng/o|pharynx (throat)
+trache|r|trache/o|trachea (windpipe)
+pleur|r|pleur/o|pleura
+ox|r|ox/o|oxygen
+spir|r|spir/o|breathing
+hem|r|hem/o|blood
+hemat|r|hemat/o|blood
+thorac|r|thorac/o|chest
+gastr|r|gastr/o|stomach
+enter|r|enter/o|small intestine
+hepat|r|hepat/o|liver
+cholecyst|r|cholecyst/o|gallbladder
+appendic|r|appendic/o|appendix
+append|r|append/o|appendix
+colon|r|colon/o|colon (large intestine)
+col|r|col/o|colon (large intestine)
+esophag|r|esophag/o|esophagus
+pancreat|r|pancreat/o|pancreas
+chol|r|chol/e|bile, gall
+lith|r|lith/o|stone
+peps|r|peps/o|digestion
+nephr|r|nephr/o|kidney
+ren|r|ren/o|kidney
+cyst|r|cyst/o|urinary bladder, sac
+ur|r|ur/o|urine, urinary tract
+noct|r|noct/i|night
+olig|r|olig/o|scanty, few
+py|r|py/o|pus
+urethr|r|urethr/o|urethra
+hyster|r|hyster/o|uterus
+oophor|r|oophor/o|ovary
+mamm|r|mamm/o|breast
+mast|r|mast/o|breast
+men|r|men/o|menstruation
+prostat|r|prostat/o|prostate gland
+orch|r|orch/o|testis
+salping|r|salping/o|fallopian tube
+colp|r|colp/o|vagina
+gynec|r|gynec/o|woman, female
+neur|r|neur/o|nerve
+encephal|r|encephal/o|brain
+mening|r|mening/o|meninges
+cephal|r|cephal/o|head
+phas|r|phas/o|speech
+cerebr|r|cerebr/o|cerebrum, brain
+vascul|r|vascul/o|blood vessel
+myel|r|myel/o|spinal cord; bone marrow
+arthr|r|arthr/o|joint
+oste|r|oste/o|bone
+por|r|por/o|pore, passage
+chondr|r|chondr/o|cartilage
+tendin|r|tendin/o|tendon
+crani|r|crani/o|skull
+cost|r|cost/o|rib
+fibr|r|fibr/o|fiber
+spondyl|r|spondyl/o|vertebra
+dermat|r|dermat/o|skin
+derm|r|derm/o|skin
+cutane|r|cutane/o|skin
+melan|r|melan/o|black
+lip|r|lip/o|fat
+onych|r|onych/o|nail
+myc|r|myc/o|fungus
+hidr|r|hidr/o|sweat
+xer|r|xer/o|dry
+erythr|r|erythr/o|red
+thyroid|r|thyroid/o|thyroid gland
+glyc|r|glyc/o|sugar, glucose
+aden|r|aden/o|gland
+crin|r|crin/o|secrete
+dips|r|dips/o|thirst
+acr|r|acr/o|extremities
+adrenal|r|adrenal/o|adrenal gland
+leuk|r|leuk/o|white
+lymph|r|lymph/o|lymph
+splen|r|splen/o|spleen
+ophthalm|r|ophthalm/o|eye
+ot|r|ot/o|ear
+blephar|r|blephar/o|eyelid
+retin|r|retin/o|retina
+kerat|r|kerat/o|cornea; hard tissue
+audi|r|audi/o|hearing
+tympan|r|tympan/o|eardrum, middle ear
+myring|r|myring/o|eardrum
+conjunctiv|r|conjunctiv/o|conjunctiva
+presby|r|presby/o|old age
+dipl|r|dipl/o|double`;
+const TERMS_RAW=`gen|path.o.logy|study of disease|path-OL-oh-jee
+gen|bi.opsy|removal and examination of living tissue|BY-op-see
+gen|eti.o.logy|study of the cause of disease|ee-tee-OL-oh-jee
+gen|carcin.oma|cancerous tumor of epithelial tissue|kar-sih-NOH-muh
+gen|neo.plasm|new, abnormal growth of tissue (tumor)|NEE-oh-plaz-um
+gen|hyper.trophy|enlargement of an organ or tissue from growth in cell size|hy-PER-troh-fee
+gen|a.trophy|wasting away; decrease in size of tissue|AT-roh-fee
+gen|dia.gnosis|identification of a disease from its signs and symptoms|dy-ag-NOH-sis
+gen|pro.gnosis|predicted outcome of a disease|prog-NOH-sis
+gen|iatr.o.genic|caused by medical treatment|eye-at-roh-JEN-ik
+gen|cyt.o.logy|study of cells|sy-TOL-oh-jee
+gen|necr.osis|death of tissue|neh-KROH-sis
+cv|cardi.o.logy|study of the heart|kar-dee-OL-oh-jee
+cv|cardi.o.megaly|enlargement of the heart|kar-dee-oh-MEG-uh-lee
+cv|tachy.card.ia|abnormally fast heart rate|tak-ih-KAR-dee-uh
+cv|brady.card.ia|abnormally slow heart rate|bray-dee-KAR-dee-uh
+cv|arteri.o.sclerosis|hardening of the arteries|ar-teer-ee-oh-skleh-ROH-sis
+cv|ather.o.sclerosis|hardening of arteries from fatty plaque|ath-er-oh-skleh-ROH-sis
+cv|phleb.itis|inflammation of a vein|fleh-BY-tis
+cv|thromb.osis|abnormal condition of a blood clot|throm-BOH-sis
+cv|angi.o.plasty|surgical repair of a blood vessel|AN-jee-oh-plas-tee
+cv|peri.card.itis|inflammation of the sac around the heart|per-ih-kar-DY-tis
+cv|endo.card.itis|inflammation of the inner lining of the heart|en-doh-kar-DY-tis
+cv|electr.o.cardi.o.gram|record of the heart's electrical activity (ECG)|ee-lek-troh-KAR-dee-oh-gram
+cv|my.o.cardi.al|pertaining to heart muscle|my-oh-KAR-dee-ul
+cv|hyper.tens.ion|high blood pressure|hy-per-TEN-shun
+cv|cardi.o.my.o.pathy|disease of the heart muscle|kar-dee-oh-my-OP-uh-thee
+resp|bronch.itis|inflammation of the bronchi|brong-KY-tis
+resp|pneumon.ia|inflammation and infection of the lungs|noo-MOH-nee-uh
+resp|a.pnea|temporary absence of breathing|AP-nee-uh
+resp|dys.pnea|difficult or labored breathing|DISP-nee-uh
+resp|tachy.pnea|abnormally rapid breathing|tak-ip-NEE-uh
+resp|rhin.itis|inflammation of the nose|ry-NY-tis
+resp|laryng.itis|inflammation of the larynx|lair-in-JY-tis
+resp|pharyng.itis|inflammation of the throat|fair-in-JY-tis
+resp|trache.o.tomy|incision into the trachea|tray-kee-OT-oh-mee
+resp|bronch.o.scopy|visual examination of the bronchi|brong-KOS-koh-pee
+resp|pleur.itis|inflammation of the pleura|ploo-RY-tis
+resp|hyp.ox.ia|deficient oxygen in the tissues|hy-POK-see-uh
+resp|spir.o.metry|measurement of breathing (lung function)|spy-ROM-eh-tree
+resp|hem.o.ptysis|coughing up blood|hee-MOP-tih-sis
+resp|thorac.o.tomy|incision into the chest wall|thor-uh-KOT-oh-mee
+dig|gastr.itis|inflammation of the stomach|gas-TRY-tis
+dig|gastr.o.enter.itis|inflammation of the stomach and small intestine|gas-troh-en-ter-EYE-tis
+dig|gastr.o.enter.o.logy|study of the stomach and intestines|gas-troh-en-ter-OL-oh-jee
+dig|hepat.itis|inflammation of the liver|hep-uh-TY-tis
+dig|hepat.o.megaly|enlargement of the liver|hep-uh-toh-MEG-uh-lee
+dig|cholecyst.ectomy|surgical removal of the gallbladder|koh-lee-sis-TEK-toh-mee
+dig|appendic.itis|inflammation of the appendix|uh-pen-dih-SY-tis
+dig|append.ectomy|surgical removal of the appendix|ap-en-DEK-toh-mee
+dig|colon.o.scopy|visual examination of the colon|koh-lon-OS-koh-pee
+dig|col.o.stomy|surgical opening from the colon to the body surface|koh-LOS-toh-mee
+dig|esophag.itis|inflammation of the esophagus|eh-sof-uh-JY-tis
+dig|pancreat.itis|inflammation of the pancreas|pan-kree-uh-TY-tis
+dig|chol.e.lith.iasis|presence of gallstones|koh-lee-lih-THY-uh-sis
+dig|dys.peps.ia|difficult or painful digestion (indigestion)|dis-PEP-see-uh
+dig|hemat.emesis|vomiting of blood|hee-muh-TEM-eh-sis
+uri|nephr.itis|inflammation of the kidney|neh-FRY-tis
+uri|nephr.o.logy|study of the kidneys|neh-FROL-oh-jee
+uri|nephr.o.lith.iasis|presence of kidney stones|nef-roh-lih-THY-uh-sis
+uri|cyst.itis|inflammation of the urinary bladder|sis-TY-tis
+uri|cyst.o.scopy|visual examination of the urinary bladder|sis-TOS-koh-pee
+uri|ur.o.logy|study of the urinary tract|yoo-ROL-oh-jee
+uri|hemat.uria|blood in the urine|hee-muh-TOOR-ee-uh
+uri|dys.uria|painful urination|dis-YOOR-ee-uh
+uri|poly.uria|excessive urination|pol-ee-YOOR-ee-uh
+uri|an.uria|absence of urine production|an-YOOR-ee-uh
+uri|noct.uria|excessive urination at night|nok-TOOR-ee-uh
+uri|olig.uria|scanty urine production|ol-ih-GYOOR-ee-uh
+uri|py.uria|pus in the urine|py-YOOR-ee-uh
+uri|ren.al|pertaining to the kidney|REE-nul
+uri|urethr.itis|inflammation of the urethra|yoo-reh-THRY-tis
+rep|hyster.ectomy|surgical removal of the uterus|his-ter-EK-toh-mee
+rep|oophor.ectomy|surgical removal of an ovary|oh-of-oh-REK-toh-mee
+rep|mamm.o.gram|x-ray image of the breast|MAM-oh-gram
+rep|mast.ectomy|surgical removal of a breast|mas-TEK-toh-mee
+rep|a.men.o.rrhea|absence of menstrual flow|ay-men-oh-REE-uh
+rep|dys.men.o.rrhea|painful menstrual flow|dis-men-oh-REE-uh
+rep|prostat.itis|inflammation of the prostate gland|pros-tuh-TY-tis
+rep|orch.itis|inflammation of a testis|or-KY-tis
+rep|salping.itis|inflammation of a fallopian tube|sal-pin-JY-tis
+rep|colp.o.scopy|visual examination of the vagina and cervix|kol-POS-koh-pee
+rep|gynec.o.logy|study of the female reproductive system|gy-neh-KOL-oh-jee
+neu|neur.algia|nerve pain|noo-RAL-juh
+neu|neur.o.pathy|disease of the nerves|noo-ROP-uh-thee
+neu|neur.o.logist|specialist in the nervous system|noo-ROL-oh-jist
+neu|encephal.itis|inflammation of the brain|en-sef-uh-LY-tis
+neu|mening.itis|inflammation of the meninges|men-in-JY-tis
+neu|cephal.algia|headache|sef-uh-LAL-juh
+neu|hemi.plegia|paralysis of one side of the body|hem-ee-PLEE-juh
+neu|a.phas.ia|loss of the ability to speak or understand language|uh-FAY-zhuh
+neu|cerebr.o.vascul.ar|pertaining to the brain's blood vessels|seh-ree-broh-VAS-kyoo-ler
+neu|myel.o.gram|x-ray image of the spinal cord|MY-eh-loh-gram
+neu|poly.neur.itis|inflammation of many nerves|pol-ee-noo-RY-tis
+msk|arthr.itis|inflammation of a joint|ar-THRY-tis
+msk|oste.o.arthr.itis|degenerative inflammation of bone and joint|os-tee-oh-ar-THRY-tis
+msk|oste.o.por.osis|bone that has become porous and fragile|os-tee-oh-poh-ROH-sis
+msk|arthr.o.scopy|visual examination of a joint|ar-THROS-koh-pee
+msk|arthr.o.plasty|surgical repair or replacement of a joint|AR-throh-plas-tee
+msk|my.algia|muscle pain|my-AL-juh
+msk|chondr.o.malacia|softening of cartilage|kon-droh-muh-LAY-shuh
+msk|tendin.itis|inflammation of a tendon|ten-dih-NY-tis
+msk|crani.o.tomy|incision into the skull|kray-nee-OT-oh-mee
+msk|inter.cost.al|pertaining to between the ribs|in-ter-KOS-tul
+msk|oste.o.myel.itis|inflammation of bone and bone marrow|os-tee-oh-my-eh-LY-tis
+msk|fibr.o.my.algia|chronic pain in muscles and fibrous tissue|fy-broh-my-AL-juh
+msk|spondyl.itis|inflammation of the vertebrae|spon-dih-LY-tis
+skin|dermat.itis|inflammation of the skin|der-muh-TY-tis
+skin|dermat.o.logy|study of the skin|der-muh-TOL-oh-jee
+skin|sub.cutane.ous|pertaining to below the skin|sub-kyoo-TAY-nee-us
+skin|epi.derm.al|pertaining to the outer layer of skin|ep-ih-DER-mul
+skin|intra.derm.al|pertaining to within the skin|in-truh-DER-mul
+skin|melan.oma|malignant tumor of pigment cells|mel-uh-NOH-muh
+skin|lip.oma|benign tumor of fat|lih-POH-muh
+skin|onych.o.myc.osis|fungal infection of a nail|on-ih-koh-my-KOH-sis
+skin|hyper.hidr.osis|excessive sweating|hy-per-hy-DROH-sis
+skin|xer.o.derma|abnormally dry skin|zeer-oh-DER-muh
+skin|erythr.o.derma|abnormal redness of the skin|eh-rith-roh-DER-muh
+endo|hyper.thyroid.ism|condition of an overactive thyroid|hy-per-THY-royd-iz-um
+endo|hypo.thyroid.ism|condition of an underactive thyroid|hy-poh-THY-royd-iz-um
+endo|thyroid.ectomy|surgical removal of the thyroid gland|thy-roy-DEK-toh-mee
+endo|thyroid.itis|inflammation of the thyroid gland|thy-roy-DY-tis
+endo|hyper.glyc.emia|high blood sugar|hy-per-gly-SEE-mee-uh
+endo|hypo.glyc.emia|low blood sugar|hy-poh-gly-SEE-mee-uh
+endo|aden.oma|benign tumor of a gland|ad-eh-NOH-muh
+endo|endo.crin.o.logy|study of the endocrine glands|en-doh-krih-NOL-oh-jee
+endo|poly.dips.ia|excessive thirst|pol-ee-DIP-see-uh
+endo|acr.o.megaly|enlargement of the extremities|ak-roh-MEG-uh-lee
+endo|adrenal.ectomy|surgical removal of an adrenal gland|uh-dree-nul-EK-toh-mee
+blood|an.emia|deficiency of red blood cells or hemoglobin|uh-NEE-mee-uh
+blood|leuk.emia|cancer of white blood cells|loo-KEE-mee-uh
+blood|leuk.o.cyte|white blood cell|LOO-koh-syt
+blood|erythr.o.cyte|red blood cell|eh-RITH-roh-syt
+blood|thromb.o.cyte|platelet (clotting cell)|THROM-boh-syt
+blood|hemat.o.logy|study of blood|hee-muh-TOL-oh-jee
+blood|hem.o.lysis|destruction of red blood cells|hee-MOL-ih-sis
+blood|thromb.o.cyt.o.penia|deficiency of platelets|throm-boh-sy-toh-PEE-nee-uh
+blood|leuk.o.penia|deficiency of white blood cells|loo-koh-PEE-nee-uh
+blood|lymph.aden.o.pathy|disease of the lymph nodes|lim-fad-eh-NOP-uh-thee
+blood|splen.o.megaly|enlargement of the spleen|splee-noh-MEG-uh-lee
+blood|hemat.oma|collection of blood under the skin (bruise)|hee-muh-TOH-muh
+sense|ophthalm.o.logy|study of the eye|of-thal-MOL-oh-jee
+sense|ot.itis|inflammation of the ear|oh-TY-tis
+sense|ot.algia|ear pain|oh-TAL-juh
+sense|blephar.o.plasty|surgical repair of the eyelid|BLEF-uh-roh-plas-tee
+sense|retin.o.pathy|disease of the retina|ret-ih-NOP-uh-thee
+sense|kerat.itis|inflammation of the cornea|ker-uh-TY-tis
+sense|audi.o.metry|measurement of hearing|aw-dee-OM-eh-tree
+sense|tympan.o.plasty|surgical repair of the eardrum|TIM-puh-noh-plas-tee
+sense|myring.o.tomy|incision into the eardrum|mir-in-GOT-oh-mee
+sense|conjunctiv.itis|inflammation of the conjunctiva (pink eye)|kon-junk-tih-VY-tis
+sense|presby.opia|loss of near vision with age|prez-bee-OH-pee-uh
+sense|dipl.opia|double vision|dih-PLOH-pee-uh
+sense|ot.o.rhin.o.laryng.o.logy|study of the ear, nose and throat (ENT)|oh-toh-ry-noh-lair-in-GOL-oh-jee`;
+const VOW=new Set(["o","e","i"]);
+const PART={};const PDISP={};
+PARTS_RAW.split("\n").forEach(l=>{const[k,t,d,m]=l.split("|");PART[k]={t,d,m};if(!PDISP[d])PDISP[d]={t,d,m,terms:[]}});
+const TERMS=TERMS_RAW.split("\n").map(l=>{const[sys,segs,def,pron]=l.split("|");const s=segs.split(".");return{sys,segs:s,w:s.join(""),def,pron}});
+const TBY={};TERMS.forEach(t=>{TBY[t.w]=t;t.segs.forEach(s=>{if(!VOW.has(s)&&PART[s]){const d=PART[s].d;if(!PDISP[d].terms.includes(t.w))PDISP[d].terms.push(t.w)}})});
+/* deck order: each part right before the first term that uses it */
+const DECK=[];const CARDSYS={};
+SYS.forEach(([k])=>TERMS.filter(t=>t.sys===k).forEach(t=>{t.segs.forEach(s=>{if(VOW.has(s)||!PART[s])return;const id="p:"+PART[s].d;if(!CARDSYS[id]){CARDSYS[id]=k;DECK.push(id)}});const id="t:"+t.w;CARDSYS[id]=k;DECK.push(id)}));
+
+/* ---------- STATE ---------- */
+const KEY="termwise.v1";
+const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},updated:0});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.cards)S=Object.assign(fresh(),v)}catch(e){}
+let dbRef=null,writing=Promise.resolve(),wt=0;
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(dbRef){clearTimeout(wt);wt=setTimeout(()=>{const body={json:JSON.stringify(S),updated:S.updated};writing=writing.then(()=>dbRef.set(body)).then(()=>syncMsg("Progress synced to your account.")).catch(e=>syncMsg(e&&e.code==="quota_exceeded"?"Sync storage is full; progress saves on this device.":"Couldn't sync just now; saved on this device."))},1500)}
+  stats()}
+const syncMsg=t=>{$("#sync").textContent=t};
+
+/* ---------- HELPERS ---------- */
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const typ=s=>VOW.has(s)?"v":(PART[s]?PART[s].t:"r");
+const segHTML=(t,split)=>`<span class="seg${split?" split":""}">${t.segs.map(s=>`<i class="${typ(s)}">${esc(s)}</i>`).join("")}</span>`;
+const pronHTML=p=>p.split("-").map(x=>x===x.toUpperCase()?`<b>${esc(x)}</b>`:esc(x)).join("-");
+const TN={p:"prefix",r:"combining form",s:"suffix"};
+const partsHTML=t=>{const seen=new Set();return`<ul class="parts">${t.segs.filter(s=>!VOW.has(s)&&PART[s]).filter(s=>{const d=PART[s].d;if(seen.has(d))return false;seen.add(d);return true}).map(s=>{const p=PART[s];return`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`}).join("")}</ul>`};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const legend='<div class="legend"><span><i style="background:var(--pre)"></i>prefix</span><span><i style="background:var(--root)"></i>root</span><span><i style="background:var(--vow)"></i>combining vowel</span><span><i style="background:var(--suf)"></i>suffix</span></div>';
+const sysChips=(sel,attr)=>`<div class="chips">${SYS.map(([k,n])=>`<button class="chip" ${attr}="${k}" aria-pressed="${sel.includes(k)}">${esc(n)}</button>`).join("")}</div>`;
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+
+/* ---------- SPEECH ---------- */
+let TTS=null,DICT=null;
+function speak(text,slow){
+  if(TTS){TTS.speak(text,{language:"en",rate:slow?0.7:1}).catch(()=>{});return}
+  try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=slow?0.6:0.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+const canSpeak=()=>!!TTS||("speechSynthesis" in window);
+/* Outside Claude (e.g. GitHub Pages), use the browser's own speech recognition with the same interface. */
+function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null;const cb={p(){},f(){},s(){}};let why="stopped";
+  return{start(){why="stopped";rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;
+      rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];(r.isFinal?cb.f:cb.p)({text:r[0].transcript})}};
+      rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")why="not_granted"};
+      rec.onend=()=>cb.s({state:"idle",reason:why});try{rec.start()}catch(e){return Promise.reject(e)}return Promise.resolve()},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},onPartial(f){cb.p=f},onFinal(f){cb.f=f},onState(f){cb.s=f}}}
+if(window.top===window)DICT=webDict();
+
+/* ---------- SRS ---------- */
+function sched(c,g){c=Object.assign({r:0,iv:0,ef:2.5,l:0},c);
+  if(g===0){c.r=0;c.l++;c.iv=0;c.ef=Math.max(1.3,c.ef-.2)}
+  else{if(c.r===0)c.iv=g===3?3:1;else if(c.r===1)c.iv=g===1?2:g===2?3:5;else c.iv=Math.max(c.iv+1,Math.round(c.iv*(g===1?1.2:g===2?c.ef:c.ef*1.3)));
+    c.r++;c.ef=Math.max(1.3,c.ef+(g===1?-.15:g===3?.15:0))}
+  c.due=day()+c.iv;return c}
+const ivLabel=d=>d===0?"<1 min":d===1?"1 day":d<30?d+" days":Math.round(d/30)+" mo";
+const active=id=>S.set.sys.includes(CARDSYS[id]);
+function newLeft(){if(S.nt.d!==day())S.nt={d:day(),n:0};return Math.max(0,S.set.np-S.nt.n)}
+let Q=[],cur=null,shown=false;
+function buildQueue(){const t=day();const due=shuf(DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t));
+  const nw=DECK.filter(id=>active(id)&&!S.cards[id]).slice(0,newLeft());Q=due.concat(nw)}
+function stats(){const t=day();$("#stDue").textContent=DECK.filter(id=>S.cards[id]&&S.cards[id].due<=t).length;
+  $("#stSeen").textContent=Object.keys(S.cards).length;
+  let st=0,d=t;const set=new Set(S.days);if(!set.has(d))d--;while(set.has(d)){st++;d--}$("#stStreak").textContent=st}
+
+/* ---------- VIEWS ---------- */
+const V={};
+V.review=()=>{if(!cur||!Q.includes(cur)){buildQueue();cur=Q[0]||null;shown=false}
+  const app=$("#app");
+  const settings=`<details><summary>Study settings</summary><label class="f">Body systems in review</label>${sysChips(S.set.sys,"data-rs")}
+  <label class="f" for="np">New cards per day</label><select id="np">${[5,10,15,20,30].map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
+  <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></details>`;
+  if(!cur){const nextDue=DECK.map(id=>S.cards[id]).filter(Boolean).map(c=>c.due).sort((a,b)=>a-b)[0];
+    app.innerHTML=`<h2>All caught up for today</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards learned.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
+    <div class="card"><p>Keep going with a quiz on a body system, or practise saying terms out loud.</p><div class="row"><a class="btn main icon" href="#quiz" style="display:inline-flex;align-items:center;text-decoration:none">Take a quiz</a><button class="btn" id="more">Learn 5 more new cards</button></div></div>${settings}`;
+    $("#more").onclick=()=>{S.nt.n=Math.max(0,S.nt.n-5);save();cur=null;V.review()};bindSettings();return}
+  const isP=cur.startsWith("p:"),key=cur.slice(2),c=S.cards[cur];
+  const head=`<div class="kind"><span>${isP?"Word part":"Term"} · ${esc(SYSN[CARDSYS[cur]])}</span><span>${c?"Review":"New"} · ${Q.length} left</span></div>`;
+  let front,back;
+  if(isP){const p=PDISP[key];front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
+    back=`<p class="def">${esc(p.m)}</p><p class="note">Found in: ${p.terms.slice(0,4).map(w=>`<b>${segHTML(TBY[w])}</b>`).join(", ")}</p>`}
+  else{const t=TBY[key];front=`<div class="term">${shown?segHTML(t,true):esc(t.w)}</div><div class="pron">${pronHTML(t.pron)}</div>`;
+    back=`<p class="def">${esc(t.def)}</p>${partsHTML(t)}`}
+  const g=[0,1,2,3].map(i=>`<button class="g${i}" data-g="${i}">${["Again","Hard","Good","Easy"][i]}<small>${ivLabel(sched(c,i).iv)}</small></button>`).join("");
+  app.innerHTML=`<h2>${isP?"What does this part mean?":"What does this term mean?"}</h2><div class="card flip">${head}${front}
+   ${!isP&&canSpeak()?`<div class="row"><button class="btn icon" id="hear">${SPK}Hear it</button></div>`:""}
+   ${shown?back+`<div class="grades">${g}</div>`:`<div class="row"><button class="btn main" id="show" style="flex:1">Show answer</button></div>`}</div>
+   ${shown&&!isP?legend:""}${settings}`;
+  if($("#hear"))$("#hear").onclick=()=>speak(TBY[key].w);
+  if($("#show"))$("#show").onclick=()=>{shown=true;V.review()};
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+  bindSettings()};
+function grade(g){const id=cur;if(!S.cards[id]){newLeft();S.nt.n++}S.cards[id]=sched(S.cards[id],g);
+  const t=day();if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-120)}
+  Q.shift();if(g===0)Q.splice(Math.min(3,Q.length),0,id);cur=Q[0]||null;shown=false;save();V.review()}
+function bindSettings(){document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;const s=S.set.sys;
+    S.set.sys=s.includes(k)?s.filter(x=>x!==k):s.concat(k);if(!S.set.sys.length)S.set.sys=[k];save();cur=null;V.review();$("details").open=true});
+  const np=$("#np");if(np)np.onchange=()=>{S.set.np=+np.value;save();cur=null;V.review();$("details").open=true};
+  const r=$("#reset");if(r)r.onclick=()=>{$("#resetBox").innerHTML=`<div class="dlg"><p>Erase every card's progress, streak and settings? This can't be undone.</p><div class="row"><button class="btn" id="rsY" style="color:var(--bad)">Erase progress</button><button class="btn ghost" id="rsN">Keep it</button></div></div>`;
+    $("#rsN").onclick=()=>$("#resetBox").innerHTML="";$("#rsY").onclick=()=>{S=fresh();save();cur=null;V.review()}}}
+
+/* Build */
+let bSel=null,bMode="break",bQ="",chal=null;
+V.build=()=>{const app=$("#app");
+  const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-bm="break" aria-pressed="${bMode==="break"}">Break it down</button><button class="chip" data-bm="make" aria-pressed="${bMode==="make"}">Build it</button></div>`;
+  if(bMode==="make"){if(!chal)newChal();const t=TBY[chal.w];
+    app.innerHTML=`<h2>Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
+    <div class="card"><div class="kind"><span>${esc(SYSN[t.sys])}</span><span>${chal.score} built</span></div><p class="def">${esc(t.def)}</p>
+    <div class="slots" id="slots">${chal.pick.length?chal.pick.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-un="${i}">${esc(d)}</button>`).join(""):'<span class="note" style="margin:0 6px">Your term appears here</span>'}</div>
+    <div class="chips">${chal.pool.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-pk="${i}" ${chal.used[i]?"disabled style='opacity:.3'":""}>${esc(d)}</button>`).join("")}</div>
+    <div id="bfb"></div><div class="row"><button class="btn main" id="chk" ${chal.pick.length?"":"disabled"}>Check</button><button class="btn ghost" id="skip">New term</button></div></div>${legend}`;
+    app.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pk;chal.used[i]=1;chal.pick.push(chal.pool[i]);chal.pidx.push(i);V.build()});
+    app.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>{const i=+b.dataset.un;chal.used[chal.pidx[i]]=0;chal.pick.splice(i,1);chal.pidx.splice(i,1);V.build()});
+    $("#skip").onclick=()=>{newChal();V.build()};
+    $("#chk").onclick=()=>{const ok=chal.pick.join("|")===chal.ans.join("|");
+      $("#bfb").innerHTML=`<div class="fb ${ok?"good":"bad"}">${ok?"Correct: ":"Not quite. The answer is "}<b>${segHTML(t,true)}</b> <span class="pron">(${pronHTML(t.pron)})</span></div>`;
+      if(ok){chal.score++;const s=chal.score;setTimeout(()=>{newChal();chal.score=s;V.build()},1600)}};
+    bindBM();return}
+  const list=TERMS.filter(t=>!bQ||t.w.includes(bQ.toLowerCase())||t.def.toLowerCase().includes(bQ.toLowerCase())||t.segs.some(s=>PART[s]&&PART[s].m.includes(bQ.toLowerCase())));
+  const t=bSel&&TBY[bSel];
+  app.innerHTML=`<h2>Break a term into its parts</h2><p class="sub">Every medical term is built from a few reusable pieces. Tap a part to see where else it appears.</p>${tabs}
+  ${t?`<div class="card flip"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div><div class="pron">${pronHTML(t.pron)}</div>
+   <p class="def">${esc(t.def)}</p><ul class="parts">${[...new Set(t.segs.filter(s=>!VOW.has(s)&&PART[s]).map(s=>PART[s].d))].map(d=>{const p=PDISP[d];return`<li><button class="pc ${p.t}" data-part="${esc(d)}">${esc(d)}</button><span>${esc(p.m)}<span class="t">${TN[p.t]} · in ${p.terms.length} term${p.terms.length>1?"s":""}</span></span></li>`}).join("")}</ul>
+   ${t.segs.some(s=>VOW.has(s))?'<p class="note">The grey letter is a combining vowel: it links a root to the next part and is dropped before a suffix that starts with a vowel.</p>':""}
+   <div id="pf"></div>${canSpeak()?`<div class="row"><button class="btn icon" id="bh">${SPK}Hear it</button></div>`:""}</div>${legend}`:""}
+  <label class="f" for="bq">Find a term, meaning or part</label><input type="search" id="bq" value="${esc(bQ)}" placeholder="e.g. kidney, -itis, heart">
+  <ul class="list">${list.slice(0,60).map(x=>`<li><button data-term="${x.w}"><span class="nm">${segHTML(x)}</span><br><span class="dd">${esc(x.def)}</span></button></li>`).join("")||'<li class="empty">No matches.</li>'}</ul>`;
+  const q=$("#bq");q.oninput=()=>{bQ=q.value;const pos=q.selectionStart;V.build();const n=$("#bq");n.focus();n.setSelectionRange(pos,pos)};
+  app.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{bSel=b.dataset.term;V.build();scrollTo({top:0,behavior:"smooth"})});
+  app.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>{const p=PDISP[b.dataset.part];$("#pf").innerHTML=`<div class="fb"><b>${esc(p.d)}</b> appears in: ${p.terms.map(w=>`<button class="chip" data-term2="${w}" style="margin:4px 4px 0 0">${esc(w)}</button>`).join("")}</div>`;
+    $("#pf").querySelectorAll("[data-term2]").forEach(x=>x.onclick=()=>{bSel=x.dataset.term2;V.build()})});
+  if($("#bh"))$("#bh").onclick=()=>speak(t.w);bindBM()};
+function bindBM(){document.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{bMode=b.dataset.bm;V.build()})}
+function newChal(){const t=TERMS[Math.floor(Math.random()*TERMS.length)];const ans=t.segs.filter(s=>!VOW.has(s)).map(s=>PART[s].d);
+  const others=shuf(Object.keys(PDISP).filter(d=>!ans.includes(d))).slice(0,Math.max(3,6-ans.length));
+  chal={w:t.w,ans,pool:shuf(ans.concat(others)),pick:[],pidx:[],used:{},score:chal?chal.score:0}}
+
+/* Quiz */
+let QZ={sys:["cv"],mode:"d2t",run:null};
+const MODES=[["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"]];
+function makeQuiz(){const pool=shuf(TERMS.filter(t=>QZ.sys.includes(t.sys)));const all=TERMS;
+  if(QZ.mode==="part"){const ps=shuf([...new Set(pool.flatMap(t=>t.segs.filter(s=>!VOW.has(s)).map(s=>PART[s].d)))]).slice(0,10);const allP=Object.keys(PDISP);
+    return ps.map(d=>{const m=PDISP[d].m;const wrong=shuf([...new Set(allP.filter(x=>PDISP[x].m!==m&&PDISP[x].t===PDISP[d].t).map(x=>PDISP[x].m))]).slice(0,3);return{q:d,qt:"part",a:m,opts:shuf(wrong.concat(m))}})}
+  return pool.slice(0,10).map(t=>{const others=shuf(all.filter(x=>x.w!==t.w)).sort((a,b)=>(b.sys===t.sys)-(a.sys===t.sys)).slice(0,3);
+    if(QZ.mode==="d2t")return{q:t.def,a:t.w,opts:shuf(others.map(x=>x.w).concat(t.w)),t};
+    if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
+    return{q:t.def,a:t.w,spell:1,t}})}
+V.quiz=()=>{const app=$("#app"),R=QZ.run;
+  if(!R){app.innerHTML=`<h2>Quiz by body system</h2><p class="sub">Ten questions. Missed terms can go straight into your review queue.</p>
+    <div class="card"><label class="f">Body systems</label>${sysChips(QZ.sys,"data-qs")}
+    <div class="row" style="margin-top:8px"><button class="chip" id="qall">Select all</button></div>
+    <label class="f">Question type</label><div class="chips">${MODES.map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${n}</button>`).join("")}</div>
+    <div class="row"><button class="btn main" id="qgo" style="flex:1">Start quiz</button></div></div>`;
+    app.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const k=b.dataset.qs;QZ.sys=QZ.sys.includes(k)?QZ.sys.filter(x=>x!==k):QZ.sys.concat(k);if(!QZ.sys.length)QZ.sys=[k];V.quiz()});
+    $("#qall").onclick=()=>{QZ.sys=SYS.map(s=>s[0]);V.quiz()};
+    app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;V.quiz()});
+    $("#qgo").onclick=()=>{QZ.run={qs:makeQuiz(),i:0,score:0,miss:[],ans:null};V.quiz()};return}
+  if(R.i>=R.qs.length){const pct=Math.round(100*R.score/R.qs.length);
+    app.innerHTML=`<h2>${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
+    ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
+    <div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:"<p>No misses. Try another system or the Spell it mode.</p>"}
+    <div class="row"><button class="btn" id="qagain">Same quiz again</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
+    if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:"p:"+m.q;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};c.due=day();S.cards[id]=c});save();cur=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true};
+    $("#qagain").onclick=()=>{QZ.run={qs:makeQuiz(),i:0,score:0,miss:[],ans:null};V.quiz()};$("#qnew").onclick=()=>{QZ.run=null;V.quiz()};return}
+  const q=R.qs[R.i],done=R.ans!==null;
+  const qText=q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
+  app.innerHTML=`<h2>${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter"><i style="width:${100*R.i/R.qs.length}%"></i></div>
+  <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.score} correct</span></div>${qText}
+  ${q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
+   :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
+  ${done?`<div class="fb ${R.ans===q.a||(q.spell&&R.ok)?"good":"bad"}">${R.ok?"Correct.":"Answer: <b>"+esc(q.a)+"</b>"}${q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:""}</div>
+   <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
+   :q.spell?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>`:""}</div>
+  <div class="row"><button class="btn ghost" id="qquit">End quiz</button></div>`;
+  const answer=a=>{R.ans=a;R.ok=q.spell?a.trim().toLowerCase().replace(/\s+/g,"")===q.a:a===q.a;if(R.ok)R.score++;else R.miss.push(q);V.quiz()};
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(q.opts[+b.dataset.o]));
+  if($("#spc")){const sp=$("#sp");sp.focus();$("#spc").onclick=()=>sp.value.trim()&&answer(sp.value);sp.onkeydown=e=>{if(e.key==="Enter"&&sp.value.trim())answer(sp.value)}}
+  if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;V.quiz()};
+  $("#qquit").onclick=()=>{QZ.run=null;V.quiz()}};
+
+/* Say */
+let SY={sys:"all",w:null,heard:null,listening:false};
+function nextSay(){const pool=TERMS.filter(t=>SY.sys==="all"||t.sys===SY.sys);const weak=pool.filter(t=>S.pron[t.w]&&S.pron[t.w].b>S.pron[t.w].g);
+  const src=weak.length&&Math.random()<.35?weak:pool;let t;do{t=src[Math.floor(Math.random()*src.length)]}while(src.length>1&&t.w===SY.w);SY.w=t.w;SY.heard=null}
+function markPron(ok){const p=S.pron[SY.w]||{g:0,b:0};ok?p.g++:p.b++;S.pron[SY.w]=p;const t=day();if(!S.days.includes(t))S.days.push(t);save()}
+V.say=()=>{if(!SY.w)nextSay();const t=TBY[SY.w],app=$("#app");
+  let fb="";if(SY.heard!==null){const h=SY.heard.toLowerCase().replace(/[^a-z]/g,"");const sim=h?1-lev(h,t.w)/Math.max(h.length,t.w.length):0;
+    fb=`<div class="fb ${sim>=.85?"good":sim>=.6?"":"bad"}"><b>${sim>=.85?"Clear match.":sim>=.6?"Close.":"Not recognised yet."}</b> Heard “${esc(SY.heard||"nothing")}”.${sim<.85?" Listen again and stress the bold syllable.":""}</div>`;}
+  const weak=Object.entries(S.pron).filter(([w,p])=>p.b>p.g&&TBY[w]).map(([w])=>w);
+  app.innerHTML=`<h2>Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
+  <label class="f" for="ss">Body system</label><select id="ss"><option value="all">All systems</option>${SYS.map(([k,n])=>`<option value="${k}" ${SY.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
+  <div class="card flip" style="margin-top:14px"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div>
+  <div class="pron" style="font-size:22px">${pronHTML(t.pron)}</div><p class="def">${esc(t.def)}</p>
+  <div class="row">${canSpeak()?`<button class="btn icon" id="sl">${SPK}Listen</button><button class="btn" id="sls">Slowly</button>`:""}
+  ${DICT?`<button class="btn main icon" id="sd" style="flex:1">${SY.listening?"Listening… tap to stop":"Say it"}</button>`:""}</div>
+  ${fb}${DICT?"":`<p class="note">Speech checking isn't available in this view${canSpeak()?"":", and neither is playback"}. Open this page in Chrome to have your pronunciation checked; here, rate yourself.</p>`}
+  <div class="row"><button class="btn" id="sg">I said it clearly</button><button class="btn" id="sb">Needs practice</button><button class="btn ghost" id="sn">Next term</button></div></div>
+  ${weak.length?`<details open><summary>Needs practice (${weak.length})</summary><div class="chips">${weak.map(w=>`<button class="chip" data-sw="${w}">${esc(w)}</button>`).join("")}</div></details>`:""}`;
+  $("#ss").onchange=e=>{SY.sys=e.target.value;nextSay();V.say()};
+  if($("#sl")){$("#sl").onclick=()=>speak(t.w);$("#sls").onclick=()=>speak(t.w,true)}
+  $("#sg").onclick=()=>{markPron(true);nextSay();V.say()};$("#sb").onclick=()=>{markPron(false);nextSay();V.say()};$("#sn").onclick=()=>{nextSay();V.say()};
+  document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{SY.w=b.dataset.sw;SY.heard=null;V.say()});
+  if($("#sd"))$("#sd").onclick=()=>{if(SY.listening){DICT.stop().catch(()=>{});return}
+    let got="";DICT.start().catch(e=>{SY.listening=false;if(e&&e.code==="not_granted")DICT=null;V.say()});SY.listening=true;$("#sd").textContent="Listening… tap to stop";
+    DICT.onPartial(({text})=>{$("#sd").textContent="“"+text+"”"});
+    DICT.onFinal(({text})=>{got+=" "+text;DICT.stop().catch(()=>{})});
+    DICT.onState(({state,reason})=>{if(state==="idle"&&reason==="not_granted"){SY.listening=false;DICT=null;V.say();return}
+      if(state==="idle"&&SY.listening){SY.listening=false;SY.heard=got.trim();const h=SY.heard.toLowerCase().replace(/[^a-z]/g,"");
+      if(h)markPron(1-lev(h,t.w)/Math.max(h.length,t.w.length)>=.85);V.say()}})}};
+
+/* Glossary */
+let GL={q:"",sys:"all"};
+V.glossary=()=>{const app=$("#app");const q=GL.q.toLowerCase();
+  const list=TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&(!q||t.w.includes(q)||t.def.toLowerCase().includes(q)));
+  const parts=Object.values(PDISP).filter(p=>q&&(p.d.includes(q)||p.m.includes(q))).slice(0,8);
+  app.innerHTML=`<h2>Glossary</h2><p class="sub">${TERMS.length} terms and ${Object.keys(PDISP).length} word parts across ${SYS.length} body systems.</p>
+  <label class="f" for="gq">Search</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="Term, meaning or part">
+  <label class="f" for="gs">Body system</label><select id="gs"><option value="all">All systems</option>${SYS.map(([k,n])=>`<option value="${k}" ${GL.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
+  ${parts.length?`<p class="f" style="margin-top:16px">Word parts</p><ul class="parts">${parts.map(p=>`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`).join("")}</ul>`:""}
+  <ul class="list">${list.map(t=>`<li><button data-g="${t.w}"><span class="nm">${segHTML(t)}</span> <span class="pron">${pronHTML(t.pron)}</span><br><span class="dd">${esc(t.def)} · ${esc(SYSN[t.sys])}</span></button></li>`).join("")||'<li class="empty">No matches.</li>'}</ul>`;
+  const gq=$("#gq");gq.oninput=()=>{GL.q=gq.value;const p=gq.selectionStart;V.glossary();const n=$("#gq");n.focus();n.setSelectionRange(p,p)};
+  $("#gs").onchange=e=>{GL.sys=e.target.value;V.glossary()};
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{bSel=b.dataset.g;bMode="break";location.hash="build"})};
+
+/* ---------- ROUTER ---------- */
+function route(){let v=location.hash.slice(1);if(!V[v])v="review";
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  V[v]()}
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+stats();route();
+
+/* ---------- CAPABILITIES ---------- */
+if(window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+use("tts").then(t=>{if(t){TTS=t;route()}});
+use("dictation").then(d=>{if(d){DICT=d;if(location.hash==="#say")route()}});
+(async()=>{const u=await use("user"),db=await use("db");if(!u||!db)return;let id=null;try{id=await u.id()}catch(e){}if(!id)return;
+  const ref=db.doc("data/users/"+id+"/progress");const to=setTimeout(()=>syncMsg("Can't reach your account yet; progress saves on this device."),10000);
+  try{const snap=await ref.get();clearTimeout(to);const d=snap.exists?snap.data():null;
+    if(d&&d.updated>S.updated){S=Object.assign(fresh(),JSON.parse(d.json));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cur=null;stats();route()}
+    dbRef=ref;syncMsg("Progress syncs to your account.");if(!d||d.updated<S.updated)save()}
+  catch(e){clearTimeout(to);syncMsg("Progress saves on this device.")}})();
+}
+</script>
+</body>
+</html>
