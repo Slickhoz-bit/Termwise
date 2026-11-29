@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: clinical, calm, encouraging — a study tool for practical-nursing and medical students.
    IDEA: the specimen label — every term is cut into its parts like a labelled slide.
@@ -721,7 +721,7 @@ skin|kerat.osis|thickened, hardened patch of skin|ker-uh-TOH-sis
 skin|erythema|redness of the skin|er-ih-THEE-muh
 skin|leuk.o.plakia|white patches on a mucous membrane|loo-koh-PLAY-kee-uh
 skin|cellul.itis|infection of the skin and the tissue beneath it|sel-yoo-LY-tis
-skin|decubitus|pressure injury (bedsore); also lying down|dee-KYOO-bih-tus
+skin|decubitus|lying down; a decubitus ulcer is a pressure injury (bedsore)|dee-KYOO-bih-tus
 endo|eu.thyroid|having normal thyroid function|yoo-THY-royd
 endo|thyr.o.megaly|enlargement of the thyroid gland (goiter)|thy-roh-MEG-uh-lee
 endo|poly.phag.ia|excessive hunger or eating|pol-ee-FAY-juh
@@ -745,7 +745,7 @@ blood|pan.cyt.o.penia|deficiency of all types of blood cells|pan-sy-toh-PEE-nee-
 blood|thromb.o.lysis|dissolving of a blood clot|throm-BOL-ih-sis
 sense|ot.o.scope|instrument to examine the ear|OH-toh-skohp
 sense|cataract|clouding of the lens of the eye|KAT-uh-rakt
-sense|glaucoma|raised pressure in the eye that damages the optic nerve|glaw-KOH-muh
+sense|glaucoma|eye disease that damages the optic nerve, usually with raised pressure in the eye|glaw-KOH-muh
 sense|myopia|nearsightedness|my-OH-pee-uh
 sense|hyper.opia|farsightedness|hy-per-OH-pee-uh
 sense|tinnitus|ringing or buzzing in the ears|tih-NY-tus
@@ -846,18 +846,18 @@ LPN|licensed practical nurse||
 RN|registered nurse||
 CNA|certified nursing assistant||`;
 const PLUR_RAW=`vertebra|vertebrae|-a → -ae|
-bursa|bursae|-a → -ae|
-thorax|thoraces|-ax → -aces|
-appendix|appendices|-ix → -ices|
-cervix|cervices|-ix → -ices|
-apex|apices|-ex → -ices|
-cortex|cortices|-ex → -ices|
+bursa|bursae|-a → -ae|bursas
+thorax|thoraces|-ax → -aces|thoraxes
+appendix|appendices|-ix → -ices|appendixes
+cervix|cervices|-ix → -ices|cervixes
+apex|apices|-ex → -ices|apexes
+cortex|cortices|-ex → -ices|cortexes
 diagnosis|diagnoses|-is → -es|
 prognosis|prognoses|-is → -es|
 metastasis|metastases|-is → -es|
 arthritis|arthritides|-itis → -itides|
 carcinoma|carcinomata|-ma → -mata|carcinomas
-ganglion|ganglia|-on → -a|
+ganglion|ganglia|-on → -a|ganglions
 spermatozoon|spermatozoa|-on → -a|
 ovum|ova|-um → -a|
 bacterium|bacteria|-um → -a|
@@ -867,7 +867,7 @@ nucleus|nuclei|-us → -i|
 thrombus|thrombi|-us → -i|
 embolus|emboli|-us → -i|
 phalanx|phalanges|-nx → -nges|
-larynx|larynges|-nx → -nges|
+larynx|larynges|-nx → -nges|larynxes
 biopsy|biopsies|-y → -ies|`;
 
 const VOW=new Set(["o","e","i"]);
@@ -879,7 +879,7 @@ const TERMS=TERMS_RAW.split("\n").map(l=>{const[sys,raw,def,pron]=l.split("|");
 const TBY={};TERMS.forEach(t=>{TBY[t.w]=t;if(!t.whole)t.segs.forEach(x=>{if(x.k&&PART[x.k]){const d=PART[x.k].d;if(!PDISP[d].terms.includes(t.w))PDISP[d].terms.push(t.w)}})});
 const ABBR=ABBR_RAW.split("\n").map(l=>{const[a,m,n,f]=l.split("|");return{a,m,n,dnu:f==="d"}});
 const ABY={};ABBR.forEach(x=>ABY[x.a]=x);
-const PLUR=PLUR_RAW.split("\n").map(l=>{const[s,p,r,alt]=l.split("|");return{s,p,r,alt:alt||""}});
+const PLUR=PLUR_RAW.split("\n").map(l=>{const[s,p,r,alt]=l.split("|");return{s,p,r,alt:alt||"",alts:alt?alt.split(","):[]}});
 /* deck order: each word part right before the first term that uses it; abbreviations last */
 const DECK=[],CARDSYS={};
 SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id]="abbr";DECK.push(id)});return}
@@ -890,7 +890,7 @@ SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id
 const KEY="termwise.v1";
 const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 const NP=[5,10,15,20,30];
-const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},intro:false,updated:0});
+const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},intro:false,resetAt:0,updated:0});
 const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
 const num=x=>typeof x==="number"&&isFinite(x);
 /* Accepts anything (old versions, corrupt storage) and returns a valid state. */
@@ -900,10 +900,11 @@ function normalize(v){const s=fresh();if(!isObj(v))return s;
   if(Array.isArray(v.days))s.days=[...new Set(v.days.filter(num))].sort((a,b)=>a-b).slice(-400);
   if(isObj(v.set)){if(NP.includes(v.set.np))s.set.np=v.set.np;if(Array.isArray(v.set.sys)){const ks=v.set.sys.filter(k=>SYSN[k]);if(ks.length)s.set.sys=ks}}
   if(isObj(v.pron))for(const[w,p]of Object.entries(v.pron))if(TBY[w]&&isObj(p))s.pron[w]={g:num(p.g)?p.g:0,b:num(p.b)?p.b:0};
-  s.intro=!!v.intro;s.updated=num(v.updated)?v.updated:0;return s}
+  s.intro=!!v.intro;s.resetAt=num(v.resetAt)?v.resetAt:0;s.updated=num(v.updated)?v.updated:0;return s}
 /* Merges two states card by card, so progress made on two devices is never overwritten wholesale. */
-function merge(a,b){a=normalize(a);b=normalize(b);const m=fresh();const newer=a.updated>=b.updated?a:b;
-  for(const id of new Set([...Object.keys(a.cards),...Object.keys(b.cards)])){const x=a.cards[id],y=b.cards[id];m.cards[id]=!x?y:!y?x:((x.u||0)>(y.u||0)||((x.u||0)===(y.u||0)&&x.due>=y.due))?x:y}
+function merge(a,b){a=normalize(a);b=normalize(b);const m=fresh();const newer=a.updated>=b.updated?a:b;m.resetAt=Math.max(a.resetAt,b.resetAt);
+  for(const id of new Set([...Object.keys(a.cards),...Object.keys(b.cards)])){const x=a.cards[id],y=b.cards[id];const c=!x?y:!y?x:((x.u||0)>(y.u||0)||((x.u||0)===(y.u||0)&&x.due>=y.due))?x:y;if((c.u||0)>m.resetAt)m.cards[id]=c}
+  if(m.resetAt){const keep=t=>t>Math.floor(m.resetAt/864e5)-1;a.days=a.days.filter(keep);b.days=b.days.filter(keep)}
   m.days=[...new Set([...a.days,...b.days])].sort((p,q)=>p-q).slice(-400);
   m.nt=a.nt.d===b.nt.d?{d:a.nt.d,n:Math.max(a.nt.n,b.nt.n)}:(a.nt.d>b.nt.d?a.nt:b.nt);
   for(const w of new Set([...Object.keys(a.pron),...Object.keys(b.pron)])){const x=a.pron[w]||{g:0,b:0},y=b.pron[w]||{g:0,b:0};m.pron[w]=(x.g+x.b)>=(y.g+y.b)?x:y}
@@ -935,6 +936,10 @@ const focusOn=sel=>{const e=sel&&$(sel);if(e)try{e.focus({preventScroll:true})}c
 const STOP=new Set(["the","and","of","to","in","into","an","a","or","with","from","for","surgical","part","body"]);
 const toks=m=>new Set(m.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)));
 const clash=(m1,m2)=>{if(m1===m2)return true;const a=toks(m1);for(const w of toks(m2))if(a.has(w))return true;return false};
+/* Near-synonyms that share no word, so the word check above can't see them. */
+const SYN=[["thromb/o","coagul/o","embol/o"],["nat/o","toc/o","-partum"],["-opsy","-scopy","-scope"],["-pathy","-osis","-ia","-ism","-iasis"],["-genic","-gen"],["spin/o","spondyl/o"],["cephal/o","crani/o"],["-rrhagia","-rrhage","-rrhea"],["-tomy","-ectomy"],["-gram","-graphy"],["my/o","rhabd/o"],["neo-","primi-"]];
+const SYNOF={};SYN.forEach((g,i)=>g.forEach(d=>(SYNOF[d]=SYNOF[d]||[]).push(i)));
+const clashPart=(d1,d2)=>d1===d2||clash(PDISP[d1].m,PDISP[d2].m)||(SYNOF[d1]||[]).some(i=>(SYNOF[d2]||[]).includes(i));
 
 /* ======================= NATIVE (Android app) ======================= */
 const NATIVE=window.Android&&typeof window.Android.speak==="function"?window.Android:null;
@@ -942,7 +947,7 @@ const NH={};let nativeTts=false;
 window.__nativeEvent=(name,value)=>{try{if(NH[name])NH[name](value)}catch(e){}};
 if(NATIVE){try{nativeTts=!!NATIVE.ttsReady()}catch(e){}NH.ttsready=v=>{nativeTts=v==="yes";if(cur()==="say")route()}}
 let appInfo=null;if(NATIVE){try{appInfo=JSON.parse(NATIVE.appInfo())}catch(e){}}
-function banner(html){const u=$("#upd");if(!html){u.hidden=true;u.innerHTML="";return}u.innerHTML=html;u.hidden=false}
+function banner(html){const u=$("#upd");if(!html){u.hidden=true;u.innerHTML="";return}u.innerHTML=html+`<button id="updX" aria-label="Dismiss" style="background:transparent;color:#0b4a4f;padding:0 8px">✕</button>`;u.hidden=false;$("#updX").onclick=()=>banner("")}
 let updStatus="";
 NH.update=v=>{if(v==="quiet")return;
   if(v==="checking")updStatus="Checking for updates…";
@@ -1051,14 +1056,17 @@ function bindSettings(){document.querySelectorAll("[data-rs]").forEach(b=>b.oncl
   const np=$("#np");if(np)np.onchange=()=>{S.set.np=+np.value;save();qid=null;V.review();$("#setd").open=true;focusOn("#np")};
   const cu=$("#chkUpd");if(cu)cu.onclick=()=>{try{NATIVE.checkUpdates()}catch(e){}};
   const r=$("#reset");if(r)r.onclick=()=>{$("#resetBox").innerHTML=`<div class="dlg" role="alertdialog" aria-label="Erase progress"><p>Erase every card's progress, streak and settings? This can't be undone.</p><div class="row"><button class="btn" id="rsY" style="color:var(--bad)">Erase progress</button><button class="btn ghost" id="rsN">Keep it</button></div></div>`;
-    focusOn("#rsN");$("#rsN").onclick=()=>{$("#resetBox").innerHTML="";focusOn("#reset")};$("#rsY").onclick=()=>{S=fresh();S.intro=true;save();qid=null;V.review("h2")}}}
+    focusOn("#rsN");$("#rsN").onclick=()=>{$("#resetBox").innerHTML="";focusOn("#reset")};$("#rsY").onclick=()=>{S=fresh();S.intro=true;S.resetAt=Date.now();save();qid=null;V.review("h2")}}}
 
 /* ---------- Build ---------- */
 let bSel=null,bMode="break",bQ="",chal=null;
 const buildable=TERMS.filter(t=>!t.whole);
-function matchTerm(t,q){if(!q)return true;q=q.toLowerCase().trim();return t.w.includes(q)||t.def.toLowerCase().includes(q)||tparts(t).some(d=>d.includes(q)||d.replace(/[-\/]/g,"").includes(q.replace(/[-\/]/g,""))||PDISP[d].m.includes(q))}
+/* Typing a part ("a-", "-itis", "cardi/o") matches that part exactly; plain words match the term, its definition or its parts' meanings. */
+const partQ=q=>/^-|-$|\//.test(q);
+const partHit=(d,q)=>{const n=x=>x.replace(/[-\/]/g,"");return d===q||d.startsWith(q)&&q.length>2||(q.startsWith("-")&&d===q)||n(d)===n(q)};
+function matchTerm(t,q){if(!q)return true;q=q.toLowerCase().trim();if(partQ(q))return tparts(t).some(d=>partHit(d,q));return t.w.includes(q)||t.def.toLowerCase().includes(q)||tparts(t).some(d=>d.includes(q)||PDISP[d].m.includes(q))}
 function buildList(){const list=TERMS.filter(t=>matchTerm(t,bQ));const ul=$("#blist");if(!ul)return;
-  ul.innerHTML=list.slice(0,80).map(x=>`<li><button data-term="${esc(x.w)}"><span class="nm">${segHTML(x)}</span><br><span class="dd">${esc(x.def)}</span></button></li>`).join("")||'<li class="empty">No matches.</li>';
+  ul.innerHTML=list.map(x=>`<li><button data-term="${esc(x.w)}"><span class="nm">${segHTML(x)}</span><br><span class="dd">${esc(x.def)}</span></button></li>`).join("")||'<li class="empty">No matches.</li>';
   ul.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{bSel=b.dataset.term;V.build("#bh,h2");scrollTo({top:0,behavior:"smooth"})});
   $("#bcount").textContent=list.length+" match"+(list.length===1?"":"es")}
 V.build=(focus)=>{const app=$("#app");
@@ -1101,7 +1109,7 @@ const MODES=[["d2t","Definition → term"],["t2d","Term → definition"],["part"
 const QSYS=SYS.filter(s=>s[0]!=="abbr");
 function plurDistractors(x){const w=x.s,st=w.replace(/(us|um|on|is|ix|ex|ax|nx|a|y)$/,"");
   const c=[w+"s",w+"es",st+"i",st+"a",st+"ae",st+"es",st+"ices",st+"ia",w+"e",st+"ides"];
-  return shuf([...new Set(c)].filter(v=>v!==x.p&&v!==x.alt&&v!==w)).slice(0,3)}
+  return shuf([...new Set(c)].filter(v=>v!==x.p&&!x.alts.includes(v)&&v!==w)).slice(0,3)}
 function makeQuiz(){
   if(QZ.mode==="abbr"){const QA=ABBR.filter(a=>/[a-z]/i.test(a.a[0]));/* the two decimal-point rules aren't abbreviations to expand */
     return shuf(QA).slice(0,10).map(a=>{const pool=shuf(QA.filter(b=>b.a!==a.a&&!clash(b.m,a.m))).slice(0,3);
@@ -1109,7 +1117,7 @@ function makeQuiz(){
   if(QZ.mode==="plural")return shuf(PLUR).slice(0,10).map(x=>({q:x.s,qt:"plural",a:x.p,opts:shuf(plurDistractors(x).concat(x.p)),pl:x}));
   const pool=shuf(TERMS.filter(t=>QZ.sys.includes(t.sys)));
   if(QZ.mode==="part"){const ps=shuf([...new Set(pool.flatMap(tparts))]).slice(0,10);
-    return ps.map(d=>{const m=PDISP[d].m;const wrong=shuf([...new Set(Object.values(PDISP).filter(x=>x.t===PDISP[d].t&&!clash(x.m,m)).map(x=>x.m))]).slice(0,3);return{q:d,qt:"part",a:m,opts:shuf(wrong.concat(m))}})}
+    return ps.map(d=>{const m=PDISP[d].m;const wrong=[];for(const x of shuf(Object.values(PDISP).filter(x=>x.t===PDISP[d].t&&!clashPart(x.d,d))))if(wrong.length<3&&!wrong.some(m2=>m2===x.m))wrong.push(x.m);return{q:d,qt:"part",a:m,opts:shuf(wrong.concat(m))}})}
   return pool.slice(0,10).map(t=>{const others=shuf(TERMS.filter(x=>x.w!==t.w&&x.def!==t.def)).sort((a,b)=>(b.sys===t.sys)-(a.sys===t.sys)).slice(0,3);
     if(QZ.mode==="d2t")return{q:t.def,a:t.w,opts:shuf(others.map(x=>x.w).concat(t.w)),t};
     if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
@@ -1134,7 +1142,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural"].i
     $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qnew").onclick=()=>{QZ.run=null;V.quiz("#qgo")};focusOn(focus||"h2");return}
   const q=R.qs[R.i],done=R.ans!==null;
   const qText=q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
-  const extra=q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alt)} is also accepted)`:""}`:"";
+  const extra=q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
   app.innerHTML=`<h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
   <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.score} correct</span></div>${qText}
   ${q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
@@ -1205,8 +1213,8 @@ V.glossary=(focus)=>{const app=$("#app");
   let body="";
   if(GL.tab==="plural")body=`<p>Many medical words keep their Greek or Latin plural. Learn the ending rule, not each word.</p>
     <table class="rules"><thead><tr><th>Singular ends in</th><th>Example</th><th>Plural</th></tr></thead><tbody>${[...new Map(PLUR.map(x=>[x.r,x])).values()].map(x=>`<tr><td>${esc(x.r)}</td><td>${esc(x.s)}</td><td>${esc(x.p)}</td></tr>`).join("")}</tbody></table>
-    <p class="note">Exceptions: virus → viruses, sinus → sinuses. Carcinoma → carcinomata or carcinomas; both are accepted.</p>
-    <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alt)}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
+    <p class="note">Exceptions: virus → viruses, sinus → sinuses. Many of these words also take an English plural (appendixes, carcinomas); both forms are correct, and the quiz never marks the English form wrong.</p>
+    <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alts.join(", "))}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
     <div class="row"><a class="btn main" href="#quiz" id="toPlQuiz">Quiz me on plurals</a></div>`;
   else if(GL.tab==="about")body=`<div class="prose"><p><b>Termwise is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
     <p>Content: ${TERMS.length} terms, ${Object.keys(PDISP).length} word parts, ${ABBR.length} abbreviations and ${PLUR.length} plural forms across ${QSYS.length} topics.</p>
@@ -1242,7 +1250,7 @@ try{boot()}catch(e){
 if(NATIVE){try{NATIVE.pageReady()}catch(e){}}
 
 /* Test hook (used by the automated tests only). */
-window.__TW={TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,makeQuiz,QZ,state:()=>S};
+window.__TW={TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
 
 /* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
 if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

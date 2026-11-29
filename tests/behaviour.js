@@ -90,4 +90,31 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  w.__nativeEvent('update','page:9');$(w,'#updGo').click();check(calls.some(c=>c[0]==='reload'),'downloaded update can be applied with Reload');
  go(w,'review');check(w.__back()===false,'Back on Review exits');go(w,'quiz');check(w.__back()===true,'Back on another tab returns to Review')}
 
+// 11. Second-review fixes
+{const w=load(),T=w.__TW;
+ // plural quiz never marks an accepted English plural wrong
+ T.QZ.mode='plural';let pe=0;for(let i=0;i<300;i++)for(const q of T.makeQuiz())if(q.opts.some(o=>o!==q.a&&q.pl.alts.includes(o)))pe++;
+ check(pe===0,'plural quiz never offers an accepted alternative plural as a wrong answer');
+ check(T.PLUR.find(p=>p.s==='appendix').alts.includes('appendixes'),'appendixes listed as accepted');
+ // every explicit synonym group clashes, and no same-type pair in a group appears in a part quiz
+ const disp=Object.keys(T.PDISP);let miss=[];for(const g of T.SYN)for(const a of g)for(const b of g){if(!T.PDISP[a])miss.push(a);else if(T.PDISP[b]&&!T.clashPart(a,b))miss.push(a+'/'+b)}
+ check(!miss.length,'synonym groups are all known parts and clash ('+miss.slice(0,3).join(',')+')');
+ T.QZ.mode='part';let sp=0;for(const s of ['gen','cv','resp','dig','rep','neu','msk','blood']){T.QZ.sys=[s];for(let i=0;i<150;i++)for(const q of T.makeQuiz()){const d=q.q;for(const o of q.opts){if(o===q.a)continue;const od=disp.find(x=>T.PDISP[x].m===o&&T.PDISP[x].t===T.PDISP[d].t);if(od&&T.clashPart(od,d))sp++}}}
+ check(sp===0,'no synonym-group distractors in 1,200 part quizzes ('+sp+')');
+ // reset is not undone by a merge with the old remote copy
+ const old={cards:{'t:gastritis':{r:1,iv:1,ef:2.5,l:0,due:20000,u:1000}},days:[20000],updated:1000};
+ const reset={cards:{},resetAt:5000,updated:5000};const m=T.merge(reset,old);
+ check(!m.cards['t:gastritis']&&m.resetAt===5000,'a reset survives sync with an older copy');
+ const later={cards:{'t:gastritis':{r:1,iv:1,ef:2.5,l:0,due:20001,u:6000}},updated:6000};check(!!T.merge(m,later).cards['t:gastritis'],'cards studied after a reset are kept');
+ // short-affix search
+ const n=q=>T.TERMS.filter(t=>T.matchTerm(t,q)).length;
+ check(n('a-')<=12&&n('a-')>0,'searching "a-" finds only terms with the prefix a- ('+n('a-')+')');
+ check(n('-itis')>30&&n('cardi/o')>=10,'part searches still work');
+ // build list shows every match
+ go(w,'build');const bq=$(w,'#bq');bq.value='';bq.dispatchEvent(new w.Event('input'));check(w.document.querySelectorAll('#blist [data-term]').length===T.TERMS.length,'build list shows every match');
+ // font stylesheet does not block rendering
+ check(/media="print" onload=/.test(w.document.documentElement.outerHTML),'web font loads without blocking the page')}
+{const w=load({native:w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,startListen(){},stopListen(){},checkUpdates(){},openUrl(){},reload(){},pageReady(){},appInfo:()=>'{}'})});
+ w.__nativeEvent('update','apk:1.1|https://x');check(!$(w,'#upd').hidden,'banner shows');$(w,'#updX').click();check($(w,'#upd').hidden,'banner can be dismissed')}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},300);

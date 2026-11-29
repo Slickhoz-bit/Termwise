@@ -1,6 +1,6 @@
 # Termwise — medical terminology
 
-A spaced-repetition study app for practical-nursing and medical students: 322 terms, 291 word parts, 89 abbreviations
+A spaced-repetition study app for practical-nursing and medical students: 322 terms, 290 word parts, 89 abbreviations
 (including The Joint Commission's "Do Not Use" list) and the Greek/Latin plural rules, across 13 topics.
 
 - **Review** — spaced-repetition cards; each word part is introduced just before the first term that uses it.
@@ -30,8 +30,8 @@ The website version runs at <https://slickhoz-bit.github.io/Termwise/> and can b
 push to main ──► test (tests/run.sh: data checks, every tab, regression tests)
                    │ only if green
                    ▼
-                 android: stamp page version = run number, build APK (+ publish to "latest" release if signed)
-                   ├──► release branch: index.html + version.json  ──► installed apps update over the air
+                 android: stamp page version (commit time), build APK (+ publish to "latest" release if signed)
+                   ├──► release branch: page-<version>.html + version.json  ──► installed apps update over the air
                    └──► GitHub Pages (Settings → Pages → Source: GitHub Actions)
 ```
 
@@ -41,10 +41,19 @@ push to main ──► test (tests/run.sh: data checks, every tab, regression te
 
 ### One-time setup
 
-1. **Signing key.** Add the repository secret `TERMWISE_KEYSTORE_B64` (the base64 of the release keystore, alias
-   `termwise`). Keep a copy of the keystore somewhere safe: every future APK must be signed with the same key, or phones
-   will refuse to install it over the old one. Without the secret CI still builds (with a throwaway key) but does not
-   publish the APK.
+1. **Signing key.** Add the repository secret `TERMWISE_KEYSTORE_B64`: the base64 text of the release keystore
+   (alias `termwise`, store and key password `termwise-release`; the passwords are in the workflow on purpose, since
+   the keystore file itself is the secret). It was generated with:
+
+   ```
+   keytool -genkeypair -keystore termwise-release.jks -alias termwise -keyalg RSA -keysize 4096 -validity 36500 \
+     -storepass termwise-release -keypass termwise-release -dname "CN=Termwise, O=Slickhoz-bit"
+   base64 -w0 termwise-release.jks > TERMWISE_KEYSTORE_B64.txt
+   ```
+
+   Keep `termwise-release.jks` somewhere safe: every future APK must be signed with it, or phones refuse to install it
+   over the old one. Without the secret CI still checks that the APK builds, but publishes nothing, because a
+   debug-signed APK could never be updated in place. Only ever install the APK from the Releases page.
 2. **Pages.** Settings → Pages → Build and deployment → Source: **GitHub Actions**, so the site is only deployed after
    the tests pass.
 

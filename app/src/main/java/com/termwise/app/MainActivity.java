@@ -76,6 +76,9 @@ public class MainActivity extends Activity {
     private volatile boolean ttsOk = false;
     private int utterance = 0;
 
+    /** Events emitted before the page has said it is ready; sent once it does (so a quick update check is never lost). */
+    private final List<String> pending = new ArrayList<>();
+
     private SpeechRecognizer recognizer;
     private ComponentName googleService;
     private boolean dialogAvailable = false;
@@ -197,7 +200,7 @@ public class MainActivity extends Activity {
                     if (!pageReady && usingDownloaded) {
                         Log.w(TAG, "downloaded page did not start; reverting to the built-in page");
                         try { f.delete(); } catch (Exception ignored) { }
-                        prefs.edit().putInt("pageVersion", 0).apply();
+                        prefs.edit().putInt("pageVersion", 0).putInt("badPage", dl).apply();   // never download this version again
                         usingDownloaded = false;
                         web.loadUrl("file:///android_asset/index.html");
                     }
@@ -250,7 +253,7 @@ public class MainActivity extends Activity {
                 String apkUrl = v.optString("apkUrl", "");
                 String name = v.optString("apkVersionName", "");
                 boolean any = false;
-                if (page > Math.max(builtinPage, prefs.getInt("pageVersion", 0)) && v.has("pageUrl")) {
+                if (page > Math.max(builtinPage, prefs.getInt("pageVersion", 0)) && page > prefs.getInt("badPage", 0) && v.has("pageUrl")) {
                     String html = fetch(v.getString("pageUrl") + "?t=" + System.currentTimeMillis());
                     if (looksLikePage(html) && pageVersionOf(html) == page) {
                         File dir = new File(getFilesDir(), "page");
@@ -272,9 +275,17 @@ public class MainActivity extends Activity {
                 }
                 if (!any) emit("update", manual ? "none" : "quiet");
             } catch (Exception e) {
-                if (manual) emit("update", "error:" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
+                if (manual) emit("update", "error:" + friendly(e));
             } finally { checking = false; }
         }, "termwise-update").start();
+    }
+
+    private static String friendly(Exception e) {
+        if (e instanceof java.net.UnknownHostException || e instanceof java.net.ConnectException) return "no internet connection.";
+        if (e instanceof java.net.SocketTimeoutException) return "the connection timed out.";
+        if (e instanceof java.io.FileNotFoundException) return "the update server didn't have the file. Try again later.";
+        if (e instanceof org.json.JSONException) return "the update information was unreadable. Try again later.";
+        return "something went wrong. Try again later.";
     }
 
     private void openExternal(Uri u) {
@@ -405,13 +416,24 @@ public class MainActivity extends Activity {
     private void emit(String name, String value) {
         if (web == null) return;
         final String js = "window.__nativeEvent&&window.__nativeEvent(" + JSONObject.quote(name) + "," + JSONObject.quote(value) + ")";
-        runOnUiThread(() -> { try { web.evaluateJavascript(js, null); } catch (Exception ignored) { } });
+        runOnUiThread(() -> {
+            if (!pageReady) { pending.add(js); return; }
+            try { web.evaluateJavascript(js, null); } catch (Exception ignored) { }
+        });
+    }
+
+    private void flushPending() {
+        runOnUiThread(() -> {
+            pageReady = true;
+            for (String js : pending) { try { web.evaluateJavascript(js, null); } catch (Exception ignored) { } }
+            pending.clear();
+        });
     }
 
     /* ---------------- page -> app ---------------- */
 
     private class Bridge {
-        @JavascriptInterface public void pageReady() { pageReady = true; }
+        @JavascriptInterface public void pageReady() { flushPending(); }
         @JavascriptInterface public boolean ttsReady() { return ttsOk; }
         @JavascriptInterface public boolean hasRecognizer() { return hasAnyRecognizer(); }
 
