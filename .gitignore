@@ -1,2 +1,8 @@
 node_modules/
 tests/out.txt
+app/src/main/assets/
+app/build/
+build/
+.gradle/
+local.properties
+*.jks

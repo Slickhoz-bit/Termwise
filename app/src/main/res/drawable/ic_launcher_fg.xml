@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A term cut into its parts: prefix (violet), root (white), suffix (rose), inside the adaptive-icon safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#B49CFF" android:pathData="M30,46h14a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-14a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M53,46h10a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-10a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z" />
+    <path android:fillColor="#FF7D9C" android:pathData="M72,46h6a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z" />
+    <path android:fillColor="#7FFFFFFF" android:pathData="M30,67h48a1.5,1.5 0 0 1 0,3h-48a1.5,1.5 0 0 1 0,-3z" />
+</vector>

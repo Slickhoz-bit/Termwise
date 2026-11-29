@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.termwise.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.termwise.app'
+        minSdk 26
+        targetSdk 34
+        // Bump versionCode only when the Android shell (Java, manifest, resources) changes.
+        // Page-only changes reach installed phones as over-the-air updates and need no new APK.
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Release key: CI decodes the TERMWISE_KEYSTORE_B64 repository secret into a file and passes its path here.
+    // Without it the build falls back to the debug key (fine for checking that it compiles, never published).
+    def ks = System.getenv('TW_KEYSTORE_FILE')
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('TW_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('TW_KEY_ALIAS')
+                keyPassword System.getenv('TW_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+// The web page at the repo root is the single source of truth; copy it into the APK's assets at build time.
+def copyPage = tasks.register('copyPage', Copy) {
+    from(rootProject.file('index.html'))
+    into(layout.projectDirectory.dir('src/main/assets'))
+}
+preBuild.dependsOn copyPage

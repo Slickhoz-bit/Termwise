@@ -1,37 +1,76 @@
 # Termwise — medical terminology
 
-A spaced-repetition study app for med and nursing students: 154 terms and 168 word parts across 12 body systems.
+A spaced-repetition study app for practical-nursing and medical students: 322 terms, 291 word parts, 89 abbreviations
+(including The Joint Commission's "Do Not Use" list) and the Greek/Latin plural rules, across 13 topics.
 
 - **Review** — spaced-repetition cards; each word part is introduced just before the first term that uses it.
-- **Build** — every term split into prefix / root / combining vowel / suffix, plus a "build the term" challenge.
-- **Quiz** — 10 questions by body system: definition → term, term → definition, part meanings, spelling.
-- **Say** — pronunciation guide with the stressed syllable in bold, playback, and speech checking in Chrome.
-- **Glossary** — search by term, meaning or part.
+- **Build** — every term split into prefix / combining form / combining vowel / suffix, plus a "build the term" challenge.
+- **Quiz** — 10 questions: definition → term, term → definition, word-part meanings, spelling, abbreviations, plurals.
+- **Say** — pronunciation with the stressed syllable in bold, playback, and speech checking.
+- **Glossary** — search terms, abbreviations and plural rules; sources and disclaimer under About.
 
-A copy also lives on the `termwise` branch of [hsk-reader](https://github.com/Slickhoz-bit/hsk-reader/tree/termwise); this repo is the hosted one.
+Study aid only, not a clinical reference.
 
-## Hosting
+## Install on Android
 
-Served by GitHub Pages from `main`: <https://slickhoz-bit.github.io/Termwise/>.
-One-time setup: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `(root)` → Save.**
-After that, every push to `main` redeploys within a minute or two.
+Download **Termwise.apk** from the [latest release](https://github.com/Slickhoz-bit/Termwise/releases/latest) and open it
+(allow "install unknown apps" for your browser or Files app when asked). Install it once; after that:
 
-On a phone, open the link in Chrome and choose **Add to Home screen** to install it; it works offline after the first visit.
-Progress is stored in the browser (localStorage) on that device.
+- **Content updates arrive by themselves.** The app checks the `release` branch every few hours (and on demand under
+  Review → Study settings → Check for updates), downloads the new page, and offers **Reload now**. A downloaded page that
+  fails to start is discarded automatically and the built-in one is used.
+- **App updates** (changes to the Android shell itself) show a banner with a **Download** button. Android always asks
+  before installing an APK, so this step needs one tap from you.
+
+The website version runs at <https://slickhoz-bit.github.io/Termwise/> and can be installed from Chrome (⋮ → Install app).
+
+## How a change ships
+
+```
+push to main ──► test (tests/run.sh: data checks, every tab, regression tests)
+                   │ only if green
+                   ▼
+                 android: stamp page version = run number, build APK (+ publish to "latest" release if signed)
+                   ├──► release branch: index.html + version.json  ──► installed apps update over the air
+                   └──► GitHub Pages (Settings → Pages → Source: GitHub Actions)
+```
+
+- Change only `index.html` (content, fixes): nothing else to do; phones get it over the air.
+- Change the Android shell (`app/`): bump `versionCode` (and `versionName`) in `app/build.gradle`, so installed apps
+  offer the new APK.
+
+### One-time setup
+
+1. **Signing key.** Add the repository secret `TERMWISE_KEYSTORE_B64` (the base64 of the release keystore, alias
+   `termwise`). Keep a copy of the keystore somewhere safe: every future APK must be signed with the same key, or phones
+   will refuse to install it over the old one. Without the secret CI still builds (with a throwaway key) but does not
+   publish the APK.
+2. **Pages.** Settings → Pages → Build and deployment → Source: **GitHub Actions**, so the site is only deployed after
+   the tests pass.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | The whole app: data, styles and script in one file |
-| `manifest.webmanifest`, `icon*.{svg,png}` | Install-to-home-screen metadata and icons |
-| `sw.js` | Offline cache (network first, cache fallback) |
-| `tests/smoke.js` | jsdom test: validates the term data and clicks through every tab |
-| `.github/workflows/test.yml` | Runs the test on every push to `main` |
-| `.nojekyll` | Tells Pages to serve files as-is |
+| `index.html` | The whole app: data, styles and script in one file (copied into the APK at build time) |
+| `app/` | Android shell: `MainActivity.java` (WebView, phone text-to-speech and speech recognizer bridge, over-the-air updates) |
+| `manifest.webmanifest`, `icon*`, `sw.js` | Website install metadata, icons, offline cache |
+| `tests/` | `run.sh` runs `smoke.js` and `behaviour.js` in jsdom |
+| `.github/workflows/build.yml` | Test → build → release branch → Pages |
 
-## Editing terms
+## Editing content
 
-Terms live in `TERMS_RAW` inside `index.html`, one per line: `system|seg.ments|definition|pro-NUN-see-AY-shun`.
-Segments must join to the full term, and every non-vowel segment must exist in `PARTS_RAW` (`surface|p/r/s|display|meaning`).
-Run `cd tests && npm install && node smoke.js ../index.html` — it fails on a missing part, a bad line, or a pronunciation without exactly one stressed syllable.
+Data lives in `index.html`:
+
+- `PARTS_RAW` — `id|p/r/s|display|meaning`
+- `TERMS_RAW` — `system|seg.ments|definition|pro-NUN-see-AY-shun`. Segments join to the term; `o`, `e`, `i` alone are
+  combining vowels; `surface=id` points a spelling at a part (e.g. `card=cardi`); a single unmatched segment is a whole word.
+- `ABBR_RAW` — `abbreviation|meaning|note|d` (`d` = Joint Commission "Do Not Use")
+- `PLUR_RAW` — `singular|plural|rule|other accepted plural`
+
+`cd tests && npm install && ./run.sh` fails on a missing or unused part, a duplicate term, or a pronunciation without
+exactly one stressed syllable.
+
+Sources: definitions checked against the Merriam-Webster Medical Dictionary; word-part conventions as in standard
+terminology texts (e.g. Chabner, *The Language of Medicine*); The Joint Commission official "Do Not Use" list; ISMP
+list of error-prone abbreviations.

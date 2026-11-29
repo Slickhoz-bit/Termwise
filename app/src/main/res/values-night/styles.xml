@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme: the WebView reports prefers-color-scheme: dark, so the page switches with the phone -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0F7D85</item>
+        <item name="android:navigationBarColor">#0D1718</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+    <color name="bg">#0D1718</color>
+</resources>

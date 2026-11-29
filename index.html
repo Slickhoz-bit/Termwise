@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="tw-page-version" content="0">
 <title>Termwise</title>
 <meta name="theme-color" content="#0b6e75">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,11 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinical, calm, encouraging — a study tool for med and nursing students.
+/* VOICE: clinical, calm, encouraging — a study tool for practical-nursing and medical students.
    IDEA: the specimen label — every term is cut into its parts like a labelled slide.
-   PICTURE: the live review card, the term split into coloured prefix / root / suffix segments.
+   PICTURE: the live review card, the term split into coloured prefix / combining form / suffix segments.
    COLOUR and TYPE: scrub teal field, white ground, violet prefixes, teal roots, rose suffixes; Atkinson Hyperlegible.
-   LAYOUT: teal band with stats, one calm column of work, tab bar fixed at the bottom on phones. */
+   LAYOUT: slim teal bar with stats, one calm column of work, tab bar fixed at the bottom on phones. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d1718);--soft:light-dark(#f1f6f6,#152325);--line:light-dark(#d5e2e2,#25393b);
 --ink:light-dark(#10292b,#e7f1f1);--mute:light-dark(#4d6567,#9db3b4);
@@ -28,53 +29,61 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyp
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pre);outline-offset:2px}
-header{background:var(--teal);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 18px}
-.hrow{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;justify-content:space-between}
-h1{margin:0;font-size:32px;line-height:1.05}
-h1 span{font-weight:400;opacity:.8;font-size:17px;margin-left:8px}
-.stats{display:flex;gap:18px;font-size:15px}
-.stats b{font-size:22px;display:block;line-height:1.1}
-.sync{font-size:13px;opacity:.85;width:100%}
-main{max-width:760px;margin:0 auto;padding:20px max(4vw,14px)}
-h2{font-size:26px;line-height:1.15;margin:4px 0 12px;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{background:var(--teal);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px}
+.hrow{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;justify-content:space-between}
+h1{margin:0;font-size:24px;line-height:1.1}
+h1 span{font-weight:400;opacity:.8;font-size:15px;margin-left:8px}
+.stats{display:flex;gap:14px;font-size:13px;line-height:1.15;text-align:center}
+.stats b{font-size:19px;display:block}
+.upd{max-width:760px;margin:8px auto 0;background:#fff;color:#0b4a4f;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+.upd[hidden]{display:none}
+.upd button{min-height:40px;border-radius:10px;border:0;background:#0b6e75;color:#fff;font-weight:700;padding:0 14px}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px)}
+h2{font-size:24px;line-height:1.15;margin:4px 0 12px;text-wrap:balance}
+h2:focus{outline:none}
 .sub{color:var(--mute);margin:-6px 0 16px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav a{flex:1;max-width:150px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
 nav a svg{width:24px;height:24px}
 nav a[aria-current=page]{color:var(--tealT)}
 @media(min-width:900px){nav{position:sticky;top:0;bottom:auto;border:0;border-bottom:1px solid var(--line)}body{padding-bottom:0}nav a{flex-direction:row;gap:8px;font-size:15px}}
-.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(11,110,117,.45)}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(11,110,117,.45)}
+.intro{background:var(--soft);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.intro ul{margin:6px 0 4px;padding-left:20px}
 .kind{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.term{font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:700;margin:14px 0 6px;overflow-wrap:anywhere}
-.seg .p{color:var(--pre)}.seg .r{color:var(--root)}.seg .s{color:var(--suf)}.seg .v{color:var(--vow);font-weight:400}
+.term{font-size:clamp(28px,8vw,44px);line-height:1.1;font-weight:700;margin:12px 0 6px;overflow-wrap:anywhere}
+.seg .p{color:var(--pre)}.seg .r{color:var(--root)}.seg .s{color:var(--suf)}.seg .v{color:var(--vow);font-weight:400}.seg .w{color:var(--ink)}
 .seg i{font-style:normal}
 .seg i+i{margin-left:1px}
 .split i{border-bottom:4px solid currentColor;padding:0 1px}
-.split i.v{border-bottom-style:dotted}
+.split i.v{border-bottom-style:dotted}.split i.w{border-bottom:0}
 .pron{color:var(--mute);font-size:17px}
 .pron b{color:var(--ink)}
 .parts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
-.parts li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.parts li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--soft)}
 .parts li b{font-size:18px}
 .parts .t{font-size:13px;color:var(--mute);display:block}
 .def{font-size:19px;margin:10px 0 4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit}
 .btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
 .btn.ghost{background:transparent}
 .btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:20px;height:20px;flex:none}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .grades button{min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;line-height:1.15}
 .grades small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .grades .g0{color:var(--bad)}.grades .g3{color:var(--ok)}
-.icon{display:inline-flex;align-items:center;gap:6px}
-.icon svg{width:20px;height:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-label.f{display:block;font-size:15px;color:var(--mute);margin:12px 0 6px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 4px}
+details[open]>summary::before{transform:rotate(45deg)}
+label.f,.f{display:block;font-size:15px;color:var(--mute);margin:12px 0 6px}
 input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
 .list{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--line)}
 .list li{border-bottom:1px solid var(--line)}
@@ -82,6 +91,7 @@ input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:
 .list button:focus-visible{outline:3px solid var(--pre)}
 .list .nm{font-weight:700;font-size:18px}
 .list .dd{color:var(--mute);font-size:15px}
+.dnu{color:var(--bad);font-weight:700;font-size:13px;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .opts{display:grid;gap:10px;margin-top:16px}
 .opts button{text-align:left;min-height:54px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:17px}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
@@ -99,30 +109,39 @@ input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:
 .note{font-size:14px;color:var(--mute);margin-top:10px}
 .big{font-size:44px;font-weight:700;line-height:1}
 .dlg{margin-top:12px;padding:14px;border:1px solid var(--bad);border-radius:12px}
-.hide{display:none!important}
-@media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}}
+table.rules{width:100%;border-collapse:collapse;font-size:16px}
+table.rules td:first-child{white-space:nowrap}
+table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose p,.prose li{max-width:66ch}
+@media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}h1 span{display:none}}
 @media(prefers-reduced-motion:no-preference){.card.flip{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:.4}}}
 </style>
 </head>
 <body>
 <header><div class="hrow">
 <h1>Termwise<span>medical terminology</span></h1>
-<div class="stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>day streak</div></div>
-<div class="sync" id="sync">Progress saves on this device.</div>
-</div></header>
-<nav id="nav">
-<a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
-<a href="#build" data-v="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/></svg>Build</a>
-<a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz</a>
-<a href="#say" data-v="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Say</a>
-<a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
+<div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div>
+</div><div class="upd" id="upd" hidden></div></header>
+<nav id="nav" aria-label="Sections">
+<a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
+<a href="#build" data-v="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/></svg>Build</a>
+<a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz</a>
+<a href="#say" data-v="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Say</a>
+<a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
 </nav>
 <main id="app"></main>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
 
 <script>
 {
-/* ---------- DATA ---------- */
-const SYS=[["gen","Foundations"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"]];
+/* ======================= DATA =======================
+   PARTS_RAW: id|type (p prefix, r combining form, s suffix)|display|meaning
+   TERMS_RAW: system|segments|definition|respelling (stressed syllable in capitals)
+     segments are joined with "."; "o", "e", "i" alone are combining vowels; "surface=id" uses part id for that surface;
+     a single segment with no matching part is a whole word (learned without a breakdown).
+   ABBR_RAW:  abbreviation|meaning|note|d (d = on The Joint Commission's official "Do Not Use" list)
+   PLUR_RAW:  singular|plural|rule|other accepted plural */
+const SYS=[["gen","Foundations"],["orient","Body orientation"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"],["abbr","Abbreviations"]];
 const SYSN=Object.fromEntries(SYS);
 const PARTS_RAW=`a|p|a-|without, absence of
 an|p|an-|without, absence of
@@ -133,7 +152,6 @@ endo|p|endo-|within, inside
 epi|p|epi-|upon, above
 hyper|p|hyper-|above, excessive
 hypo|p|hypo-|below, deficient
-hyp|p|hypo-|below, deficient
 inter|p|inter-|between
 intra|p|intra-|within
 peri|p|peri-|around, surrounding
@@ -192,7 +210,6 @@ iatr|r|iatr/o|physician, treatment
 cyt|r|cyt/o|cell
 necr|r|necr/o|death
 cardi|r|cardi/o|heart
-card|r|cardi/o|heart
 arteri|r|arteri/o|artery
 ather|r|ather/o|fatty plaque
 phleb|r|phleb/o|vein
@@ -214,7 +231,7 @@ hem|r|hem/o|blood
 hemat|r|hemat/o|blood
 thorac|r|thorac/o|chest
 gastr|r|gastr/o|stomach
-enter|r|enter/o|small intestine
+enter|r|enter/o|intestines (usually the small intestine)
 hepat|r|hepat/o|liver
 cholecyst|r|cholecyst/o|gallbladder
 appendic|r|appendic/o|appendix
@@ -291,7 +308,132 @@ tympan|r|tympan/o|eardrum, middle ear
 myring|r|myring/o|eardrum
 conjunctiv|r|conjunctiv/o|conjunctiva
 presby|r|presby/o|old age
-dipl|r|dipl/o|double`;
+dipl|r|dipl/o|double
+bi2|p|bi-|two, both
+uni|p|uni-|one
+mono|p|mono-|one, single
+tri|p|tri-|three
+quadri|p|quadri-|four
+para|p|para-|beside, near, abnormal
+par|p|par-|beside, abnormal
+meta|p|meta-|beyond, change
+eu|p|eu-|good, normal
+pan|p|pan-|all
+post|p|post-|after, behind
+pre|p|pre-|before, in front of
+primi|p|primi-|first
+end|p|endo-|within, inside
+ior|s|-ior|pertaining to
+ic|s|-ic|pertaining to
+iac|s|-iac|pertaining to
+id|s|-id|pertaining to
+centesis|s|-centesis|surgical puncture to remove fluid
+ectasis|s|-ectasis|dilation, widening
+stenosis|s|-stenosis|narrowing, tightening
+rrhaphy|s|-rrhaphy|suture (surgical repair)
+pexy|s|-pexy|surgical fixation
+rrhagia|s|-rrhagia|bursting forth (of blood)
+rrhage|s|-rrhage|bursting forth (of blood)
+spasm|s|-spasm|sudden involuntary contraction
+cele|s|-cele|hernia, protrusion
+graphy|s|-graphy|process of recording (imaging)
+scope|s|-scope|instrument to visually examine
+gen|s|-gen|substance that produces
+stasis|s|-stasis|stopping, controlling, standing still
+plasia|s|-plasia|development, formation
+constriction|s|-constriction|narrowing
+dilation|s|-dilation|widening, stretching
+puncture|s|-puncture|to pierce
+thorax|s|-thorax|chest, pleural cavity
+tripsy|s|-tripsy|crushing
+partum|s|-partum|birth, labor
+gravida|s|-gravida|pregnant woman
+esthesia|s|-esthesia|sensation, feeling
+us|s|-us|structure, thing
+asthenia|s|-asthenia|weakness
+plakia|s|-plakia|plaque
+philia|s|-philia|attraction, tendency
+edema|s|-edema|swelling
+hemia|s|-hemia|blood condition
+cusis|s|-cusis|hearing
+phobia|s|-phobia|fear, abnormal sensitivity
+chezia|s|-chezia|defecation (passing stool)
+anter|r|anter/o|front
+poster|r|poster/o|back, behind
+super|r|super/o|above, upper
+infer|r|infer/o|below, lower
+medi|r|medi/o|middle
+later|r|later/o|side
+proxim|r|proxim/o|near
+dist|r|dist/o|far
+ventr|r|ventr/o|belly side, front
+dors|r|dors/o|back (of the body)
+caud|r|caud/o|tail, lower part of the body
+sagitt|r|sagitt/o|arrow (front to back)
+coron|r|coron/o|crown
+umbilic|r|umbilic/o|navel
+inguin|r|inguin/o|groin
+abdomin|r|abdomin/o|abdomen
+pelv|r|pelv/i|pelvis
+spin|r|spin/o|spine
+aut|r|aut/o|self
+home|r|home/o|sameness, constant
+idi|r|idi/o|unknown, individual
+chron|r|chron/o|time
+hist|r|hist/o|tissue
+vas|r|vas/o|vessel, duct (vas deferens)
+ech|r|ech/o|sound
+rrhythm|r|rhythm/o|rhythm
+embol|r|embol/o|plug (embolus)
+isch|r|isch/o|to hold back
+steth|r|steth/o|chest
+cusp|r|cusp/o|point (valve flap)
+orth|r|orth/o|straight, upright
+capn|r|capn/o|carbon dioxide
+pneum|r|pneum/o|air, lung
+bronchi|r|bronchi/o|bronchus (airway)
+atel|r|atel/o|incomplete
+phag|r|phag/o|eat, swallow
+cirrh|r|cirrh/o|yellow-orange
+diverticul|r|diverticul/o|diverticulum (pouch)
+proct|r|proct/o|anus and rectum
+nas|r|nas/o|nose
+herni|r|herni/o|hernia
+pyel|r|pyel/o|renal pelvis
+glycos|r|glycos/o|sugar
+protein|r|protein/o|protein
+hydr|r|hydr/o|water, fluid
+metri|r|metri/o|uterus
+nat|r|nat/o|birth
+toc|r|toc/o|labor, childbirth
+amni|r|amni/o|amnion (sac around the fetus)
+orchi|r|orchi/o|testis
+rect|r|rect/o|rectum
+tax|r|tax/o|order, coordination
+dur|r|dur/o|dura mater
+kyph|r|kyph/o|hump
+lord|r|lord/o|curve, swayback
+scoli|r|scoli/o|crooked, bent
+carp|r|carp/o|wrist bones
+burs|r|burs/o|bursa (fluid sac near a joint)
+rhabd|r|rhabd/o|rod-shaped (striated muscle)
+lamin|r|lamin/o|lamina (part of a vertebra)
+seb|r|seb/o|sebum (skin oil)
+cellul|r|cellul/o|little cell
+thyr|r|thyr/o|thyroid gland
+ket|r|ket/o|ketone bodies
+acid|r|acid/o|acid
+kal|r|kal/i|potassium
+natr|r|natr/o|sodium
+calc|r|calc/o|calcium
+nucle|r|nucle/o|nucleus
+coagul|r|coagul/o|clotting
+neutr|r|neutr/o|neutrophil
+ocul|r|ocul/o|eye
+phot|r|phot/o|light
+cyan|r|cyan/o|blue
+xanth|r|xanth/o|yellow
+ven|r|ven/o|vein`;
 const TERMS_RAW=`gen|path.o.logy|study of disease|path-OL-oh-jee
 gen|bi.opsy|removal and examination of living tissue|BY-op-see
 gen|eti.o.logy|study of the cause of disease|ee-tee-OL-oh-jee
@@ -306,15 +448,15 @@ gen|cyt.o.logy|study of cells|sy-TOL-oh-jee
 gen|necr.osis|death of tissue|neh-KROH-sis
 cv|cardi.o.logy|study of the heart|kar-dee-OL-oh-jee
 cv|cardi.o.megaly|enlargement of the heart|kar-dee-oh-MEG-uh-lee
-cv|tachy.card.ia|abnormally fast heart rate|tak-ih-KAR-dee-uh
-cv|brady.card.ia|abnormally slow heart rate|bray-dee-KAR-dee-uh
+cv|tachy.card=cardi.ia|abnormally fast heart rate|tak-ih-KAR-dee-uh
+cv|brady.card=cardi.ia|abnormally slow heart rate|bray-dee-KAR-dee-uh
 cv|arteri.o.sclerosis|hardening of the arteries|ar-teer-ee-oh-skleh-ROH-sis
 cv|ather.o.sclerosis|hardening of arteries from fatty plaque|ath-er-oh-skleh-ROH-sis
 cv|phleb.itis|inflammation of a vein|fleh-BY-tis
-cv|thromb.osis|abnormal condition of a blood clot|throm-BOH-sis
-cv|angi.o.plasty|surgical repair of a blood vessel|AN-jee-oh-plas-tee
-cv|peri.card.itis|inflammation of the sac around the heart|per-ih-kar-DY-tis
-cv|endo.card.itis|inflammation of the inner lining of the heart|en-doh-kar-DY-tis
+cv|thromb.osis|formation or presence of a blood clot inside a vessel|throm-BOH-sis
+cv|angi.o.plasty|surgical repair of a vessel; usually widening a narrowed artery with a balloon or stent|AN-jee-oh-plas-tee
+cv|peri.card=cardi.itis|inflammation of the sac around the heart|per-ih-kar-DY-tis
+cv|endo.card=cardi.itis|inflammation of the inner lining of the heart|en-doh-kar-DY-tis
 cv|electr.o.cardi.o.gram|record of the heart's electrical activity (ECG)|ee-lek-troh-KAR-dee-oh-gram
 cv|my.o.cardi.al|pertaining to heart muscle|my-oh-KAR-dee-ul
 cv|hyper.tens.ion|high blood pressure|hy-per-TEN-shun
@@ -330,12 +472,12 @@ resp|pharyng.itis|inflammation of the throat|fair-in-JY-tis
 resp|trache.o.tomy|incision into the trachea|tray-kee-OT-oh-mee
 resp|bronch.o.scopy|visual examination of the bronchi|brong-KOS-koh-pee
 resp|pleur.itis|inflammation of the pleura|ploo-RY-tis
-resp|hyp.ox.ia|deficient oxygen in the tissues|hy-POK-see-uh
+resp|hyp=hypo.ox.ia|deficient oxygen in the tissues|hy-POK-see-uh
 resp|spir.o.metry|measurement of breathing (lung function)|spy-ROM-eh-tree
 resp|hem.o.ptysis|coughing up blood|hee-MOP-tih-sis
 resp|thorac.o.tomy|incision into the chest wall|thor-uh-KOT-oh-mee
 dig|gastr.itis|inflammation of the stomach|gas-TRY-tis
-dig|gastr.o.enter.itis|inflammation of the stomach and small intestine|gas-troh-en-ter-EYE-tis
+dig|gastr.o.enter.itis|inflammation of the stomach and intestines|gas-troh-en-ter-EYE-tis
 dig|gastr.o.enter.o.logy|study of the stomach and intestines|gas-troh-en-ter-OL-oh-jee
 dig|hepat.itis|inflammation of the liver|hep-uh-TY-tis
 dig|hepat.o.megaly|enlargement of the liver|hep-uh-toh-MEG-uh-lee
@@ -384,10 +526,10 @@ neu|cephal.algia|headache|sef-uh-LAL-juh
 neu|hemi.plegia|paralysis of one side of the body|hem-ee-PLEE-juh
 neu|a.phas.ia|loss of the ability to speak or understand language|uh-FAY-zhuh
 neu|cerebr.o.vascul.ar|pertaining to the brain's blood vessels|seh-ree-broh-VAS-kyoo-ler
-neu|myel.o.gram|x-ray image of the spinal cord|MY-eh-loh-gram
+neu|myel.o.gram|x-ray of the spinal canal after contrast dye is injected|MY-eh-loh-gram
 neu|poly.neur.itis|inflammation of many nerves|pol-ee-noo-RY-tis
 msk|arthr.itis|inflammation of a joint|ar-THRY-tis
-msk|oste.o.arthr.itis|degenerative inflammation of bone and joint|os-tee-oh-ar-THRY-tis
+msk|oste.o.arthr.itis|degenerative joint disease: breakdown of joint cartilage with bone changes (mainly not inflammatory, despite the -itis)|os-tee-oh-ar-THRY-tis
 msk|oste.o.por.osis|bone that has become porous and fragile|os-tee-oh-poh-ROH-sis
 msk|arthr.o.scopy|visual examination of a joint|ar-THROS-koh-pee
 msk|arthr.o.plasty|surgical repair or replacement of a joint|AR-throh-plas-tee
@@ -432,7 +574,7 @@ blood|thromb.o.cyt.o.penia|deficiency of platelets|throm-boh-sy-toh-PEE-nee-uh
 blood|leuk.o.penia|deficiency of white blood cells|loo-koh-PEE-nee-uh
 blood|lymph.aden.o.pathy|disease of the lymph nodes|lim-fad-eh-NOP-uh-thee
 blood|splen.o.megaly|enlargement of the spleen|splee-noh-MEG-uh-lee
-blood|hemat.oma|collection of blood under the skin (bruise)|hee-muh-TOH-muh
+blood|hemat.oma|localized collection of clotted blood in tissue or a body space, from a broken vessel|hee-muh-TOH-muh
 sense|ophthalm.o.logy|study of the eye|of-thal-MOL-oh-jee
 sense|ot.itis|inflammation of the ear|oh-TY-tis
 sense|ot.algia|ear pain|oh-TAL-juh
@@ -445,251 +587,677 @@ sense|myring.o.tomy|incision into the eardrum|mir-in-GOT-oh-mee
 sense|conjunctiv.itis|inflammation of the conjunctiva (pink eye)|kon-junk-tih-VY-tis
 sense|presby.opia|loss of near vision with age|prez-bee-OH-pee-uh
 sense|dipl.opia|double vision|dih-PLOH-pee-uh
-sense|ot.o.rhin.o.laryng.o.logy|study of the ear, nose and throat (ENT)|oh-toh-ry-noh-lair-in-GOL-oh-jee`;
-const VOW=new Set(["o","e","i"]);
-const PART={};const PDISP={};
-PARTS_RAW.split("\n").forEach(l=>{const[k,t,d,m]=l.split("|");PART[k]={t,d,m};if(!PDISP[d])PDISP[d]={t,d,m,terms:[]}});
-const TERMS=TERMS_RAW.split("\n").map(l=>{const[sys,segs,def,pron]=l.split("|");const s=segs.split(".");return{sys,segs:s,w:s.join(""),def,pron}});
-const TBY={};TERMS.forEach(t=>{TBY[t.w]=t;t.segs.forEach(s=>{if(!VOW.has(s)&&PART[s]){const d=PART[s].d;if(!PDISP[d].terms.includes(t.w))PDISP[d].terms.push(t.w)}})});
-/* deck order: each part right before the first term that uses it */
-const DECK=[];const CARDSYS={};
-SYS.forEach(([k])=>TERMS.filter(t=>t.sys===k).forEach(t=>{t.segs.forEach(s=>{if(VOW.has(s)||!PART[s])return;const id="p:"+PART[s].d;if(!CARDSYS[id]){CARDSYS[id]=k;DECK.push(id)}});const id="t:"+t.w;CARDSYS[id]=k;DECK.push(id)}));
+sense|ot.o.rhin.o.laryng.o.logy|study of the ear, nose and throat (ENT)|oh-toh-ry-noh-lair-in-GOL-oh-jee
+orient|anter.ior|toward the front of the body|an-TEER-ee-or
+orient|poster.ior|toward the back of the body|pos-TEER-ee-or
+orient|super.ior|above; toward the head|soo-PEER-ee-or
+orient|infer.ior|below; toward the feet|in-FEER-ee-or
+orient|medi.al|toward the midline of the body|MEE-dee-ul
+orient|later.al|away from the midline; toward the side|LAT-er-ul
+orient|proxim.al|nearer to the point of attachment or origin (e.g. of a limb)|PROK-sih-mul
+orient|dist.al|farther from the point of attachment or origin|DIS-tul
+orient|ventr.al|pertaining to the front (belly side) of the body|VEN-trul
+orient|dors.al|pertaining to the back of the body|DOR-sul
+orient|cephal.ic|toward the head|seh-FAL-ik
+orient|caud.al|toward the lower end of the body|KAW-dul
+orient|supine|lying on the back, face up|SOO-pyn
+orient|prone|lying on the abdomen, face down|PROHN
+orient|sagitt.al|plane dividing the body into right and left parts|SAJ-ih-tul
+orient|coron.al|plane dividing the body into front and back parts (frontal plane)|koh-ROH-nul
+orient|transverse|plane dividing the body into upper and lower parts (horizontal plane)|trans-VERS
+orient|bi=bi2.later.al|pertaining to both sides|by-LAT-er-ul
+orient|uni.later.al|pertaining to one side|yoo-nih-LAT-er-ul
+orient|epi.gastr.ic|upper middle region of the abdomen, above the stomach|ep-ih-GAS-trik
+orient|hypo.chondr.iac|right or left upper region of the abdomen, beneath the rib cartilage|hy-poh-KON-dree-ak
+orient|umbilic.al|central region of the abdomen, around the navel|um-BIL-ih-kul
+orient|inguin.al|right or left lower region of the abdomen, near the groin (iliac region)|ING-gwih-nul
+orient|hypo.gastr.ic|lower middle region of the abdomen, below the navel (suprapubic)|hy-poh-GAS-trik
+orient|thorac.ic|pertaining to the chest (the thoracic cavity holds the heart and lungs)|thoh-RAS-ik
+orient|abdomin.al|pertaining to the abdomen|ab-DOM-ih-nul
+orient|pelv.ic|pertaining to the pelvis (the pelvic cavity holds the bladder and reproductive organs)|PEL-vik
+orient|crani.al|pertaining to the skull (the cranial cavity holds the brain)|KRAY-nee-ul
+orient|spin.al|pertaining to the spine (the spinal cavity holds the spinal cord)|SPY-nul
+gen|path.o.gen|agent that causes disease|PATH-oh-jen
+gen|carcin.o.genic|producing cancer|kar-sih-noh-JEN-ik
+gen|meta.stasis|spread of cancer from its original site to a distant site|meh-TAS-tuh-sis
+gen|hyper.plasia|increase in the number of cells in a tissue|hy-per-PLAY-zhuh
+gen|dys.plasia|abnormal development or growth of cells|dis-PLAY-zhuh
+gen|idi.o.path.ic|of unknown cause|id-ee-oh-PATH-ik
+gen|benign|not cancerous; does not spread|beh-NYN
+gen|malignant|cancerous; tends to invade and spread|muh-LIG-nunt
+gen|chron.ic|lasting a long time or recurring|KRON-ik
+gen|hist.o.logy|study of tissues|his-TOL-oh-jee
+gen|aut.opsy|examination of a body after death|AW-top-see
+gen|home.o.stasis|stable internal balance of the body|hoh-mee-oh-STAY-sis
+cv|angi.o.graphy|x-ray imaging of blood vessels after contrast dye|an-jee-OG-ruh-fee
+cv|steth.o.scope|instrument for listening to sounds in the chest|STETH-oh-skohp
+cv|tri.cusp.id|having three cusps; the valve between the right atrium and right ventricle|try-KUS-pid
+cv|arteri.o.stenosis|narrowing of an artery|ar-teer-ee-oh-steh-NOH-sis
+cv|aneurysm|ballooning of a weakened area of an artery wall|AN-yoo-riz-um
+cv|vas.o.constriction|narrowing of blood vessels|vay-soh-kun-STRIK-shun
+cv|vas.o.dilation|widening of blood vessels|vay-soh-dy-LAY-shun
+cv|hypo.tens.ion|low blood pressure|hy-poh-TEN-shun
+cv|ech.o.cardi.o.gram|ultrasound image of the heart|ek-oh-KAR-dee-oh-gram
+cv|a.rrhythm.ia|irregular heart rhythm|uh-RITH-mee-uh
+cv|end.arter=arteri.ectomy|surgical removal of plaque from the inner lining of an artery|end-ar-ter-EK-toh-mee
+cv|ven.i.puncture|puncture of a vein to draw blood or give fluids|VEN-ih-punk-cher
+cv|embol.ism|blockage of a vessel by a clot or other mass carried in the blood|EM-boh-liz-um
+cv|isch.emia|reduced blood flow to a tissue|is-KEE-mee-uh
+resp|bronchi.ectasis|permanent widening of the bronchi|brong-kee-EK-tuh-sis
+resp|atel.ectasis|collapsed or incompletely expanded lung|at-eh-LEK-tuh-sis
+resp|bronch.o.spasm|sudden contraction of the muscles around the bronchi|BRONG-koh-spaz-um
+resp|cyan.osis|bluish color of the skin from low oxygen in the blood|sy-uh-NOH-sis
+resp|orth.o.pnea|difficulty breathing except when sitting upright|or-THOP-nee-uh
+resp|hem.o.thorax|blood in the pleural cavity|hee-moh-THOR-aks
+resp|pneum.o.thorax|air in the pleural cavity, causing the lung to collapse|noo-moh-THOR-aks
+resp|laryng.o.scopy|visual examination of the larynx|lair-in-GOS-koh-pee
+resp|rhin.o.rrhea|discharge from the nose (runny nose)|ry-noh-REE-uh
+resp|epistaxis|nosebleed|ep-ih-STAK-sis
+resp|trache.o.stomy|surgical opening into the trachea through the neck|tray-kee-OS-toh-mee
+resp|eu.pnea|normal breathing|yoop-NEE-uh
+resp|hyper.capn.ia|excess carbon dioxide in the blood|hy-per-KAP-nee-uh
+dig|herni.o.rrhaphy|surgical repair of a hernia|her-nee-OR-uh-fee
+dig|para.centesis|surgical puncture to remove fluid from the abdomen|pair-uh-sen-TEE-sis
+dig|dys.phag.ia|difficulty swallowing|dis-FAY-juh
+dig|gastr.o.esophag.e.al|pertaining to the stomach and esophagus|gas-troh-eh-sof-uh-JEE-ul
+dig|cirrh.osis|chronic liver disease with scarring|sih-ROH-sis
+dig|jaundice|yellowing of the skin and eyes (icterus)|JAWN-dis
+dig|diverticul.itis|inflammation of pouches (diverticula) in the colon wall|dy-ver-tik-yoo-LY-tis
+dig|hemat.o.chezia|bright red blood in the stool|hee-muh-toh-KEE-zee-uh
+dig|melena|black, tarry stool from digested blood|meh-LEE-nuh
+dig|gastr.o.stomy|surgical opening into the stomach, e.g. for a feeding tube|gas-TROS-toh-mee
+dig|cholecyst.itis|inflammation of the gallbladder|koh-lee-sis-TY-tis
+dig|proct.o.scopy|visual examination of the anus and rectum|prok-TOS-koh-pee
+dig|nas.o.gastr.ic|pertaining to the nose and stomach (as in an NG tube)|nay-zoh-GAS-trik
+uri|nephr.o.pexy|surgical fixation of a kidney|NEF-roh-pek-see
+uri|cyst.o.cele|bulging of the bladder into the vagina|SIS-toh-seel
+uri|pyel.o.nephr.itis|infection and inflammation of the kidney and renal pelvis|py-eh-loh-neh-FRY-tis
+uri|glycos.uria|sugar in the urine|gly-koh-SOOR-ee-uh
+uri|protein.uria|protein in the urine|proh-tee-NOOR-ee-uh
+uri|lith.o.tripsy|crushing of a stone (e.g. a kidney stone)|LITH-oh-trip-see
+uri|nephr.ectomy|surgical removal of a kidney|neh-FREK-toh-mee
+uri|hydr.o.nephr.osis|swelling of the kidney from urine that cannot drain|hy-droh-neh-FROH-sis
+uri|enuresis|involuntary urination, often bedwetting|en-yoo-REE-sis
+uri|dia.lysis|filtering waste from the blood when the kidneys fail|dy-AL-ih-sis
+rep|amni.o.centesis|surgical puncture to remove amniotic fluid for testing|am-nee-oh-sen-TEE-sis
+rep|orchi.o.pexy|surgical fixation of an undescended testis in the scrotum|or-kee-oh-PEK-see
+rep|men.o.rrhagia|excessive menstrual bleeding|men-oh-RAY-jee-uh
+rep|mamm.o.graphy|x-ray imaging of the breast|mam-OG-ruh-fee
+rep|rect.o.cele|bulging of the rectum into the vagina|REK-toh-seel
+rep|endo.metri.osis|tissue like the uterine lining growing outside the uterus|en-doh-mee-tree-OH-sis
+rep|vas.ectomy|removal of part of the vas deferens (male sterilization)|vas-EK-toh-mee
+rep|primi.gravida|woman in her first pregnancy|pry-mih-GRAV-ih-duh
+rep|post.partum|after childbirth|pohst-PAR-tum
+rep|pre.nat.al|before birth|pree-NAY-tul
+rep|neo.nat.al|pertaining to the newborn (first 28 days of life)|nee-oh-NAY-tul
+rep|dys.toc.ia|difficult labor|dis-TOH-see-uh
+rep|mast.itis|inflammation of the breast|mas-TY-tis
+neu|mono.plegia|paralysis of one limb|mon-oh-PLEE-juh
+neu|quadri.plegia|paralysis of all four limbs|kwad-rih-PLEE-juh
+neu|para.plegia|paralysis of the lower body and both legs|pair-uh-PLEE-juh
+neu|hydr.o.cephal.us|buildup of fluid in the brain's ventricles|hy-droh-SEF-uh-lus
+neu|electr.o.encephal.o.gram|record of the brain's electrical activity (EEG)|ee-lek-troh-en-SEF-uh-loh-gram
+neu|a.tax.ia|lack of muscle coordination|uh-TAK-see-uh
+neu|par.esthesia|abnormal sensation such as tingling or numbness|pair-es-THEE-zhuh
+neu|an.esthesia|loss of feeling or sensation|an-es-THEE-zhuh
+neu|syncope|fainting|SING-koh-pee
+neu|sub.dur.al|pertaining to below the dura mater|sub-DOO-rul
+msk|arthr.o.centesis|surgical puncture of a joint to remove fluid|ar-throh-sen-TEE-sis
+msk|oste.o.malacia|softening of bone|os-tee-oh-muh-LAY-shuh
+msk|kyph.osis|abnormal outward curve of the upper spine (humpback)|ky-FOH-sis
+msk|lord.osis|abnormal inward curve of the lower spine (swayback)|lor-DOH-sis
+msk|scoli.osis|abnormal sideways curve of the spine|skoh-lee-OH-sis
+msk|my.asthenia|muscle weakness|my-as-THEE-nee-uh
+msk|carp.al|pertaining to the wrist bones|KAR-pul
+msk|burs.itis|inflammation of a bursa|bur-SY-tis
+msk|rhabd.o.my.o.lysis|breakdown of skeletal muscle tissue|rab-doh-my-OL-ih-sis
+msk|lamin.ectomy|removal of the lamina (back part) of a vertebra|lam-ih-NEK-toh-mee
+skin|xanth.oma|yellowish fatty deposit in the skin|zan-THOH-muh
+skin|pruritus|itching|proo-RY-tus
+skin|alopecia|hair loss|al-oh-PEE-shuh
+skin|par.onych.ia|infection of the skin around a nail|pair-oh-NIK-ee-uh
+skin|seb.o.rrhea|excessive discharge of sebum (skin oil)|seb-oh-REE-uh
+skin|kerat.osis|thickened, hardened patch of skin|ker-uh-TOH-sis
+skin|erythema|redness of the skin|er-ih-THEE-muh
+skin|leuk.o.plakia|white patches on a mucous membrane|loo-koh-PLAY-kee-uh
+skin|cellul.itis|infection of the skin and the tissue beneath it|sel-yoo-LY-tis
+skin|decubitus|pressure injury (bedsore); also lying down|dee-KYOO-bih-tus
+endo|eu.thyroid|having normal thyroid function|yoo-THY-royd
+endo|thyr.o.megaly|enlargement of the thyroid gland (goiter)|thy-roh-MEG-uh-lee
+endo|poly.phag.ia|excessive hunger or eating|pol-ee-FAY-juh
+endo|ket.o.acid.osis|acid buildup in the blood from ketones (as in uncontrolled diabetes)|kee-toh-as-ih-DOH-sis
+endo|hyper.kal.emia|high potassium in the blood|hy-per-kuh-LEE-mee-uh
+endo|hypo.natr.emia|low sodium in the blood|hy-poh-nuh-TREE-mee-uh
+endo|hyper.calc.emia|high calcium in the blood|hy-per-kal-SEE-mee-uh
+endo|pancreat.ectomy|surgical removal of the pancreas|pan-kree-uh-TEK-toh-mee
+endo|exophthalmos|bulging of the eyes|ek-sof-THAL-mus
+blood|mono.nucle.osis|infection with an increase in mononuclear white blood cells|mon-oh-noo-klee-OH-sis
+blood|hem.o.rrhage|bleeding; escape of blood from a vessel|HEM-or-ij
+blood|poly.cyt.hemia|abnormal increase in red blood cells|pol-ee-sy-THEE-mee-uh
+blood|hem.o.philia|inherited bleeding disorder from missing clotting factors|hee-moh-FIL-ee-uh
+blood|coagul.o.pathy|disorder of blood clotting|koh-ag-yoo-LOP-uh-thee
+blood|lymph.edema|swelling from blocked lymph flow|limf-eh-DEE-muh
+blood|lymph.oma|cancer of lymphatic tissue|lim-FOH-muh
+blood|splen.ectomy|surgical removal of the spleen|spleh-NEK-toh-mee
+blood|neutr.o.penia|deficiency of neutrophils|noo-troh-PEE-nee-uh
+blood|hem.o.stasis|stopping of bleeding|hee-moh-STAY-sis
+blood|pan.cyt.o.penia|deficiency of all types of blood cells|pan-sy-toh-PEE-nee-uh
+blood|thromb.o.lysis|dissolving of a blood clot|throm-BOL-ih-sis
+sense|ot.o.scope|instrument to examine the ear|OH-toh-skohp
+sense|cataract|clouding of the lens of the eye|KAT-uh-rakt
+sense|glaucoma|raised pressure in the eye that damages the optic nerve|glaw-KOH-muh
+sense|myopia|nearsightedness|my-OH-pee-uh
+sense|hyper.opia|farsightedness|hy-per-OH-pee-uh
+sense|tinnitus|ringing or buzzing in the ears|tih-NY-tus
+sense|presby.cusis|hearing loss with age|prez-bee-KOO-sis
+sense|blephar.itis|inflammation of the eyelid|blef-uh-RY-tis
+sense|intra.ocul.ar|within the eye|in-truh-OK-yoo-ler
+sense|phot.o.phobia|abnormal sensitivity to light|foh-toh-FOH-bee-uh
+sense|ot.o.rrhea|discharge from the ear|oh-toh-REE-uh
+sense|ophthalm.o.scope|instrument to examine the inside of the eye|of-THAL-moh-skohp
+sense|vertigo|spinning sensation of dizziness|VER-tih-goh`;
+const ABBR_RAW=`U|unit|Do not use. Write "unit": "U" can be misread as 0, 4 or "cc".|d
+IU|International Unit|Do not use. Write "International Unit": "IU" can be misread as IV or 10.|d
+QD|daily|Do not use. Write "daily": QD can be mistaken for QOD, and the period after Q for an I (QID).|d
+QOD|every other day|Do not use. Write "every other day": QOD can be mistaken for QD or QID.|d
+1.0 mg|trailing zero|Do not use. Write "1 mg": a missed decimal point turns 1.0 mg into 10 mg. (A trailing zero is allowed only where needed, e.g. lab results or tube sizes.)|d
+.5 mg|missing leading zero|Do not use. Write "0.5 mg": a missed decimal point turns .5 mg into 5 mg.|d
+MS|morphine sulfate or magnesium sulfate|Do not use. Write the full drug name: MS can mean either drug.|d
+MSO4|morphine sulfate|Do not use. Write "morphine sulfate": it is confused with MgSO4.|d
+MgSO4|magnesium sulfate|Do not use. Write "magnesium sulfate": it is confused with MSO4.|d
+bid|twice a day||
+tid|three times a day||
+qid|four times a day||
+q4h|every 4 hours||
+prn|as needed||
+ac|before meals||
+pc|after meals||
+hs|at bedtime|On ISMP's error-prone list (can mean half-strength); many facilities require "bedtime".|
+stat|immediately||
+NPO|nothing by mouth||
+PO|by mouth||
+SL|sublingual (under the tongue)||
+IM|intramuscular||
+IV|intravenous||
+subcut|subcutaneous|Preferred form. SC and SQ are on ISMP's error-prone list.|
+PR|per rectum||
+mL|milliliter|Write mL, not cc.|
+mcg|microgram|Write mcg, not µg.|
+kg|kilogram||
+gtt|drops||
+BP|blood pressure||
+HR|heart rate||
+RR|respiratory rate||
+SpO2|oxygen saturation measured by pulse oximetry||
+VS|vital signs||
+I&O|intake and output||
+ADL|activities of daily living||
+ROM|range of motion||
+WNL|within normal limits||
+c/o|complains of||
+Hx|history||
+Dx|diagnosis||
+Tx|treatment||
+Rx|prescription||
+SOB|shortness of breath||
+RUQ|right upper quadrant||
+RLQ|right lower quadrant||
+LUQ|left upper quadrant||
+LLQ|left lower quadrant||
+GI|gastrointestinal||
+GU|genitourinary||
+CNS|central nervous system||
+ENT|ear, nose and throat||
+MI|myocardial infarction (heart attack)||
+HF|heart failure|Also seen as CHF, congestive heart failure.|
+CAD|coronary artery disease||
+COPD|chronic obstructive pulmonary disease||
+CVA|cerebrovascular accident (stroke)||
+TIA|transient ischemic attack||
+DM|diabetes mellitus||
+HTN|hypertension||
+UTI|urinary tract infection||
+DVT|deep vein thrombosis||
+PE|pulmonary embolism||
+GERD|gastroesophageal reflux disease||
+BPH|benign prostatic hyperplasia||
+CKD|chronic kidney disease||
+MRSA|methicillin-resistant Staphylococcus aureus||
+CBC|complete blood count||
+BMP|basic metabolic panel||
+ABG|arterial blood gas||
+ECG|electrocardiogram|Also written EKG.|
+CT|computed tomography||
+MRI|magnetic resonance imaging||
+UA|urinalysis||
+BUN|blood urea nitrogen||
+INR|international normalized ratio (a clotting-time test)||
+HbA1c|hemoglobin A1c (average blood glucose over about 3 months)||
+NG|nasogastric||
+O2|oxygen||
+CPAP|continuous positive airway pressure||
+HOB|head of bed||
+OOB|out of bed||
+BRP|bathroom privileges||
+DNR|do not resuscitate||
+CPR|cardiopulmonary resuscitation||
+PPE|personal protective equipment||
+LPN|licensed practical nurse||
+RN|registered nurse||
+CNA|certified nursing assistant||`;
+const PLUR_RAW=`vertebra|vertebrae|-a → -ae|
+bursa|bursae|-a → -ae|
+thorax|thoraces|-ax → -aces|
+appendix|appendices|-ix → -ices|
+cervix|cervices|-ix → -ices|
+apex|apices|-ex → -ices|
+cortex|cortices|-ex → -ices|
+diagnosis|diagnoses|-is → -es|
+prognosis|prognoses|-is → -es|
+metastasis|metastases|-is → -es|
+arthritis|arthritides|-itis → -itides|
+carcinoma|carcinomata|-ma → -mata|carcinomas
+ganglion|ganglia|-on → -a|
+spermatozoon|spermatozoa|-on → -a|
+ovum|ova|-um → -a|
+bacterium|bacteria|-um → -a|
+diverticulum|diverticula|-um → -a|
+bronchus|bronchi|-us → -i|
+nucleus|nuclei|-us → -i|
+thrombus|thrombi|-us → -i|
+embolus|emboli|-us → -i|
+phalanx|phalanges|-nx → -nges|
+larynx|larynges|-nx → -nges|
+biopsy|biopsies|-y → -ies|`;
 
-/* ---------- STATE ---------- */
+const VOW=new Set(["o","e","i"]);
+const PART={},PDISP={};
+PARTS_RAW.split("\n").forEach(l=>{const[id,t,d,m]=l.split("|");PART[id]={id,t,d,m};if(!PDISP[d])PDISP[d]={t,d,m,terms:[]}});
+const TERMS=TERMS_RAW.split("\n").map(l=>{const[sys,raw,def,pron]=l.split("|");
+  const segs=raw.split(".").map(x=>{const[s,k]=x.split("=");if(!k&&VOW.has(s))return{s,k:null,v:1};return{s,k:k||s}});
+  const whole=segs.length===1&&!PART[segs[0].k];return{sys,segs,w:segs.map(x=>x.s).join(""),def,pron,whole}});
+const TBY={};TERMS.forEach(t=>{TBY[t.w]=t;if(!t.whole)t.segs.forEach(x=>{if(x.k&&PART[x.k]){const d=PART[x.k].d;if(!PDISP[d].terms.includes(t.w))PDISP[d].terms.push(t.w)}})});
+const ABBR=ABBR_RAW.split("\n").map(l=>{const[a,m,n,f]=l.split("|");return{a,m,n,dnu:f==="d"}});
+const ABY={};ABBR.forEach(x=>ABY[x.a]=x);
+const PLUR=PLUR_RAW.split("\n").map(l=>{const[s,p,r,alt]=l.split("|");return{s,p,r,alt:alt||""}});
+/* deck order: each word part right before the first term that uses it; abbreviations last */
+const DECK=[],CARDSYS={};
+SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id]="abbr";DECK.push(id)});return}
+  TERMS.filter(t=>t.sys===k).forEach(t=>{if(!t.whole)t.segs.forEach(x=>{if(!x.k)return;const id="p:"+PART[x.k].d;if(!CARDSYS[id]){CARDSYS[id]=k;DECK.push(id)}});
+    const id="t:"+t.w;CARDSYS[id]=k;DECK.push(id)})});
+
+/* ======================= STATE ======================= */
 const KEY="termwise.v1";
 const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
-const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},updated:0});
+const NP=[5,10,15,20,30];
+const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},intro:false,updated:0});
+const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
+const num=x=>typeof x==="number"&&isFinite(x);
+/* Accepts anything (old versions, corrupt storage) and returns a valid state. */
+function normalize(v){const s=fresh();if(!isObj(v))return s;
+  if(isObj(v.cards))for(const[id,c]of Object.entries(v.cards))if(CARDSYS[id]&&isObj(c)&&num(c.due))s.cards[id]={r:num(c.r)?c.r:0,iv:num(c.iv)?c.iv:0,ef:num(c.ef)?Math.max(1.3,c.ef):2.5,l:num(c.l)?c.l:0,due:c.due,u:num(c.u)?c.u:0};
+  if(isObj(v.nt)&&num(v.nt.d)&&num(v.nt.n))s.nt={d:v.nt.d,n:Math.max(0,v.nt.n)};
+  if(Array.isArray(v.days))s.days=[...new Set(v.days.filter(num))].sort((a,b)=>a-b).slice(-400);
+  if(isObj(v.set)){if(NP.includes(v.set.np))s.set.np=v.set.np;if(Array.isArray(v.set.sys)){const ks=v.set.sys.filter(k=>SYSN[k]);if(ks.length)s.set.sys=ks}}
+  if(isObj(v.pron))for(const[w,p]of Object.entries(v.pron))if(TBY[w]&&isObj(p))s.pron[w]={g:num(p.g)?p.g:0,b:num(p.b)?p.b:0};
+  s.intro=!!v.intro;s.updated=num(v.updated)?v.updated:0;return s}
+/* Merges two states card by card, so progress made on two devices is never overwritten wholesale. */
+function merge(a,b){a=normalize(a);b=normalize(b);const m=fresh();const newer=a.updated>=b.updated?a:b;
+  for(const id of new Set([...Object.keys(a.cards),...Object.keys(b.cards)])){const x=a.cards[id],y=b.cards[id];m.cards[id]=!x?y:!y?x:((x.u||0)>(y.u||0)||((x.u||0)===(y.u||0)&&x.due>=y.due))?x:y}
+  m.days=[...new Set([...a.days,...b.days])].sort((p,q)=>p-q).slice(-400);
+  m.nt=a.nt.d===b.nt.d?{d:a.nt.d,n:Math.max(a.nt.n,b.nt.n)}:(a.nt.d>b.nt.d?a.nt:b.nt);
+  for(const w of new Set([...Object.keys(a.pron),...Object.keys(b.pron)])){const x=a.pron[w]||{g:0,b:0},y=b.pron[w]||{g:0,b:0};m.pron[w]=(x.g+x.b)>=(y.g+y.b)?x:y}
+  m.set=JSON.parse(JSON.stringify(newer.set));m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
 let S=fresh();
-try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.cards)S=Object.assign(fresh(),v)}catch(e){}
-let dbRef=null,writing=Promise.resolve(),wt=0;
-function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-  if(dbRef){clearTimeout(wt);wt=setTimeout(()=>{const body={json:JSON.stringify(S),updated:S.updated};writing=writing.then(()=>dbRef.set(body)).then(()=>syncMsg("Progress synced to your account.")).catch(e=>syncMsg(e&&e.code==="quota_exceeded"?"Sync storage is full; progress saves on this device.":"Couldn't sync just now; saved on this device."))},1500)}
-  stats()}
-const syncMsg=t=>{$("#sync").textContent=t};
+try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){S=fresh()}
 
-/* ---------- HELPERS ---------- */
+/* ======================= HELPERS ======================= */
 const $=q=>document.querySelector(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const typ=s=>VOW.has(s)?"v":(PART[s]?PART[s].t:"r");
-const segHTML=(t,split)=>`<span class="seg${split?" split":""}">${t.segs.map(s=>`<i class="${typ(s)}">${esc(s)}</i>`).join("")}</span>`;
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const typ=x=>x.v?"v":(PART[x.k]?PART[x.k].t:"w");
+const segHTML=(t,split)=>`<span class="seg${split?" split":""}">${t.segs.map(x=>`<i class="${typ(x)}">${esc(x.s)}</i>`).join("")}</span>`;
 const pronHTML=p=>p.split("-").map(x=>x===x.toUpperCase()?`<b>${esc(x)}</b>`:esc(x)).join("-");
 const TN={p:"prefix",r:"combining form",s:"suffix"};
-const partsHTML=t=>{const seen=new Set();return`<ul class="parts">${t.segs.filter(s=>!VOW.has(s)&&PART[s]).filter(s=>{const d=PART[s].d;if(seen.has(d))return false;seen.add(d);return true}).map(s=>{const p=PART[s];return`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`}).join("")}</ul>`};
-const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
-const legend='<div class="legend"><span><i style="background:var(--pre)"></i>prefix</span><span><i style="background:var(--root)"></i>root</span><span><i style="background:var(--vow)"></i>combining vowel</span><span><i style="background:var(--suf)"></i>suffix</span></div>';
-const sysChips=(sel,attr)=>`<div class="chips">${SYS.map(([k,n])=>`<button class="chip" ${attr}="${k}" aria-pressed="${sel.includes(k)}">${esc(n)}</button>`).join("")}</div>`;
+const tparts=t=>t.whole?[]:[...new Set(t.segs.filter(x=>x.k&&PART[x.k]).map(x=>PART[x.k].d))];
+const partsHTML=t=>t.whole?`<p class="note">Learn this one as a whole word: it isn't built from standard word parts.</p>`:`<ul class="parts">${tparts(t).map(d=>{const p=PDISP[d];return`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`}).join("")}</ul>`;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const legend='<div class="legend"><span><i style="background:var(--pre)"></i>prefix</span><span><i style="background:var(--root)"></i>combining form (root)</span><span><i style="background:var(--vow)"></i>combining vowel</span><span><i style="background:var(--suf)"></i>suffix</span></div>';
+const sysChips=(sel,attr,list)=>`<div class="chips">${(list||SYS).map(([k,n])=>`<button class="chip" ${attr}="${k}" aria-pressed="${sel.includes(k)}">${esc(n)}</button>`).join("")}</div>`;
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const sim=(a,b)=>{a=a.toLowerCase().replace(/[^a-z]/g,"");b=b.toLowerCase().replace(/[^a-z]/g,"");return a&&b?1-lev(a,b)/Math.max(a.length,b.length):0};
+const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>{l.textContent=t},30)};
+/* After a re-render, put keyboard focus on the main control so screen-reader and keyboard users keep their place. */
+const focusOn=sel=>{const e=sel&&$(sel);if(e)try{e.focus({preventScroll:true})}catch(x){}};
+/* Two word parts "clash" in a quiz when they mean the same thing (e.g. hypo- and sub- both mean "below"),
+   so a distractor never turns out to be a second correct answer. */
+const STOP=new Set(["the","and","of","to","in","into","an","a","or","with","from","for","surgical","part","body"]);
+const toks=m=>new Set(m.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)));
+const clash=(m1,m2)=>{if(m1===m2)return true;const a=toks(m1);for(const w of toks(m2))if(a.has(w))return true;return false};
 
-/* ---------- SPEECH ---------- */
+/* ======================= NATIVE (Android app) ======================= */
+const NATIVE=window.Android&&typeof window.Android.speak==="function"?window.Android:null;
+const NH={};let nativeTts=false;
+window.__nativeEvent=(name,value)=>{try{if(NH[name])NH[name](value)}catch(e){}};
+if(NATIVE){try{nativeTts=!!NATIVE.ttsReady()}catch(e){}NH.ttsready=v=>{nativeTts=v==="yes";if(cur()==="say")route()}}
+let appInfo=null;if(NATIVE){try{appInfo=JSON.parse(NATIVE.appInfo())}catch(e){}}
+function banner(html){const u=$("#upd");if(!html){u.hidden=true;u.innerHTML="";return}u.innerHTML=html;u.hidden=false}
+let updStatus="";
+NH.update=v=>{if(v==="quiet")return;
+  if(v==="checking")updStatus="Checking for updates…";
+  else if(v==="none")updStatus="You have the latest version.";
+  else if(v.startsWith("page:")){updStatus="An update was downloaded.";banner(`<span>An update to Termwise is ready.</span><button id="updGo">Reload now</button>`);$("#updGo").onclick=()=>{try{NATIVE.reload()}catch(e){}}}
+  else if(v.startsWith("apk:")){const[name,url]=v.slice(4).split("|");updStatus=`Version ${name} is available.`;banner(`<span>A new version of the app (${esc(name)}) is available.</span><button id="updGo">Download</button>`);$("#updGo").onclick=()=>{try{NATIVE.openUrl(url)}catch(e){}}}
+  else if(v.startsWith("error:"))updStatus="Couldn't check for updates: "+v.slice(6);
+  const s=$("#updStatus");if(s)s.textContent=updStatus};
+window.__back=()=>{if(cur()!=="review"){location.hash="review";return true}return false};
+
+/* ======================= SPEECH ======================= */
 let TTS=null,DICT=null;
 function speak(text,slow){
+  if(NATIVE&&nativeTts){try{NATIVE.speak(text,slow?0.6:0.95)}catch(e){}return}
   if(TTS){TTS.speak(text,{language:"en",rate:slow?0.7:1}).catch(()=>{});return}
   try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=slow?0.6:0.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
-const canSpeak=()=>!!TTS||("speechSynthesis" in window);
-/* Outside Claude (e.g. GitHub Pages), use the browser's own speech recognition with the same interface. */
+const canSpeak=()=>NATIVE?nativeTts:(!!TTS||("speechSynthesis" in window));
+/* Every recognizer is wrapped in the same small interface: start, stop, onPartial, onFinal({text,alts}), onState({state,reason}). */
+function nativeDict(){let ok=false;try{ok=NATIVE.hasRecognizer()}catch(e){}if(!ok)return null;const cb={p(){},f(){},s(){}};let why="stopped";
+  NH.partial=t=>cb.p({text:t});NH.final=j=>{let a=[];try{a=JSON.parse(j)}catch(e){}if(a.length)cb.f({text:a[0],alts:a})};
+  NH.error=e=>{why=e};NH.state=s=>{cb.s({state:s,reason:s==="idle"?why:""});if(s==="idle")why="stopped"};
+  return{start(){why="stopped";NATIVE.startListen();return Promise.resolve()},stop(){NATIVE.stopListen();return Promise.resolve()},onPartial(f){cb.p=f},onFinal(f){cb.f=f},onState(f){cb.s=f}}}
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null;const cb={p(){},f(){},s(){}};let why="stopped";
-  return{start(){why="stopped";rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;
-      rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];(r.isFinal?cb.f:cb.p)({text:r[0].transcript})}};
-      rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")why="not_granted"};
+  return{start(){why="stopped";rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=5;
+      rec.onstart=()=>cb.s({state:"listening"});
+      rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const alts=[];for(let j=0;j<r.length;j++)alts.push(r[j].transcript);cb.f({text:alts[0],alts})}else cb.p({text:r[0].transcript})}};
+      rec.onerror=e=>{why=e.error==="not-allowed"||e.error==="service-not-allowed"?"not_granted":e.error==="no-speech"?"no_speech":"recognizer_"+e.error};
       rec.onend=()=>cb.s({state:"idle",reason:why});try{rec.start()}catch(e){return Promise.reject(e)}return Promise.resolve()},
     stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},onPartial(f){cb.p=f},onFinal(f){cb.f=f},onState(f){cb.s=f}}}
-if(window.top===window)DICT=webDict();
+/* Handlers are attached once per recognizer, never per tap. */
+const SAYS={active:false,got:[]};
+function setupDict(d){if(!d)return;DICT=d;
+  d.onPartial(({text})=>{const b=$("#sd");if(SAYS.active&&b)b.textContent="“"+text+"”"});
+  d.onFinal(({text,alts})=>{if(!SAYS.active)return;SAYS.got.push(...(alts&&alts.length?alts:[text]));if(!NATIVE)d.stop().catch(()=>{})});
+  d.onState(({state,reason})=>{if(state!=="idle"||!SAYS.active)return;SAYS.active=false;SY.listening=false;heard(reason)})}
+if(NATIVE)setupDict(nativeDict());else if(window.top===window)setupDict(webDict());
 
-/* ---------- SRS ---------- */
+/* ======================= SAVE + SYNC ======================= */
+let dbRef=null,writing=Promise.resolve(),wt=0,syncText="Progress is saved on this device.";
+const syncMsg=t=>{syncText=t;const e=$("#sync");if(e)e.textContent=t};
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(dbRef){clearTimeout(wt);wt=setTimeout(push,1500)}stats()}
+function push(){writing=writing.then(async()=>{let remote=null;try{const s=await dbRef.get();if(s.exists)remote=JSON.parse(s.data().json)}catch(e){}
+    if(remote){S=merge(S,remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+    await dbRef.set({json:JSON.stringify(S),updated:S.updated});syncMsg("Progress synced to your account.")})
+  .catch(e=>syncMsg(e&&e.code==="quota_exceeded"?"Sync storage is full; progress is saved on this device.":"Couldn't sync just now; progress is saved on this device."))}
+
+/* ======================= SRS ======================= */
 function sched(c,g){c=Object.assign({r:0,iv:0,ef:2.5,l:0},c);
   if(g===0){c.r=0;c.l++;c.iv=0;c.ef=Math.max(1.3,c.ef-.2)}
+  else if(g===1&&c.r===0){c.iv=0}                                   /* Hard on a new card: see it again later this session */
   else{if(c.r===0)c.iv=g===3?3:1;else if(c.r===1)c.iv=g===1?2:g===2?3:5;else c.iv=Math.max(c.iv+1,Math.round(c.iv*(g===1?1.2:g===2?c.ef:c.ef*1.3)));
     c.r++;c.ef=Math.max(1.3,c.ef+(g===1?-.15:g===3?.15:0))}
-  c.due=day()+c.iv;return c}
-const ivLabel=d=>d===0?"<1 min":d===1?"1 day":d<30?d+" days":Math.round(d/30)+" mo";
+  c.due=day()+c.iv;c.u=Date.now();return c}
+const ivLabel=(d,g,isNew)=>d>0?(d===1?"1 day":d<30?d+" days":Math.round(d/30)+" mo"):(g===0?"<1 min":isNew?"later today":"<1 min");
 const active=id=>S.set.sys.includes(CARDSYS[id]);
 function newLeft(){if(S.nt.d!==day())S.nt={d:day(),n:0};return Math.max(0,S.set.np-S.nt.n)}
-let Q=[],cur=null,shown=false;
-function buildQueue(){const t=day();const due=shuf(DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t));
-  const nw=DECK.filter(id=>active(id)&&!S.cards[id]).slice(0,newLeft());Q=due.concat(nw)}
-function stats(){const t=day();$("#stDue").textContent=DECK.filter(id=>S.cards[id]&&S.cards[id].due<=t).length;
-  $("#stSeen").textContent=Object.keys(S.cards).length;
+const unseen=()=>DECK.filter(id=>active(id)&&!S.cards[id]);
+let Q=[],qid=null,shown=false;
+function buildQueue(){const t=day();const due=shuf(DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t));Q=due.concat(unseen().slice(0,newLeft()))}
+function stats(){const t=day();$("#stDue").textContent=DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t).length;
+  $("#stSeen").textContent=Object.values(S.cards).filter(c=>c.r>0||c.iv>0).length;
   let st=0,d=t;const set=new Set(S.days);if(!set.has(d))d--;while(set.has(d)){st++;d--}$("#stStreak").textContent=st}
+function markDay(){const t=day();if(!S.days.includes(t))S.days.push(t)}
 
-/* ---------- VIEWS ---------- */
+/* ======================= VIEWS ======================= */
 const V={};
-V.review=()=>{if(!cur||!Q.includes(cur)){buildQueue();cur=Q[0]||null;shown=false}
-  const app=$("#app");
-  const settings=`<details><summary>Study settings</summary><label class="f">Body systems in review</label>${sysChips(S.set.sys,"data-rs")}
-  <label class="f" for="np">New cards per day</label><select id="np">${[5,10,15,20,30].map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
-  <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></details>`;
-  if(!cur){const nextDue=DECK.map(id=>S.cards[id]).filter(Boolean).map(c=>c.due).sort((a,b)=>a-b)[0];
-    app.innerHTML=`<h2>All caught up for today</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards learned.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
-    <div class="card"><p>Keep going with a quiz on a body system, or practise saying terms out loud.</p><div class="row"><a class="btn main icon" href="#quiz" style="display:inline-flex;align-items:center;text-decoration:none">Take a quiz</a><button class="btn" id="more">Learn 5 more new cards</button></div></div>${settings}`;
-    $("#more").onclick=()=>{S.nt.n=Math.max(0,S.nt.n-5);save();cur=null;V.review()};bindSettings();return}
-  const isP=cur.startsWith("p:"),key=cur.slice(2),c=S.cards[cur];
-  const head=`<div class="kind"><span>${isP?"Word part":"Term"} · ${esc(SYSN[CARDSYS[cur]])}</span><span>${c?"Review":"New"} · ${Q.length} left</span></div>`;
-  let front,back;
-  if(isP){const p=PDISP[key];front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
-    back=`<p class="def">${esc(p.m)}</p><p class="note">Found in: ${p.terms.slice(0,4).map(w=>`<b>${segHTML(TBY[w])}</b>`).join(", ")}</p>`}
-  else{const t=TBY[key];front=`<div class="term">${shown?segHTML(t,true):esc(t.w)}</div><div class="pron">${pronHTML(t.pron)}</div>`;
-    back=`<p class="def">${esc(t.def)}</p>${partsHTML(t)}`}
-  const g=[0,1,2,3].map(i=>`<button class="g${i}" data-g="${i}">${["Again","Hard","Good","Easy"][i]}<small>${ivLabel(sched(c,i).iv)}</small></button>`).join("");
-  app.innerHTML=`<h2>${isP?"What does this part mean?":"What does this term mean?"}</h2><div class="card flip">${head}${front}
-   ${!isP&&canSpeak()?`<div class="row"><button class="btn icon" id="hear">${SPK}Hear it</button></div>`:""}
-   ${shown?back+`<div class="grades">${g}</div>`:`<div class="row"><button class="btn main" id="show" style="flex:1">Show answer</button></div>`}</div>
-   ${shown&&!isP?legend:""}${settings}`;
-  if($("#hear"))$("#hear").onclick=()=>speak(TBY[key].w);
-  if($("#show"))$("#show").onclick=()=>{shown=true;V.review()};
-  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
-  bindSettings()};
-function grade(g){const id=cur;if(!S.cards[id]){newLeft();S.nt.n++}S.cards[id]=sched(S.cards[id],g);
-  const t=day();if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-120)}
-  Q.shift();if(g===0)Q.splice(Math.min(3,Q.length),0,id);cur=Q[0]||null;shown=false;save();V.review()}
-function bindSettings(){document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;const s=S.set.sys;
-    S.set.sys=s.includes(k)?s.filter(x=>x!==k):s.concat(k);if(!S.set.sys.length)S.set.sys=[k];save();cur=null;V.review();$("details").open=true});
-  const np=$("#np");if(np)np.onchange=()=>{S.set.np=+np.value;save();cur=null;V.review();$("details").open=true};
-  const r=$("#reset");if(r)r.onclick=()=>{$("#resetBox").innerHTML=`<div class="dlg"><p>Erase every card's progress, streak and settings? This can't be undone.</p><div class="row"><button class="btn" id="rsY" style="color:var(--bad)">Erase progress</button><button class="btn ghost" id="rsN">Keep it</button></div></div>`;
-    $("#rsN").onclick=()=>$("#resetBox").innerHTML="";$("#rsY").onclick=()=>{S=fresh();save();cur=null;V.review()}}}
+const cur=()=>{const v=location.hash.slice(1);return has(V,v)?v:"review"};
 
-/* Build */
+V.review=(focus)=>{if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=false}
+  const app=$("#app");
+  const appSection=NATIVE?`<p class="f">App</p><p class="note" style="margin-top:0">Version ${esc(appInfo?appInfo.versionName:"?")} · content ${esc(appInfo?appInfo.page:"?")}. Content updates download automatically.</p><div class="row" style="margin-top:6px"><button class="btn" id="chkUpd">Check for updates</button></div><p class="note" id="updStatus" role="status">${esc(updStatus)}</p>`:"";
+  const settings=`<details id="setd"><summary>Study settings</summary><label class="f">Topics in review</label>${sysChips(S.set.sys,"data-rs")}
+  <label class="f" for="np">New cards per day</label><select id="np">${NP.map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
+  <p class="note" id="sync" role="status">${esc(syncText)}</p>${appSection}
+  <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></details>`;
+  const intro=S.intro?"":`<div class="intro"><b>How Termwise works</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>) or a <b>term</b> built from parts.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
+  if(!qid){const nextDue=Object.entries(S.cards).filter(([id])=>active(id)).map(([,c])=>c.due).sort((a,b)=>a-b)[0];const more=unseen().length;
+    app.innerHTML=`<h2 tabindex="-1">All caught up for today</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
+    <div class="card"><p>Keep going with a quiz on a body system, or practise saying terms out loud.</p><div class="row"><a class="btn main" href="#quiz">Take a quiz</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>${settings}`;
+    if($("#more"))$("#more").onclick=()=>{S.nt.n=Math.max(0,S.nt.n-5);save();qid=null;V.review("#show")};bindSettings();focusOn(focus);return}
+  const kind=qid[0],key=qid.slice(2),c=S.cards[qid],isNew=!c;
+  const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
+  let front,back,ask;
+  if(kind==="p"){const p=PDISP[key];ask="What does this part mean?";front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
+    back=`<p class="def">${esc(p.m)}</p><p class="note">Found in: ${p.terms.slice(0,4).map(w=>`<b>${segHTML(TBY[w])}</b>`).join(", ")}</p>`}
+  else if(kind==="a"){const a=ABY[key];ask=a.dnu?"What's wrong with this, and what do you write instead?":"What does this abbreviation mean?";front=`<div class="term">${esc(a.a)}${a.dnu?'<span class="dnu">Do Not Use</span>':""}</div>`;
+    back=`<p class="def">${esc(a.m)}</p>${a.n?`<p class="${a.dnu?"fb bad":"note"}">${esc(a.n)}</p>`:""}`}
+  else{const t=TBY[key];ask="What does this term mean?";front=`<div class="term">${shown?segHTML(t,true):esc(t.w)}</div><div class="pron">${pronHTML(t.pron)}</div>`;back=`<p class="def">${esc(t.def)}</p>${partsHTML(t)}`}
+  const g=[0,1,2,3].map(i=>`<button class="g${i}" data-g="${i}" aria-keyshortcuts="${i+1}">${["Again","Hard","Good","Easy"][i]}<small>${ivLabel(sched(c,i).iv,i,isNew)}</small></button>`).join("");
+  app.innerHTML=`${intro}<h2 tabindex="-1">${ask}</h2><div class="card flip">${head}${front}
+   ${kind==="t"&&canSpeak()?`<div class="row"><button class="btn" id="hear">${SPK}Hear it</button></div>`:""}
+   ${shown?back+`<div class="grades">${g}</div>`:`<div class="row"><button class="btn main" id="show" style="flex:1" aria-keyshortcuts="Space">Show answer</button></div>`}</div>
+   ${shown&&kind==="t"?legend:""}${settings}`;
+  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("h2")};
+  if($("#hear"))$("#hear").onclick=()=>speak(TBY[key].w);
+  if($("#show"))$("#show").onclick=()=>{shown=true;V.review(".grades [data-g='2']")};
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+  bindSettings();focusOn(focus)};
+function grade(g){const id=qid,wasNew=!S.cards[id];if(wasNew){newLeft();S.nt.n++}S.cards[id]=sched(S.cards[id],g);markDay();
+  Q.shift();if(g===0)Q.splice(Math.min(3,Q.length),0,id);else if(g===1&&S.cards[id].iv===0)Q.splice(Math.min(6,Q.length),0,id);
+  qid=Q[0]||null;shown=false;save();say(["Again","Hard","Good","Easy"][g]+". "+(qid?Q.length+" left.":"Done for today."));V.review(qid?"#show":"h2")}
+function bindSettings(){document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;const s=S.set.sys;
+    S.set.sys=s.includes(k)?s.filter(x=>x!==k):s.concat(k);if(!S.set.sys.length)S.set.sys=[k];save();qid=null;V.review();$("#setd").open=true;focusOn(`[data-rs="${k}"]`)});
+  const np=$("#np");if(np)np.onchange=()=>{S.set.np=+np.value;save();qid=null;V.review();$("#setd").open=true;focusOn("#np")};
+  const cu=$("#chkUpd");if(cu)cu.onclick=()=>{try{NATIVE.checkUpdates()}catch(e){}};
+  const r=$("#reset");if(r)r.onclick=()=>{$("#resetBox").innerHTML=`<div class="dlg" role="alertdialog" aria-label="Erase progress"><p>Erase every card's progress, streak and settings? This can't be undone.</p><div class="row"><button class="btn" id="rsY" style="color:var(--bad)">Erase progress</button><button class="btn ghost" id="rsN">Keep it</button></div></div>`;
+    focusOn("#rsN");$("#rsN").onclick=()=>{$("#resetBox").innerHTML="";focusOn("#reset")};$("#rsY").onclick=()=>{S=fresh();S.intro=true;save();qid=null;V.review("h2")}}}
+
+/* ---------- Build ---------- */
 let bSel=null,bMode="break",bQ="",chal=null;
-V.build=()=>{const app=$("#app");
+const buildable=TERMS.filter(t=>!t.whole);
+function matchTerm(t,q){if(!q)return true;q=q.toLowerCase().trim();return t.w.includes(q)||t.def.toLowerCase().includes(q)||tparts(t).some(d=>d.includes(q)||d.replace(/[-\/]/g,"").includes(q.replace(/[-\/]/g,""))||PDISP[d].m.includes(q))}
+function buildList(){const list=TERMS.filter(t=>matchTerm(t,bQ));const ul=$("#blist");if(!ul)return;
+  ul.innerHTML=list.slice(0,80).map(x=>`<li><button data-term="${esc(x.w)}"><span class="nm">${segHTML(x)}</span><br><span class="dd">${esc(x.def)}</span></button></li>`).join("")||'<li class="empty">No matches.</li>';
+  ul.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{bSel=b.dataset.term;V.build("#bh,h2");scrollTo({top:0,behavior:"smooth"})});
+  $("#bcount").textContent=list.length+" match"+(list.length===1?"":"es")}
+V.build=(focus)=>{const app=$("#app");
   const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-bm="break" aria-pressed="${bMode==="break"}">Break it down</button><button class="chip" data-bm="make" aria-pressed="${bMode==="make"}">Build it</button></div>`;
   if(bMode==="make"){if(!chal)newChal();const t=TBY[chal.w];
-    app.innerHTML=`<h2>Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
+    app.innerHTML=`<h2 tabindex="-1">Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
     <div class="card"><div class="kind"><span>${esc(SYSN[t.sys])}</span><span>${chal.score} built</span></div><p class="def">${esc(t.def)}</p>
-    <div class="slots" id="slots">${chal.pick.length?chal.pick.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-un="${i}">${esc(d)}</button>`).join(""):'<span class="note" style="margin:0 6px">Your term appears here</span>'}</div>
-    <div class="chips">${chal.pool.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-pk="${i}" ${chal.used[i]?"disabled style='opacity:.3'":""}>${esc(d)}</button>`).join("")}</div>
-    <div id="bfb"></div><div class="row"><button class="btn main" id="chk" ${chal.pick.length?"":"disabled"}>Check</button><button class="btn ghost" id="skip">New term</button></div></div>${legend}`;
-    app.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pk;chal.used[i]=1;chal.pick.push(chal.pool[i]);chal.pidx.push(i);V.build()});
-    app.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>{const i=+b.dataset.un;chal.used[chal.pidx[i]]=0;chal.pick.splice(i,1);chal.pidx.splice(i,1);V.build()});
-    $("#skip").onclick=()=>{newChal();V.build()};
-    $("#chk").onclick=()=>{const ok=chal.pick.join("|")===chal.ans.join("|");
-      $("#bfb").innerHTML=`<div class="fb ${ok?"good":"bad"}">${ok?"Correct: ":"Not quite. The answer is "}<b>${segHTML(t,true)}</b> <span class="pron">(${pronHTML(t.pron)})</span></div>`;
-      if(ok){chal.score++;const s=chal.score;setTimeout(()=>{newChal();chal.score=s;V.build()},1600)}};
-    bindBM();return}
-  const list=TERMS.filter(t=>!bQ||t.w.includes(bQ.toLowerCase())||t.def.toLowerCase().includes(bQ.toLowerCase())||t.segs.some(s=>PART[s]&&PART[s].m.includes(bQ.toLowerCase())));
+    <div class="slots" id="slots" aria-label="Your answer">${chal.pick.length?chal.pick.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-un="${i}" aria-label="Remove ${esc(d)}">${esc(d)}</button>`).join(""):'<span class="note" style="margin:0 6px">Your term appears here</span>'}</div>
+    <div class="chips">${chal.pool.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-pk="${i}" ${chal.used[i]||chal.done?"disabled style='opacity:.3'":""}>${esc(d)}</button>`).join("")}</div>
+    <div id="bfb" role="status">${chal.fb||""}</div><div class="row">${chal.done?`<button class="btn main" id="bnext">Next term</button>`:`<button class="btn main" id="chk" ${chal.pick.length?"":"disabled"}>Check</button><button class="btn ghost" id="skip">Skip</button>`}</div></div>${legend}`;
+    app.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pk;chal.used[i]=1;chal.pick.push(chal.pool[i]);chal.pidx.push(i);V.build(`[data-pk]:not([disabled])`)});
+    app.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>{const i=+b.dataset.un;chal.used[chal.pidx[i]]=0;chal.pick.splice(i,1);chal.pidx.splice(i,1);V.build("#slots [data-un],#chk")});
+    if($("#skip"))$("#skip").onclick=()=>{newChal();V.build("[data-pk]")};
+    if($("#bnext"))$("#bnext").onclick=()=>{newChal();V.build("[data-pk]")};
+    if($("#chk"))$("#chk").onclick=()=>{const ok=chal.pick.join("|")===chal.ans.join("|");
+      chal.fb=`<div class="fb ${ok?"good":"bad"}">${ok?"Correct: ":"Not quite. The answer is "}<b>${segHTML(t,true)}</b> <span class="pron">(${pronHTML(t.pron)})</span></div>`;
+      if(ok){chal.score++;chal.done=true;V.build("#bnext")}else{chal.tries=(chal.tries||0)+1;if(chal.tries>=2)chal.done=true;V.build(chal.done?"#bnext":"#chk")}};
+    bindBM();focusOn(focus);return}
   const t=bSel&&TBY[bSel];
-  app.innerHTML=`<h2>Break a term into its parts</h2><p class="sub">Every medical term is built from a few reusable pieces. Tap a part to see where else it appears.</p>${tabs}
+  app.innerHTML=`<h2 tabindex="-1">Break a term into its parts</h2><p class="sub">Every medical term is built from a few reusable pieces. Tap a part to see where else it appears.</p>${tabs}
   ${t?`<div class="card flip"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div><div class="pron">${pronHTML(t.pron)}</div>
-   <p class="def">${esc(t.def)}</p><ul class="parts">${[...new Set(t.segs.filter(s=>!VOW.has(s)&&PART[s]).map(s=>PART[s].d))].map(d=>{const p=PDISP[d];return`<li><button class="pc ${p.t}" data-part="${esc(d)}">${esc(d)}</button><span>${esc(p.m)}<span class="t">${TN[p.t]} · in ${p.terms.length} term${p.terms.length>1?"s":""}</span></span></li>`}).join("")}</ul>
-   ${t.segs.some(s=>VOW.has(s))?'<p class="note">The grey letter is a combining vowel: it links a root to the next part and is dropped before a suffix that starts with a vowel.</p>':""}
-   <div id="pf"></div>${canSpeak()?`<div class="row"><button class="btn icon" id="bh">${SPK}Hear it</button></div>`:""}</div>${legend}`:""}
-  <label class="f" for="bq">Find a term, meaning or part</label><input type="search" id="bq" value="${esc(bQ)}" placeholder="e.g. kidney, -itis, heart">
-  <ul class="list">${list.slice(0,60).map(x=>`<li><button data-term="${x.w}"><span class="nm">${segHTML(x)}</span><br><span class="dd">${esc(x.def)}</span></button></li>`).join("")||'<li class="empty">No matches.</li>'}</ul>`;
-  const q=$("#bq");q.oninput=()=>{bQ=q.value;const pos=q.selectionStart;V.build();const n=$("#bq");n.focus();n.setSelectionRange(pos,pos)};
-  app.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{bSel=b.dataset.term;V.build();scrollTo({top:0,behavior:"smooth"})});
-  app.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>{const p=PDISP[b.dataset.part];$("#pf").innerHTML=`<div class="fb"><b>${esc(p.d)}</b> appears in: ${p.terms.map(w=>`<button class="chip" data-term2="${w}" style="margin:4px 4px 0 0">${esc(w)}</button>`).join("")}</div>`;
-    $("#pf").querySelectorAll("[data-term2]").forEach(x=>x.onclick=()=>{bSel=x.dataset.term2;V.build()})});
-  if($("#bh"))$("#bh").onclick=()=>speak(t.w);bindBM()};
-function bindBM(){document.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{bMode=b.dataset.bm;V.build()})}
-function newChal(){const t=TERMS[Math.floor(Math.random()*TERMS.length)];const ans=t.segs.filter(s=>!VOW.has(s)).map(s=>PART[s].d);
+   <p class="def">${esc(t.def)}</p>${t.whole?partsHTML(t):`<ul class="parts">${tparts(t).map(d=>{const p=PDISP[d];return`<li><button class="pc ${p.t}" data-part="${esc(d)}">${esc(d)}</button><span>${esc(p.m)}<span class="t">${TN[p.t]} · in ${p.terms.length} term${p.terms.length>1?"s":""}</span></span></li>`}).join("")}</ul>`}
+   ${t.segs.some(x=>x.v)?'<p class="note">The grey letter is a combining vowel: it links a root to the next part and is usually dropped before a suffix that starts with a vowel.</p>':""}
+   <div id="pf"></div>${canSpeak()?`<div class="row"><button class="btn" id="bh">${SPK}Hear it</button></div>`:""}</div>${legend}`:""}
+  <label class="f" for="bq">Find a term, meaning or part</label><input type="search" id="bq" value="${esc(bQ)}" placeholder="e.g. kidney, -itis, cardi/o" autocomplete="off">
+  <p class="note" id="bcount" aria-live="polite"></p><ul class="list" id="blist"></ul>`;
+  $("#bq").addEventListener("input",e=>{bQ=e.target.value;buildList()});   /* only the list re-renders, so the keyboard's composing word is never disturbed */
+  buildList();
+  app.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>{const p=PDISP[b.dataset.part];$("#pf").innerHTML=`<div class="fb"><b>${esc(p.d)}</b> appears in: ${p.terms.map(w=>`<button class="chip" data-term2="${esc(w)}" style="margin:4px 4px 0 0">${esc(w)}</button>`).join("")}</div>`;
+    $("#pf").querySelectorAll("[data-term2]").forEach(x=>x.onclick=()=>{bSel=x.dataset.term2;V.build("#bh,h2")});focusOn("#pf [data-term2]")});
+  if($("#bh"))$("#bh").onclick=()=>speak(t.w);bindBM();focusOn(focus)};
+function bindBM(){document.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{bMode=b.dataset.bm;V.build(`[data-bm="${bMode}"]`)})}
+function newChal(){const t=buildable[Math.floor(Math.random()*buildable.length)];const ans=t.segs.filter(x=>!x.v).map(x=>PART[x.k].d);
   const others=shuf(Object.keys(PDISP).filter(d=>!ans.includes(d))).slice(0,Math.max(3,6-ans.length));
-  chal={w:t.w,ans,pool:shuf(ans.concat(others)),pick:[],pidx:[],used:{},score:chal?chal.score:0}}
+  chal={w:t.w,ans,pool:shuf(ans.concat(others)),pick:[],pidx:[],used:{},score:chal?chal.score:0,done:false,fb:"",tries:0}}
 
-/* Quiz */
+/* ---------- Quiz ---------- */
 let QZ={sys:["cv"],mode:"d2t",run:null};
-const MODES=[["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"]];
-function makeQuiz(){const pool=shuf(TERMS.filter(t=>QZ.sys.includes(t.sys)));const all=TERMS;
-  if(QZ.mode==="part"){const ps=shuf([...new Set(pool.flatMap(t=>t.segs.filter(s=>!VOW.has(s)).map(s=>PART[s].d)))]).slice(0,10);const allP=Object.keys(PDISP);
-    return ps.map(d=>{const m=PDISP[d].m;const wrong=shuf([...new Set(allP.filter(x=>PDISP[x].m!==m&&PDISP[x].t===PDISP[d].t).map(x=>PDISP[x].m))]).slice(0,3);return{q:d,qt:"part",a:m,opts:shuf(wrong.concat(m))}})}
-  return pool.slice(0,10).map(t=>{const others=shuf(all.filter(x=>x.w!==t.w)).sort((a,b)=>(b.sys===t.sys)-(a.sys===t.sys)).slice(0,3);
+const MODES=[["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
+const QSYS=SYS.filter(s=>s[0]!=="abbr");
+function plurDistractors(x){const w=x.s,st=w.replace(/(us|um|on|is|ix|ex|ax|nx|a|y)$/,"");
+  const c=[w+"s",w+"es",st+"i",st+"a",st+"ae",st+"es",st+"ices",st+"ia",w+"e",st+"ides"];
+  return shuf([...new Set(c)].filter(v=>v!==x.p&&v!==x.alt&&v!==w)).slice(0,3)}
+function makeQuiz(){
+  if(QZ.mode==="abbr"){const QA=ABBR.filter(a=>/[a-z]/i.test(a.a[0]));/* the two decimal-point rules aren't abbreviations to expand */
+    return shuf(QA).slice(0,10).map(a=>{const pool=shuf(QA.filter(b=>b.a!==a.a&&!clash(b.m,a.m))).slice(0,3);
+    return{q:a.a,qt:"abbr",a:a.m,opts:shuf(pool.map(b=>b.m).concat(a.m)),ab:a}})}
+  if(QZ.mode==="plural")return shuf(PLUR).slice(0,10).map(x=>({q:x.s,qt:"plural",a:x.p,opts:shuf(plurDistractors(x).concat(x.p)),pl:x}));
+  const pool=shuf(TERMS.filter(t=>QZ.sys.includes(t.sys)));
+  if(QZ.mode==="part"){const ps=shuf([...new Set(pool.flatMap(tparts))]).slice(0,10);
+    return ps.map(d=>{const m=PDISP[d].m;const wrong=shuf([...new Set(Object.values(PDISP).filter(x=>x.t===PDISP[d].t&&!clash(x.m,m)).map(x=>x.m))]).slice(0,3);return{q:d,qt:"part",a:m,opts:shuf(wrong.concat(m))}})}
+  return pool.slice(0,10).map(t=>{const others=shuf(TERMS.filter(x=>x.w!==t.w&&x.def!==t.def)).sort((a,b)=>(b.sys===t.sys)-(a.sys===t.sys)).slice(0,3);
     if(QZ.mode==="d2t")return{q:t.def,a:t.w,opts:shuf(others.map(x=>x.w).concat(t.w)),t};
     if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
     return{q:t.def,a:t.w,spell:1,t}})}
-V.quiz=()=>{const app=$("#app"),R=QZ.run;
-  if(!R){app.innerHTML=`<h2>Quiz by body system</h2><p class="sub">Ten questions. Missed terms can go straight into your review queue.</p>
-    <div class="card"><label class="f">Body systems</label>${sysChips(QZ.sys,"data-qs")}
-    <div class="row" style="margin-top:8px"><button class="chip" id="qall">Select all</button></div>
-    <label class="f">Question type</label><div class="chips">${MODES.map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${n}</button>`).join("")}</div>
+const newRun=()=>({qs:makeQuiz(),i:0,score:0,miss:[],ans:null,ok:false});
+V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural"].includes(QZ.mode);
+  if(!R){app.innerHTML=`<h2 tabindex="-1">Quiz</h2><p class="sub">Ten questions. Missed items can go straight into your review queue.</p>
+    <div class="card"><p class="f" style="margin-top:0">Question type</p><div class="chips">${MODES.map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${n}</button>`).join("")}</div>
+    ${usesSys?`<p class="f">Body systems</p>${sysChips(QZ.sys,"data-qs",QSYS)}<div class="row" style="margin-top:8px"><button class="chip" id="qall">Select all</button></div>`:""}
+    ${QZ.mode==="plural"?`<p class="note">Plurals follow the Greek and Latin rules listed in Glossary → Plurals.</p>`:""}
     <div class="row"><button class="btn main" id="qgo" style="flex:1">Start quiz</button></div></div>`;
-    app.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const k=b.dataset.qs;QZ.sys=QZ.sys.includes(k)?QZ.sys.filter(x=>x!==k):QZ.sys.concat(k);if(!QZ.sys.length)QZ.sys=[k];V.quiz()});
-    $("#qall").onclick=()=>{QZ.sys=SYS.map(s=>s[0]);V.quiz()};
-    app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;V.quiz()});
-    $("#qgo").onclick=()=>{QZ.run={qs:makeQuiz(),i:0,score:0,miss:[],ans:null};V.quiz()};return}
+    app.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const k=b.dataset.qs;QZ.sys=QZ.sys.includes(k)?QZ.sys.filter(x=>x!==k):QZ.sys.concat(k);if(!QZ.sys.length)QZ.sys=[k];V.quiz(`[data-qs="${k}"]`)});
+    if($("#qall"))$("#qall").onclick=()=>{QZ.sys=QSYS.map(s=>s[0]);V.quiz("#qall")};
+    app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;V.quiz(`[data-qm="${QZ.mode}"]`)});
+    $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus);return}
   if(R.i>=R.qs.length){const pct=Math.round(100*R.score/R.qs.length);
-    app.innerHTML=`<h2>${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
+    app.innerHTML=`<h2 tabindex="-1">${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
     ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
-    <div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:"<p>No misses. Try another system or the Spell it mode.</p>"}
-    <div class="row"><button class="btn" id="qagain">Same quiz again</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
-    if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:"p:"+m.q;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};c.due=day();S.cards[id]=c});save();cur=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true};
-    $("#qagain").onclick=()=>{QZ.run={qs:makeQuiz(),i:0,score:0,miss:[],ans:null};V.quiz()};$("#qnew").onclick=()=>{QZ.run=null;V.quiz()};return}
+    ${R.miss.some(m=>m.qt!=="plural")?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
+    <div class="row"><button class="btn" id="qagain">New quiz, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
+    if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:m.qt==="abbr"?"a:"+m.q:m.qt==="part"?"p:"+m.q:null;if(!id||!CARDSYS[id])return;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};c.due=day();c.u=Date.now();S.cards[id]=c;if(!S.set.sys.includes(CARDSYS[id]))S.set.sys.push(CARDSYS[id])});save();qid=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true;say("Added to today's review")};
+    $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qnew").onclick=()=>{QZ.run=null;V.quiz("#qgo")};focusOn(focus||"h2");return}
   const q=R.qs[R.i],done=R.ans!==null;
-  const qText=q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
-  app.innerHTML=`<h2>${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter"><i style="width:${100*R.i/R.qs.length}%"></i></div>
+  const qText=q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
+  const extra=q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alt)} is also accepted)`:""}`:"";
+  app.innerHTML=`<h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
   <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.score} correct</span></div>${qText}
   ${q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
    :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
-  ${done?`<div class="fb ${R.ans===q.a||(q.spell&&R.ok)?"good":"bad"}">${R.ok?"Correct.":"Answer: <b>"+esc(q.a)+"</b>"}${q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:""}</div>
+  ${done?`<div class="fb ${R.ok?"good":"bad"}" role="status">${R.ok?"Correct.":"Answer: <b>"+esc(q.a)+"</b>"}${extra}</div>
    <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
    :q.spell?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>`:""}</div>
   <div class="row"><button class="btn ghost" id="qquit">End quiz</button></div>`;
-  const answer=a=>{R.ans=a;R.ok=q.spell?a.trim().toLowerCase().replace(/\s+/g,"")===q.a:a===q.a;if(R.ok)R.score++;else R.miss.push(q);V.quiz()};
+  const answer=a=>{R.ans=a;R.ok=q.spell?a.trim().toLowerCase().replace(/\s+/g,"")===q.a:a===q.a;if(R.ok)R.score++;else R.miss.push(q);say(R.ok?"Correct":"Incorrect. The answer is "+q.a);V.quiz("#qn")};
   app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(q.opts[+b.dataset.o]));
-  if($("#spc")){const sp=$("#sp");sp.focus();$("#spc").onclick=()=>sp.value.trim()&&answer(sp.value);sp.onkeydown=e=>{if(e.key==="Enter"&&sp.value.trim())answer(sp.value)}}
-  if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;V.quiz()};
-  $("#qquit").onclick=()=>{QZ.run=null;V.quiz()}};
+  if($("#spc")){const sp=$("#sp");$("#spc").onclick=()=>sp.value.trim()&&answer(sp.value);sp.onkeydown=e=>{if(e.key==="Enter"&&sp.value.trim())answer(sp.value)}}
+  if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;V.quiz(".opts button,#sp")};
+  $("#qquit").onclick=()=>{QZ.run=null;V.quiz("#qgo")};focusOn(focus)};
 
-/* Say */
-let SY={sys:"all",w:null,heard:null,listening:false};
+/* ---------- Say ---------- */
+let SY={sys:"all",w:null,heard:null,score:0,err:"",listening:false};
 function nextSay(){const pool=TERMS.filter(t=>SY.sys==="all"||t.sys===SY.sys);const weak=pool.filter(t=>S.pron[t.w]&&S.pron[t.w].b>S.pron[t.w].g);
-  const src=weak.length&&Math.random()<.35?weak:pool;let t;do{t=src[Math.floor(Math.random()*src.length)]}while(src.length>1&&t.w===SY.w);SY.w=t.w;SY.heard=null}
-function markPron(ok){const p=S.pron[SY.w]||{g:0,b:0};ok?p.g++:p.b++;S.pron[SY.w]=p;const t=day();if(!S.days.includes(t))S.days.push(t);save()}
-V.say=()=>{if(!SY.w)nextSay();const t=TBY[SY.w],app=$("#app");
-  let fb="";if(SY.heard!==null){const h=SY.heard.toLowerCase().replace(/[^a-z]/g,"");const sim=h?1-lev(h,t.w)/Math.max(h.length,t.w.length):0;
-    fb=`<div class="fb ${sim>=.85?"good":sim>=.6?"":"bad"}"><b>${sim>=.85?"Clear match.":sim>=.6?"Close.":"Not recognised yet."}</b> Heard “${esc(SY.heard||"nothing")}”.${sim<.85?" Listen again and stress the bold syllable.":""}</div>`;}
+  const src=weak.length&&Math.random()<.35?weak:pool;let t;do{t=src[Math.floor(Math.random()*src.length)]}while(src.length>1&&t.w===SY.w);SY.w=t.w;SY.heard=null;SY.err=""}
+function markPron(ok){const p=S.pron[SY.w]||{g:0,b:0};ok?p.g++:p.b++;S.pron[SY.w]=p;markDay();save()}
+function heard(reason){const t=TBY[SY.w];
+  if(reason==="not_granted"){SY.err="mic"}
+  else if(reason==="no_recognizer"){SY.err="norec"}
+  else if(!SAYS.got.length){SY.err=reason&&reason.startsWith("recognizer")?"rec":"nothing"}
+  else{let best=SAYS.got[0],bs=-1;for(const a of SAYS.got){const s=sim(a,t.w);if(s>bs){bs=s;best=a}}SY.heard=best;SY.score=bs;SY.err="";markPron(bs>=.85)}
+  if(cur()==="say")V.say("#sd")}
+const ERR={mic:"Microphone access is blocked. Allow the microphone for Termwise in your phone's settings (or this site's settings in your browser), then try again.",
+  norec:"This device has no speech recognizer, so rate yourself with the buttons below.",
+  rec:"The speech recognizer had a problem. Try again, or rate yourself below.",
+  nothing:"Didn't catch anything. Hold the phone closer and say the term after tapping Say it."};
+V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
+  let fb="";if(SY.err)fb=`<div class="fb bad" role="status">${esc(ERR[SY.err])}</div>`;
+  else if(SY.heard!==null){const s=SY.score;fb=`<div class="fb ${s>=.85?"good":s>=.6?"":"bad"}" role="status"><b>${s>=.85?"Clear match.":s>=.6?"Close.":"Not recognised yet."}</b> Heard “${esc(SY.heard)}”.${s<.85?" Listen again and stress the bold syllable.":""}</div>`}
   const weak=Object.entries(S.pron).filter(([w,p])=>p.b>p.g&&TBY[w]).map(([w])=>w);
-  app.innerHTML=`<h2>Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
-  <label class="f" for="ss">Body system</label><select id="ss"><option value="all">All systems</option>${SYS.map(([k,n])=>`<option value="${k}" ${SY.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
+  const help=DICT?"":`<p class="note">${NATIVE?"This phone has no speech recognizer.":"Speech checking needs Chrome (or another browser with speech recognition)."} Rate yourself with the buttons below.</p>`;
+  app.innerHTML=`<h2 tabindex="-1">Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
+  <label class="f" for="ss">Body system</label><select id="ss"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${SY.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
   <div class="card flip" style="margin-top:14px"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div>
   <div class="pron" style="font-size:22px">${pronHTML(t.pron)}</div><p class="def">${esc(t.def)}</p>
-  <div class="row">${canSpeak()?`<button class="btn icon" id="sl">${SPK}Listen</button><button class="btn" id="sls">Slowly</button>`:""}
-  ${DICT?`<button class="btn main icon" id="sd" style="flex:1">${SY.listening?"Listening… tap to stop":"Say it"}</button>`:""}</div>
-  ${fb}${DICT?"":`<p class="note">Speech checking isn't available in this view${canSpeak()?"":", and neither is playback"}. Open this page in Chrome to have your pronunciation checked; here, rate yourself.</p>`}
-  <div class="row"><button class="btn" id="sg">I said it clearly</button><button class="btn" id="sb">Needs practice</button><button class="btn ghost" id="sn">Next term</button></div></div>
-  ${weak.length?`<details open><summary>Needs practice (${weak.length})</summary><div class="chips">${weak.map(w=>`<button class="chip" data-sw="${w}">${esc(w)}</button>`).join("")}</div></details>`:""}`;
-  $("#ss").onchange=e=>{SY.sys=e.target.value;nextSay();V.say()};
+  <div class="row">${canSpeak()?`<button class="btn" id="sl">${SPK}Listen</button><button class="btn" id="sls">Slowly</button>`:""}
+  ${DICT?`<button class="btn main" id="sd" style="flex:1">${SY.listening?"Listening… tap to stop":"Say it"}</button>`:""}</div>
+  ${fb}${help}
+  <p class="f">How did it go?</p><div class="row" style="margin-top:0"><button class="btn" id="sg" style="flex:1 1 11em">I said it clearly</button><button class="btn" id="sb" style="flex:1 1 11em">Needs practice</button><button class="btn ghost" id="sn" style="flex:1 1 8em">Next term</button></div></div>
+  ${weak.length?`<details open><summary>Needs practice (${weak.length})</summary><div class="chips">${weak.map(w=>`<button class="chip" data-sw="${esc(w)}">${esc(w)}</button>`).join("")}</div></details>`:""}`;
+  $("#ss").onchange=e=>{SY.sys=e.target.value;nextSay();V.say("#ss")};
   if($("#sl")){$("#sl").onclick=()=>speak(t.w);$("#sls").onclick=()=>speak(t.w,true)}
-  $("#sg").onclick=()=>{markPron(true);nextSay();V.say()};$("#sb").onclick=()=>{markPron(false);nextSay();V.say()};$("#sn").onclick=()=>{nextSay();V.say()};
-  document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{SY.w=b.dataset.sw;SY.heard=null;V.say()});
+  $("#sg").onclick=()=>{markPron(true);nextSay();V.say("#sl,#sd")};$("#sb").onclick=()=>{markPron(false);nextSay();V.say("#sl,#sd")};$("#sn").onclick=()=>{nextSay();V.say("#sl,#sd")};
+  document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{SY.w=b.dataset.sw;SY.heard=null;SY.err="";V.say("#sl,#sd")});
   if($("#sd"))$("#sd").onclick=()=>{if(SY.listening){DICT.stop().catch(()=>{});return}
-    let got="";DICT.start().catch(e=>{SY.listening=false;if(e&&e.code==="not_granted")DICT=null;V.say()});SY.listening=true;$("#sd").textContent="Listening… tap to stop";
-    DICT.onPartial(({text})=>{$("#sd").textContent="“"+text+"”"});
-    DICT.onFinal(({text})=>{got+=" "+text;DICT.stop().catch(()=>{})});
-    DICT.onState(({state,reason})=>{if(state==="idle"&&reason==="not_granted"){SY.listening=false;DICT=null;V.say();return}
-      if(state==="idle"&&SY.listening){SY.listening=false;SY.heard=got.trim();const h=SY.heard.toLowerCase().replace(/[^a-z]/g,"");
-      if(h)markPron(1-lev(h,t.w)/Math.max(h.length,t.w.length)>=.85);V.say()}})}};
+    SAYS.got=[];SAYS.active=true;SY.listening=true;SY.err="";SY.heard=null;
+    DICT.start().catch(()=>{SAYS.active=false;SY.listening=false;SY.err="rec";V.say("#sd")});
+    $("#sd").textContent="Listening… tap to stop"};
+  focusOn(focus)};
 
-/* Glossary */
-let GL={q:"",sys:"all"};
-V.glossary=()=>{const app=$("#app");const q=GL.q.toLowerCase();
-  const list=TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&(!q||t.w.includes(q)||t.def.toLowerCase().includes(q)));
-  const parts=Object.values(PDISP).filter(p=>q&&(p.d.includes(q)||p.m.includes(q))).slice(0,8);
-  app.innerHTML=`<h2>Glossary</h2><p class="sub">${TERMS.length} terms and ${Object.keys(PDISP).length} word parts across ${SYS.length} body systems.</p>
-  <label class="f" for="gq">Search</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="Term, meaning or part">
-  <label class="f" for="gs">Body system</label><select id="gs"><option value="all">All systems</option>${SYS.map(([k,n])=>`<option value="${k}" ${GL.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
-  ${parts.length?`<p class="f" style="margin-top:16px">Word parts</p><ul class="parts">${parts.map(p=>`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`).join("")}</ul>`:""}
-  <ul class="list">${list.map(t=>`<li><button data-g="${t.w}"><span class="nm">${segHTML(t)}</span> <span class="pron">${pronHTML(t.pron)}</span><br><span class="dd">${esc(t.def)} · ${esc(SYSN[t.sys])}</span></button></li>`).join("")||'<li class="empty">No matches.</li>'}</ul>`;
-  const gq=$("#gq");gq.oninput=()=>{GL.q=gq.value;const p=gq.selectionStart;V.glossary();const n=$("#gq");n.focus();n.setSelectionRange(p,p)};
-  $("#gs").onchange=e=>{GL.sys=e.target.value;V.glossary()};
-  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{bSel=b.dataset.g;bMode="break";location.hash="build"})};
+/* ---------- Glossary ---------- */
+let GL={q:"",sys:"all",tab:"terms"};
+const GTABS=[["terms","Terms"],["abbr","Abbreviations"],["plural","Plurals"],["about","About"]];
+function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
+  if(GL.tab==="abbr"){const list=ABBR.filter(a=>!q||a.a.toLowerCase().includes(q)||a.m.toLowerCase().includes(q)).sort((a,b)=>(b.dnu-a.dnu)||a.a.localeCompare(b.a,undefined,{sensitivity:"base"}));n=list.length;
+    ul.innerHTML=list.map(a=>`<li style="padding:12px 4px"><span class="nm">${esc(a.a)}</span>${a.dnu?'<span class="dnu">Do Not Use</span>':""} <span class="dd">— ${esc(a.m)}</span>${a.n?`<br><span class="dd">${esc(a.n)}</span>`:""}</li>`).join("")}
+  else{const list=TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).sort((a,b)=>a.w.localeCompare(b.w));n=list.length;
+    const parts=q?Object.values(PDISP).filter(p=>p.d.includes(q)||p.m.includes(q)).slice(0,8):[];
+    $("#gparts").innerHTML=parts.length?`<p class="f">Word parts</p><ul class="parts">${parts.map(p=>`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`).join("")}</ul>`:"";
+    ul.innerHTML=list.map(t=>`<li><button data-gt="${esc(t.w)}"><span class="nm">${segHTML(t)}</span> <span class="pron">${pronHTML(t.pron)}</span><br><span class="dd">${esc(t.def)} · ${esc(SYSN[t.sys])}</span></button></li>`).join("");
+    ul.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{bSel=b.dataset.gt;bMode="break";location.hash="build"})}
+  if(!n)ul.innerHTML='<li class="empty">No matches.</li>';$("#gcount").textContent=n+" result"+(n===1?"":"s")}
+V.glossary=(focus)=>{const app=$("#app");
+  const tabs=`<div class="chips" style="margin-bottom:12px">${GTABS.map(([k,n])=>`<button class="chip" data-gtab="${k}" aria-pressed="${GL.tab===k}">${n}</button>`).join("")}</div>`;
+  let body="";
+  if(GL.tab==="plural")body=`<p>Many medical words keep their Greek or Latin plural. Learn the ending rule, not each word.</p>
+    <table class="rules"><thead><tr><th>Singular ends in</th><th>Example</th><th>Plural</th></tr></thead><tbody>${[...new Map(PLUR.map(x=>[x.r,x])).values()].map(x=>`<tr><td>${esc(x.r)}</td><td>${esc(x.s)}</td><td>${esc(x.p)}</td></tr>`).join("")}</tbody></table>
+    <p class="note">Exceptions: virus → viruses, sinus → sinuses. Carcinoma → carcinomata or carcinomas; both are accepted.</p>
+    <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alt)}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
+    <div class="row"><a class="btn main" href="#quiz" id="toPlQuiz">Quiz me on plurals</a></div>`;
+  else if(GL.tab==="about")body=`<div class="prose"><p><b>Termwise is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
+    <p>Content: ${TERMS.length} terms, ${Object.keys(PDISP).length} word parts, ${ABBR.length} abbreviations and ${PLUR.length} plural forms across ${QSYS.length} topics.</p>
+    <p>Sources and conventions:</p><ul>
+    <li>Definitions were checked against the Merriam-Webster Medical Dictionary.</li>
+    <li>Word-part splits and labels follow the conventions of standard medical terminology textbooks, such as Chabner's <i>The Language of Medicine</i>.</li>
+    <li>The "Do Not Use" abbreviations are The Joint Commission's official list; the notes on hs, SC/SQ, cc and µg come from ISMP's list of error-prone abbreviations.</li>
+    <li>Pronunciations are simplified respellings; the stressed syllable is in capitals. Some terms have more than one accepted pronunciation.</li></ul>
+    <p>Links: <a href="https://www.jointcommission.org/">The Joint Commission</a> · <a href="https://www.ismp.org/recommendations/error-prone-abbreviations-list">ISMP error-prone abbreviations</a> · <a href="https://medlineplus.gov/">MedlinePlus</a></p></div>`;
+  else body=`<label class="f" for="gq">Search</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="${GL.tab==="abbr"?"Abbreviation or meaning":"Term, meaning or part"}" autocomplete="off">
+    ${GL.tab==="terms"?`<label class="f" for="gs">Body system</label><select id="gs"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${GL.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select><div id="gparts"></div>`:""}
+    <p class="note" id="gcount" aria-live="polite"></p><ul class="list" id="glist"></ul>`;
+  app.innerHTML=`<h2 tabindex="-1">Glossary</h2><p class="sub">${TERMS.length} terms, ${ABBR.length} abbreviations and the plural rules.</p>${tabs}${body}`;
+  app.querySelectorAll("[data-gtab]").forEach(b=>b.onclick=()=>{GL.tab=b.dataset.gtab;GL.q="";V.glossary(`[data-gtab="${GL.tab}"]`)});
+  if($("#toPlQuiz"))$("#toPlQuiz").onclick=()=>{QZ.mode="plural";QZ.run=null};
+  const gq=$("#gq");if(gq){gq.addEventListener("input",e=>{GL.q=e.target.value;glossList()});glossList()}
+  if($("#gs"))$("#gs").onchange=e=>{GL.sys=e.target.value;glossList()};focusOn(focus)};
 
-/* ---------- ROUTER ---------- */
-function route(){let v=location.hash.slice(1);if(!V[v])v="review";
+/* ======================= ROUTER + KEYS ======================= */
+function route(){const v=cur();
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   V[v]()}
-addEventListener("hashchange",()=>{route();scrollTo(0,0)});
-stats();route();
+addEventListener("hashchange",()=>{route();scrollTo(0,0);focusOn("h2")});
+addEventListener("keydown",e=>{if(cur()!=="review"||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
+  if(!shown&&(e.key===" "||(e.key==="Enter"&&tg!=="BUTTON"&&tg!=="A"))&&$("#show")){e.preventDefault();$("#show").click()}
+  else if(shown&&/^[1-4]$/.test(e.key)&&$(".grades")){e.preventDefault();grade(+e.key-1)}});
 
-/* ---------- CAPABILITIES ---------- */
-if(window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+function boot(){stats();route()}
+try{boot()}catch(e){
+  /* A broken saved state should never leave a blank screen: offer to reset it. */
+  $("#app").innerHTML=`<h2>Something went wrong loading your progress</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="btn main" id="fix">Reset progress and continue</button></div>`;
+  $("#fix").onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}S=fresh();save();boot()}}
+if(NATIVE){try{NATIVE.pageReady()}catch(e){}}
+
+/* Test hook (used by the automated tests only). */
+window.__TW={TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,makeQuiz,QZ,state:()=>S};
+
+/* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
+if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-use("tts").then(t=>{if(t){TTS=t;route()}});
-use("dictation").then(d=>{if(d){DICT=d;if(location.hash==="#say")route()}});
-(async()=>{const u=await use("user"),db=await use("db");if(!u||!db)return;let id=null;try{id=await u.id()}catch(e){}if(!id)return;
-  const ref=db.doc("data/users/"+id+"/progress");const to=setTimeout(()=>syncMsg("Can't reach your account yet; progress saves on this device."),10000);
-  try{const snap=await ref.get();clearTimeout(to);const d=snap.exists?snap.data():null;
-    if(d&&d.updated>S.updated){S=Object.assign(fresh(),JSON.parse(d.json));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cur=null;stats();route()}
-    dbRef=ref;syncMsg("Progress syncs to your account.");if(!d||d.updated<S.updated)save()}
-  catch(e){clearTimeout(to);syncMsg("Progress saves on this device.")}})();
+if(!NATIVE){
+  use("tts").then(t=>{if(t){TTS=t;if(cur()==="say")route()}});
+  use("dictation").then(d=>{if(d){setupDict(d);if(cur()==="say")route()}});
+  (async()=>{const u=await use("user"),db=await use("db");if(!u||!db)return;let id=null;try{id=await u.id()}catch(e){}if(!id)return;
+    const ref=db.doc("data/users/"+id+"/progress");const to=setTimeout(()=>syncMsg("Can't reach your account yet; progress is saved on this device."),10000);
+    const pull=async()=>{const snap=await ref.get();const d=snap.exists?snap.data():null;
+      if(d){const m=merge(S,JSON.parse(d.json));const changed=JSON.stringify(m)!==JSON.stringify(S);S=m;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(changed){qid=null;stats();route()}}return d};
+    try{const d=await pull();clearTimeout(to);dbRef=ref;syncMsg("Progress syncs to your account.");if(!d||d.updated!==S.updated)push();
+      document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull().catch(()=>{})})}
+    catch(e){clearTimeout(to);syncMsg("Progress is saved on this device.")}})();
+}
 }
 </script>
 </body>

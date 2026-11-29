@@ -1,0 +1,168 @@
+name: Test, build APK, publish updates
+
+# Every push to main:
+#   1. test    - jsdom smoke tests on index.html. Nothing below runs unless they pass.
+#   2. android - stamps the page version (= run number), builds the APK, and if the signing key secret is set,
+#                publishes Termwise.apk to the "latest" release.
+#   3. release - writes the stamped page and version.json to the "release" branch. Installed apps check that
+#                branch and download the new page over the air; a higher apkVersionCode makes them offer the new APK.
+#   4. pages   - deploys the same files to GitHub Pages (Settings -> Pages -> Source: GitHub Actions).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: termwise-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Page tests (simulated UI in jsdom)
+        run: |
+          cd tests && npm install --no-audit --no-fund >/dev/null
+          ./run.sh ../index.html
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+      code: ${{ steps.ver.outputs.code }}
+      name: ${{ steps.ver.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Stamp page version
+        run: |
+          sed -i 's/name="tw-page-version" content="[0-9]*"/name="tw-page-version" content="${{ github.run_number }}"/' index.html
+          grep -q 'name="tw-page-version" content="${{ github.run_number }}"' index.html
+          sed -i 's/const CACHE = "termwise-v[0-9a-z]*"/const CACHE = "termwise-v${{ github.run_number }}"/' sw.js
+
+      - name: App version
+        id: ver
+        run: |
+          echo "code=$(grep -oP "versionCode \K[0-9]+" app/build.gradle)" >> "$GITHUB_OUTPUT"
+          echo "name=$(grep -oP "versionName '\K[^']+" app/build.gradle)" >> "$GITHUB_OUTPUT"
+
+      - name: Signing key
+        id: key
+        env:
+          KS_B64: ${{ secrets.TERMWISE_KEYSTORE_B64 }}
+        run: |
+          # The release key lives only in the TERMWISE_KEYSTORE_B64 repository secret, never in the repo.
+          # Without it the APK is built with a throwaway debug key so the build can still be checked, but it is not published.
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "TW_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::TERMWISE_KEYSTORE_B64 is not set: building with a debug key; the APK will not be published."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        env:
+          # Same arrangement as HSK Reader: the keystore file is the secret; its passwords alone are useless without it.
+          TW_KEYSTORE_PASSWORD: termwise-release
+          TW_KEY_PASSWORD: termwise-release
+          TW_KEY_ALIAS: termwise
+        run: |
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk Termwise.apk
+          unzip -p Termwise.apk assets/index.html | grep -q 'name="tw-page-version" content="${{ github.run_number }}"'
+          ls -l Termwise.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Termwise-apk
+          path: Termwise.apk
+
+      - name: Publish APK to the "latest" release
+        if: steps.key.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Termwise ${{ steps.ver.outputs.name }} (versionCode ${{ steps.ver.outputs.code }}, page ${{ github.run_number }}). Install once; the app updates its content by itself."
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest Termwise.apk --clobber
+            gh release edit latest --title "Termwise ${{ steps.ver.outputs.name }}" --notes "$notes"
+          else
+            gh release create latest Termwise.apk --title "Termwise ${{ steps.ver.outputs.name }}" --notes "$notes" --latest
+          fi
+
+      - name: Site files
+        run: |
+          mkdir site
+          cp index.html sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png .nojekyll site/
+          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then code=${{ steps.ver.outputs.code }}; else code=0; fi
+          cat > site/version.json <<JSON
+          {
+            "pageVersion": ${{ github.run_number }},
+            "pageUrl": "https://raw.githubusercontent.com/${{ github.repository }}/release/index.html",
+            "apkVersionCode": $code,
+            "apkVersionName": "${{ steps.ver.outputs.name }}",
+            "apkUrl": "https://github.com/${{ github.repository }}/releases/download/latest/Termwise.apk",
+            "commit": "${{ github.sha }}"
+          }
+          JSON
+          python3 -c "import json;json.load(open('site/version.json'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          include-hidden-files: true
+
+  release:
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Promote to the release branch (over-the-air updates)
+        run: |
+          cd site
+          git init -q -b release
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Release page ${{ github.run_number }} from ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" release
+
+  pages:
+    needs: android
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
