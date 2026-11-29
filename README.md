@@ -46,10 +46,14 @@ push to main ──► test (tests/run.sh: data checks, every tab, regression te
    the keystore file itself is the secret). It was generated with:
 
    ```
-   keytool -genkeypair -keystore termwise-release.jks -alias termwise -keyalg RSA -keysize 4096 -validity 36500 \
-     -storepass termwise-release -keypass termwise-release -dname "CN=Termwise, O=Slickhoz-bit"
+   keytool -genkeypair -keystore termwise-release.jks -alias termwise -keyalg EC -groupname secp256r1 \
+     -sigalg SHA256withECDSA -validity 36500 -storepass termwise-release -keypass termwise-release \
+     -dname "CN=Termwise, O=Slickhoz-bit"
    base64 -w0 termwise-release.jks > TERMWISE_KEYSTORE_B64.txt
    ```
+
+   (An elliptic-curve key keeps the secret short, about 1,400 characters, so it survives copy and paste on a phone.
+   The build prints the key file's SHA-256 prefix; it should be `b555cae23f356362`.)
 
    Keep `termwise-release.jks` somewhere safe: every future APK must be signed with it, or phones refuse to install it
    over the old one. Without the secret CI still checks that the APK builds, but publishes nothing, because a
