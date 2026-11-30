@@ -183,4 +183,16 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  go(w,'quiz');$(w,'#qquit').click();w.document.querySelector('[data-qm="exam"]').click();$(w,'#qgo').click();check(!!$(w,'#tmr'),'timed exam shows a countdown');
  T.QZ.run.deadline=Date.now()-1;}
 
+// 16. Second full review fixes
+{const old=JSON.stringify({intro:true,set:{np:10,sys:['gen','orient','cv','resp','abbr']},updated:1});const w=load({storage:old}),T=w.__TW,S=T.state();
+ check(['cc','ph','sf','rr'].every(k=>S.set.sys.includes(k)),'topics added by an update are switched on for existing users');
+ const w2=load({storage:JSON.stringify({intro:true,set:{np:10,sys:['cv'],known:T.state().set.known},updated:1})});check(w2.__TW.state().set.sys.join()==='cv','a topic the user switched off stays off');
+ const w3=load({storage:JSON.stringify({intro:true,set:{np:30,sys:T.state().set.known},updated:1})});const q=[];for(let i=0;i<30;i++){if(!$(w3,'#show'))break;q.push($(w3,'.kind').textContent);$(w3,'#show').click();$(w3,'[data-g="2"]').click()}
+ const kinds=new Set(q.map(x=>x.split('·')[1].trim().split(' ')[0]));check(kinds.size>=5,'new cards rotate through topics ('+kinds.size+' topics in the first 30)');
+ const w4=load({storage:JSON.stringify({calc:{types:['nope']},updated:1})});check(w4.__TW.state().calc.types.length===0,'unknown dosage problem types are dropped');
+ const T4=w4.__TW;let altSeen=0,bad=0;for(let i=0;i<2000;i++){const g=T4.DOSE.find(d=>d[0]==='wt')[2]();if(g.alt!==undefined){altSeen++;const c=T4.checkDose(g,T4.fx(g.alt,1));if(!c.ok||!/rounded the weight/.test(c.msg))bad++}}
+ check(altSeen>0&&bad===0,'rounding kg first is accepted with an explanation');
+ check(/Right value, but a trailing zero/.test(T4.checkDose({ans:2,d:1},'2.0').msg),'format is checked only after the value is right');
+ check(T4.checkDose({ans:345.5,d:1},'1.0').msg==='','a wrong value is not described as a formatting problem');}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);

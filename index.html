@@ -101,6 +101,7 @@ input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
 .fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft)}
 .fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.fb.fbq{color:var(--ink)}.fbq.good .vd{color:var(--ok);font-weight:700}.fbq.bad .vd{color:var(--bad);font-weight:700}
 .meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 14px}
 .meter i{display:block;height:100%;background:var(--teal)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:10px 0}
@@ -113,7 +114,7 @@ input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:
 .big{font-size:44px;font-weight:700;line-height:1}
 .dlg{margin-top:12px;padding:14px;border:1px solid var(--bad);border-radius:12px}
 table.rules{width:100%;border-collapse:collapse;font-size:16px}
-table.rules td:first-child{white-space:nowrap}
+table.rules td:first-child{white-space:normal;overflow-wrap:anywhere}.scroll{max-width:100%;overflow-x:auto}table.rules input{width:4em!important;max-width:100%}
 table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .prose p,.prose li{max-width:66ch}
 @media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}h1 span{display:none}}
@@ -1052,7 +1053,7 @@ q24|cc|An LPN assigns a fingerstick blood glucose check to a nursing assistant w
 q25|cc|An LPN tells a nursing assistant, "Get Mr. Lee's vitals," without saying when or which results to report. Which of the five rights is missing?|Right directions and communication~Right person~Right task~Right supervision and evaluation|0|Clear directions say what to do, by when, and which findings to report right away.|ana
 q26|cc|An LPN assigns vital signs to a nursing assistant, then never checks the results or follows up. Which of the five rights is missing?|Right supervision and evaluation~Right task~Right person~Right directions and communication|0|The nurse stays accountable for assigned work and must follow up on and evaluate it.|ana
 q27|cc|A client's oxygen saturation has fallen from 96% to 89% over the last hour. Why should the LPN, not the nursing assistant, take over checking this client's vital signs?|The client is unstable, so the circumstance is no longer right for assistive personnel~Pulse oximetry is a sterile procedure~Nursing assistants may check vital signs only on newly admitted clients~The nursing assistant has not yet charted the earlier readings|0|The right circumstance means a stable client with a predictable outcome. A changing condition needs a licensed nurse to collect data and report to the RN.|ana
-q28|cc|Washington: according to WAC 246-840-705, what does an LPN do when a client's care becomes complex?|Assists the RN, who directs the care~Directs the care independently until the provider arrives~Continues the current plan and reports at end of shift~Assigns the client to another LPN|0|Washington LPNs work independently only in routine situations where the client is relatively stable. In complex situations they function as an assistant to the RN; they have no independent role.|wac
+q28|cc|Washington: according to WAC 246-840-705, what does an LPN do when a client's care becomes complex?|Assists the RN, who directs the care~Directs the care independently until the provider arrives~Continues the current plan and reports at end of shift~Assigns the client to another LPN|0|In routine situations with a relatively stable client, Washington LPNs work under the direction and supervision of an RN or authorized provider. In complex situations they assist the RN. The rule gives LPNs no independent role.|wac
 q29|cc|An LPN receives report on four clients. Which client should the LPN see first?|A client with asthma who reports new chest tightness and wheezing~A client two days after surgery asking for pain medication for pain rated 5 out of 10~A client with diabetes asking when lunch will arrive~A client waiting for discharge paperwork|0|Airway and breathing come first. New wheezing and chest tightness could be a worsening airway problem; the other needs are real but not urgent.|text
 q30|cc|An LPN calls the RN using SBAR. Which statement belongs in the Assessment part?|"Her lungs have new crackles, and I think her pneumonia is worse."~"I'm calling about Ms. Ortiz in room 12, who is short of breath."~"She was admitted two days ago with pneumonia."~"I'd like you to come and see her now."|0|Assessment holds the nurse's abnormal findings and what the nurse thinks they mean. The others are Situation, Background and Recommendation.|ihi
 q31|cc|Which client should the LPN check on first?|A client one day after surgery who has become newly confused and restless~A client with COPD whose oxygen saturation is 90%, the same as usual~A client with arthritis who rates pain at 4 out of 10~A client due for a scheduled dressing change|0|An acute, unexpected change comes before stable, expected findings. New confusion after surgery may signal low oxygen, infection or bleeding.|text
@@ -1146,7 +1147,7 @@ x08|hp|A pregnant client calls the clinic. Which symptoms should the LPN report 
 x09|rr|A client's WBC is very low after chemotherapy. Which actions belong in the plan of care? Select all that apply.|Strict hand hygiene by everyone who enters~Keep visitors who are sick away~Report any fever right away~Take temperatures rectally~Place fresh flowers in the room|0,1,2|Neutropenia raises infection risk: hand hygiene, avoiding sick contacts and prompt fever reporting protect the client. Rectal temperatures and fresh flowers are avoided.|text
 x10|cc|Which conditions are needed for valid informed consent? Select all that apply.|The client has decision-making capacity~The client agrees voluntarily~The provider has explained the risks, benefits and alternatives~The client has received preoperative sedation~A family member agrees with the decision|0,1,2|Valid consent needs capacity, voluntariness and information from the provider. Sedation removes capacity, and a competent adult's consent doesn't need family agreement.|text`;
 const SRC={ana:"ANA & NCSBN, National Guidelines for Nursing Delegation (2019)",wac:"WAC 246-840-705, Washington LPN scope of practice",wabon:"Washington State Board of Nursing, LPN scope guidance (2026)",ncao:"WABON advisory opinion NCAO 24.00, Infusion Therapy (2020)",text:"Standard nursing texts (Open RN Nursing Management and Professional Concepts; Nursing Fundamentals) and the ANA Code of Ethics",plan:"NCLEX-PN Test Plan (2026), content outline",hipaa:"U.S. HHS, HIPAA Privacy Rule",ihi:"Institute for Healthcare Improvement, SBAR tool",rcw:"RCW 7.70.065, Washington informed consent by surrogates",cdc:"CDC infection control guidance (Standard and Transmission-Based Precautions)",tjc:"The Joint Commission, National Patient Safety Goals (client identification)",ismp:"ISMP guidance on high-alert medications",stem:"USAN drug-name stems (AMA)",npiap:"NPIAP pressure injury stages (2016)",cdcm:"CDC Learn the Signs. Act Early. milestone checklists (2022)"};
-const AREA_NAMES={cc:"Coordinated Care",ph:"Pharmacological Therapies",sf:"Safety & Infection Control",rr:"Reduction of Risk Potential",ps:"Psychosocial Integrity",bc:"Basic Care & Comfort",pa:"Physiological Adaptation",hp:"Health Promotion & Maintenance"};
+const AREA_NAMES={cc:"Coordinated Care",ph:"Pharmacological Therapies",sf:"Safety & Infection Prevention and Control",rr:"Reduction of Risk Potential",ps:"Psychosocial Integrity",bc:"Basic Care & Comfort",pa:"Physiological Adaptation",hp:"Health Promotion & Maintenance"};
 const PLUR_RAW=`vertebra|vertebrae|-a → -ae|
 bursa|bursae|-a → -ae|bursas
 thorax|thoraces|-ax → -aces|thoraxes
@@ -1184,11 +1185,11 @@ const ABY={};ABBR.forEach(x=>ABY[x.a]=x);
 const CARDS=CARDS_RAW.split("\n").map(l=>{const[id,area,f,b,src]=l.split("|");return{id,area,f,b,src,wa:/^Washington:/.test(f)}});
 const CBY={};CARDS.forEach(c=>CBY[c.id]=c);
 const SCEN=SCEN_RAW.split("\n").map(l=>{const[id,area,q,o,a,why,src]=l.split("|");const opts=o.split("~"),keys=a.split(",").map(k=>opts[+k]);return{id,area,q,opts,ans:keys[0],keys,multi:keys.length>1,why,src,wa:/^Washington:/.test(q)}});
+const LABS=LABS_RAW.split("\n").map(l=>{const[id,name,lo,hi,unit,group,low,high]=l.split("|");return{id,name,lo:+lo,hi:+hi,unit,group,low,high}});
+const LBY={};LABS.forEach(x=>LBY[x.id]=x);
 /* Exam areas appear as topics only once they have content. */
 const AREAS=Object.entries(AREA_NAMES).filter(([k])=>CARDS.some(c=>c.area===k)||SCEN.some(q=>q.area===k)||(k==="rr"&&LABS.length));const AREAN=Object.fromEntries(AREAS);
 const SYS=[BASE_SYS[0],...AREAS,...BASE_SYS.slice(1)];const SYSN=Object.fromEntries(SYS);
-const LABS=LABS_RAW.split("\n").map(l=>{const[id,name,lo,hi,unit,group,low,high]=l.split("|");return{id,name,lo:+lo,hi:+hi,unit,group,low,high}});
-const LBY={};LABS.forEach(x=>LBY[x.id]=x);
 const PLUR=PLUR_RAW.split("\n").map(l=>{const[s,p,r,alt]=l.split("|");return{s,p,r,alt:alt||"",alts:alt?alt.split(","):[]}});
 /* deck order: each word part right before the first term that uses it; abbreviations last */
 const DECK=[],CARDSYS={};
@@ -1201,7 +1202,7 @@ SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id
 const KEY="termwise.v1";
 const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 const NP=[5,10,15,20,30];
-const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},intro:false,calc:{pass:90,mlhr:1,strict:true,method:"da",types:[]},labs:{},qa:{},resetAt:0,updated:0});
+const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0]),known:SYS.map(s=>s[0])},pron:{},intro:false,calc:{pass:90,mlhr:1,strict:true,method:"da",types:[]},labs:{},qa:{},resetAt:0,updated:0});
 const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
 const num=x=>typeof x==="number"&&isFinite(x);
 /* Accepts anything (old versions, corrupt storage) and returns a valid state. */
@@ -1209,9 +1210,11 @@ function normalize(v){const s=fresh();if(!isObj(v))return s;
   if(isObj(v.cards))for(const[id,c]of Object.entries(v.cards))if(CARDSYS[id]&&isObj(c)&&num(c.due))s.cards[id]={r:num(c.r)?c.r:0,iv:num(c.iv)?c.iv:0,ef:num(c.ef)?Math.max(1.3,c.ef):2.5,l:num(c.l)?c.l:0,due:c.due,u:num(c.u)?c.u:0};
   if(isObj(v.nt)&&num(v.nt.d)&&num(v.nt.n))s.nt={d:v.nt.d,n:Math.max(0,v.nt.n)};
   if(Array.isArray(v.days))s.days=[...new Set(v.days.filter(num))].sort((a,b)=>a-b).slice(-400);
-  if(isObj(v.set)){if(NP.includes(v.set.np))s.set.np=v.set.np;if(Array.isArray(v.set.sys)){const ks=v.set.sys.filter(k=>SYSN[k]);if(ks.length)s.set.sys=ks}}
+  if(isObj(v.set)){if(NP.includes(v.set.np))s.set.np=v.set.np;if(Array.isArray(v.set.sys)){const ks=v.set.sys.filter(k=>SYSN[k]);if(ks.length)s.set.sys=ks}
+    /* Topics added since this list was saved are switched on, so content delivered by an update is never hidden. */
+    const known=new Set(Array.isArray(v.set.known)?v.set.known:BASE_SYS.map(x=>x[0]));SYS.forEach(([k])=>{if(!known.has(k)&&!s.set.sys.includes(k))s.set.sys.push(k)});s.set.known=SYS.map(x=>x[0])}
   if(isObj(v.pron))for(const[w,p]of Object.entries(v.pron))if(TBY[w]&&isObj(p))s.pron[w]={g:num(p.g)?p.g:0,b:num(p.b)?p.b:0};
-  if(isObj(v.calc)){const c=v.calc;if([80,85,90,95,100].includes(c.pass))s.calc.pass=c.pass;if(c.mlhr===0||c.mlhr===1)s.calc.mlhr=c.mlhr;s.calc.strict=c.strict!==false;if(c.method==="f")s.calc.method="f";if(Array.isArray(c.types))s.calc.types=c.types.filter(t=>typeof t==="string")}
+  if(isObj(v.calc)){const c=v.calc;if([80,85,90,95,100].includes(c.pass))s.calc.pass=c.pass;if(c.mlhr===0||c.mlhr===1)s.calc.mlhr=c.mlhr;s.calc.strict=c.strict!==false;if(c.method==="f")s.calc.method="f";if(Array.isArray(c.types))s.calc.types=c.types.filter(t=>["tab","liq","wt","mlhr","gtt","time","conv","peds"].includes(t))}
   if(isObj(v.labs))for(const[id,r]of Object.entries(v.labs))if(LBY[id]&&Array.isArray(r)&&r.length===2&&num(r[0])&&num(r[1])&&r[0]<r[1])s.labs[id]=[r[0],r[1]];
   if(isObj(v.qa))for(const[k,x]of Object.entries(v.qa))if(AREA_NAMES[k]&&isObj(x)&&num(x.n)&&num(x.c))s.qa[k]={n:x.n,c:Math.min(x.c,x.n)};
   s.intro=!!v.intro;s.resetAt=num(v.resetAt)?v.resetAt:0;s.updated=num(v.updated)?v.updated:0;return s}
@@ -1322,7 +1325,11 @@ const active=id=>S.set.sys.includes(CARDSYS[id]);
 function newLeft(){if(S.nt.d!==day())S.nt={d:day(),n:0};return Math.max(0,S.set.np-S.nt.n)}
 const unseen=()=>DECK.filter(id=>active(id)&&!S.cards[id]);
 let Q=[],qid=null,shown=false;
-function buildQueue(){const t=day();const due=shuf(DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t));Q=due.concat(unseen().slice(0,newLeft()))}
+/* New cards rotate through the selected topics (keeping each topic's own order, so word parts still come before
+   the terms that use them), so terminology and exam topics are learned side by side. */
+function newCards(n){const by=new Map();for(const id of unseen()){const k=CARDSYS[id];if(!by.has(k))by.set(k,[]);by.get(k).push(id)}
+  const lists=[...by.values()],out=[];let i=0;while(out.length<n&&lists.some(l=>l.length)){const l=lists[i%lists.length];if(l.length)out.push(l.shift());i++}return out}
+function buildQueue(){const t=day();const due=shuf(DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t));Q=due.concat(newCards(newLeft()))}
 function stats(){const t=day();$("#stDue").textContent=DECK.filter(id=>active(id)&&S.cards[id]&&S.cards[id].due<=t).length;
   $("#stSeen").textContent=Object.values(S.cards).filter(c=>c.r>0||c.iv>0).length;
   let st=0,d=t;const set=new Set(S.days);if(!set.has(d))d--;while(set.has(d)){st++;d--}$("#stStreak").textContent=st}
@@ -1456,8 +1463,8 @@ const DOSE=[
    if(ord%0.5)continue;return{q:`Prescribed: ${fx(ord,2)} mg. Available: ${c} mg per ${v} mL. How many mL do you give?`,ans:rnd(ans,2),d:1,unit:"mL",
    da:[`${fx(ord,2)} mg × (${v} mL ÷ ${c} mg) = ${fx(ans,2)} mL`],f:[`Desired ÷ Have × Quantity = ${fx(ord,2)} mg ÷ ${c} mg × ${v} mL = ${fx(ans,2)} mL`],
    sense:ord===c?`${c} mg is in ${v} mL, exactly the dose, so ${v} mL makes sense.`:`${c} mg is in ${v} mL; you need ${ord>c?"more":"less"} than ${c} mg, so ${ord>c?"more":"less"} than ${v} mL makes sense.`}}}],
- ["wt","Weight-based (mg/kg)",()=>{const lb=2*Math.floor(10+Math.random()*110),dose=pick([0.5,1,2,5,10,15,20]),kg=lb/2.2,ans=rnd(kg*dose,1);
-   return{q:`Prescribed: ${dose} mg/kg. The client weighs ${lb} lb. How many mg do you give? (1 kg = 2.2 lb)`,ans,d:1,unit:"mg",
+ ["wt","Weight-based (mg/kg)",()=>{const lb=2*Math.floor(10+Math.random()*110),dose=pick([0.5,1,2,5,10,15,20]),kg=lb/2.2,ans=rnd(kg*dose,1),alt=rnd(rnd(kg,1)*dose,1);
+   return{q:`Prescribed: ${dose} mg/kg. The client weighs ${lb} lb. How many mg do you give? (1 kg = 2.2 lb)`,ans,alt:alt!==ans?alt:undefined,altNote:`Accepted: you rounded the weight to ${fx(kg,1)} kg first. Some programs round only at the end, which gives ${fx(ans,1)} mg; follow yours.`,d:1,unit:"mg",
    da:[`${lb} lb × (1 kg ÷ 2.2 lb) = ${fx(kg,3)} kg (don't round yet)`,`${fx(kg,3)} kg × ${dose} mg/kg = ${fx(ans,1)} mg`],f:[`${lb} lb ÷ 2.2 = ${fx(kg,3)} kg`,`${fx(kg,3)} kg × ${dose} mg/kg = ${fx(ans,1)} mg`],
    sense:`About ${Math.round(kg)} kg × ${dose} mg is roughly ${Math.round(kg*dose)} mg.`}}],
  ["mlhr","IV rate (mL/hr)",()=>{const useMin=Math.random()<.35,vol=useMin?pick([50,100,250]):pick([250,500,1000]),t=useMin?pick([20,30,45,90]):pick([2,3,4,6,8,10,12]),ans=useMin?vol/t*60:vol/t,d=S.calc.mlhr;
@@ -1493,10 +1500,12 @@ const DOSE=[
 const DOSEN=Object.fromEntries(DOSE.map(x=>[x[0],x[1]]));
 /* Checks a typed answer against the exact answer, the decimals required and the zero rules. */
 function checkDose(q,raw){const s=String(raw).trim().replace(/,/g,"");if(!s)return{ok:false,msg:"Enter a number."};
-  if(S.calc.strict&&/^\.\d/.test(s))return{ok:false,msg:"Missing leading zero: write 0.5, not .5 (Do Not Use list)."};
-  if(S.calc.strict&&/\.\d*0$/.test(s))return{ok:false,msg:"Trailing zero: write 2, not 2.0 (Do Not Use list)."};
   const n=Number(s);if(!isFinite(n))return{ok:false,msg:"Enter a number only, without units."};
-  const want=rnd(q.ans,q.d);if(Math.abs(n-want)<1e-9)return{ok:true,msg:""};
+  const want=rnd(q.ans,q.d),alt=q.alt!==undefined?rnd(q.alt,q.d):null,hit=Math.abs(n-want)<1e-9,hitAlt=alt!==null&&Math.abs(n-alt)<1e-9;
+  if(hit||hitAlt){/* the value is right: now check how it was written */
+    if(S.calc.strict&&/^\.\d/.test(s))return{ok:false,msg:"Right value, but a missing leading zero: write 0.5, not .5 (Do Not Use list)."};
+    if(S.calc.strict&&/\.\d*0$/.test(s))return{ok:false,msg:"Right value, but a trailing zero: write 2, not 2.0 (Do Not Use list)."};
+    return{ok:true,msg:hitAlt&&!hit?q.altNote:""}}
   if(Math.abs(rnd(n,q.d)-want)<1e-9)return{ok:false,msg:"Right calculation, but round as instructed: "+DEC[q.d].toLowerCase()};
   return{ok:false,msg:""}}
 
@@ -1589,14 +1598,15 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural","s
   if(R.deadline&&!TIMER)TIMER=setInterval(()=>{const left=R.deadline-Date.now(),t=$("#tmr");if(t)t.textContent=mmss(left);if(left<=0){stopTimer();if(QZ.run===R){R.timeout=true;R.i=R.qs.length;if(cur()==="quiz")V.quiz("h2")}}},1000);
   const qText=q.qt==="lab"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>`:q.qt==="dose"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>${q.kind==="num"?`<p class="note">${DEC[q.d]}</p>`:""}`:q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
   const steps=q.qt==="dose"?(S.calc.method==="f"&&q.f?q.f:q.da):null;
+  const okNote=R.ok&&R.msg?`<br>${esc(R.msg)}`:"";
   const extra=q.qt==="lab"?`<br>${esc(q.why)}`:q.qt==="dose"?`${R.msg?`<br>${esc(R.msg)}`:""}<ol style="margin:8px 0 4px;padding-left:20px;color:var(--ink)">${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><span class="note">Sense check: ${esc(q.sense)}</span>`:q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
   app.innerHTML=`<h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
   <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.deadline?`<span aria-label="Time left" id="tmr">${mmss(R.deadline-Date.now())}</span>`:`${R.score} correct`}</span></div>${qText}
   ${q.qt==="dose"&&q.kind==="num"?`<label class="f" for="sp">Your answer (${esc(q.unit)})</label><input type="text" id="sp" inputmode="decimal" autocomplete="off" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
    :q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
-   :q.multi?`<div class="opts">${q.opts.map((o,i)=>{const key=q.keys.includes(o),pk=done&&R.ans.includes(o);return`<button data-mo="${i}" aria-pressed="${done?pk:R.sel.has(i)}" class="${done?(key&&pk?"right":pk?"wrong":key?"missed":""):R.sel.has(i)?"sel":""}" ${done?"disabled":""}>${R.sel.has(i)||pk?"☑":"☐"} ${esc(o)}</button>`}).join("")}</div>`
+   :q.multi?`<div class="opts">${q.opts.map((o,i)=>{const key=q.keys.includes(o),pk=done&&R.ans.includes(o);return`<button data-mo="${i}" aria-pressed="${done?pk:R.sel.has(i)}" class="${done?(key&&pk?"right":pk?"wrong":key?"missed":""):R.sel.has(i)?"sel":""}" ${done?"disabled":""}><span aria-hidden="true">${R.sel.has(i)||pk?"☑":"☐"}</span> ${esc(o)}${done&&key&&!pk?'<span class="sr"> (correct answer, not selected)</span>':""}</button>`}).join("")}</div>`
    :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
-  ${done?`<div class="fb ${R.ok?"good":"bad"}" role="status">${R.ok?"Correct.":"Answer: <b>"+esc(q.qt==="dose"&&q.kind==="num"?fx(q.ans,q.d)+" "+q.unit:q.multi?q.keys.join("; "):q.a)+"</b>"}${q.multi?`<br>Partial credit: ${R.qpts} of ${q.keys.length} (each wrong pick cancels a right one).`:""}${extra}</div>
+  ${done?`<div class="fb fbq ${R.ok?"good":"bad"}" role="status"><span class="vd">${R.ok?"Correct.":"Answer:"}</span>${R.ok?"":" <b>"+esc(q.qt==="dose"&&q.kind==="num"?fx(q.ans,q.d)+" "+q.unit:q.multi?q.keys.join("; "):q.a)+"</b>"}${q.qt==="dose"&&R.ok?okNote:""}${q.multi?`<br>Partial credit: ${R.qpts} of ${q.keys.length} (each wrong pick cancels a right one).`:""}${extra}</div>
    <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
    :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>`:q.multi?`<div class="row"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>Check</button></div>`:""}</div>
   <div class="row"><button class="btn ghost" id="qquit">End quiz</button></div>`;
@@ -1671,7 +1681,7 @@ V.glossary=(focus)=>{const app=$("#app");
     <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alts.join(", "))}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
     <div class="row"><a class="btn main" href="#quiz" id="toPlQuiz">Quiz me on plurals</a></div>`;
   else if(GL.tab==="labs")body=`<p>These are commonly taught adult ranges. Ranges differ between labs and textbooks, so replace any value with the one your program uses; quizzes and cards follow this table.</p>
-    ${[...new Set(LABS.map(x=>x.group))].map(g=>`<p class="f" style="margin-top:18px">${esc(g)}</p><table class="rules"><thead><tr><th>Test</th><th>Low</th><th>High</th><th>Unit</th></tr></thead><tbody>${LABS.filter(x=>x.group===g).map(x=>{const[a,b]=labR(x);return`<tr><td>${esc(x.name)}${S.labs[x.id]?' <span class="wa">edited</span>':""}</td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="0" value="${a}" aria-label="${esc(x.name)} low" style="width:5.5em;min-height:40px"></td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="1" value="${b}" aria-label="${esc(x.name)} high" style="width:5.5em;min-height:40px"></td><td>${esc(x.unit)}</td></tr>`}).join("")}</tbody></table>`).join("")}
+    ${[...new Set(LABS.map(x=>x.group))].map(g=>`<p class="f" style="margin-top:18px">${esc(g)}</p><div class="scroll"><table class="rules"><thead><tr><th>Test (unit)</th><th>Low</th><th>High</th></tr></thead><tbody>${LABS.filter(x=>x.group===g).map(x=>{const[a,b]=labR(x);return`<tr><td>${esc(x.name)}${S.labs[x.id]?' <span class="wa">edited</span>':""}${x.unit?`<br><span class="note" style="margin:0">${esc(x.unit)}</span>`:""}</td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="0" value="${a}" aria-label="${esc(x.name)} low" style="width:4.5em;min-height:44px"></td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="1" value="${b}" aria-label="${esc(x.name)} high" style="width:4.5em;min-height:44px"></td></tr>`}).join("")}</tbody></table></div>`).join("")}
     <p class="note" id="labMsg" role="status"></p><div class="row"><button class="btn ghost" id="labReset">Reset all to defaults</button></div>`;
   else if(GL.tab==="wa")body=`<div class="prose"><p><b>Getting your Washington LPN license.</b> Fees and steps as published by the Washington State Board of Nursing (WABON) and NCSBN, checked ${esc("November 29, 2026")}. Fees change, so confirm on the official pages before paying.</p>
     <ol>
