@@ -62,7 +62,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const w2=load({storage:JSON.stringify({intro:true,cards:all,updated:1})});check(!$(w2,'#more'),'"Learn more" is hidden when every card has been started')}
 
 // 8. Hard on a new card brings it back later this session
-{const w=load({storage:JSON.stringify({intro:true,updated:1})});const T=w.__TW;const c=T.sched(undefined,1);check(c.iv===0,'Hard on a new card schedules it for later today');
+{const T0=load().__TW;const w=load({storage:JSON.stringify({intro:true,set:{np:10,sys:['gen','cv'],known:T0.state().set.known},updated:1})});const T=w.__TW;const c=T.sched(undefined,1);check(c.iv===0,'Hard on a new card schedules it for later today');
  const first=$(w,'.term').textContent;$(w,'#show').click();check(/later today/.test($(w,'[data-g="1"]').textContent),'Hard button says "later today" on a new card');
  $(w,'[data-g="1"]').click();let seen=false;for(let i=0;i<8;i++){if($(w,'.term')&&$(w,'.term').textContent.replace(/\s/g,'')===first.replace(/\s/g,''))seen=true;if($(w,'#show')){$(w,'#show').click();$(w,'[data-g="2"]').click()}}
  check(seen,'the Hard card is shown again within the session')}
@@ -331,7 +331,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 
 // 25. Report a problem
 {let opened='';const w=load({storage:JSON.stringify({intro:true,updated:1})});w.open=u=>{opened=u};$(w,'#show').click();
- check(!!$(w,'[data-rep]'),'every answered card has a Report a problem link');$(w,'[data-rep]').click();
+ check(!!$(w,'[data-rep]'),'every answered card has a Report a problem link');$(w,'[data-rep]').click();$(w,'#repTxt').value='typo';$(w,'#repGh').click();
  check(/github\.com\/Slickhoz-bit\/Termwise\/issues\/new\?title=Content%20problem/.test(opened)&&/Content%20version/.test(opened),'the report opens a prefilled issue with the item and content version');
  const T=w.__TW;if(T.DECK.some(x=>x.startsWith('d:'))){const w2=load({storage:JSON.stringify({intro:true,set:{np:5,sys:['pairs'],known:T.state().set.known},updated:1})});check(/Compare/.test($(w2,'.kind').textContent),'tell-them-apart cards appear in review')}}
 
@@ -357,5 +357,35 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
  $(w,'#calcUse').click();check($(w,'#sp').value==='21','Use result copies the answer into the box');
  const q=W.QZ.run.qs[W.QZ.run.i];$(w,'#sp').value=W.fx(q.ans,q.d);$(w,'#spc').click();check(/Why this works/.test($(w,'.fb').textContent),'worked answers explain why the method works');
  go(w,'glossary');$(w,'[data-gtab="math"]').click();check(/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'Glossary has a dosage math reference');}
+
+// 28. Student-review fixes
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
+ // resume a quiz after reload
+ const w=load({storage:JSON.stringify({intro:true,updated:1})});w.__TW.QZ.mode='scen';w.__TW.QZ.run=null;go(w,'quiz');$(w,'#qgo').click();$(w,'.opts button').click();$(w,'#qn').click();
+ const sess=w.localStorage.getItem('termwise.v1.session'),st=w.localStorage.getItem('termwise.v1');
+ const w2=load({storage:st});w2.localStorage.setItem('termwise.v1.session',sess);const w3=(()=>{const {JSDOM}=require('jsdom');return null})();
+ const T2=load({storage:st});check(sess&&JSON.parse(sess).qz.run.i===1,'an unfinished quiz is saved');
+ // subject remembered
+ const w4=load({storage:JSON.stringify({intro:true,updated:1})});$(w4,'#subjBtn').click();w4.document.querySelector('[data-subj="ph"]').click();check(/termwise/.test('termwise')&&JSON.parse(w4.localStorage.getItem('termwise.v1.session')).focus==='ph','the chosen subject is remembered');
+ // first new card is an NCLEX area card
+ const w5=load({storage:JSON.stringify({intro:true,updated:1})});check(/Concept|Lab value/.test($(w5,'.kind').textContent),'a new student starts with NCLEX exam-area cards');
+ check(/NCLEX-PN/.test(load({storage:JSON.stringify({updated:1})}).document.querySelector('.intro').textContent),'the welcome points to NCLEX prep');
+ // quiz start at top
+ const w6=load({storage:JSON.stringify({intro:true,updated:1})});w6.__TW.QZ.run=null;go(w6,'quiz');check(!!$(w6,'#qgoTop'),'Start button is at the top of the quiz page');
+ // exam hides answers until the end
+ w6.__TW.QZ.mode='exam';w6.__TW.QZ.examN=25;w6.__TW.QZ.timed=false;w6.__TW.QZ.run=null;go(w6,'quiz');$(w6,'#qgo').click();let fbShown=false;
+ for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]'))$(w6,'.opts [data-o]').click();else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
+ check(!fbShown,'the practice exam shows no answers until the end');check(/Review every answer/.test($(w6,'#app').textContent),'the practice exam ends with a full answer review');
+ // saved questions and cards
+ const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();$(w7,'.opts button').click();$(w7,'[data-mark]').click();
+ check(w7.__TW.state().marks.length===1,'a question can be saved for later');w7.__TW.QZ.run=null;go(w7,'quiz');check(!!w7.document.querySelector('[data-qm="marked"]'),'Saved questions appear as a quiz type');
+ // report saved locally without GitHub
+ const w8=load({storage:JSON.stringify({intro:true,updated:1})});$(w8,'#show').click();$(w8,'[data-rep]').click();$(w8,'#repTxt').value='wrong range';$(w8,'#repCopy').click();
+ check(w8.__TW.state().reports.length===1,'a problem report can be saved and copied without an account');go(w8,'settings');check(/Your reports \(1\)/.test($(w8,'#app').textContent),'saved reports are listed in settings');
+ // study plan
+ const w9=load({storage:JSON.stringify({intro:true,set:{exam:t0+42,np:10},updated:1})});go(w9,'settings');check(/Plan for your exam/.test($(w9,'#app').textContent)&&!!$(w9,'#planSet'),'with an exam date, settings show a new-cards plan');
+ $(w9,'#planSet').click();check(w9.__TW.state().set.np>10,'the plan button raises new cards per day ('+w9.__TW.state().set.np+')');
+ // drip rates realistic
+ const g=T0.DOSE.find(x=>x[0]==='gtt')[2];let bad=0;for(let i=0;i<500;i++){const q=g();if(q.ans<8||q.ans>100)bad++}check(bad===0,'drip-rate problems use realistic rates');}
 
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
