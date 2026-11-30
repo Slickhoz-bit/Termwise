@@ -95,6 +95,8 @@ input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:
 .dnu{color:var(--bad);font-weight:700;font-size:13px;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .opts{display:grid;gap:10px;margin-top:16px}
 .opts button{text-align:left;min-height:54px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:17px}
+.opts button.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--bg))}
+.opts button.missed{border:2px dashed var(--ok)}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
 .fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft)}
@@ -142,8 +144,7 @@ table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px 
      a single segment with no matching part is a whole word (learned without a breakdown).
    ABBR_RAW:  abbreviation|meaning|note|d (d = on The Joint Commission's official "Do Not Use" list)
    PLUR_RAW:  singular|plural|rule|other accepted plural */
-const SYS=[["gen","Foundations"],["cc","Coordinated Care"],["orient","Body orientation"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"],["abbr","Abbreviations"]];
-const SYSN=Object.fromEntries(SYS);
+const BASE_SYS=[["gen","Foundations"],["orient","Body orientation"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"],["abbr","Abbreviations"]];
 const PARTS_RAW=`a|p|a-|without, absence of
 an|p|an-|without, absence of
 brady|p|brady-|slow
@@ -885,7 +886,145 @@ cc34|cc|What are the requirements for valid informed consent?|Given voluntarily,
 cc35|cc|What is the emergency exception to informed consent?|When delay would threaten life or serious harm and no one can give consent, treatment may proceed under implied consent, documented per policy.|text
 cc36|cc|What is the teach-back method?|Asking the client to explain or show, in their own words, what they were taught, so the nurse can check understanding and correct gaps.|text
 cc37|cc|What is the LPN's role in referrals and discharge planning?|Recognize needs (equipment, home safety, help at home), reinforce discharge instructions, and report them to the RN or case manager, who arranges referrals.|plan
-cc38|cc|Which team member helps with each need?|Physical therapist: mobility and walking. Occupational therapist: daily activities such as dressing. Speech-language pathologist: swallowing and speech. Dietitian: nutrition. Case manager or social worker: discharge planning and resources.|text`;
+cc38|cc|Which team member helps with each need?|Physical therapist: mobility and walking. Occupational therapist: daily activities such as dressing. Speech-language pathologist: swallowing and speech. Dietitian: nutrition. Case manager or social worker: discharge planning and resources.|text
+ph01|ph|What are the rights of medication administration?|Right client, right drug, right dose, right route, right time and right documentation. Many programs add right reason, right response and the client's right to refuse.|text
+ph02|ph|How do you identify a client before giving a medication?|Use at least two identifiers, such as full name and date of birth, checked against the MAR or wristband. Never use the room or bed number.|tjc
+ph03|ph|When are the three medication checks done?|When taking the medication from storage, when preparing it, and at the bedside just before giving it, comparing with the MAR each time.|text
+ph04|ph|What data do you collect before giving a medication?|Allergies, the vital signs or lab values the drug affects (for example apical pulse before digoxin, potassium before a loop diuretic), and whether the client can take it by that route.|plan
+ph05|ph|What is medication reconciliation?|Comparing the client's full medication list, including over-the-counter drugs and herbals, with new orders at admission, transfer and discharge to catch omissions, duplicates and interactions.|plan
+ph06|ph|How are controlled substances handled?|Counted by two nurses at shift change; any waste is witnessed and documented by a second licensed nurse; a count that doesn't match is reported right away.|text
+ph07|ph|Which drugs are "high-alert" medications?|Drugs that can cause serious harm when used in error, such as insulin, opioids, anticoagulants, concentrated IV potassium and chemotherapy. Many facilities require an independent double-check.|ismp
+ph08|ph|Can IV potassium chloride be given by IV push?|Never. It must be diluted and given as an infusion, usually on a pump. Undiluted IV push potassium can stop the heart.|ismp
+ph09|ph|Drug-name ending -olol|Beta blocker (for example metoprolol).|stem
+ph10|ph|Drug-name ending -pril|ACE inhibitor (for example lisinopril).|stem
+ph11|ph|Drug-name ending -sartan|Angiotensin II receptor blocker, ARB (for example losartan).|stem
+ph12|ph|Drug-name ending -statin|Statin: cholesterol-lowering HMG-CoA reductase inhibitor (for example atorvastatin).|stem
+ph13|ph|Drug-name ending -prazole|Proton pump inhibitor (for example omeprazole).|stem
+ph14|ph|Drug-name ending -tidine|H2 receptor blocker (for example famotidine).|stem
+ph15|ph|Drug-name ending -dipine|Calcium channel blocker (for example amlodipine).|stem
+ph16|ph|Drug-name ending -azepam or -azolam|Benzodiazepine (for example lorazepam, midazolam).|stem
+ph17|ph|Drug-name ending -cillin|Penicillin antibiotic (for example amoxicillin).|stem
+ph18|ph|Drug-name ending -floxacin|Fluoroquinolone antibiotic (for example ciprofloxacin). The official stem is -oxacin.|stem
+ph19|ph|Drug-name ending -cycline|Tetracycline antibiotic (for example doxycycline).|stem
+ph20|ph|Drug-name ending -parin|Heparin-type anticoagulant (for example enoxaparin).|stem
+ph21|ph|Drug-name ending -xaban|Factor Xa inhibitor anticoagulant (for example apixaban).|stem
+ph22|ph|Drug-name ending -semide|Loop diuretic (for example furosemide).|stem
+ph23|ph|Drug-name ending -thiazide|Thiazide diuretic (for example hydrochlorothiazide).|stem
+ph24|ph|Drug-name ending -terol|Beta-2 agonist bronchodilator (for example albuterol).|stem
+ph25|ph|Drug-name ending -lukast|Leukotriene modifier for asthma (for example montelukast).|stem
+ph26|ph|Drug-name ending -sone or -olone|Steroid. Most you'll give are corticosteroids (for example prednisone, methylprednisolone), but some -olone drugs are anabolic steroids (for example oxandrolone).|stem
+ph27|ph|Drug-name ending -gliptin|DPP-4 inhibitor for type 2 diabetes (for example sitagliptin).|stem
+ph28|ph|Drug-name ending -gliflozin|SGLT2 inhibitor for type 2 diabetes (for example empagliflozin).|stem
+ph29|ph|Drug-name ending -triptan|Migraine medication (for example sumatriptan).|stem
+ph30|ph|Drug-name ending -conazole|Antifungal (for example fluconazole).|stem
+ph31|ph|Drug-name ending -vir|Antiviral (for example acyclovir).|stem
+ph32|ph|Drug-name ending -setron|Antiemetic, 5-HT3 blocker (for example ondansetron).|stem
+ph33|ph|Metoprolol (beta blocker): key nursing checks|Check apical pulse and blood pressure first; hold and report if below the ordered parameters (often pulse under 60). Don't stop it suddenly. It can hide signs of low blood sugar.|text
+ph34|ph|Lisinopril (ACE inhibitor): key nursing checks|Monitor blood pressure and potassium. A dry cough is common. Swelling of the face, lips or tongue (angioedema) is an emergency: hold the drug and get help at once.|text
+ph35|ph|Furosemide (loop diuretic): key nursing checks|Monitor potassium (risk of low potassium), blood pressure, intake and output and daily weight. Give early in the day.|text
+ph36|ph|Digoxin: key nursing checks|Count the apical pulse for one full minute; hold and report if under 60 in adults. Watch for toxicity: nausea, vomiting, visual changes such as halos, slow pulse. Low potassium raises the risk of toxicity.|text
+ph37|ph|Warfarin: key nursing checks|Monitor INR and watch for bleeding. Keep vitamin K intake (leafy greens) consistent. Reversal agent: vitamin K.|text
+ph38|ph|Heparin: key nursing checks|Monitor aPTT for IV heparin, watch for bleeding, and watch the platelet count for heparin-induced thrombocytopenia. Reversal agent: protamine sulfate.|text
+ph39|ph|Insulin: key nursing checks|Check blood glucose before giving. Know the signs of low blood sugar: shaking, sweating, fast pulse, confusion. Give rapid-acting insulin with meals as ordered.|text
+ph40|ph|Opioids such as morphine: key nursing checks|Check respiratory rate and level of sedation before and after. Respiratory depression is the main danger; reversal agent: naloxone. Prevent constipation.|text
+ph41|ph|Lithium: key nursing checks|Narrow therapeutic range: monitor blood levels. Keep sodium and fluid intake steady. Toxicity signs: vomiting, diarrhea, coarse tremor, confusion.|text
+ph42|ph|Levothyroxine: key nursing checks|Give on an empty stomach in the morning, at the same time each day. Signs of too much: fast pulse, nervousness, insomnia.|text
+ph43|ph|Prednisone (corticosteroid): key nursing checks|Raises blood sugar and infection risk. Long-term use must be tapered, never stopped suddenly. Give with food.|text
+ph44|ph|SSRIs such as sertraline: key nursing checks|Full effect takes several weeks. Boxed warning: watch children, teens and young adults under 25 for new or worse suicidal thoughts. Report agitation, fever and tremor (possible serotonin syndrome).|text
+ph45|ph|Benzodiazepines such as lorazepam: key nursing checks|Sedation and fall risk; monitor breathing, especially with opioids. Reversal agent: flumazenil.|text
+ph46|ph|Antidotes and reversal agents|Opioids: naloxone. Benzodiazepines: flumazenil. Heparin: protamine sulfate. Warfarin: vitamin K. Digoxin: digoxin immune fab. Acetaminophen: acetylcysteine. Magnesium sulfate: calcium gluconate.|text
+ph47|ph|Therapeutic blood levels commonly taught|Digoxin 0.8–2.0 ng/mL. Lithium about 0.8–1.2 mEq/L (maintenance). Phenytoin 10–20 mcg/mL. Theophylline 10–20 mcg/mL. Ranges vary by lab and textbook: use your program's.|text
+ph48|ph|Anticoagulant lab targets commonly taught|Warfarin: INR usually 2–3 for most conditions (higher for some, such as mechanical heart valves). IV heparin: aPTT about 1.5–2 times the control value, per protocol.|text
+sf01|sf|What are standard precautions?|Used for every client: hand hygiene, PPE for any expected contact with blood, body fluids, broken skin or mucous membranes, safe sharps handling, respiratory hygiene, and cleaning equipment between clients.|cdc
+sf02|sf|Contact precautions: what PPE and room?|Gown and gloves on entering the room; a private room when possible; dedicated equipment such as a stethoscope. Examples: C. difficile, scabies, and drug-resistant organisms per facility policy.|cdc
+sf03|sf|Droplet precautions: what PPE and room?|A facemask on entering the room; a private room when possible; the client wears a mask during transport. Examples: influenza, pertussis, mumps.|cdc
+sf04|sf|Airborne precautions: what PPE and room?|A fit-tested N95 or higher respirator; an airborne infection isolation room (negative pressure) with the door closed; the client wears a surgical mask during transport. Examples: tuberculosis, measles, chickenpox. Chickenpox and disseminated shingles also need contact precautions (gown and gloves).|cdc
+sf05|sf|Which hand hygiene is needed after caring for a client with C. difficile?|Soap and water. Alcohol-based hand rub doesn't kill C. difficile spores.|cdc
+sf06|sf|In what order is PPE put on?|Hand hygiene first, then gown, mask or respirator, goggles or face shield, and gloves last.|cdc
+sf07|sf|In what order is PPE taken off?|Gloves, goggles or face shield, gown, then mask or respirator, with hand hygiene at the end and whenever hands become contaminated. (CDC also allows removing gown and gloves together.) The respirator is removed after leaving the room.|cdc
+sf08|sf|What must be true before a physical restraint is used?|Less restrictive measures have been tried, there is a provider's order (except in an emergency, per policy), and the restraint is the least restrictive type that keeps the client safe.|text
+sf09|sf|How is a restraint applied safely?|Tie it to the bed frame, never the side rail, with a quick-release knot; leave room for two fingers under it; check circulation, skin, comfort, hydration and toileting at the intervals your facility's policy sets.|text
+sf10|sf|What are standard fall-prevention measures?|Bed in the lowest position with wheels locked, call light and personal items within reach, nonskid footwear, good lighting, clear pathways, and regular toileting rounds.|text
+sf11|sf|What does a high Morse Fall Scale score mean?|A higher score means a higher fall risk. Cutoffs vary by facility; a common one treats 45 or more as high risk.|text
+sf12|sf|What is the first action when you find a fire (RACE)?|Rescue anyone in immediate danger, then Alarm, Contain (close doors), and Extinguish or Evacuate.|text
+sf13|sf|How is a fire extinguisher used (PASS)?|Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side.|text
+sf14|sf|What should you do with a used needle?|Don't recap it. Activate the safety device and put it straight into a sharps container at the point of use.|cdc
+sf15|sf|A client has a seizure. What are the priorities?|Protect from injury (guard the head, move hard objects), turn to the side if possible, don't restrain or put anything in the mouth, time the seizure, and report.|text
+sf16|sf|What is an incident report used for?|To record an error, near miss or unusual event (such as a medication error or a fall) for quality improvement. It is factual, completed per policy, and kept separate from the medical record; the chart records only the facts and care given, not that a report was filed.|text
+ps01|ps|Therapeutic communication techniques|Active listening, open-ended questions, restating, reflecting feelings, clarifying, focusing, summarizing, using silence and offering self.|text
+ps02|ps|Nontherapeutic responses to avoid|False reassurance ("Don't worry"), asking "why", giving advice, changing the subject, approving or disapproving, defending, and minimizing feelings.|text
+ps03|ps|Denial|Refusing to accept a painful reality. Example: a client newly diagnosed with diabetes says, "The lab must have made a mistake."|text
+ps04|ps|Projection|Attributing your own unacceptable feelings to someone else. Example: "My nurse hates me," from a client who is angry with the nurse.|text
+ps05|ps|Displacement|Redirecting feelings to a safer target. Example: after a hard call with the doctor, a client yells at a family member.|text
+ps06|ps|Rationalization|Giving a logical-sounding excuse for behavior. Example: "I failed because the test was unfair."|text
+ps07|ps|Regression|Returning to behavior from an earlier stage of development under stress. Example: a toilet-trained child starts wetting the bed in hospital.|text
+ps08|ps|Sublimation|Channeling unacceptable urges into acceptable activities. Example: putting anger into hard exercise.|text
+ps09|ps|Reaction formation|Acting in the opposite way to what you feel. Example: being overly friendly to someone you dislike.|text
+ps10|ps|A client hints at suicide. What does the nurse do?|Ask directly whether the client is thinking of suicide and has a plan, stay with or keep the client in view per policy, remove harmful items, and report to the RN right away.|text
+ps11|ps|Delirium vs dementia|Delirium starts suddenly, fluctuates during the day and is often reversible when the cause is treated. Dementia develops gradually and progresses.|text
+ps12|ps|How do you help de-escalate an agitated client?|Stay calm, use a low voice and short, simple statements, give the client space, acknowledge feelings, keep yourself near an exit, and get help early.|text
+ps13|ps|Alcohol withdrawal: when do symptoms usually appear?|Early signs such as tremor, anxiety, sweating and fast pulse often begin within 6–24 hours of the last drink; seizures can occur in the first 2 days; delirium tremens usually appears 2–4 days after. Report early signs.|text
+ps14|ps|Kübler-Ross stages of grief|Denial, anger, bargaining, depression and acceptance. People may move through them in any order or revisit them.|text
+bc01|bc|Which pain scale fits which client?|Numeric 0–10: adults and older children who can self-report. Wong-Baker FACES: children about 3 and older, and anyone who finds numbers hard. FLACC: infants and young children (about 2 months–7 years) who can't self-report. PAINAD: adults with advanced dementia.|text
+bc02|bc|What does the Braden scale measure, and what score shows risk?|Pressure-injury risk across six areas: sensory perception, moisture, activity, mobility, nutrition, and friction and shear. Scores run 6–23; lower means higher risk, and 18 or below is usually considered at risk.|text
+bc03|bc|Pressure injury stages|Stage 1: intact skin, redness that doesn't blanch. Stage 2: partial-thickness loss with exposed dermis. Stage 3: full-thickness skin loss; fat may show. Stage 4: full-thickness loss with exposed bone, tendon or muscle. Unstageable: base hidden by slough or eschar. Deep tissue injury: persistent deep red, maroon or purple area.|npiap
+bc04|bc|How often should a client in bed be repositioned?|At least every 2 hours, or as the care plan says. Lift rather than drag, and keep the head of the bed at 30 degrees or lower when possible to reduce shear.|text
+bc05|bc|Positions: Fowler's|Semi-Fowler's: head of bed 30–45 degrees. Fowler's: about 45–60 degrees. High Fowler's: 60–90 degrees, often to ease breathing.|text
+bc06|bc|Which position is used to give an enema?|Left side-lying (left Sims'), which follows the natural path of the colon.|text
+bc07|bc|How is a client protected during tube feeding?|Keep the head of the bed at least 30 degrees during the feeding and for a time afterward, confirm tube placement per policy, check residual volume if ordered, and flush the tube as ordered.|text
+bc08|bc|What does intake and output include?|Intake: oral fluids, tube feedings, IV fluids and flushes. Output: urine, emesis, liquid stool, drainage. Report output under about 30 mL/hr in an adult.|text
+bc09|bc|Clear liquid diet|Fluids you can see through: water, clear broth, apple juice, plain gelatin, ice pops, tea or coffee without milk.|text
+bc10|bc|Which foods are high in sodium?|Processed and canned foods, deli meats, cheese, salty snacks, soy sauce and many fast foods.|text
+bc11|bc|How is a cane used?|Hold it on the stronger side; move the cane with the weaker leg, then step through with the stronger leg.|text
+bc12|bc|How does a client walk with a walker?|Move the walker forward, step into it with the weaker leg, then bring the stronger leg forward. Don't carry the walker on stairs.|text
+pa01|pa|Signs of fluid volume deficit (dehydration)|Thirst, dry mucous membranes, low urine output, fast weak pulse, low blood pressure, dizziness when standing, weight loss.|text
+pa02|pa|Signs of fluid volume excess|Weight gain, edema, crackles in the lungs, shortness of breath, distended neck veins, high blood pressure, bounding pulse.|text
+pa03|pa|Low vs high blood sugar|Low: shaky, sweaty, fast pulse, confused, hungry. High: thirst, frequent urination, fatigue, blurred vision.|text
+pa04|pa|Early signs of shock|Restlessness or anxiety, fast pulse, fast breathing, cool clammy skin and falling urine output. Blood pressure may drop later.|text
+pa05|pa|What does a healthy stoma look like?|Moist and pink to red. A pale, dusky, purple or black stoma means poor blood flow and must be reported at once.|text
+pa06|pa|Tracheostomy suctioning: key points|Use sterile technique, give extra oxygen before and after if ordered, apply suction only while withdrawing the catheter, and limit each pass to about 10 seconds.|text
+pa07|pa|Chest tube: key points|Keep the drainage system below the chest and the tubing free of kinks. Gentle rise and fall (tidaling) in the water-seal chamber is expected; continuous bubbling there suggests an air leak and should be reported.|text
+pa08|pa|Wound evisceration: what do you do?|Stay with the client, call for help, cover the wound with sterile saline-moistened dressings, place the client in low Fowler's with knees bent, and notify the provider at once.|text
+pa09|pa|Left-sided vs right-sided heart failure signs|Left: lung congestion, crackles, shortness of breath, cough. Right: swollen legs, weight gain, distended neck veins, swollen abdomen.|text
+pa10|pa|Stroke warning signs (BE FAST)|Balance loss, Eye or vision changes, Face drooping, Arm weakness, Speech difficulty, Time to call for help. Note the time symptoms started.|text
+pa11|pa|Common signs of a heart attack|Chest pain or pressure that may spread to the arm, jaw or back, shortness of breath, sweating and nausea. Women, older adults and people with diabetes may have milder or unusual symptoms.|text
+pa12|pa|Normal sinus rhythm|Regular rhythm, heart rate 60–100, a P wave before each QRS.|text
+hp01|hp|What does the Apgar score measure?|Heart rate, respiratory effort, muscle tone, reflex irritability and color, each scored 0–2, at 1 and 5 minutes after birth. 7–10 is reassuring; lower scores need help.|text
+hp02|hp|Where should the fundus be after delivery?|At or near the umbilicus in the first day, then descending about 1 cm (one fingerbreadth) a day. It should be firm and midline; a boggy fundus is massaged and reported.|text
+hp03|hp|Normal lochia after delivery|Rubra (red) for about days 1–3, serosa (pink-brown) about days 4–10, alba (yellow-white) after that. Large clots, heavy bleeding or a foul odor should be reported.|text
+hp04|hp|Danger signs in pregnancy to report|Vaginal bleeding, severe headache or vision changes, swelling of the face or hands, fewer fetal movements, leaking fluid, fever, and regular contractions before 37 weeks.|text
+hp05|hp|Newborn vital signs commonly taught|Heart rate about 110–160 beats/min, respiratory rate about 30–60 breaths/min, axillary temperature about 36.5–37.5 °C.|text
+hp06|hp|Erikson: infancy to adolescence|Infant: trust vs mistrust. Toddler: autonomy vs shame. Preschool: initiative vs guilt. School age: industry vs inferiority. Adolescent: identity vs role confusion.|text
+hp07|hp|Erikson: adulthood|Young adult: intimacy vs isolation. Middle adult: generativity vs stagnation. Older adult: integrity vs despair.|text
+hp08|hp|Selected milestones on CDC checklists|By 2 months: smiles at people. By 9 months: sits without support. By 18 months: walks without holding on. By 2 years: says at least two words together.|cdcm
+hp09|hp|Normal changes with aging|Slower reaction time, thinner skin, reduced vision and hearing, less bladder capacity, decreased thirst and a higher risk of falls. Sudden confusion is not normal aging.|text
+hp10|hp|How should an infant sleep?|On the back, on a firm flat surface, with no pillows, blankets or soft toys in the crib.|text`;
+/* LABS_RAW: id|name|low|high|unit|group|signs when low|signs when high — commonly taught adult ranges; each viewer can replace them with their program's. */
+const LABS_RAW=`na|Sodium (Na)|135|145|mEq/L|Electrolytes|Low: confusion, headache, muscle weakness, seizures.|High: thirst, restlessness, confusion, dry mucous membranes.
+k|Potassium (K)|3.5|5.0|mEq/L|Electrolytes|Low: muscle weakness, leg cramps, irregular heartbeat.|High: muscle weakness, irregular heartbeat that can be life-threatening.
+cl|Chloride (Cl)|98|106|mEq/L|Electrolytes|Usually low with sodium loss or vomiting.|Usually high with dehydration.
+ca|Calcium (total)|9.0|10.5|mg/dL|Electrolytes|Low: tingling, muscle cramps and spasms, positive Chvostek and Trousseau signs.|High: muscle weakness, constipation, kidney stones, confusion.
+mg|Magnesium (Mg)|1.3|2.1|mEq/L|Electrolytes|Low: tremors, increased reflexes, irregular heartbeat.|High: decreased reflexes, low blood pressure, slow breathing.
+glu|Glucose (fasting)|70|99|mg/dL|Chemistry|Low: shaking, sweating, fast pulse, confusion.|High: above the fasting range (100–125 suggests prediabetes; 126 or more on repeat suggests diabetes). Very high levels cause thirst, frequent urination, fatigue.
+bun|BUN|7|20|mg/dL|Chemistry|Low: overhydration, low protein intake.|High: dehydration or reduced kidney function.
+cr|Creatinine|0.6|1.2|mg/dL|Chemistry|Low: low muscle mass.|High: reduced kidney function.
+wbc|WBC|4.5|11.0|× 10³/mm³|Blood count|Low: infection risk; neutropenic precautions may be ordered.|High: infection, inflammation or stress.
+hgbm|Hemoglobin (male)|14|18|g/dL|Blood count|Low: anemia or blood loss; fatigue, pallor, shortness of breath.|High: dehydration or polycythemia.
+hgbf|Hemoglobin (female)|12|16|g/dL|Blood count|Low: anemia or blood loss; fatigue, pallor, shortness of breath.|High: dehydration or polycythemia.
+hctm|Hematocrit (male)|42|52|%|Blood count|Low: anemia or blood loss.|High: dehydration.
+hctf|Hematocrit (female)|37|47|%|Blood count|Low: anemia or blood loss.|High: dehydration.
+plt|Platelets|150|400|× 10³/mm³|Blood count|Low: bleeding risk; bleeding precautions.|High: clotting risk.
+inr|INR (not on warfarin)|0.8|1.1||Coagulation|—|High: longer clotting time; bleeding risk.
+pt|PT|11|12.5|seconds|Coagulation|—|High: longer clotting time; bleeding risk.
+aptt|aPTT|30|40|seconds|Coagulation|—|High: longer clotting time; bleeding risk.
+ph|pH (arterial)|7.35|7.45||Blood gases|Low: acidosis.|High: alkalosis.
+paco2|PaCO2|35|45|mm Hg|Blood gases|Low: respiratory alkalosis (or compensation).|High: respiratory acidosis (or compensation).
+hco3|HCO3 (bicarbonate)|22|26|mEq/L|Blood gases|Low: metabolic acidosis (or compensation).|High: metabolic alkalosis (or compensation).
+pao2|PaO2|80|100|mm Hg|Blood gases|Low: hypoxemia.|High: usually from supplemental oxygen.
+spo2|SpO2|95|100|%|Vital signs|Low: check the probe and the client, report, and follow orders. Some clients, such as those with COPD, have a lower ordered target.|—
+hr|Heart rate (adult)|60|100|beats/min|Vital signs|Low: bradycardia.|High: tachycardia.
+rr|Respiratory rate (adult)|12|20|breaths/min|Vital signs|Low: bradypnea; check sedation and opioids.|High: tachypnea.
+temp|Temperature (oral, adult)|36.5|37.5|°C|Vital signs|Low: below the usual range; recheck and keep the client warm. Hypothermia is under 35 °C (95 °F).|High: above the usual range; recheck and report. Fever usually starts at 37.8–38 °C (100–100.4 °F).`;
 const SCEN_RAW=`q01|cc|A client was admitted to the unit 30 minutes ago. Who should perform the admission (comprehensive) assessment?|The RN~The LPN~The nursing assistant|0|The comprehensive, initial assessment is an RN responsibility. The LPN collects data and performs focused assessments that contribute to it.|wabon
 q02|cc|Who is the most appropriate person to measure and record vital signs for a stable client two days after a knee replacement?|The RN~The LPN~The nursing assistant|2|Routine vital signs on a stable client are a standard task for assistive personnel. The LPN reviews the results and acts on anything abnormal.|ana
 q03|cc|Yesterday the RN taught a client about a low-sodium diet. Who should reinforce that teaching today?|The RN~The LPN~The nursing assistant|1|Reinforcing teaching that has already been started is within LPN scope. Teaching can't be handed to assistive personnel.|plan
@@ -928,9 +1067,86 @@ q39|cc|A client who signed a surgical consent form yesterday tells the LPN, "I'v
 q40|cc|After a stroke, a client coughs every time they drink thin liquids. Which team member's evaluation does this client most likely need?|Speech-language pathologist~Physical therapist~Occupational therapist~Respiratory therapist|0|Coughing with thin liquids suggests a swallowing problem, which a speech-language pathologist evaluates. The LPN reports the finding to the RN or provider.|text
 q41|cc|A client is learning to dress with one hand after a stroke. Which team member specializes in this?|Occupational therapist~Physical therapist~Speech-language pathologist~Dietitian|0|Occupational therapists help clients relearn daily activities such as dressing and grooming.|text
 q42|cc|Before discharge, the LPN asks a client to explain in their own words how to take a new medication. What is this technique called?|Teach-back~Active listening~Clarifying~Summarizing|0|Teach-back checks the client's understanding by having them restate or demonstrate what they were taught.|text
-q43|cc|A client who lives alone tells the LPN she's worried about managing her stairs at home after discharge. What should the LPN do?|Report the concern to the RN or case manager for a possible referral~Reassure her that most clients manage stairs well after discharge~Tell her family they should move her bedroom to the first floor~Document the comment and continue with the discharge teaching|0|The LPN recognizes needs and reports them; the RN or case manager arranges referrals such as physical therapy or a home safety check.|plan`;
-const SRC={ana:"ANA & NCSBN, National Guidelines for Nursing Delegation (2019)",wac:"WAC 246-840-705, Washington LPN scope of practice",wabon:"Washington State Board of Nursing, LPN scope guidance (2026)",ncao:"WABON advisory opinion NCAO 24.00, Infusion Therapy (2020)",text:"Standard nursing texts (Open RN Nursing Management and Professional Concepts; Nursing Fundamentals) and the ANA Code of Ethics",plan:"NCLEX-PN Test Plan (2026), content outline",hipaa:"U.S. HHS, HIPAA Privacy Rule",ihi:"Institute for Healthcare Improvement, SBAR tool",rcw:"RCW 7.70.065, Washington informed consent by surrogates"};
-const AREAS=[["cc","Coordinated Care"]];const AREAN=Object.fromEntries(AREAS);
+q43|cc|A client who lives alone tells the LPN she's worried about managing her stairs at home after discharge. What should the LPN do?|Report the concern to the RN or case manager for a possible referral~Reassure her that most clients manage stairs well after discharge~Tell her family they should move her bedroom to the first floor~Document the comment and continue with the discharge teaching|0|The LPN recognizes needs and reports them; the RN or case manager arranges referrals such as physical therapy or a home safety check.|plan
+p01|ph|Before giving digoxin, the LPN counts an apical pulse of 54 beats per minute in an adult client. What should the LPN do?|Hold the dose and report the pulse to the RN or provider~Give the dose and recheck the pulse in an hour~Give half the dose~Count the radial pulse instead and give the dose if it is over 60|0|Digoxin slows the heart. An adult apical pulse under 60 is a common hold parameter; hold, report and document.|text
+p02|ph|Metoprolol is prescribed with the instruction "hold if pulse under 60 or systolic BP under 100." The client's pulse is 58 and BP is 112/70. What should the LPN do?|Hold the dose and report to the RN or provider~Give the dose because the blood pressure is normal~Give the dose and report the pulse afterward~Wait 30 minutes and give it if the pulse is still under 60|0|Either parameter is enough to hold. A pulse of 58 is under the ordered limit.|text
+p03|ph|A client's furosemide is due. This morning's potassium is 3.1 mEq/L. What should the LPN do first?|Hold the dose and report the potassium level to the RN or provider~Give the dose and encourage the client to eat potassium-rich foods such as bananas~Give the dose with orange juice and recheck the potassium level tomorrow~Give half the dose now and recheck the potassium level in the morning|0|Loop diuretics lower potassium further. A low result needs to be reported before the dose is given.|text
+p04|ph|A client taking warfarin has an INR of 4.8 and small bruises on both arms. What should the LPN do?|Hold the warfarin, report the INR and bruising, and watch for bleeding~Give the warfarin as scheduled and ask the lab to recheck the INR next week~Hold the warfarin and give a dose of heparin instead until the INR is lower~Give vitamin K from the unit stock, then report the INR to the provider|0|An INR this high raises the risk of bleeding. Hold, report and monitor; only the provider can order reversal with vitamin K.|text
+p05|ph|After morphine, a client's respiratory rate is 8 and the client is difficult to arouse. What should the LPN do first?|Try to rouse the client and call for help right away~Document the findings and recheck in 30 minutes~Give the next dose of morphine later than scheduled~Raise the head of the bed and leave to find the RN|0|Opioid-induced respiratory depression is an emergency. Stay with the client, stimulate them and get help; naloxone is given per order or protocol.|text
+p06|ph|A client taking lithium has vomiting, diarrhea and a coarse hand tremor. What should the LPN do?|Hold the next dose and report the findings to the RN or provider~Give the lithium with food and crackers to reduce the client's nausea~Encourage the client to limit fluids until the diarrhea has stopped~Give an antidiarrheal as needed and the lithium dose as scheduled|0|These are signs of lithium toxicity. Hold the dose and report; a blood level is usually ordered.|text
+p07|ph|A client who started lisinopril yesterday reports swelling of the lips and tongue. What should the LPN do?|Get help immediately and notify the RN and provider~Apply ice and recheck in an hour~Give the next dose with an antihistamine~Tell the client this is a common, harmless side effect|0|Angioedema can block the airway. It is an emergency; the ACE inhibitor is stopped.|text
+p08|ph|A prescription reads "potassium chloride 20 mEq IV push now." What should the LPN do?|Do not give it and clarify the prescription with the prescriber~Give it slowly by IV push over at least 2 minutes while watching the monitor~Dilute it in a 10 mL syringe of saline and push it through the IV line~Give it as written because the prescriber is responsible for the order|0|IV potassium is never given by IV push. It must be diluted and infused, so the prescription must be clarified.|ismp
+p09|ph|Which drug-name ending identifies an ACE inhibitor?|-pril~-olol~-sartan~-dipine|0|-pril = ACE inhibitor; -olol = beta blocker; -sartan = ARB; -dipine = calcium channel blocker.|stem
+p10|ph|A client on IV heparin is bleeding from the gums and the aPTT is far above the target range. Which medication reverses heparin?|Protamine sulfate~Vitamin K~Naloxone~Flumazenil|0|Protamine sulfate reverses heparin. Vitamin K reverses warfarin; naloxone reverses opioids; flumazenil reverses benzodiazepines.|text
+p11|ph|A client receiving insulin is shaky and sweaty, with a fingerstick glucose of 58 mg/dL. The client is alert and can swallow. What should the LPN do first?|Give a fast-acting carbohydrate per protocol and recheck glucose in about 15 minutes~Give the scheduled insulin dose now so it is not missed, then offer a snack~Have the client lie down and rest, then recheck glucose before the next meal~Hold all carbohydrates and wait for the next meal tray to arrive on the unit|0|Treat low blood sugar right away with fast-acting carbohydrate (commonly 15 g), then recheck. Report per protocol.|text
+p12|ph|A client started sertraline one week ago and says, "This pill isn't working." What should the LPN reinforce?|Full effect can take several weeks; report any thoughts of self-harm right away~It should be stopped if there is no effect by the end of this week~Taking an extra dose each day will make the medication work faster~It works best when it is taken only on the days the client feels down|0|SSRIs take weeks to reach full effect. Clients and families are taught to report new or worse suicidal thoughts.|text
+p13|ph|Which is an acceptable second identifier before giving a medication?|The client's date of birth~The client's room number~The name on the bed sign~The client's diagnosis|0|Two client-specific identifiers are used, such as name and date of birth. Room and bed are locations, not identifiers.|tjc
+p14|ph|An LPN gives 2 mg of a 4 mg morphine syringe and must waste the rest. What is required?|A second licensed nurse witnesses the waste and both document it~The LPN wastes it alone in the sharps container and documents it~The remaining drug is returned to the pharmacy without documentation~A nursing assistant witnesses the waste and the LPN documents it|0|Controlled-substance waste needs a licensed witness, and both nurses document it.|text
+p15|ph|A client taking prednisone for several months feels better and wants to stop it today. What should the LPN reinforce?|Long-term steroids must be tapered as ordered by the provider, not stopped suddenly~It is fine to stop today because the symptoms have now gone away~Halving the dose for one day and then stopping completely is safe~Stopping is safe as long as the client drinks extra fluids for a week|0|Stopping long-term corticosteroids suddenly can cause adrenal insufficiency. Any change goes through the provider.|text
+p16|ph|When should levothyroxine usually be given?|In the morning on an empty stomach, at the same time each day~At bedtime with a small snack to prevent stomach upset~With the largest meal of the day to improve absorption~Only on days when the client feels tired or sluggish|0|Food and some supplements reduce absorption; a consistent morning, empty-stomach dose is standard.|text
+s01|sf|A client is admitted with suspected tuberculosis. Which precautions does the LPN expect?|Airborne precautions~Droplet precautions with a facemask worn on entering the room~Contact precautions with a gown and gloves worn on entering the room~Standard precautions only until TB is confirmed|0|Tuberculosis spreads through airborne particles. Staff wear a fit-tested N95 or higher respirator, and the client is placed in an airborne infection isolation room (negative pressure) with the door closed. Precautions start when TB is suspected, not only when it is confirmed.|cdc
+s02|sf|A client has confirmed influenza. Which PPE does the LPN wear when entering the room?|A facemask~A fit-tested N95 respirator~A gown only~No PPE unless touching the client|0|Influenza needs droplet precautions: a facemask on entering the room, plus standard precautions.|cdc
+s03|sf|After caring for a client with C. difficile diarrhea, how should the LPN clean their hands?|Wash with soap and water~Use alcohol-based hand rub~Use hand rub, then put on new gloves~Rinse with water and dry with a paper towel|0|Alcohol does not kill C. difficile spores; soap-and-water handwashing removes them.|cdc
+s04|sf|Which item of PPE does the LPN put on last before entering an isolation room?|Gloves~Gown~Mask~Goggles|0|Order for putting on PPE: gown, mask or respirator, goggles or face shield, then gloves.|cdc
+s05|sf|When removing PPE after caring for a client on contact precautions, which item does the LPN usually remove first?|Gloves~Mask~Goggles~Gown|0|The most contaminated item, the gloves, usually comes off first (or with the gown). The mask or respirator comes off last.|cdc
+s06|sf|A confused client keeps pulling at an IV line. What should the LPN try first?|Less restrictive measures such as covering the site and frequent reorientation~Apply wrist restraints right away~Ask the nursing assistant to tie the client's hands to the side rails~Give a sedative from the client's as-needed orders without reporting|0|Restraints are a last resort. Try less restrictive measures and report; a restraint needs an order and must be the least restrictive option.|text
+s07|sf|Where should the LPN tie a wrist restraint?|To the bed frame with a quick-release knot~To the side rail with a square knot~To the mattress with a double knot~To the headboard so the arm is raised|0|Tying to the bed frame lets the bed rise and fall safely; a quick-release knot allows fast removal. Side rails can injure the client when lowered.|text
+s08|sf|A client at high risk for falls is resting in bed. Which action best reduces the risk of a fall?|Keep the bed in the lowest position with the call light within reach~Raise all four side rails~Keep the room dark so the client sleeps~Place the client's walker in the corner of the room|0|A low bed and a reachable call light are core fall precautions. Four raised rails can lead to climbing over them; items should stay within reach.|text
+s09|sf|The LPN discovers a small fire in a client's wastebasket. What is the first action?|Remove the client from immediate danger~Pull the fire alarm~Close the doors on the unit~Get the fire extinguisher|0|RACE: Rescue first, then Alarm, Contain and Extinguish or Evacuate.|text
+s10|sf|After giving an injection, what should the LPN do with the needle?|Activate the safety device and place it directly in the sharps container~Recap it carefully with both hands before walking to the sharps container~Recap it and set it on the medication cart to discard later~Bend or break the needle so it can't be reused, then discard it|0|Never recap, bend or break needles. Use the safety feature and discard at the point of use.|cdc
+s11|sf|A client begins having a generalized seizure in bed. What should the LPN do first?|Protect the client's head and move nearby objects away~Insert a padded tongue blade between the teeth to protect the tongue~Hold the client's arms and legs firmly to prevent injury~Leave the room to get the as-needed seizure medication|0|Protect from injury and stay with the client. Never put anything in the mouth or restrain movement. Turn to the side when possible, time the seizure, call for help.|text
+s12|sf|A client on droplet precautions must go to radiology. What does the LPN do?|Have the client wear a facemask during transport~Have the client wear an N95 respirator~Cancel the test until precautions end~Transport the client without any mask|0|During transport, the client wears a facemask to contain droplets, and the receiving department is told about the precautions.|cdc
+r01|rr|A client's potassium is 6.2 mEq/L, and an oral potassium supplement is due. What should the LPN do?|Hold the supplement and report the result to the RN or provider right away~Give the supplement with a full glass of water and food to protect the stomach~Give the supplement as ordered and recheck the potassium level tomorrow~Give half of the supplement and document the result in the chart|0|A potassium above the normal range can cause dangerous heart rhythms. Hold anything that raises potassium and report promptly.|text
+r02|rr|A client's platelet count is 40 × 10³/mm³. Which action should the LPN include in care?|Use a soft toothbrush and an electric razor, and watch for bleeding~Encourage vigorous flossing to prevent gum disease~Give intramuscular injections in large muscles only~Use a straight razor for a closer shave|0|A low platelet count raises bleeding risk. Bleeding precautions prevent injury; report the result and any bleeding.|text
+r03|rr|A client receiving chemotherapy has a WBC of 1.8 × 10³/mm³. What should the LPN do?|Report the result and follow neutropenic precautions~Encourage family visits, even from relatives with mild colds~Place fresh flowers in the room to lift the client's mood~Take the client's temperature rectally every 4 hours for accuracy|0|A low white count means a high infection risk. Report it, use strict hand hygiene, and avoid sources of infection; rectal temperatures are avoided in neutropenia.|text
+r04|rr|A client's hemoglobin is 7.0 g/dL, and the client feels dizzy when standing. What should the LPN do?|Report the result and symptoms, and help the client change position slowly~Encourage the client to walk the hall several times today to build strength~Document the result and plan to recheck it at next week's lab draw~Have the client stand up quickly so the dizziness passes sooner|0|Low hemoglobin reduces oxygen delivery and causes dizziness. Report it and protect the client from falls.|text
+r05|rr|On the second day after surgery, a client's oral temperature is 38.6 °C (101.5 °F). What should the LPN do?|Collect more data, such as lung and wound findings, and report to the RN or provider~Document the temperature and recheck it at the next scheduled vital-sign time~Remove the client's blankets, offer fluids, and take no further action~Give the client a cool bath to bring the temperature down before reporting|0|A fever after surgery needs a cause. Early on, lung problems such as atelectasis or pneumonia are common; wound, IV-site and urinary infections usually show later. Collect focused data and report.|text
+r06|rr|A client with no history of lung disease has a new oxygen saturation of 88% on room air. What should the LPN do first?|Raise the head of the bed, apply oxygen as ordered, and report~Document the reading and plan to recheck it in 4 hours~Have the client walk in the hall to help expand the lungs~Lower the head of the bed flat so the client can rest|0|A new saturation under the normal range needs action: positioning to ease breathing, oxygen per order or protocol, and a prompt report. Also check the probe and the client's color and breathing.|text
+r07|rr|A client's sodium is 128 mEq/L, and the client is newly confused. What should the LPN do?|Report the result and the confusion, and put safety precautions in place~Encourage the client to drink as much water as possible~Document the confusion as normal for an older adult~Give the client a salty snack without an order|0|Low sodium can cause confusion and seizures. Report it, keep the client safe, and follow orders; extra free water can lower sodium further.|text
+r08|rr|Which lab result should the LPN report first?|Potassium 6.4 mEq/L~Sodium 137 mEq/L~Fasting glucose 92 mg/dL~WBC 8.5 × 10³/mm³|0|Only the potassium is outside the normal range, and high potassium can cause life-threatening heart rhythms.|text
+r09|rr|A client's BUN is 38 mg/dL and creatinine is 2.4 mg/dL. What do these results most likely suggest?|Reduced kidney function~Liver failure~Low blood sugar~Normal kidney function|0|Both values are above the normal range, which points to reduced kidney function. Report them, especially before nephrotoxic drugs.|text
+t01|ps|A client says, "I'm scared about my surgery tomorrow." Which response by the LPN is most therapeutic?|"Tell me more about what is worrying you."~"Don't worry, your surgeon is excellent."~"Why are you scared? It's a routine operation."~"You should try to get some sleep tonight."|0|An open-ended invitation explores the client's feelings. The others give false reassurance, ask "why", or give advice.|text
+t02|ps|A client whose wife just died says, "I should have made her see a doctor sooner." Which response is best?|"You're wondering if you could have done more."~"There was nothing you could have done to change this."~"Everyone feels that way at first, so try not to dwell on it."~"Let's talk about something more cheerful for a while."|0|Reflecting the client's feelings encourages him to talk. The others reassure falsely, minimize or change the subject.|text
+t03|ps|After an argument with his manager, a client comes home and yells at his children. Which defense mechanism is this?|Displacement~Projection~Rationalization~Sublimation|0|Displacement redirects feelings toward a safer target.|text
+t04|ps|A client recently diagnosed with cancer says, "The biopsy results must belong to someone else." Which defense mechanism is this?|Denial~Regression~Projection~Reaction formation|0|Denial is refusing to accept a painful reality.|text
+t05|ps|A client says, "Sometimes I think everyone would be better off without me." What should the LPN do first?|Ask the client directly whether they are thinking about suicide~Tell the client that everyone feels that way sometimes~Change the subject to something more positive~Leave the client alone to rest|0|Asking directly about suicidal thoughts does not plant the idea and is the first step to keeping the client safe; then stay with the client and report.|text
+t06|ps|An older client who was alert yesterday is suddenly confused and picking at the bed linens. What does this change most likely suggest?|Delirium, which should be reported promptly~Normal aging in an older adult~Expected progression of dementia~A personality change that will pass on its own|0|A sudden change in mental status suggests delirium, which often has a treatable cause such as infection or medication.|text
+t07|ps|A client admitted 12 hours ago has a tremor, sweating and a fast pulse, and says his last drink was yesterday morning. What should the LPN do?|Report the signs of possible alcohol withdrawal to the RN right away~Encourage him to sleep it off~Tell him these symptoms are expected and will pass~Offer him coffee to help with the shakiness|0|These are early signs of alcohol withdrawal, which can progress to seizures and delirium tremens; early report allows treatment.|text
+t08|ps|A client in the day room is shouting and pacing. What should the LPN do first?|Speak calmly in short sentences and give the client space~Stand close and firmly tell the client to sit down~Ask the client why they are behaving this way~Approach the client alone in a corner of the room|0|De-escalation starts with a calm voice, simple statements and personal space. Standing too close, confronting, or being cornered raises the risk.|text
+b01|bc|Which pain scale is best for a 2-year-old after surgery?|FLACC~Numeric 0–10~PAINAD~Asking the child to describe the pain|0|FLACC (face, legs, activity, cry, consolability) is used for young children who can't self-report pain.|text
+b02|bc|A client with advanced dementia grimaces and moans during care. Which tool fits best to assess pain?|PAINAD~Numeric 0–10~Wong-Baker FACES~FLACC|0|PAINAD is designed for adults with advanced dementia who can't reliably self-report.|text
+b03|bc|A client's sacrum has intact skin with a red area that does not blanch. Which stage is this?|Stage 1~Stage 2~Stage 3~Deep tissue injury|0|Stage 1 is intact skin with nonblanchable redness. A deep tissue injury is a deep red, maroon or purple discoloration.|npiap
+b04|bc|A client's Braden score is 11. What does this mean?|High risk for pressure injury~No risk for pressure injury~Low risk for falls~Normal nutrition|0|Lower Braden scores mean higher risk; 11 is well below the at-risk cutoff of about 18.|text
+b05|bc|In which position should the LPN place a client to give a cleansing enema?|Left side-lying (left Sims')~Right side-lying (right Sims')~Prone, with a pillow under the hips~High Fowler's, sitting upright|0|Left side-lying lets the solution follow the path of the descending and sigmoid colon.|text
+b06|bc|A client is receiving a continuous tube feeding. Which action helps prevent aspiration?|Keep the head of the bed at least 30 degrees~Lay the client flat during the feeding~Increase the rate when the client coughs~Give the feeding with the client in Trendelenburg|0|Raising the head of the bed reduces the risk of aspiration during tube feeding.|text
+b07|bc|Which item is allowed on a clear liquid diet?|Apple juice~Milk~Orange juice with pulp~Cream soup|0|Clear liquids are see-through. Milk, pulp and cream soups are full liquids.|text
+b08|bc|A client with right-leg weakness is learning to use a cane. Which hand should hold it?|The left hand~The right hand~Either hand~Both hands, alternating|0|The cane goes on the stronger side (opposite the weak leg) so it supports the weak leg as it steps.|text
+b09|bc|An adult client's urine output has been 20 mL/hr for 2 hours. What should the LPN do?|Report it to the RN or provider~Encourage the client to drink coffee~Document it and recheck at the end of the shift~Remove the urinary catheter|0|Output under about 30 mL/hr in an adult may mean poor kidney perfusion or dehydration and should be reported.|text
+u01|pa|A client's colostomy stoma, which was pink yesterday, is now dark purple. What should the LPN do?|Report it to the provider and RN right away~Document it as a normal change~Apply a warm compress and recheck tomorrow~Change the pouch to a larger size|0|A dark or dusky stoma means poor blood flow and is an urgent finding.|text
+u02|pa|A client with heart failure gained 1.5 kg (3.3 lb) since yesterday and has new crackles. What do these findings suggest?|Fluid volume excess~Fluid volume deficit~Low blood sugar~Normal changes|0|Rapid weight gain and crackles signal fluid overload in heart failure; report them.|text
+u03|pa|During suctioning of a tracheostomy, when should the LPN apply suction?|Only while withdrawing the catheter~Only while inserting the catheter~Throughout insertion and withdrawal~Only when the client coughs|0|Applying suction only on withdrawal limits trauma and oxygen loss; each pass is kept to about 10 seconds.|text
+u04|pa|A client's chest tube water-seal chamber shows continuous bubbling. What should the LPN do?|Report it to the RN, because it may mean an air leak~Clamp the chest tube~Raise the drainage system above the chest~Document it as expected|0|Continuous bubbling in the water-seal chamber suggests an air leak. Never clamp a chest tube without an order.|text
+u05|pa|A client coughs and says, "Something gave way," and the LPN sees organs through the abdominal incision. The LPN calls for help. What should the LPN do next?|Cover the organs with sterile saline-moistened dressings~Gently push the organs back into the abdomen with sterile gloves~Have the client sit upright and cough to check the wound~Apply a dry sterile dressing and recheck in one hour|0|Evisceration is an emergency: stay with the client, protect the organs with moist sterile dressings, keep the client still in low Fowler's with knees bent, and get the provider.|text
+u06|pa|A client suddenly has a drooping face and slurred speech. What should the LPN do first?|Call for help and note when symptoms started~Give aspirin from the medication cart right away~Help the client lie flat and rest quietly~Recheck in 30 minutes to see if it passes|0|These are stroke signs. Treatment depends on time, so get help immediately and record when the symptoms began.|text
+u07|pa|After surgery, a client is restless with a pulse of 118, cool clammy skin and falling urine output. What do these findings suggest?|Early shock~Normal recovery from anesthesia~Fluid overload~Pain only|0|Restlessness, a fast pulse, cool clammy skin and low urine output are early signs of shock; report at once.|text
+h01|hp|At 1 minute, a newborn has a heart rate of 120, a good cry, active movement, a grimace when stimulated, a pink body and bluish hands and feet. What is the Apgar score?|8~10~7~6|0|Heart rate over 100 = 2, good cry = 2, active motion = 2, grimace = 1, pink body with blue extremities = 1: total 8.|text
+h02|hp|On the first day after delivery, the LPN finds the fundus soft and boggy above the umbilicus. What should the LPN do first?|Massage the fundus and report the finding~Document it as expected~Encourage the client to walk~Apply an ice pack to the perineum|0|A boggy fundus can lead to heavy bleeding. Massage it until firm and report it.|text
+h03|hp|A client at 32 weeks of pregnancy reports a severe headache and blurred vision. What should the LPN do?|Report the symptoms to the RN or provider right away~Suggest she take acetaminophen and rest~Tell her this is common in the third trimester~Advise her to mention it at her next appointment|0|Severe headache and vision changes can signal preeclampsia, which needs prompt evaluation.|text
+h04|hp|Which finding in a 9-month-old should the LPN report?|The infant cannot sit without support~The infant says "mama" and "dada"~The infant is wary of strangers~The infant picks up small objects|0|By 9 months most infants sit without support (CDC checklist). Not doing so is a reason to report for developmental follow-up.|cdcm
+h05|hp|A parent asks how to put their newborn to sleep safely. What should the LPN reinforce?|On the back, on a firm flat surface, with nothing else in the crib~On the stomach, so the baby won't choke if they spit up~On the side, propped in place with a rolled blanket~In the parents' bed, between two pillows for support|0|Back sleeping on a firm, bare surface lowers the risk of sudden infant death.|text
+h06|hp|According to Erikson, what is the main developmental task of a school-age child?|Industry vs inferiority~Trust vs mistrust~Identity vs role confusion~Initiative vs guilt|0|School-age children develop competence through tasks and learning (industry vs inferiority).|text
+x01|cc|Which tasks may the LPN assign to a nursing assistant for a stable client? Select all that apply.|Measure and record intake and output~Help the client with a bed bath~Walk the client in the hallway~Reinforce teaching about a new medication~Check a new surgical incision for drainage|0,1,2|Routine care for a stable client can be assigned. Teaching and checking a wound (data collection that needs nursing judgment) stay with the licensed nurse.|ana
+x02|sf|Which conditions require airborne precautions? Select all that apply.|Tuberculosis~Measles~Chickenpox (varicella)~Influenza~C. difficile|0,1,2|TB, measles and varicella spread through airborne particles (varicella also needs contact precautions). Influenza needs droplet precautions; C. difficile needs contact precautions.|cdc
+x03|ph|Before giving digoxin, which data should the LPN check? Select all that apply.|Apical pulse for one full minute~Most recent potassium level~Most recent digoxin level, if one was drawn~Blood glucose~Pupil size|0,1,2|Digoxin slows the heart, and low potassium increases the risk of toxicity. Blood glucose and pupils aren't affected by digoxin.|text
+x04|ph|Which findings are signs of low blood sugar? Select all that apply.|Shakiness~Sweating~Confusion~Fast pulse~Increased thirst~Frequent urination|0,1,2,3|Shakiness, sweating, confusion and a fast pulse are signs of hypoglycemia. Thirst and frequent urination point to high blood sugar.|text
+x05|bc|Which actions help prevent falls for a client at high risk? Select all that apply.|Keep the bed in the lowest position~Keep the call light within reach~Have the client wear nonskid socks~Raise all four side rails~Restrain the client at night|0,1,2|Low bed, reachable call light and nonskid footwear are standard fall precautions. Four raised rails and restraints can increase injury and count as restraints.|text
+x06|ps|Which responses by the nurse are nontherapeutic? Select all that apply.|"Why did you stop taking your medicine?"~"Don't worry, everything will be fine."~"You should talk to your sister about this."~"Tell me more about how you're feeling."~"It sounds like you're feeling overwhelmed."|0,1,2|Asking "why", giving false reassurance and giving advice block communication. Open-ended invitations and reflecting feelings are therapeutic.|text
+x07|pa|Which findings suggest fluid volume excess? Select all that apply.|Weight gain of 2 kg overnight~Crackles in the lungs~Swelling in the ankles~Distended neck veins~Dry mucous membranes~Weak, thready pulse|0,1,2,3|Rapid weight gain, crackles, edema and distended neck veins point to fluid overload. Dry mucous membranes and a weak, thready pulse suggest fluid deficit.|text
+x08|hp|A pregnant client calls the clinic. Which symptoms should the LPN report right away? Select all that apply.|Vaginal bleeding~Severe headache with blurred vision~Fewer fetal movements than usual~Mild ankle swelling at the end of the day~Occasional heartburn after meals|0,1,2|Bleeding, severe headache with vision changes and decreased fetal movement can signal serious problems. Mild end-of-day ankle swelling and heartburn are common in pregnancy.|text
+x09|rr|A client's WBC is very low after chemotherapy. Which actions belong in the plan of care? Select all that apply.|Strict hand hygiene by everyone who enters~Keep visitors who are sick away~Report any fever right away~Take temperatures rectally~Place fresh flowers in the room|0,1,2|Neutropenia raises infection risk: hand hygiene, avoiding sick contacts and prompt fever reporting protect the client. Rectal temperatures and fresh flowers are avoided.|text
+x10|cc|Which conditions are needed for valid informed consent? Select all that apply.|The client has decision-making capacity~The client agrees voluntarily~The provider has explained the risks, benefits and alternatives~The client has received preoperative sedation~A family member agrees with the decision|0,1,2|Valid consent needs capacity, voluntariness and information from the provider. Sedation removes capacity, and a competent adult's consent doesn't need family agreement.|text`;
+const SRC={ana:"ANA & NCSBN, National Guidelines for Nursing Delegation (2019)",wac:"WAC 246-840-705, Washington LPN scope of practice",wabon:"Washington State Board of Nursing, LPN scope guidance (2026)",ncao:"WABON advisory opinion NCAO 24.00, Infusion Therapy (2020)",text:"Standard nursing texts (Open RN Nursing Management and Professional Concepts; Nursing Fundamentals) and the ANA Code of Ethics",plan:"NCLEX-PN Test Plan (2026), content outline",hipaa:"U.S. HHS, HIPAA Privacy Rule",ihi:"Institute for Healthcare Improvement, SBAR tool",rcw:"RCW 7.70.065, Washington informed consent by surrogates",cdc:"CDC infection control guidance (Standard and Transmission-Based Precautions)",tjc:"The Joint Commission, National Patient Safety Goals (client identification)",ismp:"ISMP guidance on high-alert medications",stem:"USAN drug-name stems (AMA)",npiap:"NPIAP pressure injury stages (2016)",cdcm:"CDC Learn the Signs. Act Early. milestone checklists (2022)"};
+const AREA_NAMES={cc:"Coordinated Care",ph:"Pharmacological Therapies",sf:"Safety & Infection Control",rr:"Reduction of Risk Potential",ps:"Psychosocial Integrity",bc:"Basic Care & Comfort",pa:"Physiological Adaptation",hp:"Health Promotion & Maintenance"};
 const PLUR_RAW=`vertebra|vertebrae|-a → -ae|
 bursa|bursae|-a → -ae|bursas
 thorax|thoraces|-ax → -aces|thoraxes
@@ -967,12 +1183,17 @@ const ABBR=ABBR_RAW.split("\n").map(l=>{const[a,m,n,f]=l.split("|");return{a,m,n
 const ABY={};ABBR.forEach(x=>ABY[x.a]=x);
 const CARDS=CARDS_RAW.split("\n").map(l=>{const[id,area,f,b,src]=l.split("|");return{id,area,f,b,src,wa:/^Washington:/.test(f)}});
 const CBY={};CARDS.forEach(c=>CBY[c.id]=c);
-const SCEN=SCEN_RAW.split("\n").map(l=>{const[id,area,q,o,a,why,src]=l.split("|");const opts=o.split("~");return{id,area,q,opts,ans:opts[+a],why,src,wa:/^Washington:/.test(q)}});
+const SCEN=SCEN_RAW.split("\n").map(l=>{const[id,area,q,o,a,why,src]=l.split("|");const opts=o.split("~"),keys=a.split(",").map(k=>opts[+k]);return{id,area,q,opts,ans:keys[0],keys,multi:keys.length>1,why,src,wa:/^Washington:/.test(q)}});
+/* Exam areas appear as topics only once they have content. */
+const AREAS=Object.entries(AREA_NAMES).filter(([k])=>CARDS.some(c=>c.area===k)||SCEN.some(q=>q.area===k)||(k==="rr"&&LABS.length));const AREAN=Object.fromEntries(AREAS);
+const SYS=[BASE_SYS[0],...AREAS,...BASE_SYS.slice(1)];const SYSN=Object.fromEntries(SYS);
+const LABS=LABS_RAW.split("\n").map(l=>{const[id,name,lo,hi,unit,group,low,high]=l.split("|");return{id,name,lo:+lo,hi:+hi,unit,group,low,high}});
+const LBY={};LABS.forEach(x=>LBY[x.id]=x);
 const PLUR=PLUR_RAW.split("\n").map(l=>{const[s,p,r,alt]=l.split("|");return{s,p,r,alt:alt||"",alts:alt?alt.split(","):[]}});
 /* deck order: each word part right before the first term that uses it; abbreviations last */
 const DECK=[],CARDSYS={};
 SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id]="abbr";DECK.push(id)});return}
-  if(AREAN[k]){CARDS.filter(c=>c.area===k).forEach(c=>{const id="c:"+c.id;CARDSYS[id]=k;DECK.push(id)});return}
+  if(AREAN[k]){CARDS.filter(c=>c.area===k).forEach(c=>{const id="c:"+c.id;CARDSYS[id]=k;DECK.push(id)});if(k==="rr")LABS.forEach(x=>{const id="l:"+x.id;CARDSYS[id]=k;DECK.push(id)});return}
   TERMS.filter(t=>t.sys===k).forEach(t=>{if(!t.whole)t.segs.forEach(x=>{if(!x.k)return;const id="p:"+PART[x.k].d;if(!CARDSYS[id]){CARDSYS[id]=k;DECK.push(id)}});
     const id="t:"+t.w;CARDSYS[id]=k;DECK.push(id)})});
 
@@ -980,7 +1201,7 @@ SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id
 const KEY="termwise.v1";
 const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 const NP=[5,10,15,20,30];
-const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},intro:false,resetAt:0,updated:0});
+const fresh=()=>({cards:{},nt:{d:0,n:0},days:[],set:{np:10,sys:SYS.map(s=>s[0])},pron:{},intro:false,calc:{pass:90,mlhr:1,strict:true,method:"da",types:[]},labs:{},qa:{},resetAt:0,updated:0});
 const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
 const num=x=>typeof x==="number"&&isFinite(x);
 /* Accepts anything (old versions, corrupt storage) and returns a valid state. */
@@ -990,6 +1211,9 @@ function normalize(v){const s=fresh();if(!isObj(v))return s;
   if(Array.isArray(v.days))s.days=[...new Set(v.days.filter(num))].sort((a,b)=>a-b).slice(-400);
   if(isObj(v.set)){if(NP.includes(v.set.np))s.set.np=v.set.np;if(Array.isArray(v.set.sys)){const ks=v.set.sys.filter(k=>SYSN[k]);if(ks.length)s.set.sys=ks}}
   if(isObj(v.pron))for(const[w,p]of Object.entries(v.pron))if(TBY[w]&&isObj(p))s.pron[w]={g:num(p.g)?p.g:0,b:num(p.b)?p.b:0};
+  if(isObj(v.calc)){const c=v.calc;if([80,85,90,95,100].includes(c.pass))s.calc.pass=c.pass;if(c.mlhr===0||c.mlhr===1)s.calc.mlhr=c.mlhr;s.calc.strict=c.strict!==false;if(c.method==="f")s.calc.method="f";if(Array.isArray(c.types))s.calc.types=c.types.filter(t=>typeof t==="string")}
+  if(isObj(v.labs))for(const[id,r]of Object.entries(v.labs))if(LBY[id]&&Array.isArray(r)&&r.length===2&&num(r[0])&&num(r[1])&&r[0]<r[1])s.labs[id]=[r[0],r[1]];
+  if(isObj(v.qa))for(const[k,x]of Object.entries(v.qa))if(AREA_NAMES[k]&&isObj(x)&&num(x.n)&&num(x.c))s.qa[k]={n:x.n,c:Math.min(x.c,x.n)};
   s.intro=!!v.intro;s.resetAt=num(v.resetAt)?v.resetAt:0;s.updated=num(v.updated)?v.updated:0;return s}
 /* Merges two states card by card, so progress made on two devices is never overwritten wholesale. */
 function merge(a,b){a=normalize(a);b=normalize(b);const m=fresh();const newer=a.updated>=b.updated?a:b;m.resetAt=Math.max(a.resetAt,b.resetAt);
@@ -998,7 +1222,7 @@ function merge(a,b){a=normalize(a);b=normalize(b);const m=fresh();const newer=a.
   m.days=[...new Set([...a.days,...b.days])].sort((p,q)=>p-q).slice(-400);
   m.nt=a.nt.d===b.nt.d?{d:a.nt.d,n:Math.max(a.nt.n,b.nt.n)}:(a.nt.d>b.nt.d?a.nt:b.nt);
   for(const w of new Set([...Object.keys(a.pron),...Object.keys(b.pron)])){const x=a.pron[w]||{g:0,b:0},y=b.pron[w]||{g:0,b:0};m.pron[w]=(x.g+x.b)>=(y.g+y.b)?x:y}
-  m.set=JSON.parse(JSON.stringify(newer.set));m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
+  m.set=JSON.parse(JSON.stringify(newer.set));m.calc=JSON.parse(JSON.stringify(newer.calc));m.labs=JSON.parse(JSON.stringify(newer.labs));for(const k of new Set([...Object.keys(a.qa),...Object.keys(b.qa)])){const x=a.qa[k]||{n:0,c:0},y=b.qa[k]||{n:0,c:0};m.qa[k]=x.n>=y.n?x:y}m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
 let S=fresh();
 try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){S=fresh()}
 
@@ -1121,10 +1345,12 @@ V.review=(focus)=>{if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=
     <div class="card"><p>Keep going with a quiz on a body system, or practise saying terms out loud.</p><div class="row"><a class="btn main" href="#quiz">Take a quiz</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>${settings}`;
     if($("#more"))$("#more").onclick=()=>{S.nt.n=Math.max(0,S.nt.n-5);save();qid=null;V.review("#show")};bindSettings();focusOn(focus);return}
   const kind=qid[0],key=qid.slice(2),c=S.cards[qid],isNew=!c;
-  const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":kind==="c"?"Concept":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
+  const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":kind==="c"?"Concept":kind==="l"?"Lab value":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
   let front,back,ask;
   if(kind==="p"){const p=PDISP[key];ask="What does this part mean?";front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
     back=`<p class="def">${esc(p.m)}</p><p class="note">Found in: ${p.terms.slice(0,4).map(w=>`<b>${segHTML(TBY[w])}</b>`).join(", ")}</p>`}
+  else if(kind==="l"){const x=LBY[key];ask="What is the normal range?";front=`<p class="def" style="font-size:22px;font-weight:700">${esc(x.name)}</p><p class="note">${esc(x.group)}</p>`;
+    back=`<p class="def"><b>${esc(labRange(x))}</b></p>${x.low!=="—"?`<p>${esc(x.low)}</p>`:""}${x.high!=="—"?`<p>${esc(x.high)}</p>`:""}<p class="note">${esc(LABNOTE)}</p>`}
   else if(kind==="c"){const c=CBY[key];ask="Recall the answer";front=`<p class="def" style="font-size:22px;font-weight:700">${c.wa?'<span class="wa">WA</span> ':""}${esc(c.f.replace(/^Washington: /,""))}</p>`;
     back=`<p class="def">${esc(c.b)}</p><p class="note">Source: ${esc(SRC[c.src]||c.src)}</p>`}
   else if(kind==="a"){const a=ABY[key];ask=a.dnu?"What's wrong with this, and what do you write instead?":"What does this abbreviation mean?";front=`<div class="term">${esc(a.a)}${a.dnu?'<span class="dnu">Do Not Use</span>':""}</div>`;
@@ -1195,15 +1421,120 @@ function newChal(){const t=buildable[Math.floor(Math.random()*buildable.length)]
   const others=shuf(Object.keys(PDISP).filter(d=>!ans.includes(d))).slice(0,Math.max(3,6-ans.length));
   chal={w:t.w,ans,pool:shuf(ans.concat(others)),pick:[],pidx:[],used:{},score:chal?chal.score:0,done:false,fb:"",tries:0}}
 
+/* ---------- Lab values ---------- */
+const labR=x=>S.labs[x.id]||[x.lo,x.hi];
+const labDec=x=>Math.max(...labR(x).map(v=>(String(v).split(".")[1]||"").length));
+const labRange=x=>{const[a,b]=labR(x);return`${a}–${b}${x.unit?" "+x.unit:""}`};
+const LABNOTE="Ranges vary by lab and textbook. Set your program's in Glossary → Lab ranges.";
+function labQuestion(){for(;;){const x=pick(LABS),[a,b]=labR(x),k=pick(["low","in","high"]);if(k==="low"&&x.low==="—")continue;if(k==="high"&&x.high==="—")continue;
+  const d=labDec(x),w=b-a,v=k==="in"?a+w*(0.2+Math.random()*0.6):k==="low"?a-w*(0.1+Math.random()*0.4):b+w*(0.1+Math.random()*0.5);if(v<=0)continue;
+  const val=rnd(v,d);if(k==="in"&&(val<=a||val>=b))continue;if(k==="low"&&val>=a)continue;if(k==="high"&&val<=b)continue;
+  const opts=["Low","Within the normal range","High"],ans=opts[k==="low"?0:k==="in"?1:2];
+  return{qt:"lab",q:`${x.name}: ${val}${x.unit?" "+x.unit:""}. How is this result?`,opts,a:ans,why:`Normal range: ${labRange(x)}. ${k==="low"?x.low:k==="high"?x.high:"No action needed for this value alone."}`}}}
+/* ABG interpretation uses the standard ranges (pH 7.35–7.45, PaCO2 35–45, HCO3 22–26). */
+function abgQuestion(){const t=pick(["ra","ralk","ma","malk"]),comp=Math.random()<.4,R=(a,b,d)=>rnd(a+Math.random()*(b-a),d);
+  const v={ra:{ph:R(7.25,7.33,2),co2:R(47,60,0),hco3:comp?R(27,30,0):R(23,26,0)},ralk:{ph:R(7.47,7.55,2),co2:R(25,33,0),hco3:comp?R(18,21,0):R(22,25,0)},
+    ma:{ph:R(7.25,7.33,2),co2:comp?R(28,33,0):R(36,44,0),hco3:R(14,20,0)},malk:{ph:R(7.47,7.55,2),co2:comp?R(47,50,0):R(36,44,0),hco3:R(28,34,0)}}[t];
+  const opts=["Respiratory acidosis","Respiratory alkalosis","Metabolic acidosis","Metabolic alkalosis"],ans=opts[["ra","ralk","ma","malk"].indexOf(t)];
+  const acid=v.ph<7.35,why=`pH ${v.ph.toFixed(2)} is ${acid?"low: acidosis":"high: alkalosis"}. PaCO2 ${v.co2} is ${v.co2<35?"low":v.co2>45?"high":"normal"}; HCO3 ${v.hco3} is ${v.hco3<22?"low":v.hco3>26?"high":"normal"}. The value that matches the pH is ${t[0]==="r"?"PaCO2, so it's respiratory":"HCO3, so it's metabolic"}. ${comp?"The other value is moving to compensate (partially compensated).":"The other value is normal (uncompensated)."}`;
+  return{qt:"lab",q:`ABG: pH ${v.ph.toFixed(2)}, PaCO2 ${v.co2} mm Hg, HCO3 ${v.hco3} mEq/L. Which imbalance is this?`,opts,a:ans,why}}
+
+/* ---------- Dosage calculation ----------
+   Every problem is generated: fictional orders with plain numbers, never real drug doses.
+   Each generator returns the question, the exact answer, decimals required, worked steps for
+   dimensional analysis (da) and the formula method (f), and a "does this make sense?" check. */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(x,d)=>{const f=10**d;return Math.round((x+Number.EPSILON)*f)/f};
+const fx=(x,d)=>String(rnd(x,d));
+const DEC={0:"Round to a whole number.",1:"Round to the nearest tenth.",2:"Round to the nearest hundredth.",3:"Round to the nearest thousandth."};
+const DOSE=[
+ ["tab","Tablets",()=>{const have=pick([5,10,12.5,20,25,40,50,100,250,500]),m=pick([0.5,1,1.5,2,2,3]),ord=have*m;
+   return{q:`Prescribed: ${fx(ord,2)} mg by mouth. Available: ${have} mg tablets${m%1?" (scored)":""}. How many tablets do you give?`,ans:m,d:1,unit:"tablets",
+   da:[`${fx(ord,2)} mg × (1 tablet ÷ ${have} mg) = ${fx(m,1)} tablets`],f:[`Desired ÷ Have × Quantity = ${fx(ord,2)} mg ÷ ${have} mg × 1 tablet = ${fx(m,1)} tablets`],
+   sense:m>1?"The order is stronger than one tablet, so more than one tablet makes sense.":m<1?"The order is weaker than one tablet, so half a scored tablet makes sense.":"The order matches one tablet."}}],
+ ["liq","Oral liquids",()=>{for(;;){const v=pick([1,5,10]),c=v===1?pick([2,4,10,20,50]):pick([20,40,100,125,250]),ans=pick(v===1?[0.5,1,1.5,2,2.5,3,4]:[2,2.5,3,4,5,6,7.5,8,10,12.5,15]),ord=rnd(ans*c/v,2);
+   if(ord%0.5)continue;return{q:`Prescribed: ${fx(ord,2)} mg. Available: ${c} mg per ${v} mL. How many mL do you give?`,ans:rnd(ans,2),d:1,unit:"mL",
+   da:[`${fx(ord,2)} mg × (${v} mL ÷ ${c} mg) = ${fx(ans,2)} mL`],f:[`Desired ÷ Have × Quantity = ${fx(ord,2)} mg ÷ ${c} mg × ${v} mL = ${fx(ans,2)} mL`],
+   sense:ord===c?`${c} mg is in ${v} mL, exactly the dose, so ${v} mL makes sense.`:`${c} mg is in ${v} mL; you need ${ord>c?"more":"less"} than ${c} mg, so ${ord>c?"more":"less"} than ${v} mL makes sense.`}}}],
+ ["wt","Weight-based (mg/kg)",()=>{const lb=2*Math.floor(10+Math.random()*110),dose=pick([0.5,1,2,5,10,15,20]),kg=lb/2.2,ans=rnd(kg*dose,1);
+   return{q:`Prescribed: ${dose} mg/kg. The client weighs ${lb} lb. How many mg do you give? (1 kg = 2.2 lb)`,ans,d:1,unit:"mg",
+   da:[`${lb} lb × (1 kg ÷ 2.2 lb) = ${fx(kg,3)} kg (don't round yet)`,`${fx(kg,3)} kg × ${dose} mg/kg = ${fx(ans,1)} mg`],f:[`${lb} lb ÷ 2.2 = ${fx(kg,3)} kg`,`${fx(kg,3)} kg × ${dose} mg/kg = ${fx(ans,1)} mg`],
+   sense:`About ${Math.round(kg)} kg × ${dose} mg is roughly ${Math.round(kg*dose)} mg.`}}],
+ ["mlhr","IV rate (mL/hr)",()=>{const useMin=Math.random()<.35,vol=useMin?pick([50,100,250]):pick([250,500,1000]),t=useMin?pick([20,30,45,90]):pick([2,3,4,6,8,10,12]),ans=useMin?vol/t*60:vol/t,d=S.calc.mlhr;
+   return{q:`Infuse ${vol} mL over ${t} ${useMin?"minutes":"hours"} on a pump. What rate do you set, in mL/hr?`,ans,d,unit:"mL/hr",
+   da:useMin?[`${vol} mL ÷ ${t} min × 60 min/hr = ${fx(ans,d)} mL/hr`]:[`${vol} mL ÷ ${t} hr = ${fx(ans,d)} mL/hr`],f:useMin?[`Volume ÷ time (hr) = ${vol} mL ÷ (${t} ÷ 60) hr = ${fx(ans,d)} mL/hr`]:[`Volume ÷ time = ${vol} mL ÷ ${t} hr = ${fx(ans,d)} mL/hr`],
+   sense:useMin?`It runs for ${t} minutes, so the hourly rate is ${t<60?"higher":"lower"} than ${vol} mL.`:`${vol} mL spread over ${t} hours is about ${Math.round(vol/t)} mL each hour.`}}],
+ ["gtt","IV drip rate (gtt/min)",()=>{const vol=pick([100,250,500,1000]),h=pick([1,2,4,6,8,12]),df=pick([10,15,20,60]),ans=vol*df/(h*60);
+   return{q:`Infuse ${vol} mL over ${h} hour${h>1?"s":""} by gravity. The tubing delivers ${df} gtt/mL. How many drops per minute?`,ans,d:0,unit:"gtt/min",
+   da:[`${vol} mL × ${df} gtt/mL ÷ ${h*60} min = ${fx(ans,0)} gtt/min`],f:[`(Volume × drop factor) ÷ time in minutes = (${vol} × ${df}) ÷ ${h*60} = ${fx(ans,0)} gtt/min`],
+   sense:df===60?"With 60 gtt/mL (microdrip) tubing, drops per minute equal mL per hour.":`That's about ${Math.round(vol/h)} mL/hr; × ${df} drops per mL ÷ 60 minutes ≈ ${Math.round(ans)} gtt/min.`}}],
+ ["time","Infusion time",()=>{const vol=pick([250,500,1000]),rate=pick([50,75,100,125,150]),ans=vol/rate;
+   return{q:`${vol} mL is running at ${rate} mL/hr. How many hours will it take?`,ans,d:1,unit:"hours",da:[`${vol} mL × (1 hr ÷ ${rate} mL) = ${fx(ans,1)} hr`],f:[`Volume ÷ rate = ${vol} ÷ ${rate} = ${fx(ans,1)} hr`],
+   sense:`At ${rate} mL each hour, ${vol} mL takes ${Number.isInteger(ans)?"exactly":"between "+Math.floor(ans)+" and"} ${Math.ceil(ans)} hour${Math.ceil(ans)>1?"s":""}.`}}],
+ ["conv","Conversions",()=>{const t=pick([
+   ()=>{const g=pick([0.25,0.5,1,1.5,2]);return[`${g} g`,"mg",g*1000,0,`${g} g × 1000 mg/g`]},
+   ()=>{const mg=pick([250,500,750,1500]);return[`${mg} mg`,"g",mg/1000,2,`${mg} mg ÷ 1000 mg/g`]},
+   ()=>{const mcg=pick([125,250,500,50]);return[`${mcg} mcg`,"mg",mcg/1000,3,`${mcg} mcg ÷ 1000 mcg/mg`]},
+   ()=>{const mg=pick([0.1,0.25,0.4,2]);return[`${mg} mg`,"mcg",mg*1000,0,`${mg} mg × 1000 mcg/mg`]},
+   ()=>{const L=pick([0.5,1,1.5,2]);return[`${L} L`,"mL",L*1000,0,`${L} L × 1000 mL/L`]},
+   ()=>{const kg=pick([5,12,20,45,60,73,82]);return[`${kg} kg`,"lb",kg*2.2,1,`${kg} kg × 2.2 lb/kg`]},
+   ()=>{const lb=pick([18,44,110,154,176,201]);return[`${lb} lb`,"kg",lb/2.2,1,`${lb} lb ÷ 2.2 lb/kg`]},
+   ()=>{const t=pick([1,2,3]);return[`${t} teaspoon${t>1?"s":""}`,"mL",t*5,0,`${t} tsp × 5 mL/tsp`]},
+   ()=>{const t=pick([1,2]);return[`${t} tablespoon${t>1?"s":""}`,"mL",t*15,0,`${t} tbsp × 15 mL/tbsp`]},
+   ()=>{const o=pick([2,4,6,8]);return[`${o} fluid ounces`,"mL",o*30,0,`${o} oz × 30 mL/oz`]}])();
+   return{q:`Convert ${t[0]} to ${t[1]}.`,ans:t[2],d:t[3],unit:t[1],da:[`${t[4]} = ${fx(t[2],t[3])} ${t[1]}`],f:[`${t[4]} = ${fx(t[2],t[3])} ${t[1]}`],
+   sense:/÷/.test(t[4])?"Going to a larger unit gives a smaller number.":"Going to a smaller unit gives a bigger number."}}],
+ ["peds","Pediatric safe range",()=>{const kg=pick([4,6,8,10,12,15,18,20,25]),lo=pick([5,10,15]),hi=lo+pick([5,10]),k=pick(["in","in","lo","hi"]),
+   ord=k==="in"?kg*(lo+Math.round((hi-lo)/2)):k==="lo"?Math.max(1,Math.round(kg*lo*0.6)):Math.round(kg*hi*1.5),
+   opts=["Within the safe range: give it","Below the safe range: hold and report to the RN or provider","Above the safe range: hold and report to the RN or provider"],a=opts[k==="in"?0:k==="lo"?1:2];
+   return{kind:"opt",q:`A child weighs ${kg} kg. The safe range is ${lo}–${hi} mg/kg per dose. The prescription is ${ord} mg per dose. Is it safe?`,opts,ans:a,unit:"",
+   da:[`Low end: ${kg} kg × ${lo} mg/kg = ${kg*lo} mg`,`High end: ${kg} kg × ${hi} mg/kg = ${kg*hi} mg`,`Prescribed ${ord} mg is ${k==="in"?"within":k==="lo"?"below":"above"} ${kg*lo}–${kg*hi} mg`],f:null,
+   sense:"A dose below the range may not work; a dose above it may be toxic. Both get reported."}}]];
+const DOSEN=Object.fromEntries(DOSE.map(x=>[x[0],x[1]]));
+/* Checks a typed answer against the exact answer, the decimals required and the zero rules. */
+function checkDose(q,raw){const s=String(raw).trim().replace(/,/g,"");if(!s)return{ok:false,msg:"Enter a number."};
+  if(S.calc.strict&&/^\.\d/.test(s))return{ok:false,msg:"Missing leading zero: write 0.5, not .5 (Do Not Use list)."};
+  if(S.calc.strict&&/\.\d*0$/.test(s))return{ok:false,msg:"Trailing zero: write 2, not 2.0 (Do Not Use list)."};
+  const n=Number(s);if(!isFinite(n))return{ok:false,msg:"Enter a number only, without units."};
+  const want=rnd(q.ans,q.d);if(Math.abs(n-want)<1e-9)return{ok:true,msg:""};
+  if(Math.abs(rnd(n,q.d)-want)<1e-9)return{ok:false,msg:"Right calculation, but round as instructed: "+DEC[q.d].toLowerCase()};
+  return{ok:false,msg:""}}
+
+/* ---------- Practice exam ----------
+   Items are drawn in proportion to the 2026 NCLEX-PN test-plan midpoints, from the areas Termwise covers;
+   pharmacology and reduction-of-risk pools are topped up with generated dosage and lab items. */
+const scenItem=x=>({q:x.q,qt:"scen",a:x.ans,keys:x.keys,multi:x.multi,opts:shuf(x.opts),sc:x,area:x.area});
+const WEIGHT={cc:21,sf:13,hp:9,ps:12,bc:10,ph:13,rr:12,pa:10};
+function examItems(n){const pools={};
+  for(const[k]of AREAS){let p=SCEN.filter(x=>x.area===k).map(scenItem);
+    if(k==="ph")p=p.concat(Array.from({length:12},()=>Object.assign({qt:"dose",kind:"num",area:"ph"},pick(DOSE)[2]())));
+    if(k==="rr")p=p.concat(Array.from({length:12},()=>Object.assign(Math.random()<.5?labQuestion():abgQuestion(),{area:"rr"})));
+    pools[k]=shuf(p)}
+  const ks=Object.keys(pools),tw=ks.reduce((t,k)=>t+(WEIGHT[k]||10),0),cnt={};let used=0;
+  ks.forEach(k=>{cnt[k]=Math.min(pools[k].length,Math.floor(n*(WEIGHT[k]||10)/tw));used+=cnt[k]});
+  for(let guard=0;used<n&&guard<1000;guard++){const k=ks.filter(k=>cnt[k]<pools[k].length).sort((a,b)=>(cnt[a]/(WEIGHT[a]||10))-(cnt[b]/(WEIGHT[b]||10)))[0];if(!k)break;cnt[k]++;used++}
+  return shuf(ks.flatMap(k=>pools[k].slice(0,cnt[k])))}
+const areaOf=q=>q.area||(q.sc&&q.sc.area)||(q.qt==="dose"?"ph":q.qt==="lab"?"rr":null);
+function record(q,ok,R){const a=areaOf(q);if(!a)return;const x=S.qa[a]||{n:0,c:0};x.n++;if(ok)x.c++;S.qa[a]=x;R.log.push({a,ok})}
+let TIMER=0;const stopTimer=()=>{clearInterval(TIMER);TIMER=0};
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`};
+function progressHTML(){const rows=AREAS.filter(([k])=>S.qa[k]&&S.qa[k].n);if(!rows.length)return"";
+  return`<details open><summary>Your progress by exam area</summary><p class="note" style="margin-top:0">From exam-style, dosage and lab questions. Shown once you've answered 20 in an area; this is practice feedback, not a prediction of passing.</p>
+  ${rows.map(([k,n])=>{const x=S.qa[k],pc=Math.round(100*x.c/x.n),few=x.n<20;return`<div style="margin:10px 0"><div class="kind"><span>${esc(n)}</span><span>${few?`${x.n} answered: too few to judge`:`${pc}% of ${x.n}`}</span></div><div class="meter" style="margin:4px 0"><i style="width:${few?0:pc}%;${few?"":pc>=80?"":pc>=60?"background:var(--warn)":"background:var(--bad)"}"></i></div></div>`}).join("")}</details>`}
+
 /* ---------- Quiz ---------- */
-let QZ={sys:["cv"],mode:"scen",areas:AREAS.map(a=>a[0]),run:null};
-const MODES=[["scen","Exam-style scenarios"],["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
+let QZ={sys:["cv"],mode:"scen",areas:AREAS.map(a=>a[0]),examN:25,timed:true,run:null};
+const MODES=[["scen","Exam-style scenarios"],["exam","Practice exam (timed)"],["dose","Dosage calculation"],["labs","Lab values"],["abg","ABG interpretation"],["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
 const QSYS=SYS.filter(s=>s[0]!=="abbr"&&!AREAN[s[0]]);
 function plurDistractors(x){const w=x.s,st=w.replace(/(us|um|on|is|ix|ex|ax|nx|a|y)$/,"");
   const c=[w+"s",w+"es",st+"i",st+"a",st+"ae",st+"es",st+"ices",st+"ia",w+"e",st+"ides"];
   return shuf([...new Set(c)].filter(v=>v!==x.p&&!x.alts.includes(v)&&v!==w)).slice(0,3)}
 function makeQuiz(){
-  if(QZ.mode==="scen")return shuf(SCEN.filter(x=>QZ.areas.includes(x.area))).slice(0,10).map(x=>({q:x.q,qt:"scen",a:x.ans,opts:shuf(x.opts),sc:x}));
+  if(QZ.mode==="labs")return Array.from({length:10},labQuestion);
+  if(QZ.mode==="abg")return Array.from({length:10},abgQuestion);
+  if(QZ.mode==="dose"){const on=DOSE.filter(g=>!S.calc.types.length||S.calc.types.includes(g[0]));return Array.from({length:10},()=>Object.assign({qt:"dose",kind:"num"},pick(on)[2]()))}
+  if(QZ.mode==="scen")return shuf(SCEN.filter(x=>QZ.areas.includes(x.area))).slice(0,10).map(scenItem);
+  if(QZ.mode==="exam")return examItems(QZ.examN);
   if(QZ.mode==="abbr"){const QA=ABBR.filter(a=>/[a-z]/i.test(a.a[0]));/* the two decimal-point rules aren't abbreviations to expand */
     return shuf(QA).slice(0,10).map(a=>{const pool=shuf(QA.filter(b=>b.a!==a.a&&!clash(b.m,a.m))).slice(0,3);
     return{q:a.a,qt:"abbr",a:a.m,opts:shuf(pool.map(b=>b.m).concat(a.m)),ab:a}})}
@@ -1215,42 +1546,70 @@ function makeQuiz(){
     if(QZ.mode==="d2t")return{q:t.def,a:t.w,opts:shuf(others.map(x=>x.w).concat(t.w)),t};
     if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
     return{q:t.def,a:t.w,spell:1,t}})}
-const newRun=()=>({qs:makeQuiz(),i:0,score:0,miss:[],ans:null,ok:false});
-V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural","scen"].includes(QZ.mode);
-  if(!R){app.innerHTML=`<h2 tabindex="-1">Quiz</h2><p class="sub">Ten questions. Missed items can go straight into your review queue.</p>
+const newRun=()=>{const r={qs:makeQuiz(),i:0,score:0,pts:0,max:0,miss:[],log:[],ans:null,ok:false,sel:new Set()};stopTimer();if(QZ.mode==="exam"&&QZ.timed)r.deadline=Date.now()+r.qs.length*120000;return r};
+V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural","scen","dose","labs","abg","exam"].includes(QZ.mode);
+  if(!R){stopTimer();app.innerHTML=`<h2 tabindex="-1">Quiz</h2><p class="sub">Ten questions, or a longer timed practice exam.</p>
     <div class="card"><p class="f" style="margin-top:0">Question type</p><div class="chips">${MODES.map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${n}</button>`).join("")}</div>
     ${usesSys?`<p class="f">Body systems</p>${sysChips(QZ.sys,"data-qs",QSYS)}<div class="row" style="margin-top:8px"><button class="chip" id="qall">Select all</button></div>`:""}
+    ${QZ.mode==="dose"?`<p class="f">Problem types (none selected = all)</p>${sysChips(S.calc.types,"data-dt",DOSE.map(g=>[g[0],g[1]]))}
+      <label class="f" for="dm">Method shown in worked steps</label><select id="dm"><option value="da" ${S.calc.method==="da"?"selected":""}>Dimensional analysis</option><option value="f" ${S.calc.method==="f"?"selected":""}>Formula (desired ÷ have × quantity)</option></select>
+      <label class="f" for="dp">Your program's pass mark</label><select id="dp">${[80,85,90,95,100].map(n=>`<option value="${n}" ${S.calc.pass===n?"selected":""}>${n}%</option>`).join("")}</select>
+      <label class="f" for="dr">Round mL/hr to</label><select id="dr"><option value="0" ${S.calc.mlhr===0?"selected":""}>Whole number</option><option value="1" ${S.calc.mlhr===1?"selected":""}>Nearest tenth</option></select>
+      <label class="f" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="dz" ${S.calc.strict?"checked":""} style="width:22px;height:22px"> Mark missing leading zeros and extra trailing zeros wrong</label>
+      <p class="note">Practice problems use made-up orders, not real drug doses. Follow your program's own rounding rules and your facility's policy.</p>`:""}
+    ${QZ.mode==="labs"?`<p class="note">Uses your lab range table (Glossary → Lab ranges). ${esc(LABNOTE.split(".")[0])}.</p>`:""}
+    ${QZ.mode==="abg"?`<p class="note">Uses pH 7.35–7.45, PaCO2 35–45 mm Hg and HCO3 22–26 mEq/L.</p>`:""}
+    ${QZ.mode==="exam"?`<label class="f" for="en">Number of questions</label><select id="en">${[25,50,85].map(n=>`<option ${QZ.examN===n?"selected":""}>${n}</option>`).join("")}</select>
+      <label class="f" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="et" ${QZ.timed?"checked":""} style="width:22px;height:22px"> Timed: 2 minutes per question, about the real exam's pace</label>
+      <p class="note">Questions are mixed in proportion to the 2026 NCLEX-PN test plan, from the areas Termwise covers. No going back to earlier questions, as on the real exam. Original practice items: not actual NCLEX questions and not a prediction of passing.</p>`:""}
     ${QZ.mode==="scen"?`<p class="f">Exam areas</p>${sysChips(QZ.areas,"data-qa",AREAS)}<p class="note">Original practice questions written for LPN scope, with Washington rules marked WA. Not actual NCLEX questions.</p>`:""}
     ${QZ.mode==="plural"?`<p class="note">Plurals follow the Greek and Latin rules listed in Glossary → Plurals.</p>`:""}
-    <div class="row"><button class="btn main" id="qgo" style="flex:1">Start quiz</button></div></div>`;
+    <div class="row"><button class="btn main" id="qgo" style="flex:1">Start ${QZ.mode==="exam"?"practice exam":"quiz"}</button></div></div>${progressHTML()}`;
+    if($("#en")){$("#en").onchange=e=>{QZ.examN=+e.target.value};$("#et").onchange=e=>{QZ.timed=e.target.checked}}
+    app.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{const k=b.dataset.dt,t=S.calc.types;S.calc.types=t.includes(k)?t.filter(x=>x!==k):t.concat(k);save();V.quiz(`[data-dt="${k}"]`)});
+    if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
     app.querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{const k=b.dataset.qa;QZ.areas=QZ.areas.includes(k)?QZ.areas.filter(x=>x!==k):QZ.areas.concat(k);if(!QZ.areas.length)QZ.areas=[k];V.quiz(`[data-qa="${k}"]`)});
     app.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const k=b.dataset.qs;QZ.sys=QZ.sys.includes(k)?QZ.sys.filter(x=>x!==k):QZ.sys.concat(k);if(!QZ.sys.length)QZ.sys=[k];V.quiz(`[data-qs="${k}"]`)});
     if($("#qall"))$("#qall").onclick=()=>{QZ.sys=QSYS.map(s=>s[0]);V.quiz("#qall")};
     app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;V.quiz(`[data-qm="${QZ.mode}"]`)});
     $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus);return}
-  if(R.i>=R.qs.length){const pct=Math.round(100*R.score/R.qs.length);
+  if(R.i>=R.qs.length){stopTimer();const pct=Math.round(100*R.score/R.qs.length);
+    const byArea=AREAS.map(([k,n])=>{const l=R.log.filter(x=>x.a===k);return[n,l.length,l.filter(x=>x.ok).length]}).filter(x=>x[1]);
     app.innerHTML=`<h2 tabindex="-1">${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
-    ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:m.sc?`<li style="display:block"><span>${esc(m.q.replace(/^Washington: /,""))}</span><br><b>${esc(m.a)}</b></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
-    ${R.miss.some(m=>m.qt!=="plural"&&m.qt!=="scen")?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
+    ${R.timeout?`<p class="fb bad">Time ran out after ${R.log.length} of ${R.qs.length} questions; unanswered questions count as incorrect.</p>`:""}
+    ${R.max>R.qs.length?`<p class="note">Points with partial credit for select-all-that-apply: ${R.pts} of ${R.max}.</p>`:""}
+    ${QZ.mode==="exam"&&byArea.length?`<table class="rules" style="margin:12px 0"><thead><tr><th>Exam area</th><th>Correct</th></tr></thead><tbody>${byArea.map(([n,t,c])=>`<tr><td>${esc(n)}</td><td>${c} of ${t}</td></tr>`).join("")}</tbody></table><p class="note">Practice feedback only, not a prediction of passing.</p>`:""}
+    ${QZ.mode==="dose"?`<p class="${pct>=S.calc.pass?"fb good":"fb bad"}">${pct}%: ${pct>=S.calc.pass?"meets":"below"} your program's pass mark of ${S.calc.pass}%.</p>`:""}
+    ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.qt==="lab"?`<li style="display:block"><span>${esc(m.q)}</span><br><b>${esc(m.a)}</b></li>`:m.qt==="dose"?`<li style="display:block"><span>${esc(m.q)}</span><br><b>${esc(m.kind==="opt"?m.ans:fx(m.ans,m.d)+" "+m.unit)}</b></li>`:m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:m.sc?`<li style="display:block"><span>${esc(m.q.replace(/^Washington: /,""))}</span><br><b>${esc(m.multi?m.keys.join("; "):m.a)}</b></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
+    ${R.miss.some(m=>!["plural","scen","dose","lab"].includes(m.qt))&&QZ.mode!=="exam"?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
     <div class="row"><button class="btn" id="qagain">New quiz, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
     if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:m.qt==="abbr"?"a:"+m.q:m.qt==="part"?"p:"+m.q:null;if(!id||!CARDSYS[id])return;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};c.due=day();c.u=Date.now();S.cards[id]=c;if(!S.set.sys.includes(CARDSYS[id]))S.set.sys.push(CARDSYS[id])});save();qid=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true;say("Added to today's review")};
     $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qnew").onclick=()=>{QZ.run=null;V.quiz("#qgo")};focusOn(focus||"h2");return}
   const q=R.qs[R.i],done=R.ans!==null;
-  const qText=q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
-  const extra=q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
+  if(R.deadline&&!TIMER)TIMER=setInterval(()=>{const left=R.deadline-Date.now(),t=$("#tmr");if(t)t.textContent=mmss(left);if(left<=0){stopTimer();if(QZ.run===R){R.timeout=true;R.i=R.qs.length;if(cur()==="quiz")V.quiz("h2")}}},1000);
+  const qText=q.qt==="lab"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>`:q.qt==="dose"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>${q.kind==="num"?`<p class="note">${DEC[q.d]}</p>`:""}`:q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
+  const steps=q.qt==="dose"?(S.calc.method==="f"&&q.f?q.f:q.da):null;
+  const extra=q.qt==="lab"?`<br>${esc(q.why)}`:q.qt==="dose"?`${R.msg?`<br>${esc(R.msg)}`:""}<ol style="margin:8px 0 4px;padding-left:20px;color:var(--ink)">${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><span class="note">Sense check: ${esc(q.sense)}</span>`:q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
   app.innerHTML=`<h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
-  <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.score} correct</span></div>${qText}
-  ${q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
+  <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.deadline?`<span aria-label="Time left" id="tmr">${mmss(R.deadline-Date.now())}</span>`:`${R.score} correct`}</span></div>${qText}
+  ${q.qt==="dose"&&q.kind==="num"?`<label class="f" for="sp">Your answer (${esc(q.unit)})</label><input type="text" id="sp" inputmode="decimal" autocomplete="off" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
+   :q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
+   :q.multi?`<div class="opts">${q.opts.map((o,i)=>{const key=q.keys.includes(o),pk=done&&R.ans.includes(o);return`<button data-mo="${i}" aria-pressed="${done?pk:R.sel.has(i)}" class="${done?(key&&pk?"right":pk?"wrong":key?"missed":""):R.sel.has(i)?"sel":""}" ${done?"disabled":""}>${R.sel.has(i)||pk?"☑":"☐"} ${esc(o)}</button>`}).join("")}</div>`
    :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
-  ${done?`<div class="fb ${R.ok?"good":"bad"}" role="status">${R.ok?"Correct.":"Answer: <b>"+esc(q.a)+"</b>"}${extra}</div>
+  ${done?`<div class="fb ${R.ok?"good":"bad"}" role="status">${R.ok?"Correct.":"Answer: <b>"+esc(q.qt==="dose"&&q.kind==="num"?fx(q.ans,q.d)+" "+q.unit:q.multi?q.keys.join("; "):q.a)+"</b>"}${q.multi?`<br>Partial credit: ${R.qpts} of ${q.keys.length} (each wrong pick cancels a right one).`:""}${extra}</div>
    <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
-   :q.spell?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>`:""}</div>
+   :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>`:q.multi?`<div class="row"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>Check</button></div>`:""}</div>
   <div class="row"><button class="btn ghost" id="qquit">End quiz</button></div>`;
-  const answer=a=>{R.ans=a;R.ok=q.spell?a.trim().toLowerCase().replace(/\s+/g,"")===q.a:a===q.a;if(R.ok)R.score++;else R.miss.push(q);say(R.ok?"Correct":"Incorrect. The answer is "+q.a);V.quiz("#qn")};
+  const answer=a=>{R.msg="";if(q.qt==="dose"&&q.kind==="num"){const c=checkDose(q,a);R.ans=a;R.ok=c.ok;R.msg=c.msg;R.max++;if(R.ok){R.score++;R.pts++}else R.miss.push(q);record(q,R.ok,R);save();say(R.ok?"Correct":"Incorrect. The answer is "+fx(q.ans,q.d)+" "+q.unit);V.quiz("#qn");return}
+    R.ans=a;R.ok=q.spell?a.trim().toLowerCase().replace(/\s+/g,"")===q.a:a===q.a;R.max++;if(R.ok){R.score++;R.pts++}else R.miss.push(q);if(areaOf(q)){record(q,R.ok,R);save()}say(R.ok?"Correct":"Incorrect. The answer is "+q.a);V.quiz("#qn")};
   app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(q.opts[+b.dataset.o]));
+  app.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mo;R.sel.has(i)?R.sel.delete(i):R.sel.add(i);V.quiz(`[data-mo="${i}"]`)});
+  if($("#mchk"))$("#mchk").onclick=()=>{const picks=[...R.sel].map(i=>q.opts[i]),right=picks.filter(p=>q.keys.includes(p)).length,wrong=picks.length-right;
+    R.qpts=Math.max(0,right-wrong);R.pts+=R.qpts;R.max+=q.keys.length;R.ans=picks;R.ok=right===q.keys.length&&wrong===0;if(R.ok)R.score++;else R.miss.push(q);record(q,R.ok,R);save();
+    say(R.ok?"Correct":"Partial credit "+R.qpts+" of "+q.keys.length);V.quiz("#qn")};
   if($("#spc")){const sp=$("#sp");$("#spc").onclick=()=>sp.value.trim()&&answer(sp.value);sp.onkeydown=e=>{if(e.key==="Enter"&&sp.value.trim())answer(sp.value)}}
-  if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;V.quiz(".opts button,#sp")};
-  $("#qquit").onclick=()=>{QZ.run=null;V.quiz("#qgo")};focusOn(focus)};
+  if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;R.sel=new Set();V.quiz(".opts button,#sp")};
+  $("#qquit").onclick=()=>{stopTimer();QZ.run=null;V.quiz("#qgo")};focusOn(focus)};
 
 /* ---------- Say ---------- */
 let SY={sys:"all",w:null,heard:null,score:0,err:"",listening:false};
@@ -1293,7 +1652,7 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
 
 /* ---------- Glossary ---------- */
 let GL={q:"",sys:"all",tab:"terms"};
-const GTABS=[["terms","Terms"],["abbr","Abbreviations"],["plural","Plurals"],["about","About"]];
+const GTABS=[["terms","Terms"],["abbr","Abbreviations"],["plural","Plurals"],["labs","Lab ranges"],["wa","WA license"],["about","About"]];
 function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
   if(GL.tab==="abbr"){const list=ABBR.filter(a=>!q||a.a.toLowerCase().includes(q)||a.m.toLowerCase().includes(q)).sort((a,b)=>(b.dnu-a.dnu)||a.a.localeCompare(b.a,undefined,{sensitivity:"base"}));n=list.length;
     ul.innerHTML=list.map(a=>`<li style="padding:12px 4px"><span class="nm">${esc(a.a)}</span>${a.dnu?'<span class="dnu">Do Not Use</span>':""} <span class="dd">— ${esc(a.m)}</span>${a.n?`<br><span class="dd">${esc(a.n)}</span>`:""}</li>`).join("")}
@@ -1311,8 +1670,26 @@ V.glossary=(focus)=>{const app=$("#app");
     <p class="note">Exceptions: virus → viruses, sinus → sinuses. Many of these words also take an English plural (appendixes, carcinomas); both forms are correct, and the quiz never marks the English form wrong.</p>
     <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alts.join(", "))}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
     <div class="row"><a class="btn main" href="#quiz" id="toPlQuiz">Quiz me on plurals</a></div>`;
+  else if(GL.tab==="labs")body=`<p>These are commonly taught adult ranges. Ranges differ between labs and textbooks, so replace any value with the one your program uses; quizzes and cards follow this table.</p>
+    ${[...new Set(LABS.map(x=>x.group))].map(g=>`<p class="f" style="margin-top:18px">${esc(g)}</p><table class="rules"><thead><tr><th>Test</th><th>Low</th><th>High</th><th>Unit</th></tr></thead><tbody>${LABS.filter(x=>x.group===g).map(x=>{const[a,b]=labR(x);return`<tr><td>${esc(x.name)}${S.labs[x.id]?' <span class="wa">edited</span>':""}</td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="0" value="${a}" aria-label="${esc(x.name)} low" style="width:5.5em;min-height:40px"></td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="1" value="${b}" aria-label="${esc(x.name)} high" style="width:5.5em;min-height:40px"></td><td>${esc(x.unit)}</td></tr>`}).join("")}</tbody></table>`).join("")}
+    <p class="note" id="labMsg" role="status"></p><div class="row"><button class="btn ghost" id="labReset">Reset all to defaults</button></div>`;
+  else if(GL.tab==="wa")body=`<div class="prose"><p><b>Getting your Washington LPN license.</b> Fees and steps as published by the Washington State Board of Nursing (WABON) and NCSBN, checked ${esc("November 29, 2026")}. Fees change, so confirm on the official pages before paying.</p>
+    <ol>
+      <li><b>Finish an approved PN program.</b> Your program director sends WABON a certificate of completion. You order official transcripts (Parchment or National Student Clearinghouse) sent to WABON after your degree posts.</li>
+      <li><b>Apply online</b> in WABON's HELMS portal, ideally about two weeks before you finish. License fee: $93 single-state or $158 multistate. Upload your documents within 14 days of applying.</li>
+      <li><b>Fingerprint background check, only if the Department of Health notifies you</b> (mainly applicants from out of state): wait for its official notice, then use IdentoGO Live Scan, or mail the FD-258 card with the fee ($36 since October 1, 2026). Don't pay early; fees aren't refunded.</li>
+      <li><b>Register for the NCLEX-PN with Pearson VUE:</b> $200, rising to $350 on February 1, 2027.</li>
+      <li><b>Get your Authorization to Test (ATT)</b> by email and schedule your exam before it expires (about 90 days; it can't be extended).</li>
+      <li><b>Test day:</b> bring one unexpired government photo ID whose first and last names exactly match your registration; arrive at least 30 minutes early.</li>
+      <li><b>Results:</b> Quick Results ($7.95) usually arrive in about 2 business days but are unofficial; your official result comes from WABON.</li>
+      <li><b>If you need to retest:</b> wait at least 45 days between attempts. After 4 failed attempts, Washington requires a WABON-approved prep course before you retest.</li>
+      <li><b>After you're licensed:</b> complete a 6-hour suicide-prevention course by the end of your first full year; each year, 8 continuing-education hours (2 on health equity) and 96 practice hours.</li>
+    </ol>
+    <p>Official pages: <a href="https://nursing.wa.gov/node/949">WABON: LPN license by exam</a> · <a href="https://nursing.wa.gov/licensing/nurse-license-fees">WABON license fees</a> · <a href="https://nclex.com/fees-payment.htm">NCLEX fees</a> · <a href="https://nursing.wa.gov/node/942">Required training</a></p></div>`;
   else if(GL.tab==="about")body=`<div class="prose"><p><b>Termwise is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
-    <p>Content: ${TERMS.length} terms, ${Object.keys(PDISP).length} word parts, ${ABBR.length} abbreviations and ${PLUR.length} plural forms across ${QSYS.length} topics.</p>
+    <p>Content: ${TERMS.length} terms, ${Object.keys(PDISP).length} word parts, ${ABBR.length} abbreviations and ${PLUR.length} plural forms across ${QSYS.length} body-system topics; plus ${CARDS.length} concept cards, ${SCEN.length} exam-style questions, ${LABS.length} lab and vital-sign ranges, and generated dosage, lab and ABG practice across ${AREAS.length} NCLEX-PN exam areas.</p>
+    <p>Every concept card and exam-style answer names its source. Main sources: the 2026 NCLEX-PN Test Plan; ANA &amp; NCSBN delegation guidelines; Washington's WAC 246-840-705 and WABON guidance; CDC infection-control guidance and milestone checklists; NPIAP staging; and open nursing textbooks (Open RN, CC BY 4.0). Lab ranges are commonly taught adult values; use your program's.</p>
+    <p>Practice questions are original, written for LPN scope, and reviewed against these sources. They are not actual NCLEX questions, and scores are not a prediction of passing. NCLEX-PN® is a registered trademark of NCSBN, which does not endorse Termwise.</p>
     <p>Sources and conventions:</p><ul>
     <li>Definitions were checked against the Merriam-Webster Medical Dictionary.</li>
     <li>Word-part splits and labels follow the conventions of standard medical terminology textbooks, such as Chabner's <i>The Language of Medicine</i>.</li>
@@ -1325,6 +1702,11 @@ V.glossary=(focus)=>{const app=$("#app");
     <p class="note" id="gcount" aria-live="polite"></p><ul class="list" id="glist"></ul>`;
   app.innerHTML=`<h2 tabindex="-1">Glossary</h2><p class="sub">${TERMS.length} terms, ${ABBR.length} abbreviations and the plural rules.</p>${tabs}${body}`;
   app.querySelectorAll("[data-gtab]").forEach(b=>b.onclick=()=>{GL.tab=b.dataset.gtab;GL.q="";V.glossary(`[data-gtab="${GL.tab}"]`)});
+  app.querySelectorAll("[data-lab]").forEach(inp=>inp.onchange=()=>{const x=LBY[inp.dataset.lab],r=labR(x).slice(),v=Number(inp.value);
+    if(!isFinite(v)||inp.value.trim()===""){$("#labMsg").textContent="Enter a number.";inp.value=r[+inp.dataset.end];return}
+    r[+inp.dataset.end]=v;if(r[0]>=r[1]){$("#labMsg").textContent="The low value must be below the high value.";inp.value=labR(x)[+inp.dataset.end];return}
+    if(r[0]===x.lo&&r[1]===x.hi)delete S.labs[x.id];else S.labs[x.id]=r;save();$("#labMsg").textContent=`Saved: ${x.name} ${labRange(x)}.`});
+  if($("#labReset"))$("#labReset").onclick=()=>{S.labs={};save();V.glossary("#labReset");$("#labMsg").textContent="All ranges reset to defaults."};
   if($("#toPlQuiz"))$("#toPlQuiz").onclick=()=>{QZ.mode="plural";QZ.run=null};
   const gq=$("#gq");if(gq){gq.addEventListener("input",e=>{GL.q=e.target.value;glossList()});glossList()}
   if($("#gs"))$("#gs").onchange=e=>{GL.sys=e.target.value;glossList()};focusOn(focus)};
@@ -1346,7 +1728,7 @@ try{boot()}catch(e){
 if(NATIVE){try{NATIVE.pageReady()}catch(e){}}
 
 /* Test hook (used by the automated tests only). */
-window.__TW={CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
+window.__TW={examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
 
 /* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
 if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

@@ -123,8 +123,64 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  $(w,'#show').click();check(/Source:/.test($(w,'.card').textContent),'concept card shows its source');
  go(w,'quiz');check($(w,'[data-qm="scen"]').getAttribute('aria-pressed')==='true','scenarios are the default quiz');
  $(w,'#qgo').click();const q=$(w,'.def').textContent;check(q.length>20,'a scenario question is shown');
- $(w,'[data-o]').click();check(/Source:/.test($(w,'.fb').textContent),'scenario answer shows rationale and source');
+ if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'[data-o]').click();check(/Source:/.test($(w,'.fb').textContent),'scenario answer shows rationale and source');
  const T=w.__TW;T.QZ.mode='scen';let bad=0;for(let i=0;i<100;i++)for(const x of T.makeQuiz())if(!x.opts.includes(x.a)||new Set(x.opts).size!==x.opts.length)bad++;check(bad===0,'scenario quizzes always contain the answer once');
  const wa=T.SCEN.find(x=>x.wa);check(!!wa,'Washington items are flagged')}
 
-setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},300);
+// 13. Dosage calculation trainer
+{const w=load(),T=w.__TW;let bad=[];const S=T.state();
+ for(const s of [true,false])for(const ml of [0,1]){S.calc.strict=s;S.calc.mlhr=ml;
+  for(const g of T.DOSE)for(let i=0;i<400;i++){const q=g[2]();
+   if(q.kind==="opt"){if(!q.opts.includes(q.ans))bad.push(g[0]+': answer not in options');continue}
+   if(!isFinite(q.ans)||q.ans<=0)bad.push(g[0]+': bad answer '+q.ans);
+   const typed=T.fx(q.ans,q.d);const c=T.checkDose(q,typed);if(!c.ok)bad.push(g[0]+': exact answer '+typed+' marked wrong ('+c.msg+')');
+   const last=q.da[q.da.length-1];if(!last.includes(T.fx(q.ans,q.d)))bad.push(g[0]+': steps end '+last+' not '+typed);
+   if(/NaN|undefined|Infinity/.test(q.q+q.da.join()+q.sense))bad.push(g[0]+': text has NaN/undefined');}}
+ S.calc.strict=true;S.calc.mlhr=1;
+ check(bad.length===0,'every generated problem accepts its own answer and shows matching steps ('+bad.slice(0,3).join('; ')+')');
+ const q={ans:0.5,d:1};check(!T.checkDose(q,'.5').ok&&/leading zero/.test(T.checkDose(q,'.5').msg),'missing leading zero is caught');
+ const q2={ans:2,d:1};check(!T.checkDose(q2,'2.0').ok&&/Trailing zero/.test(T.checkDose(q2,'2.0').msg),'trailing zero is caught');
+ S.calc.strict=false;check(T.checkDose(q2,'2.0').ok,'zero rule can be switched off');S.calc.strict=true;
+ const q3={ans:83.333,d:1};check(/round/.test(T.checkDose(q3,'83.33').msg),'unrounded answer gets a rounding hint');
+ check(T.checkDose({ans:62.5,d:1},'62.5').ok,'62.5 accepted');
+ go(w,'quiz');w.document.querySelector('[data-qm="dose"]').click();$(w,'#qgo').click();
+ const inp=$(w,'#sp');if(inp){inp.value='0';$(w,'#spc').click()}else $(w,'[data-o]').click();
+ check(/Sense check/.test($(w,'.fb').textContent),'worked steps and a sense check are shown after answering')}
+
+// 14. Lab values and ABG drills
+{const w=load(),T=w.__TW;let bad=[];
+ for(let i=0;i<3000;i++){const q=T.labQuestion();const m=q.q.match(/: (\d+(?:\.\d+)?)/);const v=+m[1];const x=T.LABS.find(l=>q.q.startsWith(l.name+':'));const[a,b]=T.labR(x);
+  const want=v<a?'Low':v>b?'High':'Within the normal range';if(q.a!==want)bad.push(q.q+' keyed '+q.a)}
+ check(!bad.length,'lab questions are keyed correctly against the range table ('+bad.slice(0,2).join('; ')+')');
+ let ab=[];for(let i=0;i<3000;i++){const q=T.abgQuestion();const[,ph,co2,hco3]=q.q.match(/pH ([\d.]+), PaCO2 (\d+) mm Hg, HCO3 (\d+)/).map(Number);
+  const acid=ph<7.35,resp=acid?co2>45:co2<35,met=acid?hco3<22:hco3>26;if(resp===met)ab.push(q.q);
+  const want=(resp?'Respiratory ':'Metabolic ')+(acid?'acidosis':'alkalosis');if(q.a!==want)ab.push(q.q+' keyed '+q.a)}
+ check(!ab.length,'ABG questions have one clear primary cause and are keyed correctly ('+ab.slice(0,2).join('; ')+')');
+ go(w,'glossary');w.document.querySelector('[data-gtab="labs"]').click();const inp=w.document.querySelector('[data-lab="na"][data-end="0"]');inp.value='136';inp.dispatchEvent(new w.Event('change'));
+ check(JSON.stringify(T.labR(T.LABS[0]))==='[136,145]','an edited lab range is saved and used');
+ inp.value='150';inp.dispatchEvent(new w.Event('change'));check(T.labR(T.LABS[0])[0]===136,'an invalid range is rejected');
+ $(w,'#labReset').click();check(T.labR(T.LABS[0])[0]===135,'ranges reset to defaults');
+ check(T.DECK.some(id=>id.startsWith('l:')),'lab range cards are in the review deck')}
+
+// 15. Select-all-that-apply, practice exam, progress
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;
+ const sata=T.SCEN.filter(x=>x.multi);check(sata.length>=8,'select-all-that-apply items exist ('+sata.length+')');
+ const ex=T.examItems(85);check(ex.length===85,'an 85-question exam has 85 items');
+ const cnt={};ex.forEach(q=>{const a=q.area||(q.sc&&q.sc.area);cnt[a]=(cnt[a]||0)+1});
+ const cc=cnt.cc||0,hp=cnt.hp||0;check(cc>hp,'Coordinated Care gets more questions than Health Promotion, as in the test plan ('+JSON.stringify(cnt)+')');
+ check(new Set(ex.filter(q=>q.sc).map(q=>q.sc.id)).size===ex.filter(q=>q.sc).length,'no scenario repeats within an exam');
+ go(w,'quiz');w.document.querySelector('[data-qm="scen"]').click();T.QZ.areas=['cc'];
+ // force a select-all item
+ $(w,'#qgo').click();const R=T.QZ.run;R.qs[0]=Object.assign({},R.qs[0],{q:sata[0].q,qt:'scen',a:sata[0].ans,keys:sata[0].keys,multi:true,opts:sata[0].opts.slice(),sc:sata[0],area:sata[0].area});
+ w.document.querySelector('[data-qm]');go(w,'review');go(w,'quiz');
+ const opts=[...w.document.querySelectorAll('[data-mo]')];check(opts.length===sata[0].opts.length,'select-all options render as toggles');
+ // pick all keys plus one wrong
+ sata[0].keys.forEach(k=>{const i=R.qs[0].opts.indexOf(k);w.document.querySelector(`[data-mo="${i}"]`).click()});
+ const wi=R.qs[0].opts.findIndex(o=>!sata[0].keys.includes(o));w.document.querySelector(`[data-mo="${wi}"]`).click();
+ $(w,'#mchk').click();check(new RegExp('Partial credit: '+(sata[0].keys.length-1)+' of '+sata[0].keys.length).test($(w,'.fb').textContent),'select-all is scored plus/minus with partial credit');
+ check(T.state().qa.cc&&T.state().qa.cc.n===1,'answers are recorded by exam area');
+ // timed exam ends at the deadline
+ go(w,'quiz');$(w,'#qquit').click();w.document.querySelector('[data-qm="exam"]').click();$(w,'#qgo').click();check(!!$(w,'#tmr'),'timed exam shows a countdown');
+ T.QZ.run.deadline=Date.now()-1;}
+
+setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
