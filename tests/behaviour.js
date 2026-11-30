@@ -9,7 +9,9 @@ function load(opts={}){
     if(opts.storage!==undefined)w.localStorage.setItem('termwise.v1',opts.storage);
     if(opts.native)w.Android=opts.native(w)}});
   return dom.window}
-const go=(w,h)=>{w.location.hash=h;w.dispatchEvent(new w.HashChangeEvent('hashchange'))};
+const go=(w,h)=>{if(h==='quiz'&&w.__TW&&w.__TW.QZ&&!w.__TW.QZ.run&&w.__TW.QZ.view==null&&!w.__home)w.__TW.QZ.view='setup';w.location.hash=h;w.dispatchEvent(new w.HashChangeEvent('hashchange'))};
+const pickMode=(w,m)=>{w.__TW.QZ.mode=m;w.__TW.QZ.view='setup';w.__TW.QZ.run=null;go(w,'review');go(w,'quiz')};
+const home=(w)=>{w.__TW.QZ.view=null;w.__TW.QZ.run=null;w.__home=1;go(w,'quiz');w.__home=0};
 const $=(w,s)=>w.document.querySelector(s);
 
 // 1. Search keeps the same input element while typing (IME composition is not disturbed)
@@ -53,7 +55,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  for(const dsp of order){const b=[...w.document.querySelectorAll('[data-pk]:not([disabled])')].find(b=>b.textContent===dsp);b.click()}
  $(w,'#chk').click();check(!$(w,'#chk')&&!!$(w,'#bnext'),'after a correct answer Check is replaced by Next');
  check(/1 built/.test($(w,'.kind').textContent),'score counts once');
- go(w,'quiz');check($(w,'h2').textContent==='Quiz','quiz tab shows the quiz')}
+ home(w);check($(w,'h2').textContent==='Quiz','quiz tab shows the quiz')}
 
 // 7. Header due count respects topic filter; "Learn more" hidden when nothing is left
 {const w=load({storage:JSON.stringify({intro:true,set:{np:10,sys:['cv']},cards:{'t:gastritis':{r:1,iv:1,ef:2.5,l:0,due:0,u:1},'t:cardiology':{r:1,iv:1,ef:2.5,l:0,due:0,u:1}},updated:1})});
@@ -121,7 +123,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 {const w=load({storage:JSON.stringify({intro:true,set:{np:30,sys:['cc']},updated:1})});
  check(/Concept/.test($(w,'.kind').textContent),'review shows a concept card when only Coordinated Care is selected');
  $(w,'#show').click();check(/Source:/.test($(w,'.card').textContent),'concept card shows its source');
- go(w,'quiz');check($(w,'[data-qm="scen"]').getAttribute('aria-pressed')==='true','scenarios are the default quiz');
+ go(w,'quiz');check(w.__TW.QZ.mode==='scen'&&/Exam-style/.test($(w,'h2').textContent),'scenarios are the default quiz');
  $(w,'#qgo').click();const q=$(w,'.def').textContent;check(q.length>20,'a scenario question is shown');
  if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'[data-o]').click();check(/Source:/.test($(w,'.fb').textContent),'scenario answer shows rationale and source');
  const T=w.__TW;T.QZ.mode='scen';let bad=0;for(let i=0;i<100;i++)for(const x of T.makeQuiz())if(!x.opts.includes(x.a)||new Set(x.opts).size!==x.opts.length)bad++;check(bad===0,'scenario quizzes always contain the answer once');
@@ -143,7 +145,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  S.calc.strict=false;check(T.checkDose(q2,'2.0').ok,'zero rule can be switched off');S.calc.strict=true;
  const q3={ans:83.333,d:1};check(/round/.test(T.checkDose(q3,'83.33').msg),'unrounded answer gets a rounding hint');
  check(T.checkDose({ans:62.5,d:1},'62.5').ok,'62.5 accepted');
- go(w,'quiz');w.document.querySelector('[data-qm="dose"]').click();$(w,'#qgo').click();
+ go(w,'quiz');pickMode(w,'dose');$(w,'#qgo').click();
  const inp=$(w,'#sp');if(inp){inp.value='0';$(w,'#spc').click()}else $(w,'[data-o]').click();
  check(/Sense check/.test($(w,'.fb').textContent),'worked steps and a sense check are shown after answering')}
 
@@ -169,7 +171,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const cnt={};ex.forEach(q=>{const a=q.area||(q.sc&&q.sc.area);cnt[a]=(cnt[a]||0)+1});
  const cc=cnt.cc||0,hp=cnt.hp||0;check(cc>hp,'Coordinated Care gets more questions than Health Promotion, as in the test plan ('+JSON.stringify(cnt)+')');
  check(new Set(ex.filter(q=>q.sc).map(q=>q.sc.id)).size===ex.filter(q=>q.sc).length,'no scenario repeats within an exam');
- go(w,'quiz');w.document.querySelector('[data-qm="scen"]').click();T.QZ.areas=['cc'];
+ go(w,'quiz');pickMode(w,'scen');T.QZ.areas=['cc'];
  // force a select-all item
  $(w,'#qgo').click();const R=T.QZ.run;R.qs[0]=Object.assign({},R.qs[0],{q:sata[0].q,qt:'scen',a:sata[0].ans,keys:sata[0].keys,multi:true,opts:sata[0].opts.slice(),sc:sata[0],area:sata[0].area});
  w.document.querySelector('[data-qm]');go(w,'review');go(w,'quiz');
@@ -180,7 +182,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  $(w,'#mchk').click();check(new RegExp('Partial credit: '+(sata[0].keys.length-1)+' of '+sata[0].keys.length).test($(w,'.fb').textContent),'select-all is scored plus/minus with partial credit');
  check(T.state().qa.cc&&T.state().qa.cc.n===1,'answers are recorded by exam area');
  // timed exam ends at the deadline
- go(w,'quiz');$(w,'#qquit').click();w.document.querySelector('[data-qm="exam"]').click();$(w,'#qgo').click();check(!!$(w,'#tmr'),'timed exam shows a countdown');
+ go(w,'quiz');$(w,'#qquit').click();pickMode(w,'exam');$(w,'#qgo').click();check(!!$(w,'#tmr'),'timed exam shows a countdown');
  T.QZ.run.deadline=Date.now()-1;}
 
 // 16. Second full review fixes
@@ -338,13 +340,13 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 // 26. Subject picker, settings screen, grouped quiz, Progress tab
 {const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;
  check(!!$(w,'#subjBtn')&&/Today's mix/.test($(w,'.subj').textContent),'Review shows which subject you are studying');
- $(w,'#subjBtn').click();const chips=[...w.document.querySelectorAll('[data-subj]')];check(chips.length>=20&&/NCLEX exam areas/.test($(w,'#subjPanel').textContent),'Choose subject lists every subject in groups ('+chips.length+')');
- w.document.querySelector('[data-subj="ph"]').click();check(/Pharmacological/.test($(w,'.subj').textContent)&&/Pharmacological/.test($(w,'.kind').textContent),'picking a subject studies only that subject');
+ $(w,'#subjBtn').click();const chips=[...w.document.querySelectorAll('[data-subj]')];check(chips.length>=20&&/NCLEX exam areas/.test($(w,'#subjPanel').textContent)&&/Medical terminology/.test($(w,'#subjPanel').textContent),'Choose subject lists every subject in groups ('+chips.length+')');
+ w.document.querySelector('[data-subj="ph"]').click();check(/Pharmacological/.test($(w,'.subjsel').textContent)&&/Pharmacological/.test($(w,'.kind').textContent),'picking a subject studies only that subject');
  check(!!$(w,'#subjQuiz'),'a subject offers a matching quiz');$(w,'#subjQuiz').click();check(T.QZ.mode==='scen'&&T.QZ.areas.join()==='ph'&&/quiz/.test(w.location.hash),'Quiz this subject opens a quiz for it');
  go(w,'review');$(w,'#subjAll').click();check(/Today's mix/.test($(w,'.subj').textContent),'All subjects returns to the mix');
- check(!!w.document.querySelector('#nav a[data-v="me"]'),'the Me tab holds progress and settings');go(w,'settings');check(/Study settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
+ check(!!w.document.querySelector('#nav a[data-v="settings"]'),'Settings has its own tab');go(w,'settings');check(/Settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
  check(w.document.querySelectorAll('#nav a').length===5,'the bottom bar has five tabs');
-T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent),'quiz types are grouped');
+home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent)&&w.document.querySelectorAll('.qrow').length>=6,'quiz activities are grouped rows');
  check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
 
 // 27. Dosage calculator and math help
@@ -361,7 +363,7 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
 // 28. Student-review fixes
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
  // resume a quiz after reload
- const w=load({storage:JSON.stringify({intro:true,updated:1})});w.__TW.QZ.mode='scen';w.__TW.QZ.run=null;go(w,'quiz');$(w,'#qgo').click();$(w,'.opts button').click();$(w,'#qn').click();
+ const w=load({storage:JSON.stringify({intro:true,updated:1})});w.__TW.QZ.mode='scen';w.__TW.QZ.run=null;go(w,'quiz');$(w,'#qgo').click();if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'.opts button').click();$(w,'#qn').click();
  const sess=w.localStorage.getItem('termwise.v1.session'),st=w.localStorage.getItem('termwise.v1');
  const w2=load({storage:st});w2.localStorage.setItem('termwise.v1.session',sess);const w3=(()=>{const {JSDOM}=require('jsdom');return null})();
  const T2=load({storage:st});check(sess&&JSON.parse(sess).qz.run.i===1,'an unfinished quiz is saved');
@@ -378,7 +380,7 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
  check(!fbShown,'the practice exam shows no answers until the end');check(/Review every answer/.test($(w6,'#app').textContent),'the practice exam ends with a full answer review');
  // saved questions and cards
  const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();if($(w7,'[data-mo]')){$(w7,'[data-mo]').click();$(w7,'#mchk').click()}else $(w7,'.opts button').click();$(w7,'[data-mark]').click();
- check(w7.__TW.state().marks.length===1,'a question can be saved for later');w7.__TW.QZ.run=null;go(w7,'quiz');check(!!w7.document.querySelector('[data-qm="marked"]'),'Saved questions appear as a quiz type');
+ check(w7.__TW.state().marks.length===1,'a question can be saved for later');home(w7);check(!!w7.document.querySelector('[data-qm="marked"]'),'Saved questions appear as a quiz activity');
  // report saved locally without GitHub
  const w8=load({storage:JSON.stringify({intro:true,updated:1})});$(w8,'#show').click();$(w8,'[data-rep]').click();$(w8,'#repTxt').value='wrong range';$(w8,'#repCopy').click();
  check(w8.__TW.state().reports.length===1,'a problem report can be saved and copied without an account');go(w8,'settings');check(/Your reports \(1\)/.test($(w8,'#app').textContent),'saved reports are listed in settings');
@@ -390,8 +392,19 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
 
 // 29. Buttons and menus
 {const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='practice'&&!!$(w,'.seg'),'Say and Build live under Practice with sub-tabs');
- go(w,'settings');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='me','Study settings live under Me');
- go(w,'review');$(w,'#subjBtn').click();check(!!$(w,'#subjPanel.sheet')&&!!$(w,'#subjX'),'the subject picker opens as a sheet with Close');$(w,'#subjX').click();check(!$(w,'#subjPanel'),'Close shuts the sheet');
+ go(w,'settings');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='settings'&&!$(w,'.seg')&&w.document.querySelectorAll('.sec h3').length>=5,'Settings is one page with clear sections');
+ go(w,'review');check(!!w.document.querySelector('.today a[href="#progress"]'),'progress opens from the Today bar');
+ go(w,'review');$(w,'#subjBtn').click();check(!!$(w,'#subjPanel.sheet')&&!!$(w,'#subjX')&&w.document.querySelectorAll('.sgrp .sgh').length>=3,'the subject menu has clearly labelled groups');$(w,'#subjX').click();check(!$(w,'#subjPanel'),'Close shuts the sheet');
  go(w,'glossary');check(!!$(w,'.utabs [aria-selected="true"]'),'Glossary sections are one row of tabs');}
+
+// 30. Quiz home (option A)
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;home(w);
+ check(!$(w,'#qgo')&&w.document.querySelectorAll('.qrow').length>=7,'Quiz opens on a list of activities');
+ w.document.querySelector('.qrow[data-qm="scen"]').click();check(/Exam-style questions/.test($(w,'h2').textContent)&&!!$(w,'#qgo')&&/Start 10 questions/.test($(w,'#qgo').textContent),'an activity opens its own setup with Start ready');
+ w.document.querySelector('[data-qn="20"]').click();check(/Start 20 questions/.test($(w,'#qgo').textContent),'choosing 20 updates the Start button');
+ $(w,'#qgo').click();check(T.QZ.run.qs.length===20,'the quiz has the chosen number of questions');T.QZ.run=null;
+ $(w,'#qback')&&0;home(w);w.document.querySelector('.qrow[data-qm="doseG"]').click();check(!!w.document.querySelector('.segb [data-qm="dose"]')&&!!$(w,'details.mh'),'dosage setup offers guided or on your own, with rounding options tucked away');
+ $(w,'#qback').click();check(w.document.querySelectorAll('.qrow').length>=7,'Back returns to the activity list');
+ home(w);w.document.querySelector('.qrow[data-qm="d2t"]').click();check(w.document.querySelectorAll('input[name="tm"]').length===6,'terminology drills are one activity with 6 drill types');}
 
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);

@@ -30,7 +30,7 @@ try{
   for(let i=0;i<14;i++){if(d.querySelector('#show')){click('#show');click('[data-g="'+(i%4)+'"]')}}
   console.log('review ok, learned',d.querySelector('#stSeen').textContent);
   go('build');click('[data-term]');click('[data-part]');click('[data-bm="make"]');click('[data-pk="0"]');click('#chk');
-  go('quiz');for(const m of ['scen','exam','dose','labs','abg','d2t','t2d','part','spell','abbr','plural']){click('[data-qm="'+m+'"]');click('#qgo');
+  go('quiz');for(const m of ['scen','exam','dose','labs','abg','d2t','t2d','part','spell','abbr','plural']){w.__TW.QZ.mode=m;w.__TW.QZ.view='setup';w.__TW.QZ.run=null;go('review');go('quiz');click('#qgo');
     for(let i=0;i<90;i++){if(d.querySelector('[data-mo]')){click('[data-mo]');click('#mchk')}else if(d.querySelector('[data-o]'))click('[data-o]');else if(d.querySelector('#sp')){d.querySelector('#sp').value='x';click('#spc')}else break;if(d.querySelector('#qn'))click('#qn');if(d.querySelector('.big'))break}
     const big=d.querySelector('.big');if(!big)errs.push('quiz '+m+' did not finish');console.log(m,big&&big.textContent);if(d.querySelector('#qadd'))click('#qadd');click('#qnew')}
   go('say');click('#sg');click('#sb');click('#sn');
