@@ -135,7 +135,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  for(const s of [true,false])for(const ml of [0,1]){S.calc.strict=s;S.calc.mlhr=ml;
   for(const g of T.DOSE)for(let i=0;i<400;i++){const q=g[2]();
    if(q.kind==="opt"){if(!q.opts.includes(q.ans))bad.push(g[0]+': answer not in options');continue}
-   if(!isFinite(q.ans)||q.ans<=0)bad.push(g[0]+': bad answer '+q.ans);
+   if(!isFinite(q.ans)||q.ans<0||(q.ans===0&&g[0]!=="ins"))bad.push(g[0]+': bad answer '+q.ans);
    const typed=T.fx(q.ans,q.d);const c=T.checkDose(q,typed);if(!c.ok)bad.push(g[0]+': exact answer '+typed+' marked wrong ('+c.msg+')');
    const last=q.da[q.da.length-1];if(!last.includes(T.fx(q.ans,q.d)))bad.push(g[0]+': steps end '+last+' not '+typed);
    if(/NaN|undefined|Infinity/.test(q.q+q.da.join()+q.sense))bad.push(g[0]+': text has NaN/undefined');}}
@@ -287,9 +287,12 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(c.due<=t0+9,'with an exam date, no card is scheduled after the day before the exam (due in '+(c.due-t0)+' days)');
  check(/Exam in 10 d/.test(w.document.body.textContent),'the Today bar shows the exam countdown');
  const s=T.SCEN.find(x=>!x.multi);const w2=load({storage:JSON.stringify({intro:true,updated:1})}),T2=w2.__TW;T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});
- check(T2.state().miss.includes(s.id),'a missed exam-style question is saved');T2.record({qt:'scen',sc:s,area:s.area},true,{log:[],redo:true});check(!T2.state().miss.includes(s.id),'answering it right in Redo my misses removes it');
- T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});T2.QZ.mode='miss';const qs=T2.makeQuiz();check(qs.length===1&&qs[0].sc.id===s.id,'Redo my misses quizzes the saved questions');
- check(T2.state().qlog.length===3,'answers are logged for the progress report');
+ check(T2.state().miss.includes(s.id),'a missed exam-style question is saved');const ms=T2.state();check(ms.missD[s.id]&&ms.missD[s.id].st===0&&ms.missD[s.id].due>0,'a miss is scheduled to come back');
+ T2.record({qt:'scen',sc:s,area:s.area},true,{log:[],redo:true});check(T2.state().miss.includes(s.id),'a right answer before it is due does not change the schedule');
+ for(const[st0,want] of [[0,1],[1,2]]){ms.missD[s.id]={st:st0,due:0};T2.record({qt:'scen',sc:s,area:s.area},true,{log:[],redo:true});check(ms.missD[s.id]&&ms.missD[s.id].st===want,'each right answer moves it to the next step ('+want+')')}
+ ms.missD[s.id]={st:2,due:0};T2.record({qt:'scen',sc:s,area:s.area},true,{log:[],redo:true});check(!T2.state().miss.includes(s.id),'the third right answer in a row retires it');
+ T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});T2.QZ.mode='miss';check(T2.makeQuiz().length===0,'a question missed today is not due until tomorrow');T2.state().missD[s.id].due=0;const qs=T2.makeQuiz();check(qs.length===1&&qs[0].sc.id===s.id,'due missed questions are quizzed');
+ check(T2.state().qlog.length===6,'answers are logged for the progress report ('+T2.state().qlog.length+')');
  go(w2,'progress');check(/Progress/.test($(w2,'h2').textContent)&&/Exam areas/.test(w2.document.body.textContent),'progress report opens');
  const w3=load({storage:JSON.stringify({intro:true,updated:1})}),T3=w3.__TW;T3.QZ.mode='doseG';T3.QZ.run=null;go(w3,'quiz');$(w3,'#qgo').click();
  check(/Worked example/.test(w3.document.body.textContent),'guided dosage starts with a worked example');
@@ -455,13 +458,43 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  check(q.kind==='opt'&&q.opts.includes(q.a),'a pediatric question has its answer among the choices');const b=[...w.document.querySelectorAll('.opts button')].find(x=>x.textContent.trim().endsWith(q.a));b.click();check(/Correct/.test($(w,'.fb').textContent),'choosing the right pediatric answer is marked correct');}
 
 // 37. Fixes from the second full-app check
-{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;pickMode(w,'scen');$(w,'#qgo').click();w.document.querySelector('.opts button').click();
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;pickMode(w,'scen');$(w,'#qgo').click();if(W.QZ.run.qs[0].multi){w.document.querySelector('[data-mo]').click();$(w,'#mchk').click()}else w.document.querySelector('.opts button').click();
  check(!!$(w,'#qquit'),'set started');$(w,'#qquit').click();check(!!W.QZ.run,'after answering one question, End and discard needs a second tap');
  $(w,'.qbackb[href="#quiz"]').click();const before=W.QZ.run;if($(w,'#q10b')){$(w,'#q10b').click();check(W.QZ.run===before&&/Tap again/.test($(w,'#q10b').textContent),'Quick 10 asks before replacing an unfinished set');$(w,'#q10b').click();check(W.QZ.run!==before,'a second tap replaces it')}
  const t=Date.now();const w2=load({storage:JSON.stringify({intro:true,updated:1}),session:JSON.stringify({t,d:0,qz:{mode:'scen',run:{qs:[{q:'x',qt:'scen',opts:['a','b'],a:'a'}],i:0}}})});go(w2,'quiz');check(!$(w2,'#qcont'),'a saved set missing its question data is not offered to continue');
  const w3=load({storage:JSON.stringify({intro:true,updated:1})});go(w3,'settings');w3.document.querySelector('#topD').open=true;w3.document.querySelector('[data-rs]').click();check(w3.document.querySelector('#topD').open,'Topics stay open while you switch them on and off');
  go(w3,'glossary');w3.document.querySelector('[data-gtab="labs"]').click();check(!/Low: Low:|High: High:/.test($(w3,'#glist').textContent),'lab notes are not doubled');
  const ids=W.DECK.slice(0,3);const w4=load({storage:JSON.stringify({intro:true,updated:1,marks:ids,susp:[ids[0]],cards:Object.fromEntries(ids.map(id=>[id,{r:1,iv:3,ef:2.5,l:0,due:9e9,u:1,s:3,d:5,lr:1}]))})});go(w4,'saved');check(/2 cards you saved/.test($(w4,'#app').textContent),'paused cards are left out of the saved count');}
+
+// 38. The practice exam includes dosage and lab/ABG items
+{const T=load().__TW;let dose=0,lab=0;for(let i=0;i<5;i++){const q=T.examItems(85);dose+=q.filter(x=>x.qt==='dose').length;lab+=q.filter(x=>x.qt==='lab'||x.qt==='abg').length}
+ check(dose>=10&&lab>=10,'85-question practice exams include dosage ('+dose/5+') and lab or ABG ('+lab/5+') questions');}
+
+// 39. Every exam-style question explains why each wrong choice is wrong
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;const W=T.WHYNOT;let bad=[];
+ for(const q of T.SCEN){const m=W[q.id];if(!m){bad.push(q.id+' missing');continue}q.opts.forEach((o,i)=>{const right=q.keys.includes(o);if(right&&m[i])bad.push(q.id+' explains a right answer');if(!right&&!m[i])bad.push(q.id+' option '+i)})}
+ check(!bad.length,'every wrong option has a why-not explanation ('+bad.slice(0,3).join('; ')+')');
+ pickMode(w,'scen');$(w,'#qgo').click();const q=T.QZ.run.qs[0];const wrong=[...w.document.querySelectorAll('.opts button')].find(b=>!q.keys.includes(b.textContent.trim().replace(/^[☐☑]\s*/,'')));
+ if(q.multi){w.document.querySelector('[data-mo]').click();$(w,'#mchk').click()}else wrong.click();check(!!$(w,'.whyn')&&$(w,'.whyn li').textContent.length>10,'after answering, the why-not list appears');}
+
+// 40. Strategy guide and priority drills
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;home(w);check(!!$(w,'[data-go="strategy"]')&&!!$(w,'[data-qm="prio"]'),'Practice lists the strategy guide and priority drills');
+ go(w,'strategy');check(w.document.querySelectorAll('.strat').length>=8&&/Airway/.test($(w,'#app').textContent),'the strategy guide shows its sections');check(w.__back()===true&&w.location.hash==='#quiz','Back from the guide goes to Practice');
+ pickMode(w,'prio');$(w,'#qgo').click();check(W.QZ.run.qs.length===10&&W.QZ.run.qs.every(q=>/first|priority|prioritize|urgent|immediately|important|initial|before/i.test(q.q)),'priority drills ask what-first questions');}
+
+// 41. Display settings
+{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'settings');w.document.querySelector('[data-th="dark"]').click();check(w.document.documentElement.dataset.theme==='dark'&&w.__TW.state().set.theme==='dark','the theme can be set to dark');
+ w.document.querySelector('[data-fs="125"]').click();check(w.document.getElementById('app').style.zoom==='1.25','text size can be made larger');
+ const w2=load({storage:JSON.stringify(w.__TW.state())});check(w2.document.documentElement.dataset.theme==='dark'&&w2.document.getElementById('app').style.zoom==='1.25','display settings survive a reload');
+ w2.location.hash='settings';w2.dispatchEvent(new w2.HashChangeEvent('hashchange'));w2.document.querySelector('[data-th="auto"]').click();check(!w2.document.documentElement.dataset.theme,'Automatic follows the phone');}
+
+// 42. New dosage types are computed correctly
+{const T=load().__TW;const G=Object.fromEntries(T.DOSE.map(g=>[g[0],g[2]]));const num=x=>+x.replace(/,/g,''),r=(x,d)=>Math.round(x*10**d)/10**d;let bad=0;
+ for(let i=0;i<300;i++){let q=G.recon(),m=q.q.match(/make (\d+) mg\/mL\. Prescribed: (\d+) mg/);if(r(+m[2]/+m[1],1)!==q.ans)bad++;
+  q=G.im();m=q.q.match(/Prescribed: ([\d.]+) mg IM\. Available: (\d+) mg\/mL/);if(r(+m[1]/+m[2],1)!==q.ans)bad++;
+  q=G.hep();m=q.q.match(/Heparin ([\d,]+) units in (\d+) mL/);const c=num(m[1])/+m[2];const o=q.q.match(/Prescribed: ([\d,]+) units\/hr/),rt=q.q.match(/running at (\d+) mL\/hr/);if(o?Math.abs(num(o[1])/c-q.ans)>1e-9:+rt[1]*c!==q.ans)bad++;
+  q=G.ins();const bg=+q.q.match(/glucose is (\d+) mg\/dL/)[1],rows=[...q.q.matchAll(/(\d+) to (\d+): (\d+) unit/g)].map(x=>x.slice(1).map(Number)),row=rows.find(x=>bg>=x[0]&&bg<=x[1]);if((row?row[2]:0)!==q.ans)bad++}
+ check(!bad,'reconstitution, injection volume, heparin and sliding-scale answers match an independent recomputation ('+bad+' wrong of 1200)');}
 
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
