@@ -7,5 +7,6 @@ for t in smoke.js behaviour.js; do
   echo "== $t"
   out=$(node "$t" "$page")
   echo "$out"
+  if echo "$out" | grep -q "^FAIL"; then exit 1; fi
   echo "$out" | tail -1 | grep -q "NO ERRORS"
 done

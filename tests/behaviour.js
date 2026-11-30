@@ -139,7 +139,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  S.calc.strict=true;S.calc.mlhr=1;
  check(bad.length===0,'every generated problem accepts its own answer and shows matching steps ('+bad.slice(0,3).join('; ')+')');
  const q={ans:0.5,d:1};check(!T.checkDose(q,'.5').ok&&/leading zero/.test(T.checkDose(q,'.5').msg),'missing leading zero is caught');
- const q2={ans:2,d:1};check(!T.checkDose(q2,'2.0').ok&&/Trailing zero/.test(T.checkDose(q2,'2.0').msg),'trailing zero is caught');
+ const q2={ans:2,d:1};check(!T.checkDose(q2,'2.0').ok&&/trailing zero/i.test(T.checkDose(q2,'2.0').msg),'trailing zero is caught');
  S.calc.strict=false;check(T.checkDose(q2,'2.0').ok,'zero rule can be switched off');S.calc.strict=true;
  const q3={ans:83.333,d:1};check(/round/.test(T.checkDose(q3,'83.33').msg),'unrounded answer gets a rounding hint');
  check(T.checkDose({ans:62.5,d:1},'62.5').ok,'62.5 accepted');
