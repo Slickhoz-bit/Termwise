@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private static final long CHECK_EVERY_MS = 3L * 3600 * 1000;
     private static final int REQ_MIC = 7;
     private static final int REQ_DIALOG = 8;
+    private static final int REQ_NOTIF = 9;
     private static final Pattern PAGE_VERSION = Pattern.compile("name=\"tw-page-version\" content=\"(\\d+)\"");
 
     private WebView web;
@@ -127,6 +128,7 @@ public class MainActivity extends Activity {
         });
 
         prefs = getSharedPreferences("termwise", MODE_PRIVATE);
+        Reminder.arm(this);
         builtinPage = pageVersionOf(readAsset("index.html", 8192));
         loadPage();
     }
@@ -394,6 +396,11 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
         super.onRequestPermissionsResult(req, perms, results);
+        if (req == REQ_NOTIF) {
+            boolean ok = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
+            emit("notif", ok ? "on" : "denied");
+            return;
+        }
         if (req != REQ_MIC) return;
         boolean ok = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
         if (ok && pendingListen) { pendingListen = false; startListening(); }
@@ -434,6 +441,19 @@ public class MainActivity extends Activity {
 
     private class Bridge {
         @JavascriptInterface public void pageReady() { flushPending(); }
+        /* Daily reminder: minutes after midnight, or -1 for off. Asks for notification permission (Android 13+) only when turned on. */
+        @JavascriptInterface public void setReminder(int minutesOfDay) {
+            if (minutesOfDay < 0 || minutesOfDay >= 1440) { Reminder.off(MainActivity.this); emit("notif", "off"); return; }
+            Reminder.set(MainActivity.this, minutesOfDay);
+            if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+                runOnUiThread(() -> requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF));
+            else emit("notif", "on");
+        }
+        @JavascriptInterface public int reminderAt() { return Reminder.prefs(MainActivity.this).getInt("remindAt", -1); }
+        @JavascriptInterface public boolean canNotify() {
+            return Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
+        }
+        @JavascriptInterface public void studied(double day) { Reminder.studied(MainActivity.this, (long) day); }
         @JavascriptInterface public boolean ttsReady() { return ttsOk; }
         @JavascriptInterface public boolean hasRecognizer() { return hasAnyRecognizer(); }
 

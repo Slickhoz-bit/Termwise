@@ -195,4 +195,79 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(/Right value, but a trailing zero/.test(T4.checkDose({ans:2,d:1},'2.0').msg),'format is checked only after the value is right');
  check(T4.checkDose({ans:345.5,d:1},'1.0').msg==='','a wrong value is not described as a formatting problem');}
 
+// 17. Scheduler, review modes, today strip, streak and catch-up
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();
+ const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW,S=T.state();
+ const n=[0,1,2,3].map(g=>T.sched(undefined,g).iv);check(n[0]===0&&n[1]===0&&n[2]>=1&&n[3]>n[2],'new card: Again and Hard repeat today, Good < Easy ('+n+')');
+ let c=T.sched(undefined,2);c.lr-=c.iv;c.due=t0;const r=[1,2,3].map(g=>T.sched(c,g).iv);check(r[0]<r[1]&&r[1]<r[2],'review card: Hard < Good < Easy ('+r+')');
+ let c2=T.sched(undefined,2),ivs=[];for(let i=0;i<4;i++){c2.lr-=c2.iv;c2.due=t0;c2=T.sched(c2,2);ivs.push(c2.iv)}check(ivs.every((v,i)=>!i||v>ivs[i-1]),'intervals grow with each Good ('+ivs+')');
+ check(T.sched(c,0).iv===0&&T.sched(c,0).l===c.l+1,'Again on a review card relearns today and counts a lapse');
+ S.set.ret=95;const a95=T.sched(c,2).iv;S.set.ret=85;const a85=T.sched(c,2).iv;S.set.ret=90;check(a95<a85,'higher target recall means shorter intervals ('+a95+' vs '+a85+')');
+ const legacy={r:3,iv:10,ef:2.5,l:0,due:t0,u:1};const m=T.sched(legacy,2);check(m.s>0&&m.iv>5,'an old SM-2 card converts to the new scheduler when reviewed ('+m.iv+' days)');
+ check(T.autoGrade('c',false,1000,5)===0,'wrong answer suggests Again');
+ check(T.autoGrade('c',true,500,5)===2,'multiple choice never suggests Easy');
+ check(T.autoGrade('p',true,500,5)===3&&T.autoGrade('p',true,500,1)===2,'fast recall suggests Easy only after two successful reviews');
+ check(T.autoGrade('c',true,9000,5)===1&&T.autoGrade('p',true,6000,5)===1,'slow correct answers suggest Hard, never Again');
+ S.rt.p=Array.from({length:40},(_,i)=>1000+i*100);const L=T.rtLimits('p');check(L[0]>=1000&&L[1]>L[0]&&L[1]<=10000,'speed limits adapt to the learner ('+L+')');}
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();
+ const T0=load().__TW;const id=T0.DECK.find(x=>x[0]==='t');const card={r:3,iv:5,ef:2.5,l:0,due:t0-1,u:1,s:5,d:5,lr:t0-6};
+ const w=load({storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known,rm:'choice'},cards:{[id]:card},updated:1})});
+ check(!!$(w,'[data-ro]')&&!$(w,'#show'),'a reviewed card is asked as multiple choice');
+ const R=[...w.document.querySelectorAll('[data-ro]')];const def=T0.TERMS.find(x=>'t:'+x.w===id).def;R.find(b=>b.textContent===def).click();
+ check(/Correct/.test($(w,'.fbq').textContent)&&!!$(w,'.grades .sug'),'a right answer is checked and a rating is suggested');
+ check(/Today:/.test($(w,'.today').textContent),'today strip shows what is due');
+ $(w,'.grades .sug').click();check(w.__TW.state().cards[id].iv>=1&&w.__TW.state().dc.n===1,'grading counts toward the daily goal');
+ const w2=load({storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known,rm:'recall'},cards:{[id]:card},updated:1})});
+ check(!!$(w2,'#rin'),'say-or-type mode shows an answer box');const term=id.slice(2);$(w2,'#rin').value=term+'x';$(w2,'#rin').dispatchEvent(new w2.Event('input'));
+ $(w2,'#rform').dispatchEvent(new w2.Event('submit',{cancelable:true}));check(/Correct/.test($(w2,'.fbq').textContent)&&/spelling/.test($(w2,'.fbq').textContent),'a small typo is accepted with a spelling note');
+ const w3=load({storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known,rm:'recall'},cards:{[id]:card},updated:1})});$(w3,'#rin').value='zzzzzz';$(w3,'#rform').dispatchEvent(new w3.Event('submit',{cancelable:true}));
+ check(/Not quite/.test($(w3,'.fbq').textContent)&&$(w3,'.grades .sug').dataset.g==='0','a wrong typed answer suggests Again');
+ $(w3,'#rright').click();check($(w3,'.grades .sug').dataset.g==='2','"I was right" changes the suggestion to Good');
+ const w4=load({storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known,rm:'choice'},updated:1})});check(!!$(w4,'#show')&&!$(w4,'[data-ro]'),'new cards are introduced as flip cards in every mode');
+ const many={};T0.DECK.slice(0,80).forEach((x,i)=>many[x]={r:2,iv:4,ef:2.5,l:0,due:t0-1-(i%5),u:1,s:2+i%9,d:5,lr:t0-10});
+ const w5=load({storage:JSON.stringify({intro:true,set:{np:10,sys:T0.state().set.known,cap:50},cards:many,updated:1})});
+ check(/Catch-up mode/.test($(w5,'.today').textContent)&&/50 left/.test($(w5,'.kind').textContent.replace(/\s+/g,' '))||/· 50 left/.test(w5.document.body.textContent),'over the daily limit, catch-up mode caps the pile and pauses new cards');
+ const T5=w5.__TW;check(T5.catchUp(),'catch-up is detected');
+ const days=[t0-3,t0-2,t0];const w6=load({storage:JSON.stringify({intro:true,days,updated:1})});check(w6.__TW.streak()===3,'one missed day is a rest day and keeps the streak ('+w6.__TW.streak()+')');
+ const w7=load({storage:JSON.stringify({intro:true,days:[t0-5,t0-3,t0-2,t0],updated:1})});check(w7.__TW.streak()===3,'a second missed day in the same week ends the streak');
+ const w8=load({storage:JSON.stringify({intro:true,days:[t0-4,t0-3,t0],updated:1})});check(w8.__TW.streak()===1,'two missed days in a row end the streak');
+ const w9=load({storage:JSON.stringify({intro:true,set:{np:5,sys:['abbr']},nt:{d:t0,n:5},updated:1})});check(!!$(w9,'#q10'),'caught-up screen offers Quick 10 from a weak area');
+ check($(w9,'.fc').children.length===7,'caught-up screen shows a 7-day forecast');$(w9,'#q10').click();check(w9.__TW.QZ.mode==='scen'&&w9.__TW.QZ.areas.length===1,'Quick 10 starts a one-area scenario quiz');
+ const nm=T0.normalize({set:{rm:'bogus',ret:99,cap:7,goal:3},rt:{c:['x',500,-1],p:null},dc:{d:'x'}});check(nm.set.rm==='flip'&&nm.set.ret===90&&nm.set.cap===200&&nm.set.goal===20&&nm.rt.c.join()==='500'&&nm.dc.n===0,'bad settings fall back to defaults');}
+
+// 18. Hands-free audio and daily reminder
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;const id=T0.DECK.find(x=>x[0]==='t');
+ const card={r:3,iv:5,ef:2.5,l:0,due:t0-1,u:1,s:5,d:5,lr:t0-6};const spoken=[];
+ const nat=w=>({speak:t=>spoken.push(t),stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.1","versionCode":2,"page":1}',checkUpdates(){},
+   setReminder:m=>{nat.set=m;setTimeout(()=>w.__nativeEvent('notif',m<0?'off':'on'),0)},reminderAt:()=>nat.set===undefined?-1:nat.set,canNotify:()=>true,studied:d=>{nat.st=d}});
+ const w=load({native:nat,storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known},cards:{[id]:card},days:[t0-3,t0-2,t0-1],updated:1})});
+ check(!!$(w,'#audGo'),'Listen hands-free is offered once cards are started');$(w,'#audGo').click();
+ check(/Hands-free/.test($(w,'h2').textContent)&&spoken[0]===id.slice(2),'hands-free reads the prompt first');
+ const before=JSON.stringify(w.__TW.state().cards);$(w,'#audS').click();check(JSON.stringify(w.__TW.state().cards)===before,'listening never changes the schedule');
+ check(!/Hands-free/.test($(w,'h2').textContent),'the session ends after the last card');$(w,'#audGo').click();$(w,'#audX').click();check(!/Hands-free/.test($(w,'h2').textContent),'Stop returns to review');
+ $(w,'#setd').open=true;check(!!$(w,'#remT'),'reminder setting shows on app 1.1');$(w,'#remT').value='07:30';$(w,'#remOn').click();check(nat.set===450,'reminder time is sent to the app ('+nat.set+')');
+ $(w,'#show').click();$(w,'[data-g="2"]').click();check(nat.st===t0,'studying tells the app, so today\'s reminder is skipped');
+ const old=w2=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.0","versionCode":1,"page":1}',checkUpdates(){}});
+ const w2=load({native:old,storage:JSON.stringify({intro:true,updated:1})});check(!$(w2,'#remT')&&/newest version/.test($(w2,'#setd').textContent),'older app versions explain reminders need the update');}
+
+// 19. Feature review fixes
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;const known=T0.state().set.known;
+ const card=x=>({r:3,iv:5,ef:2.5,l:0,due:t0-1,u:1,s:5,d:5,lr:t0-6});
+ const mk=(id,rm,extra)=>load({storage:JSON.stringify(Object.assign({intro:true,set:{np:5,sys:known,rm},cards:{[id]:card()},updated:1},extra||{}))});
+ const dnu=T0.ABBR.find(a=>a.dnu);const w1=mk('a:'+dnu.a,'recall');check(!!$(w1,'#show')&&!$(w1,'#rin'),'Do-Not-Use abbreviations stay flip cards in recall mode');
+ const w2=mk('t:hyperthyroidism','recall');$(w2,'#rin').value='hypothyroidism';$(w2,'#rform').dispatchEvent(new w2.Event('submit',{cancelable:true}));check(/Not quite/.test($(w2,'.fbq').textContent),'the opposite term (hypo- for hyper-) is rejected');
+ const w3=mk('t:tracheostomy','recall');$(w3,'#rin').value='tracheotomy';$(w3,'#rform').dispatchEvent(new w3.Event('submit',{cancelable:true}));check(/Not quite/.test($(w3,'.fbq').textContent),'-otomy is not accepted for -ostomy');
+ const pk=Object.values(T0.PDISP).find(p=>Object.values(T0.PDISP).some(q=>q.d!==p.d&&q.t===p.t&&q.m===p.m));const alt=Object.values(T0.PDISP).find(q=>q.d!==pk.d&&q.t===pk.t&&q.m===pk.m);
+ const w4=mk('p:'+pk.d,'recall');$(w4,'#rin').value=alt.d;$(w4,'#rform').dispatchEvent(new w4.Event('submit',{cancelable:true}));check(/Correct/.test($(w4,'.fbq').textContent)&&/also correct/.test($(w4,'.fbq').textContent),'an equally correct word part ('+alt.d+' for '+pk.d+') is accepted');
+ const many={};T0.DECK.filter(x=>x[0]==='t').slice(0,60).forEach(x=>many[x]=card());const w5=load({storage:JSON.stringify({intro:true,set:{np:5,sys:known,cap:50},cards:many,updated:1})});
+ let n=0;while($(w5,'#show')&&n<200){$(w5,'#show').click();$(w5,'[data-g="2"]').click();n++}check(n===50,'the review limit is per day, not per batch ('+n+' reviewed)');
+ const w6=load({storage:JSON.stringify({intro:true,updated:1})});const T6=w6.__TW;T6.record(T6.SCEN[0],true,{log:[]});check(T6.state().days.includes(t0),'quiz answers count toward the streak');
+ const w7=mk('t:cardiomegaly','choice');w7.document.dispatchEvent(new w7.KeyboardEvent('keydown',{key:'1',bubbles:true}));check(!!$(w7,'.fbq'),'number keys pick a multiple-choice option');
+ check(/correct answer/.test($(w7,'.opts').textContent),'the correct option is announced, not shown by colour only');
+ $(w7,'.grades .sug').click();check(true,'graded');
+ const w8=load({storage:JSON.stringify({intro:true,set:{np:5,sys:known},nt:{d:t0,n:10},updated:1})});const nb=w8.__TW.state();if($(w8,'#more')){$(w8,'#more').click();check(!!$(w8,'#show'),'Learn 5 more works after lowering new cards per day')}else check(false,'Learn more button shown');
+ const big={r:5,iv:3000,ef:2.5,l:0,due:t0,u:1,s:3000,d:5,lr:t0-3000};check([1,2,3].every(g=>T0.sched(big,g).iv<=3650),'intervals never exceed ten years');
+ const old={r:2,iv:4,ef:2.5,l:0,due:t0,u:5},nw={r:2,iv:4,ef:2.5,l:0,due:t0,u:5,s:4,d:5,lr:t0-4};const idx=T0.DECK[0];
+ const m=T0.merge({cards:{[idx]:old},updated:2},{cards:{[idx]:nw},updated:1});check(m.cards[idx].s===4,'sync never strips the new memory fields on a tie');}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);

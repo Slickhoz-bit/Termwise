@@ -3,9 +3,14 @@
 A spaced-repetition study app for practical-nursing and medical students: 322 terms, 290 word parts, 89 abbreviations
 (including The Joint Commission's "Do Not Use" list) and the Greek/Latin plural rules, across 13 topics.
 
-- **Review** — spaced-repetition cards; each word part is introduced just before the first term that uses it.
+- **Review** — spaced-repetition cards scheduled with FSRS-5 (target recall 85/90/95%). Review styles: flip and rate
+  yourself, multiple choice, or say/type the answer, where the app checks the answer and suggests a rating from accuracy
+  and response time. Includes a Today bar with a daily goal, a per-day review limit with catch-up mode, a streak with one
+  free rest day a week, a 7-day forecast, Quick 10 exam questions from your weakest area, and a hands-free audio mode.
+- **Daily reminder** (Android app 1.1+) — optional, set in Study settings; one a day, skipped on days you've studied.
 - **Build** — every term split into prefix / combining form / combining vowel / suffix, plus a "build the term" challenge.
-- **Quiz** — 10 questions: definition → term, term → definition, word-part meanings, spelling, abbreviations, plurals.
+- **Quiz** — 256 NCLEX-PN style questions (34 select-all-that-apply) across the 8 exam areas, a timed practice exam,
+  dosage calculation, lab values, ABGs, and terminology quizzes.
 - **Say** — pronunciation with the stressed syllable in bold, playback, and speech checking.
 - **Glossary** — search terms, abbreviations and plural rules; sources and disclaimer under About.
 
