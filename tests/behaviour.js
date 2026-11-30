@@ -7,9 +7,10 @@ function load(opts={}){
   const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/'+(opts.hash||''),pretendToBeVisual:true,beforeParse(w){
     w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push('page error: '+e.message));
     if(opts.storage!==undefined)w.localStorage.setItem('termwise.v1',opts.storage);
+    if(opts.session!==undefined)w.localStorage.setItem('termwise.v1.session',opts.session);
     if(opts.native)w.Android=opts.native(w)}});
   return dom.window}
-const go=(w,h)=>{if(h==='quiz'&&w.__TW&&w.__TW.QZ&&!w.__TW.QZ.run&&w.__TW.QZ.view==null&&!w.__home)w.__TW.QZ.view='setup';w.location.hash=h;w.dispatchEvent(new w.HashChangeEvent('hashchange'))};
+const go=(w,h)=>{if(h==='quiz'&&w.__TW&&w.__TW.QZ&&!w.__TW.QZ.run&&(w.__TW.QZ.view==null||w.__TW.QZ.view==='home')&&!w.__home)w.__TW.QZ.view='setup';w.location.hash=h;w.dispatchEvent(new w.HashChangeEvent('hashchange'))};
 const pickMode=(w,m)=>{w.__TW.QZ.mode=m;w.__TW.QZ.view='setup';w.__TW.QZ.run=null;go(w,'review');go(w,'quiz')};
 const home=(w)=>{w.__TW.QZ.view=null;w.__TW.QZ.run=null;w.__home=1;go(w,'quiz');w.__home=0};
 const $=(w,s)=>w.document.querySelector(s);
@@ -158,7 +159,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
   const acid=ph<7.35,resp=acid?co2>45:co2<35,met=acid?hco3<22:hco3>26;if(resp===met)ab.push(q.q);
   const want=(resp?'Respiratory ':'Metabolic ')+(acid?'acidosis':'alkalosis');if(q.a!==want)ab.push(q.q+' keyed '+q.a)}
  check(!ab.length,'ABG questions have one clear primary cause and are keyed correctly ('+ab.slice(0,2).join('; ')+')');
- go(w,'glossary');w.document.querySelector('[data-gtab="labs"]').click();const inp=w.document.querySelector('[data-lab="na"][data-end="0"]');inp.value='136';inp.dispatchEvent(new w.Event('change'));
+ go(w,'glossary');w.document.querySelector('[data-gtab="labs"]').click();check(/Sodium/.test($(w,'#glist').textContent)&&!w.document.querySelector('#glist input'),'Look up shows lab ranges read-only');go(w,'settings');const inp=w.document.querySelector('[data-lab="na"][data-end="0"]');inp.value='136';inp.dispatchEvent(new w.Event('change'));
  check(JSON.stringify(T.labR(T.LABS[0]))==='[136,145]','an edited lab range is saved and used');
  inp.value='150';inp.dispatchEvent(new w.Event('change'));check(T.labR(T.LABS[0])[0]===136,'an invalid range is rejected');
  $(w,'#labReset').click();check(T.labR(T.LABS[0])[0]===135,'ranges reset to defaults');
@@ -217,7 +218,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(!!$(w,'[data-ro]')&&!$(w,'#show'),'a reviewed card is asked as multiple choice');
  const R=[...w.document.querySelectorAll('[data-ro]')];const def=T0.TERMS.find(x=>'t:'+x.w===id).def;R.find(b=>b.textContent===def).click();
  check(/Correct/.test($(w,'.fbq').textContent)&&!!$(w,'.grades .sug'),'a right answer is checked and a rating is suggested');
- check(/Today:/.test($(w,'.today').textContent),'today strip shows what is due');
+ check(/\d+ due/.test($(w,'.today').textContent),'today strip shows what is due');
  $(w,'.grades .sug').click();check(w.__TW.state().cards[id].iv>=1&&w.__TW.state().dc.n===1,'grading counts toward the daily goal');
  const w2=load({storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known,rm:'recall'},cards:{[id]:card},updated:1})});
  check(!!$(w2,'#rin'),'say-or-type mode shows an answer box');const term=id.slice(2);$(w2,'#rin').value=term+'x';$(w2,'#rin').dispatchEvent(new w2.Event('input'));
@@ -284,12 +285,12 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
  const w=load({storage:JSON.stringify({intro:true,set:{exam:t0+10},updated:1})}),T=w.__TW;let c=T.sched(undefined,2);c.lr-=c.iv;c.due=t0;for(let i=0;i<4;i++){c.lr-=c.iv;c=T.sched(c,2)}
  check(c.due<=t0+9,'with an exam date, no card is scheduled after the day before the exam (due in '+(c.due-t0)+' days)');
- check(/Exam in 10 days/.test(w.document.body.textContent),'the Today bar shows the exam countdown');
+ check(/Exam in 10 d/.test(w.document.body.textContent),'the Today bar shows the exam countdown');
  const s=T.SCEN.find(x=>!x.multi);const w2=load({storage:JSON.stringify({intro:true,updated:1})}),T2=w2.__TW;T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});
  check(T2.state().miss.includes(s.id),'a missed exam-style question is saved');T2.record({qt:'scen',sc:s,area:s.area},true,{log:[],redo:true});check(!T2.state().miss.includes(s.id),'answering it right in Redo my misses removes it');
  T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});T2.QZ.mode='miss';const qs=T2.makeQuiz();check(qs.length===1&&qs[0].sc.id===s.id,'Redo my misses quizzes the saved questions');
  check(T2.state().qlog.length===3,'answers are logged for the progress report');
- go(w2,'progress');check(/Progress report/.test($(w2,'h2').textContent)&&/Exam areas/.test(w2.document.body.textContent),'progress report opens');
+ go(w2,'progress');check(/Progress/.test($(w2,'h2').textContent)&&/Exam areas/.test(w2.document.body.textContent),'progress report opens');
  const w3=load({storage:JSON.stringify({intro:true,updated:1})}),T3=w3.__TW;T3.QZ.mode='doseG';T3.QZ.run=null;go(w3,'quiz');$(w3,'#qgo').click();
  check(/Worked example/.test(w3.document.body.textContent),'guided dosage starts with a worked example');
  for(let i=0;i<10&&$(w3,'#sp');i++){const q=T3.QZ.run.qs[T3.QZ.run.i];$(w3,'#sp').value=T3.fx(q.ans,q.d);$(w3,'#spc').click();if($(w3,'#qn'))$(w3,'#qn').click()}
@@ -319,6 +320,9 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const id=T0.DECK[5];const w4=load({storage:JSON.stringify({intro:true,set:{exam:t0+14},cards:{[id]:{r:5,iv:60,ef:2.5,l:0,due:t0+50,u:1,s:60,d:5,lr:t0-10}},updated:1})});
  const fc=w4.__TW.forecast();const tot=fc.reduce((s,x)=>s+x[1],0);check(true,'forecast ok');
  let c=w4.__TW.sched(w4.__TW.state().cards[id],2);check(c.due<=t0+13,'with an exam date a long interval is capped before the exam');
+ {const ids=T0.DECK.slice(0,40),cards={};for(const id of ids)cards[id]={r:5,iv:90,ef:2.5,l:0,due:t0+100,u:1,s:90,d:5,lr:t0-40};
+  const w5=load({storage:JSON.stringify({intro:true,set:{exam:t0+1},cards,updated:1})});check(ids.every(id=>w5.__TW.dueOf(id)<=t0),'cards due after the exam all come up before it');
+  cards[ids[0]].lr=t0-3;const w6=load({storage:JSON.stringify({intro:true,set:{exam:t0+1},cards,updated:1})});check(w6.__TW.dueOf(ids[0])===t0+100,'a card already reviewed in the last two weeks is not pulled forward again');}
  const iv=[1,2,3].map(g=>w4.__TW.sched(w4.__TW.state().cards[id],g).iv);check(iv[0]<iv[1]&&iv[1]<=iv[2],'Hard, Good and Easy stay different near an exam ('+iv+')');
  // first-option strategy no longer gets full marks
  const T=load().__TW;let full=0,tot2=0;if(T.NGN&&T.NGN.length){for(let r=0;r<20;r++)for(const cs of T.NGN)for(const it0 of cs.items){const it=T.ngnShuffle(it0);if(it.type==='mc'){tot2++;if(it.key===0)full++}}
@@ -344,7 +348,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  w.document.querySelector('[data-subj="ph"]').click();check(/Pharmacological/.test($(w,'.subjsel').textContent)&&/Pharmacological/.test($(w,'.kind').textContent),'picking a subject studies only that subject');
  check(!!$(w,'#subjQuiz'),'a subject offers a matching quiz');$(w,'#subjQuiz').click();check(T.QZ.mode==='scen'&&T.QZ.areas.join()==='ph'&&/quiz/.test(w.location.hash),'Quiz this subject opens a quiz for it');
  go(w,'review');$(w,'#subjAll').click();check(/Today's mix/.test($(w,'.subj').textContent),'All subjects returns to the mix');
- check(!!w.document.querySelector('#nav a[data-v="settings"]'),'Settings has its own tab');go(w,'settings');check(/Settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
+ check(!!w.document.querySelector('#gear[href="#settings"]')&&!!w.document.querySelector('#nav a[data-v="progress"]'),'Settings is a gear in the header and Progress has its own tab');go(w,'settings');check(/Settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
  check(w.document.querySelectorAll('#nav a').length===4,'the bottom bar has four tabs');
 home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent)&&w.document.querySelectorAll('.qrow').length>=6,'quiz activities are grouped rows');
  check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
@@ -359,6 +363,8 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  $(w,'#calcUse').click();check($(w,'#sp').value==='21','Use result copies the answer into the box');
  $(w,'#calcOpen').click();w.document.querySelector('[data-ck="C"]').click();for(const k of ['8','÷','4'])w.document.querySelector(`[data-ck="${k}"]`).click();check(!$(w,'#calcUse').disabled,'Use as answer is ready before pressing =');$(w,'#calcUse').click();check($(w,'#sp').value==='2','Use as answer works out the sum without pressing = (8÷4 → 2)');
  $(w,'#calcOpen').click();w.document.querySelector('[data-ck="C"]').click();for(const k of ['8','÷','('])w.document.querySelector(`[data-ck="${k}"]`).click();$(w,'#calcUse').click();check(/Check the calculation/.test($(w,'.cres').textContent),'an unfinished sum says to check the calculation');w.document.querySelector('[data-ck="C"]').click();
+ {const K=k=>w.document.querySelector(`[data-ck="${k}"]`).click();K('C');for(const k of ['2','+','3','=','×','2','='])K(k);check($(w,'.cres').textContent==='10','after =, an operator continues from the result (2+3=5, ×2=10)');
+  for(const k of ['4','='])K(k);check($(w,'.cres').textContent==='4','after =, a number starts a new sum');K('⌫');check($(w,'.cres').textContent.trim()===''&&$(w,'#calcUse').disabled===false,'⌫ after = clears the old result');K('C');}
  const q=W.QZ.run.qs[W.QZ.run.i];$(w,'#sp').value=W.fx(q.ans,q.d);$(w,'#spc').click();check(/Why this works/.test($(w,'.fb').textContent),'worked answers explain why the method works');
  home(w);w.document.querySelector('.qrow[data-go="mathguide"]').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(/Dosage math guide/.test($(w,'h2').textContent)&&/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'the dosage math guide is on the Quiz page under Math and labs');$(w,'#mgGo').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(w.__TW.QZ.mode==='doseG'&&/Dosage practice/.test($(w,'h2').textContent),'the guide leads straight into guided dosage practice');}
 
@@ -382,12 +388,13 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  check(!fbShown,'the practice exam shows no answers until the end');check(/Review every answer/.test($(w6,'#app').textContent),'the practice exam ends with a full answer review');
  // saved questions and cards
  const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();if($(w7,'[data-mo]')){$(w7,'[data-mo]').click();$(w7,'#mchk').click()}else $(w7,'.opts button').click();$(w7,'[data-mark]').click();
- check(w7.__TW.state().marks.length===1,'a question can be saved for later');home(w7);check(!!w7.document.querySelector('[data-qm="marked"]'),'Saved questions appear as a quiz activity');
+ check(w7.__TW.state().marks.length===1,'a question can be saved for later');home(w7);w7.document.querySelector('[data-go="saved"]').click();w7.dispatchEvent(new w7.HashChangeEvent('hashchange'));check(/Saved and problem items/.test($(w7,'h2').textContent)&&!w7.document.querySelector('[data-sv="q"]').disabled,'saved questions are listed under Saved and problem items');
+ w7.document.querySelector('[data-sv="q"]').click();w7.dispatchEvent(new w7.HashChangeEvent('hashchange'));check(/Saved questions/.test($(w7,'h2').textContent),'Saved questions opens its setup');
  // report saved locally without GitHub
  const w8=load({storage:JSON.stringify({intro:true,updated:1})});$(w8,'#show').click();$(w8,'[data-rep]').click();$(w8,'#repTxt').value='wrong range';$(w8,'#repCopy').click();
  check(w8.__TW.state().reports.length===1,'a problem report can be saved and copied without an account');go(w8,'settings');check(/Your reports \(1\)/.test($(w8,'#app').textContent),'saved reports are listed in settings');
  // study plan
- const w9=load({storage:JSON.stringify({intro:true,set:{exam:t0+42,np:10},updated:1})});go(w9,'settings');check(/Plan for your exam/.test($(w9,'#app').textContent)&&!!$(w9,'#planSet'),'with an exam date, settings show a new-cards plan');
+ const w9=load({storage:JSON.stringify({intro:true,set:{exam:t0+42,np:10},updated:1})});go(w9,'progress');check(/Plan for your exam/.test($(w9,'#app').textContent)&&!!$(w9,'#planSet'),'with an exam date, Progress shows a new-cards plan');
  $(w9,'#planSet').click();check(w9.__TW.state().set.np>10,'the plan button raises new cards per day ('+w9.__TW.state().set.np+')');
  // drip rates realistic
  const g=T0.DOSE.find(x=>x[0]==='gtt')[2];let bad=0;for(let i=0;i<500;i++){const q=g();if(q.ans<8||q.ans>100)bad++}check(bad===0,'drip-rate problems use realistic rates');}
@@ -395,8 +402,8 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
 // 29. Buttons and menus
 {const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='quiz'&&!!$(w,'.segtab')&&!!$(w,'.qbackb[href="#quiz"]'),'Say and Build live under Practice with sub-tabs and a back button');
  home(w);check(!!$(w,'.qrow[data-go="build"]')&&!!$(w,'.qrow[data-go="say"]')&&/Practice/.test($(w,'h2').textContent)&&w.document.querySelectorAll('#nav a').length===4,'one Practice tab holds every activity, including Build words and Say it');
- go(w,'settings');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='settings'&&!$(w,'.seg')&&w.document.querySelectorAll('.sec h3').length>=5,'Settings is one page with clear sections');
- go(w,'review');check(!!w.document.querySelector('.today a[href="#progress"]'),'progress opens from the Today bar');
+ go(w,'settings');check(w.document.querySelector('#gear').getAttribute('aria-current')==='page'&&!$(w,'.seg')&&w.document.querySelectorAll('.sec h3').length>=5,'Settings is one page with clear sections');
+ go(w,'progress');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='progress','Progress is a bottom tab');
  go(w,'review');$(w,'#subjBtn').click();check(!!$(w,'#subjPanel.sheet')&&!!$(w,'#subjX')&&w.document.querySelectorAll('.sgrp .sgh').length>=3,'the subject menu has clearly labelled groups');$(w,'#subjX').click();check(!$(w,'#subjPanel'),'Close shuts the sheet');
  go(w,'glossary');check(!!$(w,'.utabs [aria-selected="true"]'),'Glossary sections are one row of tabs');}
 
@@ -416,8 +423,36 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  if($(w,'#show'))$(w,'#show').click();check(/Problem card/.test($(w,'#app').textContent),'a card missed 9 times is flagged as a problem card');
  $(w,'.leech [data-note]').click();$(w,'#noteTxt').value='think: five rights';$(w,'#noteSave').click();check(w.__TW.state().notes[id]==='think: five rights'&&/Your memory tip/.test($(w,'#app').textContent),'a memory tip can be saved and shows on the card');
  w.document.querySelector('.leech [data-susp]').click();check(w.__TW.state().susp.includes(id),'a problem card can be paused');go(w,'progress');check(/Problem cards \(1\)/.test($(w,'#app').textContent)&&/paused/.test($(w,'#app').textContent),'problem cards are listed on Progress');
- const w2=load({storage:JSON.stringify({intro:true,set:{exam:t0+30},updated:1})});check(/This week:/.test($(w2,'.wkbar').textContent),'with an exam date, Review shows this week\'s focus');
- go(w2,'progress');check(w2.document.querySelectorAll('.wkplan>li').length===5&&/final review/.test($(w2,'.wkplan').textContent),'Progress shows a week-by-week plan to exam day');}
+ const w2=load({storage:JSON.stringify({intro:true,set:{exam:t0+30},updated:1})});
+ go(w2,'progress');check(/This week:/.test($(w2,'#app').textContent)&&w2.document.querySelectorAll('[data-wk]').length>=4&&w2.document.querySelectorAll('.wkplan>li').length===4&&/final review/.test($(w2,'.wkplan').textContent),'Progress shows this week as tappable tasks and later weeks to exam day');
+ w2.document.querySelector('[data-wk^="q:"]').click();w2.dispatchEvent(new w2.HashChangeEvent('hashchange'));check(w2.__TW.QZ.run&&w2.__TW.QZ.run.qs.length===10&&w2.__TW.QZ.view==='run','a plan task starts 10 questions in that area');
+ go(w,'progress');$(w,'#pstudy')&&0;}
+
+// 33. Drug and picture quizzes; Practice tab and Back keep an unfinished set
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;
+ for(const m of ['drugq','picq']){pickMode(w,m);$(w,'#qgo').click();const q=W.QZ.run.qs[0];check(W.QZ.run.qs.length===10&&q.opts.length===4&&q.opts.includes(q.a)&&new Set(q.opts).size===4,m+' builds 10 four-option questions with the answer among them');
+  const b=[...w.document.querySelectorAll('.opts button')].find(x=>x.textContent.trim().endsWith(q.a));b.click();check(/Correct|Right|✓/i.test($(w,'#app').textContent),m+' marks the right answer correct')}
+ check(!!$(w,'.qbackb[href="#quiz"]'),'a running set has a back button');$(w,'.qbackb[href="#quiz"]').click();check(/Practice/.test($(w,'h2').textContent)&&!!$(w,'#qcont')&&!!W.QZ.run,'back shows the Practice menu and keeps the set');
+ $(w,'#qcont').click();check(W.QZ.view==='run'&&!!$(w,'.opts'),'Continue returns to the set');
+ W.QZ.view='run';go(w,'quiz');check(w.__back()===true&&W.QZ.view==='home','Android Back from a set goes to the Practice menu');
+ go(w,'cases');check(w.__back()===true&&w.location.hash==='#quiz','Android Back from case studies goes to Practice');
+ go(w,'review');$(w,'#subjBtn').click();check(w.__back()===true&&!$(w,'#subjPanel'),'Android Back closes the subject sheet first');check(w.__back()===false,'Android Back on Review leaves the app');}
+
+// 34. Look up: one search across sections, drug links
+{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'glossary');check(/Look up/.test($(w,'h2').textContent)&&w.document.querySelectorAll('[data-gtab]').length===4,'Look up has four sections');
+ const g=$(w,'#gq');g.value='metoprolol';g.dispatchEvent(new w.Event('input'));check(/metoprolol/i.test($(w,'#glist').textContent)&&$(w,'[data-gtab="drugs"]').getAttribute('aria-selected')==='true','searching a drug name jumps to the Drugs section');
+ const g2=$(w,'#gq');g2.value='potassium';g2.dispatchEvent(new w.Event('input'));check(/\d/.test($(w,'[data-gtab="labs"] .tcnt').textContent)&&+$(w,'[data-gtab="labs"] .tcnt').textContent>0,'search counts show matches in every section');
+ go(w,'settings');check(/Washington LPN license/.test($(w,'#app').textContent)&&/About Termwise/.test($(w,'#app').textContent)&&!!$(w,'#labD'),'WA license, About and lab editing are in Settings');}
+
+// 35. A broken saved session never blocks the app or erases progress
+{const t=Date.now(),cards={[JSON.parse('"x"')]:0};const st=JSON.stringify({intro:true,cards:{},updated:1});
+ for(const sess of [{t,d:0,qz:{mode:'scen',run:{qs:[{q:'x'}],i:0}}},{t,d:0,cs:{c:{title:'x',items:[{}]},i:0,a:[],done:[]}},{t,d:0,qz:{mode:'scen',run:{qs:[null],i:0}},cs:7}]){
+  const before=errs.length;const w=load({storage:st,session:JSON.stringify(sess)});go(w,'quiz');go(w,'cases');go(w,'review');
+  check(errs.length===before&&!/Something went wrong/.test(w.document.querySelector('#app').textContent)&&w.localStorage.getItem('termwise.v1'),'a saved session in an old shape is dropped without errors')}}
+
+// 36. Pediatric safe-range questions accept the right choice
+{const w=load({storage:JSON.stringify({intro:true,updated:1,calc:{types:['peds']}})}),W=w.__TW;W.state().calc.types=['peds'];pickMode(w,'dose');$(w,'#qgo').click();const q=W.QZ.run.qs[0];
+ check(q.kind==='opt'&&q.opts.includes(q.a),'a pediatric question has its answer among the choices');const b=[...w.document.querySelectorAll('.opts button')].find(x=>x.textContent.trim().endsWith(q.a));b.click();check(/Correct/.test($(w,'.fb').textContent),'choosing the right pediatric answer is marked correct');}
 
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});

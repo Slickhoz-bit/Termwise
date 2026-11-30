@@ -36,6 +36,7 @@ h1{margin:0;font-size:24px;line-height:1.1}
 h1 span{font-weight:400;opacity:.8;font-size:15px;margin-left:8px}
 .stats{display:flex;gap:14px;font-size:13px;line-height:1.15;text-align:center}
 .stats b{font-size:19px;display:block}
+.hrow .stats{margin-left:auto}.gear{color:#fff;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:4px;border-radius:12px}.gear[aria-current=page]{background:rgba(255,255,255,.2)}
 .upd{max-width:760px;margin:8px auto 0;background:#fff;color:#0b4a4f;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
 .upd[hidden]{display:none}
 .upd button{min-height:40px;border-radius:10px;border:0;background:#0b6e75;color:#fff;font-weight:700;padding:0 14px}
@@ -71,7 +72,7 @@ nav a[aria-current=page]{color:var(--tealT)}
 .btn.ghost{background:transparent}
 .btn:disabled{opacity:.45;cursor:default}
 .btn svg{width:20px;height:20px;flex:none}
-.hl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hl button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);text-align:left;font-size:16px}.hl button.sel,.opts button.sel,.bt button.sel{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}.hl button.right,.bt button.right,td.right{border-color:var(--ok);font-weight:700}.hl button.wrong,.bt button.wrong,td.wrong{border-color:var(--bad)}.hl button.missed,.bt button.missed,td.missed{border-style:dashed}.chart{white-space:normal;font-size:15px;line-height:1.5;margin-top:10px;max-height:40vh;overflow:auto}.mx td,.mx th{text-align:center}table.rules.mx td:first-child{overflow-wrap:normal;word-break:normal;hyphens:auto}.mx th{hyphens:auto;overflow-wrap:anywhere;font-size:14px}.mx th:not(:first-child),.mx td:not(:first-child){width:22%}.mx td:first-child,.mx th:first-child{text-align:left}.mx input{width:24px;height:24px}.bowtie{display:grid;gap:10px;margin-top:12px}.bt{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}.bt legend{font-weight:700;font-size:14px;padding:0 4px}.bt button{min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:16px}.cloze select{min-height:44px;max-width:100%;margin:4px 0;font-size:16px}.subj{background:var(--soft);border-radius:14px;padding:10px 12px;margin-bottom:12px}.subjrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.subjrow span{font-size:15px}.chip .cnt{display:block;font-size:12px;font-weight:600;opacity:.8}.gear{color:inherit;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;margin-right:4px}.calc{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;max-width:340px}.cdisp{background:var(--soft);border-radius:10px;padding:8px 10px;text-align:right;margin-bottom:8px;min-height:56px}.cexpr{font-size:16px;color:var(--mute);overflow-wrap:anywhere}.cres{font-size:24px;font-weight:700}.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ckeys button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card,var(--bg));font-size:20px;font-weight:600}.ckeys button.op{background:var(--soft);color:var(--tealT)}.mh{margin-top:10px}.mh summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}a.btn.resume{white-space:normal;text-align:center;flex:1 1 100%}html{scroll-padding-bottom:84px}.repbox{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px}.plan{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}.rv li{margin-bottom:12px}.okt{color:var(--ok)}.badt{color:var(--bad)}.grades button.sug{outline:3px solid var(--ink);outline-offset:1px}.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.fc b{display:block;font-size:18px}.fc span{font-size:13px;color:var(--mut,#667)}.tdh{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}.linkb{background:none;border:0;padding:8px 0 0;color:var(--tealT);text-decoration:underline;font:inherit;font-size:14px;min-height:44px;cursor:pointer}.today{background:var(--soft);border-radius:14px;padding:10px 14px;margin-bottom:14px}.topbar{background:var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:10px}.topbar .today,.topbar .subj{background:none;padding:0;margin:0;border-radius:0}.topbar .subj{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}.topbar .subjrow span{font-size:14px}.topbar .chip{min-height:40px;padding:4px 12px}.opts button.right{border-color:var(--ok);font-weight:700}.opts button.wrong{border-color:var(--bad)}.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.hl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hl button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);text-align:left;font-size:16px}.hl button.sel,.opts button.sel,.bt button.sel{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}.hl button.right,.bt button.right,td.right{border-color:var(--ok);font-weight:700}.hl button.wrong,.bt button.wrong,td.wrong{border-color:var(--bad)}.hl button.missed,.bt button.missed,td.missed{border-style:dashed}.chart{white-space:normal;font-size:15px;line-height:1.5;margin-top:10px;max-height:40vh;overflow:auto}.mx td,.mx th{text-align:center}table.rules.mx td:first-child{overflow-wrap:normal;word-break:normal;hyphens:auto}.mx th{hyphens:auto;overflow-wrap:anywhere;font-size:14px}.mx th:not(:first-child),.mx td:not(:first-child){width:22%}.mx td:first-child,.mx th:first-child{text-align:left}.mx input{width:24px;height:24px}.bowtie{display:grid;gap:10px;margin-top:12px}.bt{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}.bt legend{font-weight:700;font-size:14px;padding:0 4px}.bt button{min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:16px}.cloze select{min-height:44px;max-width:100%;margin:4px 0;font-size:16px}.subj{background:var(--soft);border-radius:14px;padding:10px 12px;margin-bottom:12px}.subjrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.subjrow span{font-size:15px}.chip .cnt{display:block;font-size:12px;font-weight:600;opacity:.8}.gear{color:inherit;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;margin-right:4px}.calc{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;max-width:340px}.cdisp{background:var(--soft);border-radius:10px;padding:8px 10px;text-align:right;margin-bottom:8px;min-height:56px}.cexpr{font-size:16px;color:var(--mute);overflow-wrap:anywhere}.cres{font-size:24px;font-weight:700}.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ckeys button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card,var(--bg));font-size:20px;font-weight:600}.ckeys button.op{background:var(--soft);color:var(--tealT)}.mh{margin-top:10px}.mh summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}a.btn.resume{white-space:normal;text-align:center;flex:1 1 100%}html{scroll-padding-bottom:84px}.repbox{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px}.plan{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}.rv li{margin-bottom:12px}.okt{color:var(--ok)}.badt{color:var(--bad)}.grades button.sug{outline:3px solid var(--ink);outline-offset:1px}.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.fc b{display:block;font-size:18px}.fc span{font-size:13px;color:var(--mut,#667)}.tdh{display:flex;justify-content:space-between;gap:6px;font-size:13.5px;color:var(--mute);white-space:nowrap;flex-wrap:wrap}.linkb{background:none;border:0;padding:8px 0 0;color:var(--tealT);text-decoration:underline;font:inherit;font-size:14px;min-height:44px;cursor:pointer}.today{background:var(--soft);border-radius:14px;padding:10px 14px;margin-bottom:14px}.topbar{background:var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:10px}.topbar .today,.topbar .subj{background:none;padding:0;margin:0;border-radius:0}.topbar .subj{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}.topbar .subjrow span{font-size:14px}.topbar .chip{min-height:40px;padding:4px 12px}.opts button.right{border-color:var(--ok);font-weight:700}.opts button.wrong{border-color:var(--bad)}.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .grades button{min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;line-height:1.15}
 .grades small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .grades .g0{color:var(--bad)}.grades .g3{color:var(--ok)}
@@ -155,6 +156,10 @@ header :focus-visible{outline-color:#fff}
 .subjsel .ssico{color:var(--tealT);display:flex}.subjsel .sstxt{flex:1;display:flex;flex-direction:column;line-height:1.2}.subjsel small{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.subjsel b{font-size:17px}
 .subjsel .sscar{color:var(--tealT);font-size:18px}
 .topbar .subj{border-top:0;padding-top:4px}
+.subjline{display:flex;gap:8px;align-items:stretch}.subjline .subjsel{flex:1;min-height:48px;padding:4px 12px}.subjsel .sstxt{flex-direction:row;align-items:baseline;gap:8px}.subjsel b{font-size:16px}
+.iconb{flex:none;width:48px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg,#fff);color:var(--tealT);display:flex;align-items:center;justify-content:center;cursor:pointer}.iconb svg{margin:0!important;width:22px;height:22px}
+.meter.thin{height:5px;margin:4px 0 0;background:var(--line)}
+.tdh b{color:var(--ink)}
 .srow{width:100%;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .srow[aria-pressed=true]{background:light-dark(#e3f2f2,#183638);font-weight:700}
 .srow .sname{flex:1;display:flex;flex-direction:column}.srow .sname small{font-size:13px;color:var(--mute);font-weight:400}
@@ -186,20 +191,24 @@ header :focus-visible{outline-color:#fff}
 .ckr input{width:22px;height:22px;accent-color:var(--teal);flex:none}
 .swr{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;background:var(--soft);border-radius:14px;margin-top:14px;cursor:pointer}.swr span{flex:1;display:flex;flex-direction:column;font-weight:700}.swr small{font-weight:400;color:var(--mute);font-size:13px}.swr input{width:24px;height:24px;accent-color:var(--teal)}
 .leech{background:light-dark(#fff4e5,#3a2a12);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}.mtip{background:var(--soft);border-left:4px solid var(--teal);border-radius:8px;padding:8px 10px;margin:10px 0 0}.notebox{margin-top:8px}.plist{list-style:none;padding:0;margin:0}.plist li{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line)}.plist li span{flex:1;display:flex;flex-direction:column}.plist small{color:var(--mute);font-size:13px}
-.wkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:14px}.wkbar .chip{min-height:38px;flex:none}.wkplan{padding-left:0;list-style:none;margin:0}.wkplan>li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:2px}.wkplan>li.now{border:2px solid var(--teal)}.wkplan span{color:var(--mute);font-size:14px}.wkplan ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.wkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:14px}.wkbar .chip{min-height:38px;flex:none}
+.tcnt{display:inline-block;min-width:18px;font-size:12px;padding:0 5px;border-radius:9px;background:var(--soft);color:var(--mute)}
+.wrapb{white-space:normal;text-align:center;flex:1 1 100%}.wkmore{margin-top:10px}.wkmore summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--tealT);font-weight:700}.wkdo .qrow{min-height:56px}
+.csf{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 6px;padding-bottom:4px}.csf .chip{flex:none}
+.csst{flex:none;font-size:13px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--soft)}.csst.ok{color:var(--ok)}.csst.lo{color:var(--bad)}.csst.nw{color:var(--tealT)}.wkplan{padding-left:0;list-style:none;margin:0}.wkplan>li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:2px}.wkplan>li.now{border:2px solid var(--teal)}.wkplan span{color:var(--mute);font-size:14px}.wkplan ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 .pic{margin:4px 0 8px;color:var(--ink)}.pic svg{width:100%;height:auto;max-height:240px;display:block}
 </style>
 </head>
 <body>
 <header><div class="hrow">
 <h1>Termwise<span>medical terminology</span></h1>
-<div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div>
+<div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div><a class="gear" href="#settings" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </div><div class="upd" id="upd" hidden></div></header>
 <nav id="nav" aria-label="Sections">
 <a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
 <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Practice</a>
-<a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
-<a href="#settings" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+<a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Look up</a>
+<a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
 </nav>
 <main id="app"></main>
 <div class="sr" id="live" role="status" aria-live="polite"></div>
@@ -2046,7 +2055,7 @@ function merge(a,b,restore){a=normalize(a);b=normalize(b);const m=fresh();const 
   for(const k of new Set([...Object.keys(a.calc.fade),...Object.keys(b.calc.fade)])){const x=a.calc.fade[k],y=b.calc.fade[k];m.calc.fade[k]=!x?y:!y?x:(x.l>=y.l?x:y)}
   m.labs=Object.assign({},b.labs,a.labs);for(const k of new Set([...Object.keys(a.qa),...Object.keys(b.qa)])){const x=a.qa[k]||{n:0,c:0},y=b.qa[k]||{n:0,c:0};m.qa[k]=x.n>=y.n?x:y}m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
 let S=fresh();
-try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){S=fresh()}
+try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".backup",raw)}catch(x){}S=fresh()}
 
 /* ======================= HELPERS ======================= */
 const $=q=>document.querySelector(q);
@@ -2092,7 +2101,16 @@ NH.update=v=>{if(v==="quiet")return;
   else if(v.startsWith("apk:")){const[name,url]=v.slice(4).split("|");updStatus=`Version ${name} is available.`;banner(`<span>A new version of the app (${esc(name)}) is available.</span><button id="updGo">Download</button>`);$("#updGo").onclick=()=>{try{NATIVE.openUrl(url)}catch(e){}}}
   else if(v.startsWith("error:"))updStatus="Couldn't check for updates: "+v.slice(6);
   const s=$("#updStatus");if(s)s.textContent=updStatus};
-window.__back=()=>{if(cur()!=="review"){location.hash="review";return true}return false};
+/* Android Back: close what's open, then go up one level; only leave the app from Review. */
+let LASTTAB="review";
+window.__back=()=>{const v=cur();
+  if(typeof SUBJ_OPEN!=="undefined"&&SUBJ_OPEN){SUBJ_OPEN=false;V.review("#subjBtn");return true}
+  if(v==="review"){if(FOCUS){FOCUS=null;qid=null;V.review("h2");say("Back to today's mix");return true}return false}
+  if(v==="quiz"){if(QZ.view!=="home"){QZ.view="home";route();scrollTo(0,0);focusOn("h2");return true}location.hash="review";return true}
+  if(v==="cases"&&CS&&!CSL){CSL=true;V.cases("h2");scrollTo(0,0);return true}
+  if(["cases","mathguide","build","say","saved"].includes(v)){QZ.view="home";location.hash="quiz";return true}
+  if(v==="settings"){location.hash=LASTTAB==="settings"?"review":LASTTAB;return true}
+  location.hash="review";return true};
 
 /* ======================= SPEECH ======================= */
 let TTS=null,DICT=null;
@@ -2172,8 +2190,10 @@ const recallNow=c=>num(c.s)?fR(Math.max(0,day()-c.lr),c.s):(c.r>0&&c.iv>0?fR(Mat
 const ivLabel=(d,g,isNew)=>d>0?(d===1?"1 day":d<30?d+" days":d<365?Math.round(d/30)+" mo":+(d/365).toFixed(1)+" yr"):(g===0?"<1 min":isNew?"later today":"<1 min");
 /* FOCUS: a subject chosen on the Review page for this session only (null = today's mix of the topics in Study settings). */
 let FOCUS=null,SUBJ_OPEN=false;
-const active=id=>!S.susp.includes(id)&&(FOCUS==="__saved"?S.marks.includes(id):FOCUS?CARDSYS[id]===FOCUS:S.set.sys.includes(CARDSYS[id]));
-const subjName=k=>k==="__saved"?"Saved cards":SYSN[k];
+const XSET=()=>FOCUS==="__saved"||FOCUS==="__problem";let PASS={k:null,s:new Set()};const passSet=()=>{if(PASS.k!==FOCUS)PASS={k:FOCUS,s:new Set()};return PASS.s};
+const isProblem=id=>!!(S.cards[id]&&S.cards[id].l>=LEECH);
+const active=id=>!S.susp.includes(id)&&(FOCUS==="__saved"?S.marks.includes(id):FOCUS==="__problem"?isProblem(id):FOCUS?CARDSYS[id]===FOCUS:S.set.sys.includes(CARDSYS[id]));
+const subjName=k=>k==="__saved"?"Saved cards":k==="__problem"?"Problem cards":SYSN[k];
 const activeAll=id=>!S.susp.includes(id)&&S.set.sys.includes(CARDSYS[id]);
 function newLeft(){if(S.nt.d!==day())S.nt={d:day(),n:0};return Math.max(0,S.set.np-S.nt.n)}
 const unseen=()=>DECK.filter(id=>active(id)&&!S.cards[id]);
@@ -2184,7 +2204,8 @@ function newCards(n,seen){seen=seen||new Set();const t=day();Object.keys(S.cards
   const by=new Map();for(const id of unseen()){if(sibOf(id)&&seen.has(sibOf(id)))continue;const k=CARDSYS[id];if(!by.has(k))by.set(k,[]);by.get(k).push(id)}
   const lists=[...by.entries()].sort((a,b)=>(AREAN[b[0]]?1:0)-(AREAN[a[0]]?1:0)).map(e=>e[1]),out=[];   /* NCLEX exam-area cards lead the rotation */let i=0;while(out.length<n&&lists.some(l=>l.length)){const l=lists[i%lists.length];if(l.length){const id=l.shift();const sk=sibOf(id);if(!sk||!seen.has(sk)){out.push(id);if(sk)seen.add(sk)}}i++}return out}
 /* With an exam date, cards due after the exam are brought forward, spread over the last two weeks before it. */
-const dueOf=id=>{const c=S.cards[id],ex=examIn();if(ex<2||c.due<S.set.exam)return c.due;let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))|0;return S.set.exam-1-(Math.abs(h)%Math.min(14,ex-1))};
+/* With an exam date, a card next due after the exam is brought forward to a fixed day in the last two weeks, unless it was already reviewed in that window. */
+const dueOf=id=>{const c=S.cards[id],ex=examIn();if(ex<1||c.due<S.set.exam||(c.lr||0)>=S.set.exam-14)return c.due;let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))|0;return Math.min(c.due,S.set.exam-1-(Math.abs(h)%14))};
 const dueIds=all=>{const t=day(),f=all?activeAll:active;return DECK.filter(id=>f(id)&&S.cards[id]&&dueOf(id)<=t)};
 /* Over the daily review limit, "catch-up mode" shows the cards most likely to be forgotten first and pauses new cards. */
 /* Reviews (not first-time cards) graded today, so the limit is per day rather than per batch. */
@@ -2194,7 +2215,7 @@ const catchUp=()=>dueIds().length>capLeft();
 /* Same-drug cards ("siblings") are spaced out: once one is studied or queued today, the others wait for another day. */
 function burySibs(ids){const t=day(),seen=new Set(Object.keys(S.cards).filter(id=>sibOf(id)&&S.cards[id].lr===t).map(sibOf)),out=[];
   for(const id of ids){const k=sibOf(id);if(k){if(seen.has(k))continue;seen.add(k)}out.push(id)}return out}
-function buildQueue(){if(FOCUS==="__saved"){Q=S.marks.filter(id=>CARDSYS[id]);return}let due=dueIds();const left=capLeft();if(due.length>left){Q=burySibs(due.sort((a,b)=>recallNow(S.cards[a])-recallNow(S.cards[b]))).slice(0,left);return}
+function buildQueue(){if(XSET()){const ps=passSet();Q=(FOCUS==="__saved"?S.marks:Object.keys(S.cards)).filter(id=>CARDSYS[id]&&active(id)&&!ps.has(id));return}let due=dueIds();const left=capLeft();if(due.length>left){Q=burySibs(due.sort((a,b)=>recallNow(S.cards[a])-recallNow(S.cards[b]))).slice(0,left);return}
   const d=burySibs(shuf(due));const seen=new Set(d.map(sibOf).filter(Boolean));Q=d.concat(newCards(newLeft(),seen))}
 /* Streak: days with at least one card or question. One missed day a week is a built-in rest day and doesn't break it. */
 function streak(){const set=new Set(S.days),t=day();let d=set.has(t)?t:t-1,st=0,rest=null;
@@ -2343,21 +2364,24 @@ function progressView(focus){const app=$("#app"),t=day();const days=new Set(S.da
   const rl=S.rlog.filter(x=>x[0]>t-30&&x[1]),rp=rl.filter(x=>x[2]).length;const mature=Object.values(S.cards).filter(c=>c.iv>=21).length;
   const rows=AREAS.map(([k,n])=>[k,n,areaStats(k)]);const untouched=rows.filter(r=>!r[2].n).map(r=>r[1]);
   const topicsNot=SYS.filter(([k])=>!DECK.some(id=>CARDSYS[id]===k&&S.cards[id])).map(s=>s[1]);const weak=weakArea();
-  app.innerHTML=`<h2 tabindex="-1">Progress report</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>
-  ${examIn()>=0?`<div class="card"><p style="margin:0"><b>Exam ${examIn()===0?"today":"in "+examIn()+" day"+(examIn()===1?"":"s")}.</b> ${examIn()>0?"Reviews are scheduled so every started card comes up again before then.":"Good luck!"}</p></div>`:""}
-  ${examIn()>=1?`<div class="card"><p class="f" style="margin-top:0">Your plan to exam day</p>${weekPlanHTML()}</div>`:""}${planInfo()&&planInfo().U?`<div class="card">${planHTML()}</div>`:""}<div class="card"><p class="f" style="margin-top:0">Study habit</p><p>Studied ${d7} of the last 7 days and ${d30} of the last 30.</p>
+  const ex=examIn();
+  app.innerHTML=`<h2 tabindex="-1">Progress</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>
+  <div class="card"><p style="margin:0">${ex>=0?`<b>Exam ${ex===0?"today":"in "+ex+" day"+(ex===1?"":"s")}.</b> ${ex>0?"Reviews are scheduled so every started card comes up again before then.":"Good luck!"}`:S.set.exam?`<b>Your exam date has passed.</b> Set a new date if you're retaking it.`:`<b>No exam date yet.</b> Add it to get a week-by-week plan.`}</p>${ex<1?`<div class="row" style="margin-top:8px"><label class="sr" for="pex">Exam date</label><input type="date" id="pex" min="${isoDay(day()+1)}" max="${isoDay(day()+3650)}" style="min-height:48px"></div>`:""}</div>
+  ${ex>=1?`<div class="card">${weekPlanHTML()}</div>`:""}${planInfo()&&planInfo().U?`<div class="card">${planHTML()}</div>`:""}<div class="card"><p class="f" style="margin-top:0">Study habit</p><p>Studied ${d7} of the last 7 days and ${d30} of the last 30.</p>
   <p class="f">Card memory</p><p>${mature} mature cards (next review 21+ days away). ${rl.length>=20?`In the last 30 days you recalled <b>${pct(rp,rl.length)}%</b> of mature cards (${rl.length} reviews); your target is ${effRet()}%${effRet()>S.set.ret?" (raised for your exam)":""}.`:`Not enough reviews of mature cards yet to measure recall (${rl.length} of 20 needed).`}</p></div>
   <div class="card"><p class="f" style="margin-top:0">Exam areas (exam-style, case study, dosage and lab questions)</p>
   <div class="scroll"><table class="rules"><thead><tr><th>Area</th><th>Last 40</th><th>Trend</th></tr></thead><tbody>
-  ${rows.map(([k,n,s])=>`<tr><td>${esc(n)}<br><span class="note">${s.n} answered</span></td><td>${!s.ln?`<span class="note">none yet</span>`:s.ln<5?`<span class="note">${s.ln} so far</span>`:`${pct(s.lc,s.ln)}%${s.ln<20?`<br><span class="note">early (${s.ln})</span>`:""}`}</td><td>${s.ln>=20&&s.pn>=20?(()=>{const d=pct(s.lc,s.ln)-pct(s.pc,s.pn);return d>=5?`<span aria-hidden="true">▲</span> ${d}<span class="sr"> points up</span>`:d<=-5?`<span aria-hidden="true">▼</span> ${-d}<span class="sr"> points down</span>`:"steady"})():`<span class="note">—</span>`}</td></tr>`).join("")}
+  ${rows.map(([k,n,s])=>`<tr><td>${esc(n)}<br><span class="note">${s.n} answered</span><br><button class="linkb" data-pa="${k}">Quick 10</button></td><td>${!s.ln?`<span class="note">none yet</span>`:s.ln<5?`<span class="note">${s.ln} so far</span>`:`${pct(s.lc,s.ln)}%${s.ln<20?`<br><span class="note">early (${s.ln})</span>`:""}`}</td><td>${s.ln>=20&&s.pn>=20?(()=>{const d=pct(s.lc,s.ln)-pct(s.pc,s.pn);return d>=5?`<span aria-hidden="true">▲</span> ${d}<span class="sr"> points up</span>`:d<=-5?`<span aria-hidden="true">▼</span> ${-d}<span class="sr"> points down</span>`:"steady"})():`<span class="note">—</span>`}</td></tr>`).join("")}
   </tbody></table></div><p class="note">Based on your last 40 answers in each area. Under 20 answers it's an early estimate; trends compare your last 40 with the 40 before.</p>${(()=>{const l=S.qlog.slice(-200);return l.length>=10?`<p><b>Overall: ${pct(l.filter(x=>x[2]).length,l.length)}%</b> of your last ${l.length} answers.</p>`:""})()}
-  ${weak?`<div class="row"><button class="btn main" id="pq10">Quick 10: ${esc(AREA_NAMES[weak])}</button></div>`:""}</div>
+  ${weak?`<div class="row"><button class="btn main wrapb" id="pq10">Quick 10 in your weakest area: ${esc(AREA_NAMES[weak])}</button></div>`:""}</div>
   ${leeches().length?`<div class="card"><p class="f" style="margin-top:0">Problem cards (${leeches().length})</p><p class="note" style="margin-top:0">Cards you've missed ${LEECH} or more times. A memory tip helps most; paused cards stay out of review until you bring them back.</p>
-    <ul class="plist">${leeches().slice(0,30).map(x=>`<li><span>${esc(cardLabel(x.id))}<small>missed ${x.l} times${S.notes[x.id]?" · has a tip":""}${x.susp?" · paused":""}</small></span><button class="linkb" data-susp="${esc(x.id)}">${x.susp?"Bring back":"Pause"}</button></li>`).join("")}</ul></div>`:""}
+    <div class="row" style="margin:0 0 6px"><button class="btn" id="pstudy">Study problem cards</button></div><ul class="plist">${leeches().slice(0,30).map(x=>`<li><span>${esc(cardLabel(x.id))}<small>missed ${x.l} times${S.notes[x.id]?" · has a tip":""}${x.susp?" · paused":""}</small></span><button class="linkb" data-susp="${esc(x.id)}">${x.susp?"Bring back":"Pause"}</button></li>`).join("")}</ul></div>`:""}
   ${untouched.length||topicsNot.length?`<div class="card"><p class="f" style="margin-top:0">Not practised yet</p>${untouched.length?`<p>Exam areas: ${untouched.map(esc).join(", ")}.</p>`:""}${topicsNot.length?`<p>Card topics: ${topicsNot.map(esc).join(", ")}.</p>`:""}</div>`:""}
-  <div class="row"><a class="btn" href="#review">Back to review</a><a class="btn ghost" href="#quiz">Quizzes</a></div>`;
+  `;bindWeek();const px=$("#pex");if(px)px.onchange=()=>{const n=px.value?dayOfIso(px.value):0;if(num(n)&&n>day()&&n<day()+3660){S.set.exam=n;save();qid=null;V.progress("#app h2");say("Exam date saved")}};
+  document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{QZ.mode="scen";QZ.areas=[b.dataset.pa];QZ.n=10;QZ.run=newRun();location.hash="#quiz"});
+  const pst=$("#pstudy");if(pst)pst.onclick=()=>{FOCUS="__problem";qid=null;location.hash="#review"};
   const ps=$("#planSet");if(ps)ps.onclick=()=>{S.set.np=+ps.dataset.np;save();V.progress("h2");say("New cards per day set to "+S.set.np)};
-  if($("#pq10"))$("#pq10").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.run=newRun();location.hash="#quiz"};focusOn(focus)}
+  if($("#pq10"))$("#pq10").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"};focusOn(focus)}
 
 /* Problem cards ("leeches"): missed 8 or more times. They get a memory-tip prompt and can be paused. */
 const LEECH=8;
@@ -2397,18 +2421,19 @@ function copyText(txt){let ok=false;try{const ta=document.createElement("textare
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rep]");if(!b)return;e.preventDefault();
   const nx=b.parentElement.querySelector(".repbox");if(nx){nx.remove();return}const id=b.dataset.rep,what=b.dataset.repw;
   const box=document.createElement("div");box.className="repbox";box.innerHTML=`<label class="f" for="repTxt">What's wrong? (a source helps)</label><textarea id="repTxt" rows="3" style="width:100%"></textarea>
-   <div class="row"><button class="btn" id="repCopy">Save and copy</button><button class="btn ghost" id="repGh">Send on GitHub</button></div><p class="note" id="repSt" role="status">Saved reports are listed under Study settings, ready to copy into a text or email to your instructor or the app's developer. Sending on GitHub needs a free account.</p>`;
+   <div class="row"><button class="btn" id="repCopy">Save and copy</button><button class="btn ghost" id="repGh">Send on GitHub</button></div><p class="note" id="repSt" role="status">Saved reports are listed in Settings, ready to copy into a text or email to your instructor or the app's developer. Sending on GitHub needs a free account.</p>`;
   b.insertAdjacentElement("afterend",box);focusOn("#repTxt");
-  box.querySelector("#repCopy").onclick=()=>{const note=box.querySelector("#repTxt").value.trim();logReport(id,what,note);const ok=copyText(reportText({id,what,note}));box.querySelector("#repSt").textContent=ok?"Saved and copied. Paste it into a text or email.":"Saved. Find it under Study settings → Your reports."};
+  box.querySelector("#repCopy").onclick=()=>{const note=box.querySelector("#repTxt").value.trim();logReport(id,what,note);const ok=copyText(reportText({id,what,note}));box.querySelector("#repSt").textContent=ok?"Saved and copied. Paste it into a text or email.":"Saved. Find it under Settings → Your reports."};
   box.querySelector("#repGh").onclick=()=>{const note=box.querySelector("#repTxt").value.trim();logReport(id,what,note);openReport(id,what,note)}});
 
 const GEAR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const reSettings=()=>{if(cur()==="settings")V.settings();else V.review()};
 function settingsHTML(){
   const appSection=NATIVE?`<p class="note" style="margin-top:6px">Version ${esc(appInfo?appInfo.versionName:"?")} · content ${esc(appInfo?appInfo.page:"?")}. Content updates download automatically.</p><div class="row" style="margin-top:6px"><button class="btn" id="chkUpd">Check for updates</button></div><p class="note" id="updStatus" role="status">${esc(updStatus)}</p>`:"";
-  return`<div id="setd"><section class="sec"><h3>Your exam</h3>  <label class="f" for="exd" style="margin-top:0">NCLEX-PN exam date (optional)</label><div class="row" style="margin-top:0"><input type="date" id="exd" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam?isoDay(S.set.exam):""}" style="min-height:48px">${S.set.exam?`<button class="btn ghost" id="exClear">Clear</button>`:""}</div>
-  <p class="note" style="margin-top:4px">With a date set, reviews get more frequent in the last month and every card comes up again before the exam.</p>
-  ${planHTML()}</section>
+  return`<div id="setd"><section class="sec"><h3>Your exam</h3>  <label class="f" for="exd" style="margin-top:0">NCLEX-PN exam date (optional)</label><div class="row" style="margin-top:0"><input type="date" id="exd" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam&&S.set.exam>=day()?isoDay(S.set.exam):""}" style="min-height:48px">${S.set.exam?`<button class="btn ghost" id="exClear">Clear</button>`:""}</div>${S.set.exam&&S.set.exam<day()?`<p class="note" style="margin-top:4px"><b>Your exam date (${isoDay(S.set.exam)}) has passed.</b> Set a new one if you're retaking it, or clear it.</p>`:""}
+  <p class="note" style="margin-top:4px">With a date set, reviews get more frequent in the last month and every card comes up again before the exam. Your week-by-week plan is on <a href="#progress">Progress</a>.</p></section>
+  <section class="sec"><h3>Backup and restore</h3>${backupHTML()}</section>
+  ${remHTML()?`<section class="sec"><h3>Daily reminder</h3>${remHTML()}</section>`:""}
   <section class="sec"><h3>Reviewing cards</h3>
   <label class="f" for="np" style="margin-top:0">New cards per day</label><select id="np">${NP.map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
   <label class="f" for="rm">Review style</label><select id="rm">${RMS.map(([k,n])=>`<option value="${k}" ${k===S.set.rm?"selected":""}>${n}</option>`).join("")}</select>
@@ -2417,12 +2442,12 @@ function settingsHTML(){
   <label class="f" for="cap">Most reviews per day</label><select id="cap">${CAPS.map(n=>`<option value="${n}" ${n===S.set.cap?"selected":""}>${n>5000?"No limit":n}</option>`).join("")}</select>
   <label class="f" for="ret">Target recall</label><select id="ret">${RETS.map(n=>`<option value="${n}" ${n===S.set.ret?"selected":""}>${n}%${n===90?" (recommended)":n===95?" (close to an exam: more reviews)":" (fewer reviews)"}</option>`).join("")}</select>
   <p class="note" style="margin-top:4px">Your streak counts days with at least one card or question. One missed day a week is a free rest day.</p></section>
-  <section class="sec"><h3>Topics in today's mix</h3><p class="note" style="margin-top:0">These topics are mixed together on the Review page. To study one subject, tap Choose subject there.</p>${SUBJ_GROUPS().filter(g=>g[1].length&&g[0]!=="Your saved cards").map(([g,ks])=>`<p class="f" style="margin:12px 0 6px">${esc(g)}</p>${sysChips(S.set.sys,"data-rs",SYS.filter(s=>ks.includes(s[0])))}`).join("")}</section>
-  ${remHTML()?`<section class="sec"><h3>Daily reminder</h3>${remHTML()}</section>`:""}
-
-  <section class="sec"><h3>Backup and restore</h3>${backupHTML()}</section>
+  <section class="sec"><details><summary><h3 style="display:inline">Topics in today's mix</h3> <span class="note">(${S.set.sys.length} on)</span></summary><p class="note" style="margin-top:6px">These topics are mixed together on Review. To study just one, tap Subject on Review.</p>${SUBJ_GROUPS().filter(g=>g[1].length&&g[0]!=="Saved and problem cards").map(([g,ks])=>`<p class="f" style="margin:12px 0 6px">${esc(g)}</p>${sysChips(S.set.sys,"data-rs",SYS.filter(s=>ks.includes(s[0])))}`).join("")}</details></section>
+  <section class="sec"><details id="labD"><summary><h3 style="display:inline">Lab ranges</h3> <span class="note">(edit to match your program)</span></summary>${labEditHTML()}</details></section>
   ${S.reports.length?`<section class="sec"><h3>Problem reports</h3><details><summary>Your reports (${S.reports.length})</summary><textarea id="repAll" rows="5" style="width:100%;font-size:13px" readonly aria-label="Your problem reports">${esc(S.reports.map(reportText).join("\n"))}</textarea><div class="row"><button class="btn" id="repCopyAll">Copy all</button></div></details></section>`:""}
-    <section class="sec"><h3>App</h3><p class="note" id="sync" role="status" style="margin-top:0">${esc(syncText)}</p>${appSection}
+    <section class="sec"><details><summary><h3 style="display:inline">Washington LPN license</h3></summary>${waHTML()}</details></section>
+  <section class="sec"><details><summary><h3 style="display:inline">About Termwise</h3></summary>${aboutHTML()}</details></section>
+  <section class="sec"><h3>App</h3><p class="note" id="sync" role="status" style="margin-top:0">${esc(syncText)}</p>${appSection}
   <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></section></div>`;}
 /* ---------- Study plan for the exam date ---------- */
 function planInfo(){const ex=examIn();if(ex<=7)return null;const U=DECK.filter(id=>activeAll(id)&&!S.cards[id]).length;if(!U)return{U,need:0,days:ex-7};const days=ex-7;return{U,days,need:Math.ceil(U/days)}}
@@ -2439,31 +2464,37 @@ const PLANW={cc:21,sf:13,hp:9,ps:12,bc:10,ph:13,rr:12,pa:10};
 function weekPlan(){const ex=examIn();if(ex<1)return null;const W=Math.max(1,Math.ceil(ex/7));
   const score=k=>{const s=areaStats(k);const acc=s.ln>=5?s.lc/s.ln:.6;return PLANW[k]*(1.2-acc)};
   const order=AREAS.map(a=>a[0]).sort((a,b)=>score(b)-score(a));const weeks=[];
-  for(let i=0;i<W;i++){const last=i===W-1&&W>1;const areas=last?order.slice(0,2):[order[(2*i)%order.length],order[(2*i+1)%order.length]];
-    const tasks=last?["Practice exam: 85 questions, timed","Redo my misses","Quick 10 in your two weakest areas","Light review the day before; rest and sleep"]
-      :[`Quick 10 in ${AREA_NAMES[areas[0]]} and ${AREA_NAMES[areas[1]]}, three times this week`,"Two case studies",`Daily cards: reach your goal of ${S.set.goal} most days`,...(i%2===1?["Practice exam: 50 questions"]:[])];
+  for(let i=0;i<W;i++){const last=i===W-1;const areas=last?order.slice(0,2):[order[(2*i)%order.length],order[(2*i+1)%order.length]];
+    const tasks=last?[{t:"Practice exam: 85 questions, timed",a:"exam:85"},{t:"Redo my misses",a:"miss"},{t:`Quick 10: ${AREA_NAMES[areas[0]]}`,a:"q:"+areas[0]},{t:"Light review the day before; rest and sleep",a:""}]
+      :[{t:`Quick 10: ${AREA_NAMES[areas[0]]}`,a:"q:"+areas[0],n:"Three times this week"},{t:`Quick 10: ${AREA_NAMES[areas[1]]}`,a:"q:"+areas[1],n:"Three times this week"},{t:"Two case studies",a:"cases"},{t:`Daily cards: reach your goal of ${S.set.goal}`,a:"review",n:"Most days"},...(i%2===1?[{t:"Practice exam: 50 questions",a:"exam:50"}]:[])];
     weeks.push({i,last,areas,tasks,start:day()+i*7})}
   return{W,weeks}}
-function weekBarHTML(){const p=weekPlan();if(!p)return"";const w=p.weeks[0];
-  return`<div class="wkbar"><span>${w.last?"<b>Final week:</b> review and a full practice exam":`<b>This week:</b> ${esc(AREA_NAMES[w.areas[0]])} and ${esc(AREA_NAMES[w.areas[1]])}`}</span>${w.last?`<a class="chip" href="#quiz">Practice</a>`:`<button class="chip" id="wkGo">Study it</button>`}</div>`}
-function weekPlanHTML(){const p=weekPlan();if(!p)return`<p class="note" style="margin:0">Set your exam date in Settings to get a week-by-week plan.</p>`;
-  const dn=d=>{const x=new Date(d*864e5);return x.toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"})};
-  return`<ol class="wkplan">${p.weeks.slice(0,10).map(w=>`<li class="${w.i===0?"now":""}"><b>${w.i===0?"This week":`Week of ${dn(w.start)}`}${w.last?" · final review":""}</b><span>${w.last?"":`Focus: ${esc(AREA_NAMES[w.areas[0]])}, ${esc(AREA_NAMES[w.areas[1]])}`}</span><ul>${w.tasks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`).join("")}</ol>${p.W>10?`<p class="note">Showing the next 10 weeks.</p>`:""}
+function weekPlanHTML(){const p=weekPlan();if(!p)return"";
+  const dn=d=>{const x=new Date(d*864e5);return x.toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"})};const w=p.weeks[0];
+  const ico={exam:"clock",miss:"redo",q:"bolt",cases:"doc",review:"play"};
+  return`<p class="f" style="margin-top:0">${w.last?"Final week: review and a full practice exam":`This week: ${esc(AREA_NAMES[w.areas[0]])} and ${esc(AREA_NAMES[w.areas[1]])}`}</p>
+  <div class="qgroup wkdo">${w.tasks.map(x=>x.a?`<button class="qrow" data-wk="${esc(x.a)}">${qico(ico[x.a.split(":")[0]]||"play")}<span class="qt"><b>${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:""}</span><span class="qchev" aria-hidden="true">›</span></button>`:`<div class="qrow" style="cursor:default">${qico("play")}<span class="qt"><b>${esc(x.t)}</b></span></div>`).join("")}</div>
+  ${p.W>1?`<details class="wkmore"><summary>Later weeks (${Math.min(p.W,10)-1})</summary><ol class="wkplan">${p.weeks.slice(1,10).map(w=>`<li><b>Week of ${dn(w.start)}${w.last?" · final review":""}</b><span>${w.last?"Practice exam, misses, rest":`Focus: ${esc(AREA_NAMES[w.areas[0]])}, ${esc(AREA_NAMES[w.areas[1]])}`}</span></li>`).join("")}</ol></details>`:""}
   <p class="note">Focus areas are ranked by how much each is tested and your recent accuracy, so the plan changes as you improve.</p>`}
+function bindWeek(){document.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.wk.split(":");
+  if(k==="q"){QZ.mode="scen";QZ.areas=[v];QZ.n=10;QZ.run=newRun();location.hash="#quiz"}
+  else if(k==="exam"){QZ.mode="exam";QZ.examN=+v;QZ.timed=v==="85"?true:QZ.timed;QZ.run=null;QZ.view="setup";location.hash="#quiz"}
+  else if(k==="miss"){if(!S.miss.length){say("No misses to redo right now");return}QZ.mode="miss";QZ.run=newRun();location.hash="#quiz"}
+  else if(k==="cases"){CSL=true;location.hash="#cases"}else location.hash="#review"})}
 
 /* ---------- Subject picker on the Review page ---------- */
-const SUBJ_GROUPS=()=>[...(savedC()?[["Your saved cards",["__saved"]]]:[]),["NCLEX exam areas",AREAS.map(a=>a[0])],["Pharmacology",["drugs","pairs"].filter(k=>SYSN[k])],...(SYSN.pics?[["Skills pictures",["pics"]]]:[]),["Medical terminology",SYS.map(s=>s[0]).filter(k=>!AREAN[k]&&!["drugs","pairs","pics"].includes(k))]];
-function subjCounts(k){if(k==="__saved")return{due:savedC(),nw:0};const t=day();let due=0,nw=0;for(const id of DECK){if(CARDSYS[id]!==k)continue;const c=S.cards[id];if(!c)nw++;else if(dueOf(id)<=t)due++}return{due,nw}}
-function subjQuiz(k){if(k==="__saved")return null;if(AREAN[k])return()=>{QZ.mode="scen";QZ.areas=[k]};if(k==="abbr")return()=>{QZ.mode="abbr"};if(QSYS.some(s=>s[0]===k))return()=>{QZ.mode="d2t";QZ.sys=[k]};return null}
-const GROUP_META={"Your saved cards":["★","Cards you saved for later","sv"],"NCLEX exam areas":["N","The 8 areas of the NCLEX-PN test plan","nx"],"Pharmacology":["Rx","Drug cards and look-alike pairs","rx"],"Medical terminology":["Aa","Body systems, word parts and abbreviations","tm"],"Skills pictures":["▣","Positions, injection sites, ECG strips, pressure injuries, PPE","pc"]};
-function subjHTML(){const lab=FOCUS?subjName(FOCUS):"Today's mix";const q=FOCUS&&subjQuiz(FOCUS);
-  let h=`<div class="subj"><button class="subjsel" id="subjBtn" aria-haspopup="dialog" aria-expanded="${SUBJ_OPEN}" aria-controls="subjPanel"><span class="ssico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><span class="sstxt"><small>Subject</small><b>${esc(lab)}</b></span><span class="sscar" aria-hidden="true">▾</span></button>`;
-  if(FOCUS)h+=`<div class="chips" style="margin-top:8px">${q?`<button class="chip" id="subjQuiz">Quiz this subject</button>`:""}<button class="chip" id="subjAll">Back to today's mix</button></div>`;
+const SUBJ_GROUPS=()=>[...(savedC()||leeches().length?[["Saved and problem cards",[...(savedC()?["__saved"]:[]),...(leeches().some(x=>!x.susp)?["__problem"]:[])]]]:[]),["NCLEX exam areas",AREAS.map(a=>a[0])],["Pharmacology",["drugs","pairs"].filter(k=>SYSN[k])],...(SYSN.pics?[["Skills pictures",["pics"]]]:[]),["Medical terminology",SYS.map(s=>s[0]).filter(k=>!AREAN[k]&&!["drugs","pairs","pics"].includes(k))]];
+function subjCounts(k){if(k==="__saved")return{due:savedC(),nw:0};if(k==="__problem")return{due:leeches().filter(x=>!x.susp).length,nw:0};const t=day();let due=0,nw=0;for(const id of DECK){if(CARDSYS[id]!==k||S.susp.includes(id))continue;const c=S.cards[id];if(!c)nw++;else if(dueOf(id)<=t)due++}return{due,nw}}
+function subjQuiz(k){if(k==="__saved"||k==="__problem")return null;if(AREAN[k])return()=>{QZ.mode="scen";QZ.areas=[k]};if(k==="abbr")return()=>{QZ.mode="abbr"};if(QSYS.some(s=>s[0]===k))return()=>{QZ.mode="d2t";QZ.sys=[k]};return null}
+const GROUP_META={"Saved and problem cards":["★","Extra practice; cards that aren't due yet keep their schedule","sv"],"NCLEX exam areas":["N","The 8 areas of the NCLEX-PN test plan","nx"],"Pharmacology":["Rx","Drug cards and look-alike pairs","rx"],"Medical terminology":["Aa","Body systems, word parts and abbreviations","tm"],"Skills pictures":["▣","Positions, injection sites, ECG strips, pressure injuries, PPE","pc"]};
+function subjHTML(extra=""){const lab=FOCUS?subjName(FOCUS):"Today's mix";const q=FOCUS&&subjQuiz(FOCUS);
+  let h=`<div class="subj"><div class="subjline"><button class="subjsel" id="subjBtn" aria-haspopup="dialog" aria-expanded="${SUBJ_OPEN}" aria-controls="subjPanel"><span class="ssico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><span class="sstxt"><small>Subject</small><b>${esc(lab)}</b></span><span class="sscar" aria-hidden="true">▾</span></button>${extra}</div>`;
+  if(FOCUS)h+=`<div class="chips" style="margin-top:8px">${q?`<button class="chip" id="subjQuiz">Practice questions</button>`:""}<button class="chip" id="subjAll">Back to today's mix</button></div>`;
   if(SUBJ_OPEN){h+=`<div class="sheetbg" id="subjBg"></div><div id="subjPanel" class="sheet" role="dialog" aria-modal="true" aria-label="Choose a subject"><div class="sheethd"><b>Choose a subject</b><button class="chip" id="subjX">Close</button></div><div class="sheetbody">
     <button class="srow mix" data-subj="" aria-pressed="${!FOCUS}"><span class="sname">Today's mix<small>Everything due across your topics</small></span><span class="scnt">${dueIds(true).length} due</span>${!FOCUS?'<span class="schk" aria-hidden="true">✓</span>':""}</button>`;
     for(const[g,ks]of SUBJ_GROUPS()){if(!ks.length)continue;const[ico,desc,cls]=GROUP_META[g]||["•","",""];
       h+=`<div class="sgrp ${cls}"><div class="sgh"><span class="sgi" aria-hidden="true">${ico}</span><span><b>${esc(g)}</b><small>${esc(desc)}</small></span></div>${ks.map(k=>{const c=subjCounts(k);
-        return`<button class="srow" data-subj="${k}" aria-pressed="${FOCUS===k}"><span class="sname">${esc(subjName(k))}</span><span class="scnt">${k==="__saved"?c.due+" cards":[c.due?c.due+" due":"",c.nw?c.nw+" new":""].filter(Boolean).join(" · ")||"all done"}</span>${FOCUS===k?'<span class="schk" aria-hidden="true">✓</span>':""}</button>`}).join("")}</div>`}
+        return`<button class="srow" data-subj="${k}" aria-pressed="${FOCUS===k}"><span class="sname">${esc(subjName(k))}</span><span class="scnt">${k==="__saved"||k==="__problem"?c.due+" cards":[c.due?c.due+" due":"",c.nw?c.nw+" new":""].filter(Boolean).join(" · ")||"all done"}</span>${FOCUS===k?'<span class="schk" aria-hidden="true">✓</span>':""}</button>`}).join("")}</div>`}
     h+=`</div></div>`}
   return h+`</div>`}
 function bindSubj0(){}
@@ -2478,14 +2509,12 @@ function bindSubj(){const wg=$("#wkGo");if(wg)wg.onclick=()=>{const p=weekPlan()
 const SKEY=KEY+".session";
 function saveSession(){try{localStorage.setItem(SKEY,JSON.stringify({t:Date.now(),d:day(),focus:FOCUS,qz:{mode:QZ.mode,areas:QZ.areas,sys:QZ.sys,examN:QZ.examN,timed:QZ.timed,run:QZ.run},cs:CS,Q,qid},(k,v)=>v instanceof Set?{__set:[...v]}:v))}catch(e){}}
 function loadSession(){let s;try{s=JSON.parse(localStorage.getItem(SKEY)||"null",(k,v)=>v&&typeof v==="object"&&Array.isArray(v.__set)?new Set(v.__set):v)}catch(e){return}if(!isObj(s))return;
-  if(s.focus==="__saved"||(typeof s.focus==="string"&&SYSN[s.focus]))FOCUS=s.focus;
+  if(s.focus==="__saved"||s.focus==="__problem"||(typeof s.focus==="string"&&SYSN[s.focus]))FOCUS=s.focus;
   if(Date.now()-s.t>12*36e5)return;
   try{if(isObj(s.qz)){if(MODES.some(m=>m[0]===s.qz.mode))QZ.mode=s.qz.mode;if(Array.isArray(s.qz.areas)&&s.qz.areas.length)QZ.areas=s.qz.areas.filter(k=>AREAN[k]);if(Array.isArray(s.qz.sys)&&s.qz.sys.length)QZ.sys=s.qz.sys.filter(k=>SYSN[k]);
-    const r=s.qz.run;if(isObj(r)&&Array.isArray(r.qs)&&r.qs.length&&num(r.i)&&r.i<r.qs.length){if(!(r.sel instanceof Set))r.sel=new Set();r.hist=r.hist||[];r.miss=r.miss||[];r.log=r.log||[];QZ.run=r}}
-    if(isObj(s.cs)&&isObj(s.cs.c)&&Array.isArray(s.cs.c.items)&&num(s.cs.i)&&s.cs.i<s.cs.c.items.length)CS=s.cs;
+    const r=s.qz.run;const okQ=q=>isObj(q)&&typeof q.q==="string"&&(Array.isArray(q.opts)||q.kind==="num"||q.spell||Array.isArray(q.keys));if(isObj(r)&&Array.isArray(r.qs)&&r.qs.length&&r.qs.every(okQ)&&num(r.i)&&r.i<r.qs.length){if(!(r.sel instanceof Set))r.sel=new Set();r.hist=r.hist||[];r.miss=r.miss||[];r.log=r.log||[];QZ.run=r}}
+    if(isObj(s.cs)&&isObj(s.cs.c)&&Array.isArray(s.cs.c.items)&&s.cs.c.items.length&&s.cs.c.items.every(it=>isObj(it)&&typeof it.type==="string")&&Array.isArray(s.cs.a)&&s.cs.a.length===s.cs.c.items.length&&Array.isArray(s.cs.done)&&num(s.cs.i)&&s.cs.i<s.cs.c.items.length){CS=s.cs;CSL=true}
     if(s.d===day()&&Array.isArray(s.Q)){Q=s.Q.filter(id=>CARDSYS[id]);if(Q.includes(s.qid))qid=s.qid}}catch(e){QZ.run=null;CS=null}}
-const resumeHTML=()=>{const r=QZ.run,c=CS;const bits=[];if(r&&r.i<r.qs.length)bits.push(`<a class="btn main resume" href="#quiz">Resume ${QZ.mode==="exam"?"practice exam":"quiz"} · question ${r.i+1} of ${r.qs.length}</a>`);
-  if(c&&c.i<c.c.items.length)bits.push(`<a class="btn resume${bits.length?"":" main"}" href="#cases">Resume case: ${esc(c.c.title)}</a>`);return bits.length?`<div class="row" style="margin:0 0 10px">${bits.join("")}</div>`:""};
 addEventListener("pagehide",saveSession);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveSession()});
 
 /* Segmented sub-tabs inside a bottom-nav section. */
@@ -2494,27 +2523,27 @@ const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],pracHead=v=>`<div
 
 /* ======================= VIEWS ======================= */
 const V={};
-V.settings=(focus)=>{$("#app").innerHTML=`<h2 tabindex="-1">Settings</h2>${settingsHTML()}`;bindSettings();focusOn(focus)};V.progress=progressView;
+let OPENLAB=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#labSet"))OPENLAB=true},true);
+V.settings=(focus)=>{$("#app").innerHTML=`<h2 tabindex="-1">Settings</h2>${settingsHTML()}`;bindSettings();if(OPENLAB){OPENLAB=false;const d=$("#labD");if(d){d.open=true;setTimeout(()=>{try{d.scrollIntoView({block:"start"})}catch(e){}},30)}}focusOn(focus)};V.progress=progressView;
 const cur=()=>{const v=location.hash.slice(1);return has(V,v)?v:"review"};
 
 V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=false;RV.id=null}
   const app=$("#app");
-  const settings=`<p class="note" style="margin-top:18px">Review style, daily goal, topics and exam date are in <a href="#settings">Settings</a>.</p>`;
-  const intro=S.intro?"":`<div class="intro"><b>Getting ready for the NCLEX-PN?</b><ul><li>Set your <b>exam date</b> in <b>Settings</b> so reviews are planned around it.</li><li>The <b>Practice</b> tab has exam-style questions, a timed practice exam, Next Generation case studies and dosage practice.</li></ul><b>How the cards work</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>), a <b>term</b> built from parts, an abbreviation, or a nursing concept such as delegation. Tap <b>Choose subject</b> to study one subject, or keep today's mix.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li><li>Prefer to be tested? Under <b>Settings</b>, switch to multiple choice or say/type: Termwise checks the answer and suggests the rating.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
+  const intro=S.intro?"":`<div class="intro"><b>Welcome! Two things to get started</b><ol style="margin:6px 0 8px;padding-left:22px"><li><label for="introEx">When is your NCLEX-PN?</label> <input type="date" id="introEx" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam?isoDay(S.set.exam):""}" style="min-height:44px"> <span class="note">Reviews and your weekly plan are built around it. You can skip this.</span></li><li>Read the card, try to recall the answer, tap <b>Show answer</b>, then rate how well you knew it. The app schedules the next review.</li></ol><p class="note" style="margin:0 0 8px">Questions, case studies and dosage math are under <b>Practice</b>. Tap <b>Subject</b> to study one subject.</p><button class="btn main" id="introOk">Start studying</button></div>`;
   if(!qid){const weak=weakArea();const nextDue=Object.keys(S.cards).filter(id=>active(id)).map(dueOf).sort((a,b)=>a-b)[0];const more=unseen().length;
-    app.innerHTML=`${resumeHTML()}${subjHTML()}<h2 tabindex="-1">${FOCUS?`All caught up in ${esc(subjName(FOCUS))}`:"All caught up for today"}</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
-    <div class="card"><p>${weak?`Next: 10 exam-style questions from <b>${esc(AREA_NAMES[weak])}</b>, ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}.`:"Keep going with a quiz, or practise saying terms out loud."}</p><div class="row">${weak?`<button class="btn main" id="q10">Quick 10 questions</button>`:""}<a class="btn${weak?"":" main"}" href="#quiz">All quizzes</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>
+    app.innerHTML=`${intro}<div class="topbar">${subjHTML()}</div><h2 tabindex="-1">${!FOCUS&&capLeft()===0&&dueIds().length?"Daily review limit reached":FOCUS?`All caught up in ${esc(subjName(FOCUS))}`:"All caught up for today"}</h2><p class="sub">${!FOCUS&&capLeft()===0&&dueIds().length?`${dueIds().length} more cards are due; they come up tomorrow. You can raise the limit in <a href="#settings">Settings</a>. `:""}${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
+    <div class="card"><p>${weak?`Next: 10 exam-style questions from <b>${esc(AREA_NAMES[weak])}</b>, ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}.`:"Keep going in Practice: questions, case studies, dosage or Say it."}</p><div class="row">${weak?`<button class="btn main" id="q10">Quick 10 questions</button>`:""}<a class="btn${weak?"":" main"}" href="#quiz">Go to Practice</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>
     ${REM&&!S.set.remAsk&&remAt()<0&&S.days.length>=3?`<div class="card"><p style="margin-top:0"><b>Want a daily nudge?</b> One reminder a day at a time you pick, skipped on days you've already studied.</p><div class="row"><button class="btn" id="remGo">Choose a time</button><button class="btn ghost" id="remNo">No thanks</button></div></div>`:""}
     ${canSpeak()&&Object.keys(S.cards).length?`<div class="row"><button class="btn" id="audGo">Listen hands-free</button></div>`:""}
-    <div class="card"><p class="f" style="margin-top:0">Reviews coming up</p><div class="fc">${forecast().map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div></div>${settings}`;
-    if($("#q10"))$("#q10").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.run=newRun();location.hash="#quiz"};
+    <div class="card"><p class="f" style="margin-top:0">Reviews coming up</p><div class="fc">${forecast().map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div></div>`;
+    if($("#q10"))$("#q10").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"};
     if($("#more"))$("#more").onclick=()=>{newLeft();S.nt.n=Math.max(0,Math.min(S.nt.n,S.set.np)-5);save();qid=null;V.review("#show")};bindSettings();focusOn(focus);return}
   const kind=qid[0],key=qid.slice(2),c=S.cards[qid],isNew=isNewCard(c);
   if(RV.id!==qid)rvStart(qid,cardMode(qid,c));const mode=RV.mode;
   const due=dueIds().length,cu=catchUp(),shownDue=cu?Math.min(due,capLeft()):due,nw=cu?0:Math.min(newLeft(),unseen().length),dn=doneToday(),gl=S.set.goal;
   const last=S.days.length?S.days[S.days.length-1]:null,away=last!==null&&day()-last>=3&&dn===0;
-  const today=`<div class="today" role="group" aria-label="Today"><div class="tdh"><span>Today: ${shownDue} due${nw?` · ${nw} new`:""} · about ${Math.max(1,Math.ceil((shownDue*8+nw*15)/60))} min</span><span><a href="#progress" class="tlink">Progress ›</a> ${examIn()>=0?`Exam ${examIn()===0?"today":examIn()===1?"tomorrow":"in "+examIn()+" days"} · `:""}${dn>=gl?"Goal met ✓":`Goal ${dn}/${gl}`}</span></div><div class="meter" style="margin:4px 0 0"><i style="width:${Math.min(100,Math.round(100*dn/gl))}%"></i></div>
-   ${away?`<p class="note" style="margin:8px 0 0">Welcome back. Here's a short catch-up: one card keeps your streak going.</p>`:""}${canSpeak()&&Object.keys(S.cards).length?`<button class="linkb" id="audGo">Listen hands-free</button>`:""}${catchUp()?`<p class="note" style="margin:8px 0 0">Catch-up mode: ${due} reviews are due, so today shows the ${shownDue} you're most likely to forget, and new cards wait until you're caught up.</p>`:""}</div>`;
+  const today=`<div class="today" role="group" aria-label="Today"><div class="tdh"><span><b>${shownDue}</b> due${nw?` · <b>${nw}</b> new`:""} · ~${Math.max(1,Math.ceil((shownDue*8+nw*15)/60))} min</span><span>${examIn()>=0?`${examIn()===0?"Exam today":examIn()===1?"Exam tomorrow":"Exam in "+examIn()+" d"} · `:""}${dn>=gl?"Goal met ✓":`Goal ${dn}/${gl}`}</span></div><div class="meter thin"><i style="width:${Math.min(100,Math.round(100*dn/gl))}%"></i></div>
+   ${away?`<p class="note" style="margin:6px 0 0">Welcome back. One card keeps your streak going.</p>`:""}${catchUp()?`<p class="note" style="margin:6px 0 0">Catch-up mode: showing the ${shownDue} of ${due} due cards you're most likely to forget. New cards wait.</p>`:""}</div>`;
   const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":kind==="c"?"Concept":kind==="l"?"Lab value":sibOf(qid)?"Drug":kind==="d"?"Compare":kind==="i"?"Picture":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
   let front,back,ask;
   if(kind==="p"){const p=PDISP[key];ask="What does this part mean?";front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
@@ -2533,7 +2562,7 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
     else if(kind==="w"){ask="What serious effect do you watch for and report?";back=li(d.adv.slice(0,2).join("; "))}
     else if(kind==="e"){ask="What is a key teaching point to reinforce?";back=li(top(d.teach,2))}
     else{ask="What is its boxed warning?";back=li(d.boxed.map(x=>x.replace(/^Boxed warning:\s*/i,"")).join("; "))}
-    back+=`<p class="note">Full drug summary: Glossary → Drugs. Study summary checked against FDA labels (Nov 2026); follow your facility's references and the order.</p>`}
+    back+=`<p class="note"><a href="#glossary" data-gdrug="${esc(d.key)}">Full drug summary</a>. Study summary checked against FDA labels (Nov 2026); follow your facility's references and the order.</p>`}
   else if(kind==="c"){const c=CBY[key];ask="Recall the answer";front=`<p class="def" style="font-size:22px;font-weight:700">${c.wa?'<span class="wa">WA</span> ':""}${esc(c.f.replace(/^Washington: /,""))}</p>`;
     back=`<p class="def">${esc(c.b)}</p><p class="note">Source: ${esc(SRC[c.src]||c.src)}</p>`}
   else if(kind==="a"){const a=ABY[key];ask=a.dnu?"What's wrong with this, and what do you write instead?":"What does this abbreviation mean?";front=`<div class="term">${esc(a.a)}${a.dnu?'<span class="dnu">Do Not Use</span>':""}</div>`;
@@ -2554,11 +2583,11 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
     else body=RV.done?"":`<form id="rform" class="row" autocomplete="off"><input id="rin" aria-label="Your answer" autocapitalize="off" spellcheck="false" style="flex:1 1 10em;min-height:48px" value=""><button class="btn main" id="rchk">Check</button></form>
       ${DICT?`<div class="row"><button class="btn" id="rsay" style="flex:1">${RV.listening?"Listening… tap to stop":"Say it"}</button><button class="btn ghost" id="rskip">Show answer</button></div>`:`<div class="row"><button class="btn ghost" id="rskip">Show answer</button></div>`}${RV.err?`<div class="fb bad" role="status">${esc(RV.err)}</div>`:""}`;
     if(RV.done)body+=verdict+(mode==="recall"&&!RV.ok&&RV.said?`<div class="row"><button class="btn ghost" id="rright" style="white-space:normal;flex:1 1 100%">I was right (misheard or typo)</button></div>`:"")+back+`<div class="grades">${g}</div>${rep}`}
-  app.innerHTML=`${intro}${resumeHTML()}<div class="topbar">${today}${weekBarHTML()}${subjHTML()}</div><h2 tabindex="-1">${ask}</h2><div class="card flip">${head}${front}
+  app.innerHTML=`${intro}<div class="topbar">${today}${subjHTML(canSpeak()&&Object.keys(S.cards).length?`<button class="iconb" id="audGo" aria-label="Listen hands-free">${SPK}</button>`:"")}</div><h2 tabindex="-1">${ask}</h2><div class="card flip">${head}${front}
    ${(kind==="t"||sibOf(qid))&&canSpeak()&&!(mode==="recall"&&!RV.done)?`<div class="row"><button class="btn" id="hear">${SPK}Hear it</button></div>`:""}
    ${body}</div>
-   ${shown&&kind==="t"?legend:""}${settings}`;
-  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("h2")};
+   ${shown&&kind==="t"?legend:""}`;
+  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("#show,h2")};const ix=$("#introEx");if(ix)ix.onchange=()=>{const n=ix.value?dayOfIso(ix.value):0;S.set.exam=num(n)&&n>=day()&&n<day()+3660?n:0;save();say(S.set.exam?"Exam date saved":"Exam date cleared")};
   if($("#hear"))$("#hear").onclick=()=>speak(kind==="t"?TBY[key].w:DBY[key].g);
   if($("#show"))$("#show").onclick=()=>{shown=true;V.review(".grades [data-g='2']")};
   app.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{if(RV.done)return;const i=+b.dataset.ro;RV.pick=i;rvFinish(RV.opts[i]===RV.a)});
@@ -2571,10 +2600,10 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   bindSettings();focusOn(focus);
   if(shown)setTimeout(()=>{const ab=$("#ansBack"),gr=$(".grades");try{if(ab&&gr&&ab.getBoundingClientRect){const r=ab.getBoundingClientRect(),gt=innerHeight-76-gr.getBoundingClientRect().height;if(r.top>gt-40||r.top<0)window.scrollBy(0,r.top-Math.max(90,gt-r.height-12))}else if(gr&&gr.scrollIntoView)gr.scrollIntoView({block:"nearest"})}catch(e){}},80)};
-function grade(g){setTimeout(saveSession,0);const id=qid,wasNew=!S.cards[id];if(!isNewCard(S.cards[id])){const c0=S.cards[id];S.rlog.push([day(),c0.iv>=21?1:0,g>0?1:0]);if(S.rlog.length>4000)S.rlog=S.rlog.slice(-4000)}if(!(S.cards[id]&&S.cards[id].lr===day()))countDone();stopListening();RV.id=null;if(wasNew){newLeft();S.nt.n++}S.cards[id]=sched(S.cards[id],g);markDay();
+function grade(g){setTimeout(saveSession,0);const id=qid,wasNew=!S.cards[id];if(XSET()&&g>0)passSet().add(id);const extra=XSET()&&!wasNew&&dueOf(id)>day();if(!isNewCard(S.cards[id])&&!extra){const c0=S.cards[id];S.rlog.push([day(),c0.iv>=21?1:0,g>0?1:0]);if(S.rlog.length>4000)S.rlog=S.rlog.slice(-4000)}if(!(S.cards[id]&&S.cards[id].lr===day()))countDone();stopListening();RV.id=null;if(wasNew){newLeft();S.nt.n++}if(!extra)S.cards[id]=sched(S.cards[id],g);markDay();
   Q.shift();if(g===0)Q.splice(Math.min(3,Q.length),0,id);else if(g===1&&S.cards[id].iv===0)Q.splice(Math.min(6,Q.length),0,id);
   qid=Q[0]||null;shown=false;save();say(["Again","Hard","Good","Easy"][g]+". "+(qid?Q.length+" left.":"Done for today."));V.review(qid?"#show,[data-ro],#rin":"h2")}
-function bindSettings(){const ca=$("#repCopyAll");if(ca)ca.onclick=()=>{copyText($("#repAll").value);say("Copied")};
+function bindSettings(){bindLabEdit(()=>{V.settings("#labReset");const d=$("#labD");if(d)d.open=true});const ca=$("#repCopyAll");if(ca)ca.onclick=()=>{copyText($("#repAll").value);say("Copied")};
   const pn=$("#planSet");if(pn)pn.onclick=()=>{S.set.np=+pn.dataset.np;save();qid=null;reSettings();say("New cards per day set to "+S.set.np)};bindSubj();const ed=$("#exd");if(ed)ed.onchange=()=>{const v=ed.value,n=v?dayOfIso(v):0;S.set.exam=num(n)&&n>=day()&&n<day()+3660?n:0;save();qid=null;reSettings();focusOn("#exd")};
   const ec=$("#exClear");if(ec)ec.onclick=()=>{S.set.exam=0;save();qid=null;reSettings();focusOn("#exd")};bindBackup(()=>{qid=null;reSettings()});const ag=$("#audGo");if(ag)ag.onclick=()=>{audStart();focusOn("#audP")};bindRem(()=>{const o=$("#setd")&&$("#setd").open;V.review("#remOn");if(o&&$("#setd"))$("#setd").open=true});document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;const s=S.set.sys;
     S.set.sys=s.includes(k)?s.filter(x=>x!==k):s.concat(k);if(!S.set.sys.length)S.set.sys=[k];save();qid=null;reSettings();focusOn(`[data-rs="${k}"]`)});
@@ -2583,7 +2612,7 @@ function bindSettings(){const ca=$("#repCopyAll");if(ca)ca.onclick=()=>{copyText
   sel("rm",v=>{S.set.rm=v});sel("goal",v=>{S.set.goal=+v});sel("cap",v=>{S.set.cap=+v});sel("ret",v=>{S.set.ret=+v});
   const cu=$("#chkUpd");if(cu)cu.onclick=()=>{try{NATIVE.checkUpdates()}catch(e){}};
   const r=$("#reset");if(r)r.onclick=()=>{$("#resetBox").innerHTML=`<div class="dlg" role="alertdialog" aria-label="Erase progress"><p>Erase every card's progress, streak and settings? This can't be undone.</p><div class="row"><button class="btn" id="rsY" style="color:var(--bad)">Erase progress</button><button class="btn ghost" id="rsN">Keep it</button></div></div>`;
-    focusOn("#rsN");$("#rsN").onclick=()=>{$("#resetBox").innerHTML="";focusOn("#reset")};$("#rsY").onclick=()=>{S=fresh();S.intro=true;S.resetAt=Date.now();save();qid=null;FOCUS=null;location.hash="#review";V.review("h2")}}}
+    focusOn("#rsN");$("#rsN").onclick=()=>{$("#resetBox").innerHTML="";focusOn("#reset")};$("#rsY").onclick=()=>{S=fresh();S.intro=true;S.resetAt=Date.now();save();stopTimer();dropSession();location.hash="#review";V.review("h2")}}}
 
 /* ---------- Build ---------- */
 let bSel=null,bMode="break",bQ="",chal=null;
@@ -2634,7 +2663,7 @@ function newChal(){const t=buildable[Math.floor(Math.random()*buildable.length)]
 const labR=x=>S.labs[x.id]||[x.lo,x.hi];
 const labDec=x=>Math.max(...[x.loS,x.hiS].map(v=>(String(v==null?"":v).split(".")[1]||"").length));
 const labRange=x=>{const[a,b]=labR(x);return`${a}–${b}${x.unit?" "+x.unit:""}`};
-const LABNOTE="Ranges vary by lab and textbook. Set your program's in Glossary → Lab ranges.";
+const LABNOTE="Ranges vary by lab and textbook. Set your program's in Settings → Lab ranges.";
 function labQuestion(){for(;;){const x=pick(LABS),[a,b]=labR(x),k=pick(["low","in","high"]);if(k==="low"&&x.low==="—")continue;if(k==="high"&&x.high==="—")continue;
   const d=labDec(x),w=b-a,v=k==="in"?a+w*(0.2+Math.random()*0.6):k==="low"?a-w*(0.1+Math.random()*0.4):b+w*(0.1+Math.random()*0.5);if(v<=0)continue;
   const val=rnd(v,d);if(k==="in"&&(val<=a||val>=b))continue;if(k==="low"&&val>=a)continue;if(k==="high"&&val<=b)continue;
@@ -2696,7 +2725,7 @@ const DOSE=[
  ["peds","Pediatric safe range",()=>{const kg=pick([4,6,8,10,12,15,18,20,25]),lo=pick([5,10,15]),hi=lo+pick([5,10]),k=pick(["in","in","lo","hi"]),
    ord=k==="in"?kg*(lo+Math.round((hi-lo)/2)):k==="lo"?Math.max(1,Math.round(kg*lo*0.6)):Math.round(kg*hi*1.5),
    opts=["Within the safe range: give it","Below the safe range: hold and report to the RN or provider","Above the safe range: hold and report to the RN or provider"],a=opts[k==="in"?0:k==="lo"?1:2];
-   return{kind:"opt",q:`A child weighs ${kg} kg. The safe range is ${lo}–${hi} mg/kg per dose. The prescription is ${ord} mg per dose. Is it safe?`,opts,ans:a,unit:"",
+   return{kind:"opt",q:`A child weighs ${kg} kg. The safe range is ${lo}–${hi} mg/kg per dose. The prescription is ${ord} mg per dose. Is it safe?`,opts,ans:a,a,unit:"",
    da:[`Low end: ${kg} kg × ${lo} mg/kg = ${kg*lo} mg`,`High end: ${kg} kg × ${hi} mg/kg = ${kg*hi} mg`,`Prescribed ${ord} mg is ${k==="in"?"within":k==="lo"?"below":"above"} ${kg*lo}–${kg*hi} mg`],f:null,
    sense:"A dose below the range may not work; a dose above it may be toxic. Both get reported."}}]];
 const DOSEN=Object.fromEntries(DOSE.map(x=>[x[0],x[1]]));
@@ -2737,13 +2766,15 @@ function progressHTML(){const rows=AREAS.filter(([k])=>S.qa[k]&&S.qa[k].n);if(!r
   ${rows.map(([k,n])=>{const x=S.qa[k],pc=Math.round(100*x.c/x.n),few=x.n<20;return`<div style="margin:10px 0"><div class="kind"><span>${esc(n)}</span><span>${few?`${x.n} answered: too few to judge`:`${pc}% of ${x.n}`}</span></div><div class="meter" style="margin:4px 0"><i style="width:${few?0:pc}%;${few?"":pc>=80?"":pc>=60?"background:var(--warn)":"background:var(--bad)"}"></i></div></div>`}).join("")}</details>`}
 
 /* ---------- Quiz ---------- */
-let QZ={sys:["cv"],mode:"scen",areas:AREAS.map(a=>a[0]),examN:25,timed:true,run:null,view:null,n:10,src:"new"};
-const MODES=[["scen","Exam-style scenarios"],["miss","Redo my misses"],["marked","Saved questions"],["exam","Practice exam (timed)"],["doseG","Dosage: guided practice"],["dose","Dosage calculation"],["labs","Lab values"],["abg","ABG interpretation"],["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
+let QZ={sys:["cv"],mode:"scen",areas:AREAS.map(a=>a[0]),examN:25,timed:true,run:null,view:"home",n:10,src:"new"};
+const MODES=[["drugq","Drug quiz"],["picq","Skills pictures quiz"],["scen","Exam-style questions"],["miss","Redo my misses"],["marked","Saved questions"],["exam","Practice exam (timed)"],["doseG","Dosage: guided practice"],["dose","Dosage calculation"],["labs","Lab values"],["abg","ABG interpretation"],["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
 const QSYS=SYS.filter(s=>!["abbr","drugs","pairs","pics"].includes(s[0])&&!AREAN[s[0]]);
 function plurDistractors(x){const w=x.s,st=w.replace(/(us|um|on|is|ix|ex|ax|nx|a|y)$/,"");
   const c=[w+"s",w+"es",st+"i",st+"a",st+"ae",st+"es",st+"ices",st+"ia",w+"e",st+"ides"];
   return shuf([...new Set(c)].filter(v=>v!==x.p&&!x.alts.includes(v)&&v!==w)).slice(0,3)}
 function makeQuiz(){
+  if(QZ.mode==="drugq")return drugQuiz();
+  if(QZ.mode==="picq")return picQuiz();
   if(QZ.mode==="labs")return Array.from({length:10},labQuestion);
   if(QZ.mode==="abg")return Array.from({length:10},abgQuestion);
   if(QZ.mode==="dose"){const on=DOSE.filter(g=>!S.calc.types.length||S.calc.types.includes(g[0]));return Array.from({length:10},()=>(()=>{const g=pick(on);return Object.assign({qt:"dose",kind:"num",dtype:g[0]},g[2]())})())}
@@ -2764,13 +2795,23 @@ function makeQuiz(){
     if(QZ.mode==="d2t")return{q:t.def,a:t.w,opts:shuf(others.map(x=>x.w).concat(t.w)),t};
     if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
     return{q:t.def,a:t.w,spell:1,t}})}
+const shortCls=d=>d.cls.replace(/\s*\([^)]*\)/g,"").replace(/;.*$/,"").trim();
+function drugQuiz(){return shuf(DRUGS).slice(0,10).map(d=>{const cl=shortCls(d);
+  if(d.brand&&Math.random()<.4){const b=d.brand.split(", ")[0];const o=shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)===cl)).concat(shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)!==cl))).slice(0,3).map(x=>x.g);
+    return{q:`${b} is the brand name of which drug?`,qt:"drug",a:d.g,opts:shuf(o.concat(d.g)),dr:d}}
+  const full=(d.cls+" "+d.uses).toLowerCase(),cll=cl.toLowerCase();const o=[...new Set(shuf(DRUGS.filter(x=>{const c=shortCls(x).toLowerCase();return c!==cll&&!full.includes(c)&&!x.cls.toLowerCase().includes(cll)&&!c.includes(cll)})).map(shortCls))].slice(0,3);
+  return{q:`${d.g[0].toUpperCase()+d.g.slice(1)} belongs to which drug class?`,qt:"drug",a:cl,opts:shuf(o.concat(cl)),dr:d}})}
+const picName=x=>x.back.split(/[:.]/)[0].replace(/\s*\([^)]*\)/g,"").trim();
+const PICQ=()=>PICS.filter(x=>x.topic!=="ppe"&&!["i15","i16"].includes(x.id)&&picName(x).length<40);
+function picQuiz(){const P=PICQ();return shuf(P).slice(0,10).map(x=>{const nm=picName(x);const same=[...new Set(shuf(P.filter(y=>y.topic===x.topic&&picName(y)!==nm)).map(picName).concat(shuf(P.filter(y=>y.topic!==x.topic)).map(picName)))].filter(n=>n!==nm).slice(0,3);
+  return{q:"What does this picture show?",qt:"pic",a:nm,opts:shuf(same.concat(nm)),pic:x}})}
 const qsay=m=>say(QZ.mode==="exam"?"Answer saved.":m);
-const newRun=()=>{const r={qs:makeQuiz(),i:0,score:0,pts:0,max:0,miss:[],log:[],hist:[],ans:null,ok:false,sel:new Set(),redo:QZ.mode==="miss"};stopTimer();if(QZ.mode==="exam"&&QZ.timed)r.deadline=Date.now()+r.qs.length*120000;return r};
-V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.length)QZ.mode="scen";if(QZ.mode==="marked"&&!savedQ())QZ.mode="scen";const usesSys=!["abbr","plural","scen","dose","doseG","miss","marked","labs","abg","exam"].includes(QZ.mode);
-  if(!R){stopTimer();if(QZ.view==="setup")quizSetup(app,focus);else quizHome(app,focus);return}
+const newRun=()=>{QZ.view="run";const r={qs:makeQuiz(),i:0,score:0,pts:0,max:0,miss:[],log:[],hist:[],ans:null,ok:false,sel:new Set(),redo:QZ.mode==="miss"};stopTimer();if(QZ.mode==="exam"&&QZ.timed)r.deadline=Date.now()+r.qs.length*120000;return r};
+V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.length)QZ.mode="scen";if(QZ.mode==="marked"&&!savedQ())QZ.mode="scen";const usesSys=!["abbr","plural","scen","dose","doseG","miss","marked","labs","abg","exam","drugq","picq"].includes(QZ.mode);
+  if(!R||QZ.view!=="run"){stopTimer();if(QZ.view==="setup")quizSetup(app,focus);else quizHome(app,focus);return}
   if(R.i>=R.qs.length){stopTimer();const pct=Math.round(100*R.score/R.qs.length);
     const byArea=AREAS.map(([k,n])=>{const l=R.log.filter(x=>x.a===k);return[n,l.length,l.filter(x=>x.ok).length]}).filter(x=>x[1]);
-    app.innerHTML=`<h2 tabindex="-1">${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
+    app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">${pct>=80?"Strong work":"Set complete"}</h2></div><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
     ${R.timeout?`<p class="fb bad">Time ran out after ${R.log.length} of ${R.qs.length} questions; unanswered questions count as incorrect.</p>`:""}
     ${R.max>R.qs.length?`<p class="note">Points with partial credit for select-all-that-apply: ${R.pts} of ${R.max}.</p>`:""}
     ${QZ.mode==="exam"&&byArea.length?`<table class="rules" style="margin:12px 0"><thead><tr><th>Exam area</th><th>Correct</th></tr></thead><tbody>${byArea.map(([n,t,c])=>`<tr><td>${esc(n)}</td><td>${c} of ${t}</td></tr>`).join("")}</tbody></table><p class="note">Practice feedback only, not a prediction of passing.</p>`:""}
@@ -2779,14 +2820,14 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
       return`<li><p>${esc(q.q.replace(/^Washington: /,""))}</p><p class="${h.ok?"okt":"badt"}">${h.ok?"Correct":"Your answer"}: ${esc(String(h.a))}</p>${h.ok?"":`<p><b>Answer:</b> ${esc(right)}</p>`}${q.sc?`<p class="note">${esc(q.sc.why)}</p>`:q.why?`<p class="note">${esc(q.why)}</p>`:""}</li>`}).join("")}</ol></details>`:""}
     ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.qt==="lab"?`<li style="display:block"><span>${esc(m.q)}</span><br><b>${esc(m.a)}</b></li>`:m.qt==="dose"?`<li style="display:block"><span>${esc(m.q)}</span><br><b>${esc(m.kind==="opt"?m.ans:fx(m.ans,m.d)+" "+m.unit)}</b></li>`:m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:m.sc?`<li style="display:block"><span>${esc(m.q.replace(/^Washington: /,""))}</span><br><b>${esc(m.multi?m.keys.join("; "):m.a)}</b></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
     ${R.miss.some(m=>!["plural","scen","dose","lab"].includes(m.qt))&&QZ.mode!=="exam"?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
-    <div class="row"><button class="btn" id="qagain">New quiz, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
+    <div class="row"><button class="btn" id="qagain">Another set, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
     if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:m.qt==="abbr"?"a:"+m.q:m.qt==="part"?"p:"+m.q:null;if(!id||!CARDSYS[id])return;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};if(!num(c.s)&&c.r>0&&c.iv>0){c.s=Math.max(1,c.iv);c.d=clampD(5+(2.5-c.ef)*(4/1.2));c.lr=c.due-c.iv}c.due=day();c.u=Date.now();S.cards[id]=c;if(!S.set.sys.includes(CARDSYS[id]))S.set.sys.push(CARDSYS[id])});save();qid=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true;say("Added to today's review")};
     $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qnew").onclick=()=>{QZ.run=null;QZ.view="setup";V.quiz("#qgo")};focusOn(focus||"h2");return}
   const q=R.qs[R.i],done=R.ans!==null;
   /* Practice exam: like the real NCLEX, no feedback until the end. */
   if(done&&QZ.mode==="exam"){R.i++;R.ans=null;R.ok=false;R.sel=new Set();R.draft=undefined;CALC.expr="";CALC.res="";return V.quiz(".opts button,#sp,h2")}
   if(R.deadline&&!TIMER)TIMER=setInterval(()=>{const left=R.deadline-Date.now(),t=$("#tmr");if(t)t.textContent=mmss(left);if(left<=0){stopTimer();if(QZ.run===R){R.timeout=true;R.i=R.qs.length;if(cur()==="quiz")V.quiz("h2")}}},1000);
-  const qText=q.qt==="lab"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>`:q.qt==="dose"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>${q.kind==="num"?`<p class="note">${DEC[q.d]}</p>`:""}`:q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
+  const qText=q.qt==="pic"?`<figure class="pic" role="img" aria-label="${esc(q.pic.alt)}">${q.pic.svg}</figure><p class="def" style="font-size:19px;font-weight:700">${esc(q.q)}</p>`:q.qt==="lab"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>`:q.qt==="dose"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>${q.kind==="num"?`<p class="note">${DEC[q.d]}</p>`:""}`:q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
   const steps=q.qt==="dose"?(S.calc.method==="f"&&q.f?q.f:q.da):null;
   if(q.dt&&q.guide===undefined)q.guide=(S.calc.fade[q.dt]||{l:0}).l;
   const hideLast=s=>s.replace(/=\s*[^=]*$/,"= ?");
@@ -2794,10 +2835,10 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
     :q.guide===1?`<div class="intro" style="margin-top:10px"><b>Setup given</b> (level 2 of 3)<ol style="margin:6px 0 0;padding-left:20px">${steps.map((x,i)=>`<li>${esc(i===steps.length-1?hideLast(x):x)}</li>`).join("")}</ol><p class="note" style="margin:6px 0 0">Finish the calculation.</p></div>`
     :`<p class="note">On your own (level 3 of 3).</p>`):"";
   const okNote=R.ok&&R.msg?`<br>${esc(R.msg)}`:"";
-  const extra=q.qt==="lab"?`<br>${esc(q.why)}`:q.qt==="dose"?`${R.msg?`<br>${esc(R.msg)}`:""}<ol style="margin:8px 0 4px;padding-left:20px;color:var(--ink)">${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><span class="note">Sense check: ${esc(q.sense)}</span>${DOSE_WHY[q.dtype]?`<br><span class="note"><b>Why this works:</b> ${esc(DOSE_WHY[q.dtype])}</span>`:""}`:q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
-  app.innerHTML=`<h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
+  const extra=q.qt==="pic"?`<br>${esc(q.pic.back)}`:q.qt==="drug"?`<br>${esc(q.dr.g)}${q.dr.brand?` (${esc(q.dr.brand)})`:""}: ${esc(q.dr.cls)}. <a href="#glossary" data-gdrug="${esc(q.dr.key)}">Drug summary</a>`:q.qt==="lab"?`<br>${esc(q.why)}`:q.qt==="dose"?`${R.msg?`<br>${esc(R.msg)}`:""}<ol style="margin:8px 0 4px;padding-left:20px;color:var(--ink)">${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><span class="note">Sense check: ${esc(q.sense)}</span>${DOSE_WHY[q.dtype]?`<br><span class="note"><b>Why this works:</b> ${esc(DOSE_WHY[q.dtype])}</span>`:""}`:q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
+  app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice (your place is kept)" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2></div><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
   <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.deadline?`<span aria-label="Time left" id="tmr">${mmss(R.deadline-Date.now())}</span>`:`${R.score} correct`}</span></div>${qText}
-  ${guideHTML}${q.qt==="dose"&&!done?`<details class="mh"><summary>Math help</summary>${MATH_HELP}</details>`:""}${q.qt==="dose"&&q.kind==="num"?`<label class="f" for="sp">Your answer (${esc(q.unit)})</label><input type="text" id="sp" inputmode="decimal" autocomplete="off" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
+  ${guideHTML}${q.qt==="dose"&&!done?`<details class="mh"><summary>Math help</summary>${MATH_HELP}</details>`:""}${q.qt==="dose"&&q.kind==="num"?`<label class="f" for="sp">Your answer (${esc(q.unit)})</label><input type="text" id="sp" inputmode="decimal" autocomplete="off" ${done?"disabled":""} value="${done?esc(R.ans):""}"><p class="note" id="spmsg" role="status" style="margin:4px 0 0"></p>`
    :q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
    :q.multi?`<div class="opts">${q.opts.map((o,i)=>{const key=q.keys.includes(o),pk=done&&R.ans.includes(o);return`<button data-mo="${i}" aria-pressed="${done?pk:R.sel.has(i)}" class="${done?(key&&pk?"right":pk?"wrong":key?"missed":""):R.sel.has(i)?"sel":""}" ${done?"disabled":""}><span aria-hidden="true">${R.sel.has(i)||pk?"☑":"☐"}</span> ${esc(o)}${done&&key&&!pk?'<span class="sr"> (correct answer, not selected)</span>':""}</button>`}).join("")}</div>`
    :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
@@ -2805,7 +2846,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
    ${q.sc?markBtn(q.sc.id):""}${q.sc?repBtn(q.sc.id,"question"):q.t?repBtn("t:"+q.t.w,"question"):q.qt==="dose"?repBtn("dose:"+(q.dt||"")+" "+q.q,"problem"):""}
    <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
    :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>${q.qt==="dose"?calcHTML():""}`:q.multi?`<div class="row"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>Check</button></div>`:q.qt==="dose"?calcHTML(false):""}</div>
-  <div class="row"><button class="btn ghost" id="qquit">End quiz</button></div>`;
+  <div class="row"><button class="btn ghost" id="qquit">End and discard</button></div>`;
   const answer=a=>{R.msg="";if(q.qt==="dose"&&q.kind==="num"){const c=checkDose(q,a);R.ans=a;R.ok=c.ok;R.msg=c.msg;R.max++;if(R.ok){R.score++;R.pts++}else R.miss.push(q);
     if(q.dt){const f=S.calc.fade[q.dt]||{l:0,n:0};if(R.ok){f.n++;if(f.n>=2&&f.l<2){f.l++;f.n=0;R.msg=(R.msg?R.msg+" ":"")+(f.l===1?"Next time: setup only.":"Next time: on your own.")}}else{f.n=0;if(f.l>0){f.l--;R.msg=(R.msg?R.msg+" ":"")+"Stepping back one level for this type."}}S.calc.fade[q.dt]=f}
     if(!q.dt||q.guide===2)record(q,R.ok,R);else{countDone();markDay()}save();R.hist.push({q,a,ok:R.ok});qsay(R.ok?"Correct":"Incorrect. The answer is "+fx(q.ans,q.d)+" "+q.unit);V.quiz("#qn");return}
@@ -2817,14 +2858,14 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
     R.hist.push({q,a:picks.join("; "),ok:R.ok});qsay(R.ok?"Correct":"Partial credit "+R.qpts+" of "+q.keys.length);V.quiz("#qn")};
   bindCalc(f=>V.quiz(f));
   if($("#sp")&&!done){const sp=$("#sp");if(R.draft!==undefined&&!sp.value)sp.value=R.draft;sp.addEventListener("input",()=>{R.draft=sp.value})}
-  if($("#spc")){const sp=$("#sp");$("#spc").onclick=()=>sp.value.trim()&&answer(sp.value);sp.onkeydown=e=>{if(e.key==="Enter"&&sp.value.trim())answer(sp.value)}}
+  if($("#spc")){const sp=$("#sp");const go=()=>{const v=sp.value.trim();if(!v)return;if(q.qt==="dose"&&q.kind==="num"&&!isFinite(Number(v.replace(/,/g,"")))){const m=$("#spmsg");if(m)m.textContent="Enter a number only, without units.";return}answer(sp.value)};$("#spc").onclick=go;sp.onkeydown=e=>{if(e.key==="Enter")go()}}
   if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;R.sel=new Set();R.draft=undefined;CALC.expr="";CALC.res="";V.quiz(".opts button,#sp")};
-  $("#qquit").onclick=()=>{stopTimer();QZ.run=null;saveSession();V.quiz("#qgo")};saveSession();focusOn(focus)};
+  $("#qquit").onclick=()=>{const b=$("#qquit");if(!b.dataset.arm&&R.i>0){b.dataset.arm=1;b.textContent="Tap again to discard this set";b.className="btn main";return}stopTimer();QZ.run=null;QZ.view="setup";saveSession();V.quiz("#qgo")};saveSession();focusOn(focus)};
 
 /* ---------- Case studies (Next Generation NCLEX item types) ----------
    Scoring follows NCSBN's published rules: +/− for highlight and select-all (each wrong pick cancels a right one, never below 0),
    0/1 per row for matrix, per blank for drop-downs, per choice for bowtie, and 0/1 for multiple choice. */
-let CS=null;
+let CS=null,CSL=true,CSF="";const confirmLeave=()=>true;
 /* Options and matrix rows are shuffled every time a case starts, so answer positions can't be memorised. Highlight text stays in order. */
 function ngnShuffle(it){const o=JSON.parse(JSON.stringify(it));
   const remap=(opts,key)=>{const p=shuf([...opts.keys()]),inv=[];p.forEach((old,ni)=>inv[old]=ni);return{opts:p.map(i=>opts[i]),key:Array.isArray(key)?key.map(k=>inv[k]).sort((a,b)=>a-b):inv[key]}};
@@ -2833,7 +2874,7 @@ function ngnShuffle(it){const o=JSON.parse(JSON.stringify(it));
   if(o.type==="bowtie")for(const g of["actions","condition","params"]){const r=remap(o[g].opts,o[g].key);o[g].opts=r.opts;o[g].key=r.key}
   if(o.type==="matrix"||o.type==="matrixmulti"){const p=shuf([...o.rows.keys()]);o.rows=p.map(i=>o.rows[i]);o.key=p.map(i=>o.key[i])}
   return o}
-function startCase(id){const c0=NGN.find(x=>x.id===id);if(!c0)return;const c=Object.assign({},c0,{items:c0.items.map(ngnShuffle)});CS={c,i:0,a:c.items.map(()=>({})),done:c.items.map(()=>false),tab:0}}
+function startCase(id){const c0=NGN.find(x=>x.id===id);if(!c0)return;const c=Object.assign({},c0,{items:c0.items.map(ngnShuffle)});CS={c,i:0,a:c.items.map(()=>({})),done:c.items.map(()=>false),tab:0};CSL=false}
 function ngnMax(it){return it.type==="highlight"||it.type==="mr"?it.key.length:it.type==="matrix"?it.rows.length:it.type==="matrixmulti"?it.key.reduce((s,r)=>s+r.length,0):it.type==="cloze"?it.key.length:it.type==="bowtie"?5:1}
 function ngnScore(it,a){const pm=(sel,key)=>{let r=0,w=0;sel.forEach(i=>key.includes(i)?r++:w++);return Math.max(0,r-w)};
   if(it.type==="highlight"||it.type==="mr")return pm(a.sel||[],it.key);
@@ -2859,20 +2900,26 @@ function ngnItemHTML(it,a,done){const mark=(ok,picked)=>done?(ok&&picked?' <span
     return`<div class="bowtie">${grp("act","Actions to take",it.actions,it.actions.key,true)}${grp("cond","Condition most likely experiencing",it.condition,it.condition.key,false)}${grp("par","Parameters to monitor",it.params,it.params.key,true)}</div>`}
   return""}
 V.cases=(focus)=>{const app=$("#app");
-  if(!CS){const list=NGN;app.innerHTML=`<h2 tabindex="-1">Case studies</h2><p class="sub">Next Generation NCLEX-style items: unfolding cases with six questions that follow the clinical judgment steps, plus bowtie and trend items.</p>
-    ${list.length?list.map(c=>{const r=S.ngn[c.id];return`<div class="card"><div class="kind"><span>${c.kind==="case"?"Case study · 6 questions":"Stand-alone item"} · ${esc(AREA_NAMES[c.area]||"")}</span><span>${r?`Last: ${pct(r.p,r.m)}%`:"New"}</span></div><p style="margin:6px 0"><b>${esc(c.title)}</b><br><span class="note">${esc(c.client)}</span></p><div class="row" style="margin-top:4px"><button class="btn${r&&pct(r.p,r.m)<70?" main":""}" data-case="${esc(c.id)}">${r?"Try again":"Start"}</button></div></div>`}).join(""):`<p>Case studies are coming in the next content update.</p>`}
-    <p class="note">Scoring follows NCSBN's rules: each wrong pick cancels a right one on highlight and select-all items, and each row, blank or choice scores separately on matrix, drop-down and bowtie items. Original practice items, not actual NCLEX questions.</p>
-    <div class="row"><a class="btn ghost" href="#quiz">Back to quizzes</a></div>`;
-    app.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{startCase(b.dataset.case);V.cases("h2")});focusOn(focus);return}
+  if(!CS||CSL){const live=CS&&CS.i<CS.c.items.length,list=NGN.filter(c=>!CSF||c.area===CSF),areas=AREAS.map(a=>a[0]).filter(a=>NGN.some(c=>c.area===a));
+    const row=c=>{const r=S.ngn[c.id],p=r?pct(r.p,r.m):null;return`<button class="qrow csrow" data-case="${esc(c.id)}">${qico(c.kind==="case"?"doc":"bolt")}<span class="qt"><b>${esc(c.title)}</b><small>${c.kind==="case"?"Case · 6 questions":"Single item"} · ${esc(AREA_NAMES[c.area]||"")}</small></span><span class="csst ${r?(p>=70?"ok":"lo"):"nw"}">${r?p+"%":"New"}</span></button>`};
+    const fresh=list.filter(c=>!S.ngn[c.id]),redo=list.filter(c=>S.ngn[c.id]&&pct(S.ngn[c.id].p,S.ngn[c.id].m)<70),good=list.filter(c=>S.ngn[c.id]&&pct(S.ngn[c.id].p,S.ngn[c.id].m)>=70);
+    app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Case studies</h2></div><p class="sub">${NGN.length} Next Generation NCLEX items: unfolding cases follow the six clinical judgment steps; single items are bowtie and trend questions.</p>
+    ${live?`<div class="qtiles"><button class="qtile" id="csCont">${qico("play")}<b>Continue</b><small>${esc(CS.c.title)} · question ${CS.i+1} of ${CS.c.items.length}</small></button></div>`:""}
+    <div class="chips csf" role="group" aria-label="Filter by exam area"><button class="chip" data-csf="" aria-pressed="${!CSF}">All</button>${areas.map(a=>`<button class="chip" data-csf="${a}" aria-pressed="${CSF===a}">${esc(AREA_NAMES[a])}</button>`).join("")}</div>
+    ${[["Try again (under 70%)",redo],["Not tried yet",fresh],["Done (70% or more)",good]].filter(x=>x[1].length).map(([h,l])=>`<h3 class="qsec">${h}</h3><div class="qgroup">${l.map(row).join("")}</div>`).join("")||`<p>No case studies in this area yet.</p>`}
+    <p class="note">Scoring follows NCSBN's rules: each wrong pick cancels a right one on highlight and select-all items, and each row, blank or choice scores separately on matrix, drop-down and bowtie items. Original practice items, not actual NCLEX questions.</p>`;
+    app.querySelectorAll("[data-csf]").forEach(b=>b.onclick=()=>{CSF=b.dataset.csf;V.cases(`[data-csf="${CSF}"]`)});
+    if($("#csCont"))$("#csCont").onclick=()=>{CSL=false;V.cases("h2");scrollTo(0,0)};
+    app.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{if(live&&CS.c.id!==b.dataset.case&&CS.i>0&&!confirmLeave())return;startCase(b.dataset.case);V.cases("h2");scrollTo(0,0)});focusOn(focus);return}
   const c=CS.c;
   if(CS.i>=c.items.length){const got=c.items.reduce((s,it,i)=>s+ngnScore(it,CS.a[i]),0),max=c.items.reduce((s,it)=>s+ngnMax(it),0);
     app.innerHTML=`<h2 tabindex="-1">${esc(c.title)}: results</h2><div class="card"><div class="big">${got}/${max}</div><div class="meter"><i style="width:${pct(got,max)}%"></i></div>
     <table class="rules"><thead><tr><th>Question</th><th>Points</th></tr></thead><tbody>${c.items.map((it,i)=>`<tr><td>${i+1}. ${esc(STEPN[it.step]||"")}</td><td>${ngnScore(it,CS.a[i])} of ${ngnMax(it)}</td></tr>`).join("")}</tbody></table>
     <p class="note">Practice feedback only, not a prediction of passing.</p><div class="row"><button class="btn main" id="csAgain">Try this case again</button><button class="btn" id="csList">All case studies</button></div></div>`;
-    $("#csAgain").onclick=()=>{startCase(c.id);V.cases("h2")};$("#csList").onclick=()=>{CS=null;V.cases("h2")};focusOn(focus||"h2");return}
+    $("#csAgain").onclick=()=>{startCase(c.id);V.cases("h2")};$("#csList").onclick=()=>{CS=null;CSL=true;V.cases("h2")};focusOn(focus||"h2");return}
   const it=c.items[CS.i],a=CS.a[CS.i],done=CS.done[CS.i],tabs=ngnTabs(c,CS.i);if(CS.tab>=tabs.length)CS.tab=0;
   const pts=done?ngnScore(it,a):0,max=ngnMax(it);
-  app.innerHTML=`<h2 tabindex="-1">${esc(c.title)}</h2><p class="sub">${esc(c.client)}</p>
+  app.innerHTML=`<div class="qtop"><button class="qbackb" id="csBack" aria-label="Back to case list (your place is kept)">‹</button><h2 tabindex="-1">${esc(c.title)}</h2></div><p class="sub">${esc(c.client)}</p>
   <div class="card"><div class="chips" role="tablist" aria-label="Client record">${tabs.map((x,i)=>`<button class="chip" role="tab" id="ctab${i}" aria-controls="cpanel" tabindex="${CS.tab===i?0:-1}" data-ctab="${i}" aria-selected="${CS.tab===i}">${esc(x.name)}${it.update&&it.update.name===x.name?" (updated)":""}</button>`).join("")}</div>
   <div class="chart" role="tabpanel" id="cpanel" aria-labelledby="ctab${CS.tab}" tabindex="0">${esc(tabs[CS.tab].text).replace(/\n/g,"<br>")}</div></div>
   <div class="card"><div class="kind"><span>Question ${CS.i+1} of ${c.items.length}${it.step?` · ${esc(STEPN[it.step]||"")}`:""}</span><span>${max} point${max===1?"":"s"}</span></div>
@@ -2880,7 +2927,7 @@ V.cases=(focus)=>{const app=$("#app");
   ${done?`<div class="fb fbq ${pts===max?"good":"bad"}" role="status"><span class="vd">${pts===max?"Full credit.":`${pts} of ${max} points.`}</span><br>${esc(it.rationale)}<br><span class="note">Source: ${esc(SRC[it.source]||it.source||"")}</span></div>${repBtn(c.id+" item "+(CS.i+1),"question")}
    <div class="row"><button class="btn main" id="csNext" style="flex:1">${CS.i+1<c.items.length?"Next question":"See results"}</button></div>`
    :`<div class="row"><button class="btn main" id="csChk" style="flex:1" ${ngnComplete(it,a)?"":"disabled"} aria-describedby="csHint">Submit</button></div><p class="note" id="csHint" style="margin:4px 0 0">${ngnComplete(it,a)?"":{matrix:"Choose an answer in every row to submit.",matrixmulti:"Choose at least one answer in every row to submit.",cloze:"Fill every blank to submit.",bowtie:"Choose 1 condition, 2 actions and 2 parameters to submit."}[it.type]||"Choose an answer to submit."}</p>`}</div>
-  <div class="row"><button class="btn ghost" id="csQuit">Leave case</button></div>`;
+  <div class="row"><button class="btn ghost" id="csQuit">End and discard</button></div>`;
   const re=f=>{V.cases(f)};
   app.querySelectorAll("[data-ctab]").forEach(b=>{b.onclick=()=>{CS.tab=+b.dataset.ctab;re(`[data-ctab="${CS.tab}"]`)};
     b.onkeydown=e=>{const n=tabs.length,k=e.key;let j=null;if(k==="ArrowRight")j=(CS.tab+1)%n;else if(k==="ArrowLeft")j=(CS.tab+n-1)%n;else if(k==="Home")j=0;else if(k==="End")j=n-1;if(j!==null){e.preventDefault();CS.tab=j;re(`[data-ctab="${j}"]`)}}});
@@ -2892,7 +2939,7 @@ V.cases=(focus)=>{const app=$("#app");
     app.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{const[g,i0]=b.dataset.bt.split(","),i=+i0;if(g==="cond")a.cond=i;else{const s=a[g]||[];if(s.includes(i))a[g]=s.filter(x=>x!==i);else if(s.length<2)a[g]=s.concat(i);else{say("Two are already chosen. Unselect one first.");return}}re(`[data-bt="${g},${i}"]`)});
     if($("#csChk"))$("#csChk").onclick=()=>{CS.done[CS.i]=true;const p=ngnScore(it,a),m=ngnMax(it);record({area:c.area,qt:"ngn"},p===m,null);save();say(p===m?"Full credit":p+" of "+m+" points");re("#csNext")}}
   if($("#csNext"))$("#csNext").onclick=()=>{CS.i++;if(CS.i>=c.items.length){const got=c.items.reduce((s,x,i)=>s+ngnScore(x,CS.a[i]),0),mx=c.items.reduce((s,x)=>s+ngnMax(x),0);S.ngn[c.id]={p:got,m:mx,d:Date.now()};save()}CS.tab=0;const nx=c.items[CS.i];if(nx&&nx.update)say(nx.update.name+" updated.");re(CS.i>=c.items.length?"h2":"#csStem")};
-  $("#csQuit").onclick=()=>{CS=null;saveSession();V.cases("h2")};saveSession();focusOn(focus)};
+  $("#csQuit").onclick=()=>{const b=$("#csQuit");if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Tap again to discard your answers";b.className="btn main";return}CS=null;CSL=true;saveSession();V.cases("h2")};$("#csBack").onclick=()=>{CSL=true;V.cases("h2");scrollTo(0,0)};saveSession();focusOn(focus)};
 
 /* ---------- Dosage calculator (like the NCLEX on-screen calculator) and math help ---------- */
 let CALC={open:false,expr:"",res:""};
@@ -2911,9 +2958,9 @@ function calcHTML(use=true){setTimeout(()=>{const a=document.getElementById("app
 const CALCICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v3"/></svg>';
 function bindCalc(rerender){const o=$("#calcOpen");if(o)o.onclick=()=>{CALC.open=true;rerender("[data-ck='7']")};const c=$("#calcClose");if(c)c.onclick=()=>{CALC.open=false;rerender("#calcOpen")};
   document.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const k=b.dataset.ck;
-    if(k==="C"){CALC.expr="";CALC.res=""}else if(k==="⌫")CALC.expr=CALC.expr.slice(0,-1);
-    else if(k==="="){try{CALC.res=String(calcEval(CALC.expr))}catch(e){CALC.res="Check the calculation"}}
-    else{if(CALC.res!==""&&/^[\d.]/.test(k)&&!CALC.expr.endsWith("("))CALC.expr="";if(CALC.res!==""&&!/^[\d.(]/.test(k)&&CALC.expr===""&&/^-?[\d.]+$/.test(CALC.res))CALC.expr=CALC.res;CALC.expr+=k;CALC.res=""}
+    if(k==="C"){CALC.expr="";CALC.res=""}else if(k==="⌫"){if(CALC.res!=="")CALC.res="";else CALC.expr=CALC.expr.slice(0,-1)}
+    else if(k==="="){if(!CALC.expr)return;try{CALC.res=String(calcEval(CALC.expr))}catch(e){CALC.res="Check the calculation"}}
+    else{if(CALC.res!==""){/* after "=": an operator continues from the result; a number or bracket starts a new sum */const n=/^-?[\d.]+$/.test(CALC.res);CALC.expr=n&&!/^[\d.(]/.test(k)?CALC.res:"";CALC.res=""}CALC.expr+=k}
     const d=$(".cexpr"),r=$(".cres"),u=$("#calcUse");if(d)d.textContent=CALC.expr||" ";if(r)r.textContent=CALC.res===""?" ":CALC.res;if(u)u.disabled=CALC.expr===""&&!/^-?[\d.]+$/.test(CALC.res)});
   const u=$("#calcUse");if(u)u.onclick=()=>{const sp=$("#sp");if(!/^-?[\d.]+$/.test(CALC.res)&&CALC.expr){try{CALC.res=String(calcEval(CALC.expr))}catch(e){CALC.res="Check the calculation";const r=$(".cres");if(r)r.textContent=CALC.res;say("Check the calculation. It can't be worked out as written.");return}}
     if(sp&&/^-?[\d.]+$/.test(CALC.res)){const v=CALC.res;if(QZ.run)QZ.run.draft=v;CALC.open=false;rerender("#sp");const s2=$("#sp");if(s2)s2.value=v;say("Copied "+v+" into your answer. Round it as the question says before checking.")}}}
@@ -2952,15 +2999,18 @@ const QI={
 const qico=k=>`<span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QI[k]}</svg></span>`;
 const qrow=(attr,icon,title,desc,badge)=>`<button class="qrow" ${attr}>${qico(icon)}<span class="qt"><b>${title}</b><small>${desc}</small></span>${badge?`<span class="qbadge">${badge}</span>`:""}<span class="qchev" aria-hidden="true">›</span></button>`;
 const TERM_MODES=["d2t","t2d","part","spell","abbr","plural"];
-function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.length;
-  app.innerHTML=`<div class="qhead"><h2 tabindex="-1">Practice</h2><a class="btn ghost" href="#progress">Your progress</a></div><p class="sub">All practice in one place. Pick an activity; you'll choose topics on the next screen.</p>
+function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.length,R=QZ.run,runOn=R&&R.i<R.qs.length;
+  app.innerHTML=`<div class="qhead"><h2 tabindex="-1">Practice</h2></div><p class="sub">All practice in one place. Pick an activity; you'll choose topics on the next screen.</p>
   ${weak?`<button class="qbanner" id="q10b">${qico("bolt")}<span class="qt"><b>Quick 10</b><small>${esc(S.qa[weak]&&S.qa[weak].n>=10?"Your weakest area":"An area you haven't practised much")}: ${esc(AREA_NAMES[weak])}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}
-  ${caseOn||S.miss.length?`<div class="qtiles">${caseOn?`<a class="qtile" href="#cases">${qico("play")}<b>Continue</b><small>Case: ${esc(CS.c.title)}</small></a>`:""}${S.miss.length?`<button class="qtile" id="qmiss">${qico("redo")}<b>Redo misses</b><small>${S.miss.length} question${S.miss.length===1?"":"s"}</small></button>`:""}</div>`:""}
+  ${runOn||caseOn||S.miss.length?`<div class="qtiles">${runOn?`<button class="qtile" id="qcont">${qico("play")}<b>Continue</b><small>${esc((MODES.find(m=>m[0]===QZ.mode)||["",""])[1])} · ${R.i+1} of ${R.qs.length}</small></button>`:""}${caseOn?`<button class="qtile" id="qcase">${qico("play")}<b>Continue case</b><small>${esc(CS.c.title)}</small></button>`:""}${S.miss.length?`<button class="qtile" id="qmiss">${qico("redo")}<b>Redo misses</b><small>${S.miss.length} question${S.miss.length===1?"":"s"}</small></button>`:""}</div>`:""}
   <h3 class="qsec">NCLEX practice</h3><div class="qgroup">
    ${qrow('data-qm="scen"',"q","Exam-style questions",`${SCEN.length} questions across 8 exam areas`)}
    ${NGN.length?qrow('data-go="cases"',"doc","Case studies",`${NGN.length} Next Generation NCLEX cases and items`):""}
    ${qrow('data-qm="exam"',"clock","Practice exam","25 to 85 questions, scored at the end")}
-   ${savedQ()?qrow('data-qm="marked"',"mark","Saved questions","Questions you saved for later",savedQ()):""}</div>
+   ${savedQ()||savedC()||leeches().length||S.miss.length?qrow('data-go="saved"',"mark","Saved and problem items","Saved questions and cards, problem cards, misses",savedQ()+savedC()+leeches().length||""):""}</div>
+  <h3 class="qsec">Pharmacology and skills</h3><div class="qgroup">
+   ${qrow('data-qm="drugq"',"pill","Drug quiz",`Classes and brand names for ${DRUGS.length} drugs`)}
+   ${PICS.length?qrow('data-qm="picq"',"doc","Skills pictures quiz","Positions, injection sites, pressure injuries, heart rhythms"):""}</div>
   <h3 class="qsec">Math and labs</h3><div class="qgroup">
    ${qrow('data-qm="doseG"',"pill","Dosage practice",`${DOSE.length} problem types, guided or on your own`)}
    ${qrow('data-go="mathguide"',"calc","Dosage math guide","Conversions, formulas, IV rates and rounding, step by step")}
@@ -2971,15 +3021,17 @@ function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.le
    ${qrow('data-go="build"',"blocks","Build words","Break terms into parts, or build them from parts")}
    ${qrow('data-go="say"',"mic","Say it","Pronunciation with playback and speech checking")}</div>`;
   app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;QZ.view="setup";V.quiz("#qback")});
-  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash="#"+b.dataset.go});
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="cases")CSL=true;location.hash="#"+b.dataset.go});
   if($("#q10b"))$("#q10b").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();V.quiz(".opts button,#sp")};
+  if($("#qcase"))$("#qcase").onclick=()=>{CSL=false;location.hash="#cases"};
+  if($("#qcont"))$("#qcont").onclick=()=>{QZ.view="run";V.quiz(".opts button,#sp,#calcOpen,h2")};
   if($("#qmiss"))$("#qmiss").onclick=()=>{QZ.mode="miss";QZ.run=newRun();V.quiz(".opts button,#sp")};
   focusOn(focus)}
 const seg=(attr,items,curv)=>`<div class="segb" role="group">${items.map(([v,l,dis])=>`<button ${attr}="${v}" aria-pressed="${v===curv}" ${dis?"disabled":""}>${v===curv?'<span aria-hidden="true">✓ </span>':""}${l}</button>`).join("")}</div>`;
 const checklist=(attr,items,sel,counts)=>`<div class="ckl">${items.map(([k,n])=>`<label class="ckr"><input type="checkbox" ${attr}="${k}" ${sel.includes(k)?"checked":""}><span>${esc(n)}</span>${counts?`<small>${counts(k)}</small>`:""}</label>`).join("")}</div>`;
 function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).includes(m);
   const isScen=m==="scen"||m==="miss",isDose=m==="dose"||m==="doseG",isTerm=TERM_MODES.includes(m);
-  const title=isScen?"Exam-style questions":m==="exam"?"Practice exam":m==="marked"?"Saved questions":isDose?"Dosage practice":m==="labs"?"Lab values":m==="abg"?"ABG interpretation":"Terminology drills";
+  const title=m==="drugq"?"Drug quiz":m==="picq"?"Skills pictures quiz":isScen?"Exam-style questions":m==="exam"?"Practice exam":m==="marked"?"Saved questions":isDose?"Dosage practice":m==="labs"?"Lab values":m==="abg"?"ABG interpretation":"Terminology drills";
   const n=isScen?(m==="miss"?Math.min(QZ.n||10,S.miss.length):QZ.n||10):m==="exam"?QZ.examN:10;
   let body="";
   if(isScen)body=`<p class="f">How many questions</p>${seg("data-qn",[[10,"10"],[20,"20"],[40,"40"]],QZ.n||10)}
@@ -2990,6 +3042,8 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
     <label class="swr"><span>Timed<small>2 minutes per question, about the real pace</small></span><input type="checkbox" id="et" role="switch" ${QZ.timed?"checked":""}></label>
     <p class="note">Mixed in proportion to the 2026 NCLEX-PN test plan. Answers and rationales are shown at the end, and you can't go back, as on the real exam. Not a prediction of passing.</p>`;
   else if(m==="marked")body=`<p class="note">${savedQ()} questions you saved with ☆ Save for later.</p>`;
+  else if(m==="drugq")body=`<p class="note">10 questions on drug classes and brand names, drawn from the ${DRUGS.length} drug cards. Each answer links to the full drug summary.</p>`;
+  else if(m==="picq")body=`<p class="note">10 pictures to name: positions, injection sites, pressure injury stages and heart rhythms. The full card explanation shows after each answer.</p>`;
   else if(isDose)body=`<p class="f">How to practise</p>${seg("data-qm",[["doseG","Guided"],["dose","On your own"]],m)}
     <p class="note" style="margin-top:6px">${m==="doseG"?"Each type starts as a worked example, then shows only the setup, then you solve it alone. Two right in a row moves you up a level.":"Problems without help. A built-in calculator and Math help are on every problem."}</p>
     <div class="ckhd"><span class="f" style="margin:0">Problem types</span><button class="linkb" id="dtAll">${S.calc.types.length?"Select all":""}</button></div>
@@ -3001,14 +3055,14 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
       <label class="swr"><span>Strict zeros<small>Missing leading zeros and extra trailing zeros count as wrong</small></span><input type="checkbox" id="dz" role="switch" ${S.calc.strict?"checked":""}></label></details>
     <p class="note">Practice problems use made-up orders, not real drug doses. Follow your program's rounding rules.</p>
     <div class="row"><a class="btn" href="#mathguide">${CALCICON}Read the dosage math guide</a></div>`;
-  else if(m==="labs")body=`<p class="note">Questions use your lab range table (Glossary → Lab ranges), which you can edit to match your program. ${esc(LABNOTE.split(".")[0])}.</p>`;
+  else if(m==="labs")body=`<p class="note">Questions use your lab range table (Settings → Lab ranges), which you can edit to match your program. ${esc(LABNOTE.split(".")[0])}.</p>`;
   else if(m==="abg")body=`<p class="note">Uses pH 7.35–7.45, PaCO2 35–45 mm Hg and HCO3 22–26 mEq/L. About half the questions include compensation.</p>`;
   else body=`<p class="f">Drill</p><div class="ckl">${TERM_MODES.map(k=>`<label class="ckr"><input type="radio" name="tm" data-qm="${k}" ${m===k?"checked":""}><span>${esc(MODES.find(x=>x[0]===k)[1])}</span></label>`).join("")}</div>
     ${usesSys?`<div class="ckhd"><span class="f" style="margin:0">Body systems</span><button class="linkb" id="qall">Select all</button></div>${checklist("data-qs",QSYS,QZ.sys)}`:""}`;
   app.innerHTML=`<div class="qtop"><button class="qbackb" id="qback" aria-label="Back to all practice activities">‹</button><h2 tabindex="-1">${title}</h2></div>${body}
     <div class="row stickyb"><button class="btn main" id="qgo" style="flex:1">Start ${m==="exam"?n+"-question exam":isDose?"10 problems":m==="marked"?Math.min(20,savedQ())+" questions":n+" questions"}</button></div>`;
   const re=f=>V.quiz(f);
-  $("#qback").onclick=()=>{QZ.view=null;re("h2")};
+  $("#qback").onclick=()=>{QZ.view="home";re("h2")};
   app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;re(`[data-qm="${QZ.mode}"]`)});
   app.querySelectorAll("[data-qn]").forEach(b=>b.onclick=()=>{QZ.n=+b.dataset.qn;re(`[data-qn="${QZ.n}"]`)});
   app.querySelectorAll("[data-qsrc]").forEach(b=>b.onclick=()=>{const v=b.dataset.qsrc;if(v==="missed")QZ.mode="miss";else{QZ.mode="scen";QZ.src=v}re(`[data-qsrc="${v}"]`)});
@@ -3023,6 +3077,16 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
   $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus)}
 
+V.saved=(focus)=>{const sq=savedQ(),sc=savedC(),pc=leeches().filter(x=>!x.susp).length,ms=S.miss.length;
+  $("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Saved and problem items</h2></div>
+  <div class="qgroup">${qrow(`data-sv="q" ${sq?"":"disabled"}`,"mark","Saved questions",sq?`${sq} question${sq===1?"":"s"} you saved`:"Tap ☆ Save on a question to add it")}
+  ${qrow(`data-sv="c" ${sc?"":"disabled"}`,"mark","Saved cards",sc?`${sc} card${sc===1?"":"s"} you saved`:"Tap ☆ Save on a card to add it")}
+  ${qrow(`data-sv="p" ${pc?"":"disabled"}`,"redo","Problem cards",pc?`${pc} card${pc===1?"":"s"} missed ${LEECH} or more times`:"None yet")}
+  ${qrow(`data-sv="m" ${ms?"":"disabled"}`,"redo","Redo my misses",ms?`${ms} question${ms===1?"":"s"} you got wrong`:"None right now")}</div>
+  <p class="note">Studying saved or problem cards is extra practice: cards that aren't due yet keep their schedule.</p>`;
+  document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const k=b.dataset.sv;
+    if(k==="q"){QZ.mode="marked";QZ.view="setup";QZ.run=null;location.hash="#quiz"}else if(k==="m"){QZ.mode="miss";QZ.view="setup";QZ.run=null;location.hash="#quiz"}
+    else{FOCUS=k==="c"?"__saved":"__problem";qid=null;location.hash="#review"}});focusOn(focus)};
 V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Dosage math guide</h2></div>
   <p class="sub">How each kind of dosage problem works. The same help is under "Math help" on every dosage problem.</p>
   <div class="card">${MATH_HELP}</div>
@@ -3033,7 +3097,7 @@ V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" h
 /* ---------- Say ---------- */
 let SY={sys:"all",w:null,heard:null,score:0,err:"",listening:false};
 function nextSay(){const pool=TERMS.filter(t=>SY.sys==="all"||t.sys===SY.sys);const weak=pool.filter(t=>S.pron[t.w]&&S.pron[t.w].b>S.pron[t.w].g);
-  const src=weak.length&&Math.random()<.35?weak:pool;let t;do{t=src[Math.floor(Math.random()*src.length)]}while(src.length>1&&t.w===SY.w);SY.w=t.w;SY.heard=null;SY.err=""}
+  const src=weak.length>1&&Math.random()<.35?weak:pool;let t;do{t=src[Math.floor(Math.random()*src.length)]}while(src.length>1&&t.w===SY.w);SY.w=t.w;SY.heard=null;SY.err=""}
 function markPron(ok){const p=S.pron[SY.w]||{g:0,b:0};ok?p.g++:p.b++;S.pron[SY.w]=p;markDay();save()}
 function heard(reason){const t=TBY[SY.w];
   if(reason==="not_granted"){SY.err="mic"}
@@ -3070,33 +3134,40 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
   focusOn(focus)};
 
 /* ---------- Glossary ---------- */
-let GL={q:"",sys:"all",tab:"terms"};
-const GTABS=[["terms","Terms"],["drugs","Drugs"],["abbr","Abbreviations"],["plural","Plurals"],["labs","Lab ranges"],["wa","WA license"],["about","About"]];
+let GL={q:"",sys:"all",tab:"terms",open:""};
+const GTABS=[["terms","Terms"],["drugs","Drugs"],["abbr","Abbrev."],["labs","Labs"]];
+const gDrug=(d,q)=>!q||[d.g,d.brand,d.cls,d.uses].join(" ").toLowerCase().includes(q),gAbbr=(a,q)=>!q||a.a.toLowerCase().includes(q)||a.m.toLowerCase().includes(q),gLab=(x,q)=>!q||[x.name,x.group,x.unit].join(" ").toLowerCase().includes(q);
+function gTabsHTML(){const cnt=glossCounts();return`<div class="utabs" role="tablist" aria-label="Look up sections">${GTABS.map(([k,n])=>`<button role="tab" data-gtab="${k}" aria-selected="${GL.tab===k}" aria-pressed="${GL.tab===k}">${n}${GL.q.trim()?` <span class="tcnt">${cnt[k]}</span>`:""}</button>`).join("")}</div>`}
+function bindGTabs(){document.querySelectorAll("[data-gtab]").forEach(b=>b.onclick=()=>{GL.tab=b.dataset.gtab;V.glossary(`[data-gtab="${GL.tab}"]`)})}
+function glossCounts(){const q=GL.q.toLowerCase().trim();return{terms:TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).length,drugs:DRUGS.filter(d=>gDrug(d,q)).length,abbr:ABBR.filter(a=>gAbbr(a,q)).length,labs:LABS.filter(x=>gLab(x,q)).length}}
 function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
-  if(GL.tab==="drugs"){const list=DRUGS.filter(d=>!q||[d.g,d.brand,d.cls,d.uses].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.g.localeCompare(b.g));n=list.length;
+  if(GL.tab==="labs"){const list=LABS.filter(x=>gLab(x,q));n=list.length;
+    ul.innerHTML=list.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.name)}</span>${S.labs[x.id]?' <span class="wa">edited</span>':""}<br><b>${esc(labRange(x))}</b> <span class="dd">· ${esc(x.group)}</span>${x.low!=="—"||x.high!=="—"?`<br><span class="dd">${x.low!=="—"?"Low: "+esc(x.low):""}${x.low!=="—"&&x.high!=="—"?" · ":""}${x.high!=="—"?"High: "+esc(x.high):""}</span>`:""}</li>`).join("")+`<li class="empty" style="text-align:left">Ranges differ between labs and textbooks. To use your program's ranges, edit them in <a href="#settings" id="labSet">Settings → Lab ranges</a>.</li>`}
+  else 
+  if(GL.tab==="drugs"){const list=DRUGS.filter(d=>gDrug(d,q)).sort((a,b)=>a.g.localeCompare(b.g));n=list.length;
     const li=s=>s.split("; ").map(x=>`<li>${esc(x)}</li>`).join("");
-    ul.innerHTML=list.map(d=>`<li style="padding:8px 4px"><details><summary><div><span class="nm">${esc(d.g)}</span>${d.high?`<span class="dnu">${hiLabel(d)}</span>`:""}<br><span class="dd">${esc(d.cls)}${d.brand?` · ${esc(d.brand)}`:""}</span></div></summary>
+    ul.innerHTML=list.map(d=>`<li style="padding:8px 4px" id="gd-${esc(d.key)}"><details ${GL.open===d.key?"open":""}><summary><div><span class="nm">${esc(d.g)}</span>${d.high?`<span class="dnu">${hiLabel(d)}</span>`:""}<br><span class="dd">${esc(d.cls)}${d.brand?` · ${esc(d.brand)}`:""}</span></div></summary>
       <div class="prose" style="margin:8px 0 4px"><p><b>Used for:</b> ${esc(d.uses)}</p><p>${esc(d.act)}</p><p><b>Before and while giving</b></p><ul>${li(d.nurse)}</ul><p><b>Watch for and report</b></p><ul>${li(d.watch)}</ul><p><b>Reinforce teaching</b></p><ul>${li(d.teach)}</ul>${repBtn("drug:"+d.key,"drug")}</div></details></li>`).join("")}
-  else if(GL.tab==="abbr"){const list=ABBR.filter(a=>!q||a.a.toLowerCase().includes(q)||a.m.toLowerCase().includes(q)).sort((a,b)=>(b.dnu-a.dnu)||a.a.localeCompare(b.a,undefined,{sensitivity:"base"}));n=list.length;
+  else if(GL.tab==="abbr"){const list=ABBR.filter(a=>gAbbr(a,q)).sort((a,b)=>(b.dnu-a.dnu)||a.a.localeCompare(b.a,undefined,{sensitivity:"base"}));n=list.length;
     ul.innerHTML=list.map(a=>`<li style="padding:12px 4px"><span class="nm">${esc(a.a)}</span>${a.dnu?'<span class="dnu">Do Not Use</span>':""} <span class="dd">— ${esc(a.m)}</span>${a.n?`<br><span class="dd">${esc(a.n)}</span>`:""}</li>`).join("")}
   else{const list=TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).sort((a,b)=>a.w.localeCompare(b.w));n=list.length;
     const parts=q?Object.values(PDISP).filter(p=>p.d.includes(q)||p.m.includes(q)).slice(0,8):[];
     $("#gparts").innerHTML=parts.length?`<p class="f">Word parts</p><ul class="parts">${parts.map(p=>`<li><b class="seg"><i class="${p.t}">${esc(p.d)}</i></b><span>${esc(p.m)}<span class="t">${TN[p.t]}</span></span></li>`).join("")}</ul>`:"";
     ul.innerHTML=list.map(t=>`<li><button data-gt="${esc(t.w)}"><span class="nm">${segHTML(t)}</span> <span class="pron">${pronHTML(t.pron)}</span><br><span class="dd">${esc(t.def)} · ${esc(SYSN[t.sys])}</span></button></li>`).join("");
     ul.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{bSel=b.dataset.gt;bMode="break";location.hash="build"})}
-  if(!n)ul.innerHTML='<li class="empty">No matches.</li>';$("#gcount").textContent=n+" result"+(n===1?"":"s")}
-V.glossary=(focus)=>{const app=$("#app");
-  const tabs=`<div class="utabs" role="tablist" aria-label="Glossary sections">${GTABS.map(([k,n])=>`<button role="tab" data-gtab="${k}" aria-selected="${GL.tab===k}" aria-pressed="${GL.tab===k}">${n}</button>`).join("")}</div>`;
-  let body="";
-  if(GL.tab==="plural")body=`<p>Many medical words keep their Greek or Latin plural. Learn the ending rule, not each word.</p>
+  if(!n)ul.innerHTML='<li class="empty">No matches.</li>';$("#gcount").textContent=n+" result"+(n===1?"":"s");
+  if(GL.open){const el=document.getElementById("gd-"+GL.open);GL.open="";if(el)setTimeout(()=>{try{el.scrollIntoView({block:"start"})}catch(e){}},30)}}
+/* Open a drug's full summary in Look up (from quiz feedback and card backs). */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-gdrug]");if(!a)return;e.preventDefault();const d=DBY[a.dataset.gdrug];if(!d)return;GL.tab="drugs";GL.q=d.g;GL.open=d.key;if(cur()==="glossary")V.glossary();else location.hash="#glossary"});
+const plurHTML=()=>`<p>Many medical words keep their Greek or Latin plural. Learn the ending rule, not each word.</p>
     <table class="rules"><thead><tr><th>Singular ends in</th><th>Example</th><th>Plural</th></tr></thead><tbody>${[...new Map(PLUR.map(x=>[x.r,x])).values()].map(x=>`<tr><td>${esc(x.r)}</td><td>${esc(x.s)}</td><td>${esc(x.p)}</td></tr>`).join("")}</tbody></table>
     <p class="note">Exceptions: virus → viruses, sinus → sinuses. Many of these words also take an English plural (appendixes, carcinomas); both forms are correct, and the quiz never marks the English form wrong.</p>
     <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alts.join(", "))}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
     <div class="row"><a class="btn main" href="#quiz" id="toPlQuiz">Quiz me on plurals</a></div>`;
-  else if(GL.tab==="labs")body=`<p>These are commonly taught adult ranges. Ranges differ between labs and textbooks, so replace any value with the one your program uses; quizzes and cards follow this table.</p>
+const labEditHTML=()=>`<p>These are commonly taught adult ranges. Ranges differ between labs and textbooks, so replace any value with the one your program uses; quizzes and cards follow this table.</p>
     ${[...new Set(LABS.map(x=>x.group))].map(g=>`<p class="f" style="margin-top:18px">${esc(g)}</p><div class="scroll"><table class="rules"><thead><tr><th>Test (unit)</th><th>Low</th><th>High</th></tr></thead><tbody>${LABS.filter(x=>x.group===g).map(x=>{const[a,b]=labR(x);return`<tr><td>${esc(x.name)}${S.labs[x.id]?' <span class="wa">edited</span>':""}${x.unit?`<br><span class="note" style="margin:0">${esc(x.unit)}</span>`:""}</td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="0" value="${a}" aria-label="${esc(x.name)} low" style="width:4.5em;min-height:44px"></td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="1" value="${b}" aria-label="${esc(x.name)} high" style="width:4.5em;min-height:44px"></td></tr>`}).join("")}</tbody></table></div>`).join("")}
     <p class="note" id="labMsg" role="status"></p><div class="row"><button class="btn ghost" id="labReset">Reset all to defaults</button></div>`;
-  else if(GL.tab==="wa")body=`<div class="prose"><p><b>Getting your Washington LPN license.</b> Fees and steps as published by the Washington State Board of Nursing (WABON) and NCSBN, checked ${esc("November 29, 2026")}. Fees change, so confirm on the official pages before paying.</p>
+const waHTML=()=>`<div class="prose"><p><b>Getting your Washington LPN license.</b> Fees and steps as published by the Washington State Board of Nursing (WABON) and NCSBN, checked ${esc("November 29, 2026")}. Fees change, so confirm on the official pages before paying.</p>
     <ol>
       <li><b>Finish an approved PN program.</b> Your program director sends WABON a certificate of completion. You order official transcripts (Parchment or National Student Clearinghouse) sent to WABON after your degree posts.</li>
       <li><b>Apply online</b> in WABON's HELMS portal, ideally about two weeks before you finish. License fee: $93 single-state or $158 multistate. Upload your documents within 14 days of applying.</li>
@@ -3109,7 +3180,7 @@ V.glossary=(focus)=>{const app=$("#app");
       <li><b>After you're licensed:</b> complete a 6-hour suicide-prevention course by the end of your first full year; each year, 8 continuing-education hours (2 on health equity) and 96 practice hours.</li>
     </ol>
     <p>Official pages: <a href="https://nursing.wa.gov/node/949">WABON: LPN license by exam</a> · <a href="https://nursing.wa.gov/licensing/nurse-license-fees">WABON license fees</a> · <a href="https://nclex.com/fees-payment.htm">NCLEX fees</a> · <a href="https://nursing.wa.gov/node/942">Required training</a></p></div>`;
-  else if(GL.tab==="about")body=`<div class="prose"><p><b>Termwise is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
+const aboutHTML=()=>`<div class="prose"><p><b>Termwise is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
     <p>Content: ${TERMS.length} terms, ${Object.keys(PDISP).length} word parts, ${ABBR.length} abbreviations and ${PLUR.length} plural forms across ${QSYS.length} body-system topics; plus ${CARDS.length} concept cards, ${DRUGS.length} drug cards, ${SCEN.length} exam-style questions, ${NGN.length} Next Generation NCLEX case studies and items, ${LABS.length} lab and vital-sign ranges, and generated dosage, lab and ABG practice across ${AREAS.length} NCLEX-PN exam areas.</p>
     <p>Every concept card and exam-style answer names its source. Main sources: the 2026 NCLEX-PN Test Plan; ANA &amp; NCSBN delegation guidelines; Washington's WAC 246-840-705 and WABON guidance; CDC infection-control guidance and milestone checklists; NPIAP staging; and open nursing textbooks (Open RN, CC BY 4.0). Lab ranges are commonly taught adult values; use your program's.</p>
     <p><b>Content checked: November 2026.</b> Drug cards are compared with FDA labels every month, and any card whose boxed warning changes is flagged for review. Immunization items avoid exact schedule ages because the US childhood schedule changed in 2026: check the current CDC or AAP schedule. Lab ranges vary by laboratory: use your program's.</p>
@@ -3123,26 +3194,32 @@ V.glossary=(focus)=>{const app=$("#app");
     <li>The "Do Not Use" abbreviations are The Joint Commission's official list; the notes on hs, SC/SQ, cc and µg come from ISMP's list of error-prone abbreviations.</li>
     <li>Pronunciations are simplified respellings; the stressed syllable is in capitals. Some terms have more than one accepted pronunciation.</li></ul>
     <p>Links: <a href="https://www.jointcommission.org/">The Joint Commission</a> · <a href="https://www.ismp.org/recommendations/error-prone-abbreviations-list">ISMP error-prone abbreviations</a> · <a href="https://medlineplus.gov/">MedlinePlus</a></p></div>`;
-  else body=`<label class="f" for="gq">Search</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="${GL.tab==="abbr"?"Abbreviation or meaning":GL.tab==="drugs"?"Drug, brand, class or use":"Term, meaning or part"}" autocomplete="off">
-    ${GL.tab==="terms"?`<label class="f" for="gs">Body system</label><select id="gs"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${GL.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select><div id="gparts"></div>`:""}
-    <p class="note" id="gcount" aria-live="polite"></p><ul class="list" id="glist"></ul>`;
-  app.innerHTML=`<h2 tabindex="-1">Glossary</h2><p class="sub">${TERMS.length} terms, ${DRUGS.length?DRUGS.length+" drugs, ":""}${ABBR.length} abbreviations and the plural rules.</p>${tabs}${body}`;
-  app.querySelectorAll("[data-gtab]").forEach(b=>b.onclick=()=>{GL.tab=b.dataset.gtab;GL.q="";V.glossary(`[data-gtab="${GL.tab}"]`)});
-  app.querySelectorAll("[data-lab]").forEach(inp=>inp.onchange=()=>{const x=LBY[inp.dataset.lab],r=labR(x).slice(),v=Number(inp.value);
+function bindLabEdit(re){document.querySelectorAll("[data-lab]").forEach(inp=>inp.onchange=()=>{const x=LBY[inp.dataset.lab],r=labR(x).slice(),v=Number(inp.value);
     if(!isFinite(v)||inp.value.trim()===""){$("#labMsg").textContent="Enter a number.";inp.value=r[+inp.dataset.end];return}
     r[+inp.dataset.end]=v;if(r[0]>=r[1]){$("#labMsg").textContent="The low value must be below the high value.";inp.value=labR(x)[+inp.dataset.end];return}
     if(r[0]===x.lo&&r[1]===x.hi)delete S.labs[x.id];else S.labs[x.id]=r;save();$("#labMsg").textContent=`Saved: ${x.name} ${labRange(x)}.`});
-  if($("#labReset"))$("#labReset").onclick=()=>{S.labs={};save();V.glossary("#labReset");$("#labMsg").textContent="All ranges reset to defaults."};
-  if($("#toPlQuiz"))$("#toPlQuiz").onclick=()=>{QZ.mode="plural";QZ.run=null};
-  if($("#toDoseG"))$("#toDoseG").onclick=()=>{QZ.mode="doseG";QZ.run=null};
-  const gq=$("#gq");if(gq){gq.addEventListener("input",e=>{GL.q=e.target.value;glossList()});glossList()}
+  if($("#labReset"))$("#labReset").onclick=()=>{S.labs={};save();re();$("#labMsg").textContent="All ranges reset to defaults."}}
+V.glossary=(focus)=>{const app=$("#app");
+  const tabs=gTabsHTML();
+  let body="";
+  body=`${GL.tab==="terms"?`<label class="f" for="gs">Body system</label><select id="gs"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${GL.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select><div id="gparts"></div>`:""}
+    <p class="note" id="gcount" aria-live="polite"></p><ul class="list" id="glist"></ul>
+    ${GL.tab==="terms"?`<details class="sec" id="plurD" style="margin-top:16px"><summary><b>Plural rules</b> <span class="note">(${PLUR.length} examples)</span></summary>${plurHTML()}</details>`:""}`;
+  app.innerHTML=`<h2 tabindex="-1">Look up</h2><label class="sr" for="gq">Search everything</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="Search terms, drugs, abbreviations, labs" autocomplete="off" style="margin-bottom:10px"><div id="gtabs">${tabs}</div><div id="gbody">${body}</div>`;
+  bindGTabs();
+  if($("#toPlQuiz"))$("#toPlQuiz").onclick=()=>{QZ.mode="plural";QZ.run=null;QZ.view="setup"};
+  if($("#toDoseG"))$("#toDoseG").onclick=()=>{QZ.mode="doseG";QZ.run=null;QZ.view="setup"};
+  const gq=$("#gq");if(gq){gq.addEventListener("input",e=>{GL.q=e.target.value;const c=glossCounts(),was=GL.tab;if(GL.q.trim()&&!c[GL.tab]){const t=GTABS.find(([k])=>c[k]);if(t)GL.tab=t[0]}
+    if(GL.tab!==was){const keep=document.activeElement===gq;V.glossary();const g2=$("#gq");if(keep){g2.focus();try{g2.setSelectionRange(g2.value.length,g2.value.length)}catch(e){}}return}
+    $("#gtabs").innerHTML=gTabsHTML();bindGTabs();glossList()});glossList()}
   if($("#gs"))$("#gs").onchange=e=>{GL.sys=e.target.value;glossList()};focusOn(focus)};
 
 /* ======================= ROUTER + KEYS ======================= */
-function route(){setTimeout(saveSession,0);const v=cur();stopListening();if(v!=="review")RV.id=null;
-  const tab={build:"quiz",say:"quiz",progress:"quiz",cases:"quiz",mathguide:"quiz"}[v]||v;
-  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  V[v]()}
+function route(){setTimeout(saveSession,0);const v=cur();if(["review","quiz","glossary","progress"].includes(v))LASTTAB=v;stopListening();if(v!=="review")RV.id=null;
+  const tab={build:"quiz",say:"quiz",cases:"quiz",mathguide:"quiz",saved:"quiz"}[v]||v;
+  document.querySelectorAll("#nav a,#gear").forEach(a=>{if((a.dataset.v||"settings")===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  try{V[v]()}catch(e){if(!(QZ.run||CS))throw e;dropSession();V[v]()}}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href="#quiz"]');if(a){QZ.view="home";if(cur()==="quiz"){e.preventDefault();route();scrollTo(0,0);focusOn("h2")}}},true);
 addEventListener("hashchange",()=>{if(AUD.on&&cur()!=="review")audStop();route();scrollTo(0,0);focusOn("h2")});
 addEventListener("keydown",e=>{if(cur()!=="review"||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
   if(!shown&&(e.key===" "||(e.key==="Enter"&&tg!=="BUTTON"&&tg!=="A"))&&$("#show")){e.preventDefault();$("#show").click()}
@@ -3150,7 +3227,9 @@ addEventListener("keydown",e=>{if(cur()!=="review"||e.ctrlKey||e.metaKey||e.altK
   else if(shown&&/^[1-4]$/.test(e.key)&&$(".grades")){e.preventDefault();grade(+e.key-1)}});
 
 function boot(){loadSession();stats();route()}
-let booted=false;try{boot();booted=true}catch(e){
+/* A saved session (unfinished quiz or case) from an older version must never block the app: drop it and try again. */
+function dropSession(){QZ.run=null;QZ.view="home";CS=null;CSL=true;FOCUS=null;Q=[];qid=null;try{localStorage.removeItem(SKEY)}catch(x){}}
+let booted=false;try{try{boot()}catch(e0){dropSession();boot()}booted=true}catch(e){
   /* A downloaded update that fails to start is never reported as ready: the app discards it and reloads the built-in page. */
   if(NATIVE&&appInfo&&appInfo.downloadedPage){try{if(typeof NATIVE.pageFailed==="function")NATIVE.pageFailed()}catch(x){}
     $("#app").innerHTML=`<h2>Restoring the previous version…</h2><p class="sub">This update didn't start properly, so Termwise is going back to the version built into the app. Your progress is not affected.</p>`}
@@ -3159,11 +3238,11 @@ let booted=false;try{boot();booted=true}catch(e){
   $("#app").innerHTML=`<h2>Something went wrong loading your progress</h2><p>${esc(e&&e.message||e)}</p><p class="note">Try closing and reopening the app first. If this keeps happening, you can start fresh; a backup copy of your saved data is kept on this device.</p><div class="row"><button class="btn" id="fix">Start fresh…</button></div>`;
   let armed=false;$("#fix").onclick=()=>{if(!armed){armed=true;$("#fix").textContent="Tap again to erase progress on this device";$("#fix").className="btn main";return}
     try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".backup",raw)}catch(x){}
-    try{localStorage.removeItem(KEY)}catch(x){}S=fresh();save();boot()}}}
+    try{localStorage.removeItem(KEY);localStorage.removeItem(SKEY)}catch(x){}dropSession();S=fresh();save();boot()}}}
 if(NATIVE&&(booted||!(appInfo&&appInfo.downloadedPage))){try{NATIVE.pageReady()}catch(e){}}
 
 /* Test hook (used by the automated tests only). */
-window.__TW={calcEval,ngnScore,ngnMax,ngnShuffle,NGN,examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
+window.__TW={dueOf:id=>dueOf(id),calcEval,ngnScore,ngnMax,ngnShuffle,NGN,examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
 
 /* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
 if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

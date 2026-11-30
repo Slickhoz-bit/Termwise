@@ -7,19 +7,21 @@ A spaced-repetition study app for practical-nursing and medical students: 322 te
   yourself, multiple choice, or say/type the answer, where the app checks the answer and suggests a rating from accuracy
   and response time. Includes a Today bar with a daily goal, a per-day review limit with catch-up mode, a streak with one
   free rest day a week, a 7-day forecast, Quick 10 exam questions from your weakest area, and a hands-free audio mode.
-- **Drug cards** — 127 common drugs (class, uses, checks, adverse effects, teaching, ISMP high-alert flag), checked against FDA labels; searchable under Glossary → Drugs.
+- **Drug cards** — 127 common drugs (class, uses, checks, adverse effects, teaching, ISMP high-alert flag), checked against FDA labels; searchable under Look up → Drugs, with a drug quiz under Practice.
 - **Case studies** — Next Generation NCLEX-style unfolding cases and bowtie/trend items (highlight, matrix, drop-down, select-all, bowtie) with NCSBN scoring.
 - **Progress report**, **exam-date mode**, **Redo my misses**, **guided dosage practice** (worked example → setup → on your own), and **backup/restore** (file on Android 1.3+, or copy/paste text).
 - **Daily reminder** (Android app 1.1+) — optional, set in Study settings; one a day, skipped on days you've studied.
 - **Build** — every term split into prefix / combining form / combining vowel / suffix, plus a "build the term" challenge.
-- **Quiz** — 516 NCLEX-PN style questions across the 8 exam areas, 44 case studies and standalone NGN items, a timed
+- **Practice** — every activity in one tab: 516 NCLEX-PN style questions across the 8 exam areas, 44 case studies and standalone NGN items, a timed
   practice exam, dosage calculation with a built-in calculator and math guide, 84 lab values, ABGs, and terminology quizzes.
 - **Picture cards** — 31 drawn cards: positioning, injection sites, pressure injury stages, ECG rhythm strips and PPE order.
 - **Problem cards** — cards missed 8 or more times are flagged; add a memory tip or pause them. Listed on Progress.
 - **Week-by-week plan** — with an exam date, Review shows this week's focus areas and Progress shows the plan to exam day.
 - **Home-screen widget** (Android app 1.4+) — due cards, streak and today's goal.
 - **Say** — pronunciation with the stressed syllable in bold, playback, and speech checking.
-- **Glossary** — search terms, abbreviations and plural rules; sources and disclaimer under About.
+- **Look up** — one search across terms, drugs, abbreviations and lab ranges; plural rules under Terms.
+- **Progress** — exam countdown, this week's plan as tappable tasks, accuracy by exam area, problem cards.
+- **Settings** (gear icon) — exam date, backup, reviewing, topics, lab ranges, WA license steps, About.
 
 Study aid only, not a clinical reference.
 
