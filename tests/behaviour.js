@@ -407,4 +407,17 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  $(w,'#qback').click();check(w.document.querySelectorAll('.qrow').length>=7,'Back returns to the activity list');
  home(w);w.document.querySelector('.qrow[data-qm="d2t"]').click();check(w.document.querySelectorAll('input[name="tm"]').length===6,'terminology drills are one activity with 6 drill types');}
 
+// 31. Problem cards and weekly plan
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;const id=T0.DECK.find(x=>x[0]==='c');
+ const w=load({storage:JSON.stringify({intro:true,set:{np:5,sys:T0.state().set.known},cards:{[id]:{r:0,iv:0,ef:2.5,l:9,due:t0-1,u:1,s:1,d:8,lr:t0-2}},updated:1})});
+ if($(w,'#show'))$(w,'#show').click();check(/Problem card/.test($(w,'#app').textContent),'a card missed 9 times is flagged as a problem card');
+ $(w,'.leech [data-note]').click();$(w,'#noteTxt').value='think: five rights';$(w,'#noteSave').click();check(w.__TW.state().notes[id]==='think: five rights'&&/Your memory tip/.test($(w,'#app').textContent),'a memory tip can be saved and shows on the card');
+ w.document.querySelector('.leech [data-susp]').click();check(w.__TW.state().susp.includes(id),'a problem card can be paused');go(w,'progress');check(/Problem cards \(1\)/.test($(w,'#app').textContent)&&/paused/.test($(w,'#app').textContent),'problem cards are listed on Progress');
+ const w2=load({storage:JSON.stringify({intro:true,set:{exam:t0+30},updated:1})});check(/This week:/.test($(w2,'.wkbar').textContent),'with an exam date, Review shows this week\'s focus');
+ go(w2,'progress');check(w2.document.querySelectorAll('.wkplan>li').length===5&&/final review/.test($(w2,'.wkplan').textContent),'Progress shows a week-by-week plan to exam day');}
+
+// 32. Home-screen widget numbers
+{const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
+ const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});setTimeout(()=>{check(got.length>=1&&got[0].length===5,'the app sends due cards, streak and goal to the home-screen widget')},50);}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);

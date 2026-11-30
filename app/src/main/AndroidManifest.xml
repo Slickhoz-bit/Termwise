@@ -39,6 +39,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Home-screen widget: cards due and streak (updated by the app whenever it shows stats) -->
+        <receiver android:name=".Widget" android:exported="false" android:label="Termwise">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
         <receiver android:name=".Reminder" android:exported="false">
             <intent-filter>
                 <action android:name="com.termwise.app.REMIND" />

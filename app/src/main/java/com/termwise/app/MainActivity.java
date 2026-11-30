@@ -524,6 +524,10 @@ public class MainActivity extends Activity {
                 try { startActivityForResult(i, REQ_IMPORT); } catch (Exception ignored) { }
             });
         }
+        /* Home-screen widget numbers: due cards, streak, done today, daily goal, day number. */
+        @JavascriptInterface public void updateWidget(int due, int streak, int done, int goal, double day) {
+            Widget.save(MainActivity.this, due, streak, done, goal, (long) day);
+        }
         @JavascriptInterface public int reminderAt() { return Reminder.prefs(MainActivity.this).getInt("remindAt", -1); }
         @JavascriptInterface public boolean canNotify() {
             return Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;

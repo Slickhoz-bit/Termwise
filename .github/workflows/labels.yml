@@ -1,0 +1,40 @@
+# Monthly check of the drug cards against current FDA labels (openFDA).
+# Opens an issue when a boxed warning was added, removed or reworded, so the card can be re-reviewed.
+# The snapshot it compares against is committed back with [skip ci] so it doesn't rebuild the app.
+name: Drug label check
+on:
+  schedule:
+    - cron: "17 9 1 * *"   # 09:17 UTC on the 1st of each month
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: termwise-labels
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Compare drug cards with current labels
+        run: python3 tools/check_labels.py index.html tools/label_snapshot.json label_report.md
+      - name: Open an issue if a card needs review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(cat label_report.md.flag)" = "review" ]; then
+            gh issue create -R "${{ github.repository }}" --title "Drug label check: cards need review ($(date -u +%Y-%m))" --body-file label_report.md
+          fi
+          cat label_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the new snapshot
+        run: |
+          if ! git diff --quiet -- tools/label_snapshot.json 2>/dev/null || [ -n "$(git status --porcelain tools/label_snapshot.json)" ]; then
+            git config user.name "termwise-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tools/label_snapshot.json
+            git commit -m "Drug label snapshot $(date -u +%Y-%m-%d) [skip ci]"
+            git push
+          fi
