@@ -117,4 +117,14 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 {const w=load({native:w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,startListen(){},stopListen(){},checkUpdates(){},openUrl(){},reload(){},pageReady(){},appInfo:()=>'{}'})});
  w.__nativeEvent('update','apk:1.1|https://x');check(!$(w,'#upd').hidden,'banner shows');$(w,'#updX').click();check($(w,'#upd').hidden,'banner can be dismissed')}
 
+// 12. Concept cards and scenarios (Phase 1)
+{const w=load({storage:JSON.stringify({intro:true,set:{np:30,sys:['cc']},updated:1})});
+ check(/Concept/.test($(w,'.kind').textContent),'review shows a concept card when only Coordinated Care is selected');
+ $(w,'#show').click();check(/Source:/.test($(w,'.card').textContent),'concept card shows its source');
+ go(w,'quiz');check($(w,'[data-qm="scen"]').getAttribute('aria-pressed')==='true','scenarios are the default quiz');
+ $(w,'#qgo').click();const q=$(w,'.def').textContent;check(q.length>20,'a scenario question is shown');
+ $(w,'[data-o]').click();check(/Source:/.test($(w,'.fb').textContent),'scenario answer shows rationale and source');
+ const T=w.__TW;T.QZ.mode='scen';let bad=0;for(let i=0;i<100;i++)for(const x of T.makeQuiz())if(!x.opts.includes(x.a)||new Set(x.opts).size!==x.opts.length)bad++;check(bad===0,'scenario quizzes always contain the answer once');
+ const wa=T.SCEN.find(x=>x.wa);check(!!wa,'Washington items are flagged')}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},300);

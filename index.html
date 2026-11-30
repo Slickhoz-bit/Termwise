@@ -91,6 +91,7 @@ input[type=search],input[type=text],select{width:100%;min-height:48px;font-size:
 .list button:focus-visible{outline:3px solid var(--pre)}
 .list .nm{font-weight:700;font-size:18px}
 .list .dd{color:var(--mute);font-size:15px}
+.wa{color:var(--tealT);font-weight:700;font-size:13px;border:1px solid currentColor;border-radius:6px;padding:0 6px;vertical-align:3px;white-space:nowrap}
 .dnu{color:var(--bad);font-weight:700;font-size:13px;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .opts{display:grid;gap:10px;margin-top:16px}
 .opts button{text-align:left;min-height:54px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:17px}
@@ -141,7 +142,7 @@ table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px 
      a single segment with no matching part is a whole word (learned without a breakdown).
    ABBR_RAW:  abbreviation|meaning|note|d (d = on The Joint Commission's official "Do Not Use" list)
    PLUR_RAW:  singular|plural|rule|other accepted plural */
-const SYS=[["gen","Foundations"],["orient","Body orientation"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"],["abbr","Abbreviations"]];
+const SYS=[["gen","Foundations"],["cc","Coordinated Care"],["orient","Body orientation"],["cv","Cardiovascular"],["resp","Respiratory"],["dig","Digestive"],["uri","Urinary"],["rep","Reproductive"],["neu","Nervous"],["msk","Musculoskeletal"],["skin","Integumentary"],["endo","Endocrine"],["blood","Blood & lymph"],["sense","Eye & ear"],["abbr","Abbreviations"]];
 const SYSN=Object.fromEntries(SYS);
 const PARTS_RAW=`a|p|a-|without, absence of
 an|p|an-|without, absence of
@@ -845,6 +846,62 @@ PPE|personal protective equipment||
 LPN|licensed practical nurse||
 RN|registered nurse||
 CNA|certified nursing assistant||`;
+/* CARDS_RAW: id|exam area|front|back|source key — concept cards for exam topics (Review).
+   SCEN_RAW:  id|exam area|question|options separated by ~|index of the answer (0 = first)|rationale|source key */
+const CARDS_RAW=`cc01|cc|What are the five rights of delegation?|Right task, right circumstance, right person, right directions and communication, right supervision and evaluation.|ana
+cc02|cc|What can never be delegated to assistive personnel?|Nursing judgment, clinical reasoning and critical decision making: assessment, planning, teaching and evaluating care stay with the licensed nurse.|ana
+cc03|cc|Delegation vs assignment: what is an assignment?|Giving someone routine care or procedures already within their own authorized scope or job role. Delegation hands over a specific nursing activity beyond their usual role. Washington note: WABON says LPNs assign and supervise; they don't delegate.|ana
+cc04|cc|Who does the comprehensive (initial) assessment, and what does the LPN do?|The RN does the comprehensive assessment. The LPN collects data and does focused assessments, and reports findings to the RN.|wabon
+cc05|cc|Who writes the nursing care plan, and what is the LPN's part?|The RN develops the plan of care. The LPN contributes data and suggests changes to it.|wac
+cc06|cc|Who does initial client teaching, and what is the LPN's part?|On the NCLEX, the RN plans and starts teaching and the LPN reinforces it. (In Washington, LPNs may also do routine, non-complex teaching.)|plan
+cc07|cc|Which clients are appropriate to assign to an LPN?|Stable clients with predictable outcomes and routine care (Washington law says "relatively stable" and "routine"). In complex or unstable situations the LPN assists the RN.|wac
+cc08|cc|What must an LPN do when a client's condition changes?|Collect more data and report the change promptly to the RN or provider; document what was found and who was told.|plan
+cc09|cc|Who explains a procedure and obtains informed consent?|The provider who will perform the procedure. The nurse may witness the signature and reports to the provider if the client has questions or seems not to understand.|plan
+cc10|cc|What does the HIPAA "minimum necessary" rule mean for a nurse?|Use, share or ask for only the least client information needed for the purpose. (It doesn't limit sharing with the care team for treatment.) Never discuss clients with people who aren't involved in their care.|hipaa
+cc11|cc|A client refuses a medication or treatment. What does the nurse do?|Respect the right to refuse, ask about the reason, explain the possible effects without pressure, then report to the RN or provider and document the refusal.|plan
+cc12|cc|What goes in the medical record after a medication error or fall?|The facts: what happened, the client's condition, the care given and who was notified. The incident (occurrence) report is filled out separately and is not mentioned in the chart.|text
+cc13|cc|A prescription looks unsafe or unclear. What does the nurse do?|Do not carry it out. Clarify it with the prescriber; if it still seems unsafe, follow the chain of command to the charge nurse or supervisor.|plan
+cc14|cc|What is a living will?|An advance directive stating which treatments a person does or doesn't want if they can't decide for themselves.|plan
+cc15|cc|What is a durable power of attorney for health care?|An advance directive naming a person (health care agent) to make health care decisions if the client can't.|plan
+cc16|cc|Autonomy|Respecting a client's right to make their own decisions.|text
+cc17|cc|Beneficence|Doing good: acting in the client's best interest.|text
+cc18|cc|Nonmaleficence|Doing no harm.|text
+cc19|cc|Justice|Treating clients fairly and distributing care and resources equitably, without bias.|text
+cc20|cc|Fidelity|Keeping promises and commitments to the client.|text
+cc21|cc|Veracity|Telling the truth.|text
+cc22|cc|What must a nurse do if abuse or neglect of a child or vulnerable adult is suspected?|Report it: nurses are mandatory reporters under state law. Follow facility policy, document objective findings, and don't confront the suspected abuser.|plan
+cc23|cc|Washington: under WAC 246-840-705, how does an LPN practice?|Under the direction and supervision of an RN or authorized provider, carrying out selected parts of the nursing plan in routine situations where the client is relatively stable. No independent role; in complex situations the LPN assists the RN.|wac
+cc24|cc|Washington: what does WABON's advisory opinion say about LPNs and IV therapy?|For routine, non-complex care, with a provider's order, RN or provider direction, and documented competence, LPNs may insert and remove peripheral IVs, give IV push and piggyback medications, transfuse blood products, and care for and give medications through central lines. They only assist with inserting or removing central lines. It is advisory, so facility policy also applies.|ncao`;
+const SCEN_RAW=`q01|cc|A client was admitted to the unit 30 minutes ago. Who should perform the admission (comprehensive) assessment?|The RN~The LPN~The nursing assistant|0|The comprehensive, initial assessment is an RN responsibility. The LPN collects data and performs focused assessments that contribute to it.|wabon
+q02|cc|Who is the most appropriate person to measure and record vital signs for a stable client two days after a knee replacement?|The RN~The LPN~The nursing assistant|2|Routine vital signs on a stable client are a standard task for assistive personnel. The LPN reviews the results and acts on anything abnormal.|ana
+q03|cc|Yesterday the RN taught a client about a low-sodium diet. Who should reinforce that teaching today?|The RN~The LPN~The nursing assistant|1|Reinforcing teaching that has already been started is within LPN scope. Teaching can't be handed to assistive personnel.|plan
+q04|cc|Who should develop the nursing care plan for a newly admitted client?|The RN~The LPN~The nursing assistant|0|The RN develops the care plan. The LPN contributes data and may suggest changes.|wac
+q05|cc|Who is the most appropriate person to help a stable client with a bed bath?|The RN~The LPN~The nursing assistant|2|Hygiene for a stable client is routine care suited to assistive personnel.|ana
+q06|cc|Who should give scheduled oral medications to a stable client on a hospital unit?|The RN~The LPN~The nursing assistant|1|Medication administration for stable clients is within LPN scope. Assistive personnel on a hospital unit do not give medications.|wabon
+q07|cc|Who should do the first teaching for a client newly diagnosed with heart failure before discharge?|The RN~The LPN~The nursing assistant|0|Initial teaching and discharge planning belong to the RN. The LPN can later reinforce what was taught.|plan
+q08|cc|Who should collect focused respiratory data (lung sounds, oxygen saturation, work of breathing) on a stable client with COPD and report changes?|The RN~The LPN~The nursing assistant|1|Focused data collection on a stable client, with reporting of changes to the RN, is LPN scope.|wabon
+q09|cc|Who is the most appropriate person to recheck a stable client's pain 1 hour after an oral analgesic?|The RN~The LPN~The nursing assistant|1|Collecting data on a stable client's response to a medication is within LPN scope; evaluating that response can't be handed to assistive personnel.|plan
+q10|cc|Who is the most appropriate person to insert an indwelling urinary catheter for a stable client?|The RN~The LPN~The nursing assistant|1|Sterile procedures such as urinary catheter insertion on stable clients are within LPN scope.|text
+q11|cc|Who is the most appropriate person to transfer a stable client from the bed to a chair?|The RN~The LPN~The nursing assistant|2|Transfers of stable clients are routine tasks for assistive personnel.|ana
+q12|cc|A client is admitted with chest pain and a falling blood pressure. Who should take the lead in this client's care?|The RN~The LPN~The nursing assistant|0|Unstable clients with unpredictable outcomes need RN care. The LPN assists the RN in complex situations.|wac
+q13|cc|The nursing assistant reports a client's blood pressure is 88/50; four hours ago it was 128/76. What should the LPN do first?|Go to the client, recheck the blood pressure and collect more data~Document the reading and continue the assignment~Ask the nursing assistant to recheck it in an hour~Tell the client to rest and drink fluids|0|A significant change needs prompt data collection by the nurse, then a report to the RN or provider. Waiting or only documenting delays care, and judging an abnormal finding can't be handed back to the assistant.|plan
+q14|cc|Which task may the LPN assign to a nursing assistant?|Collect a routine urine specimen from a stable client~Teach a client to use an incentive spirometer for the first time~Check a new client's surgical dressing for drainage~Give a scheduled oral laxative|0|Specimen collection for a stable client is routine. Teaching, checking a dressing (assessment) and giving medications need a licensed nurse.|ana
+q15|cc|After signing a surgical consent form, a client says, "I don't really understand what the surgeon is going to do." What should the LPN do?|Notify the surgeon (through the RN per policy) so the surgeon can explain before the procedure~Explain the planned surgery to the client in detail using the consent form~Reassure the client that the surgeon is very experienced~Remove the signed consent form from the chart|0|Informed consent is the provider's responsibility. The nurse makes sure the client understands and reports any confusion so the provider can explain.|plan
+q16|cc|Which client is most appropriate to assign to the LPN?|A client one day after an uncomplicated appendectomy with stable vital signs~A newly admitted client with chest pain~A client just back from surgery with an unstable blood pressure~A client who needs first-time teaching about starting insulin|0|LPNs care for stable clients with predictable outcomes. New admissions, unstable clients and initial teaching need the RN.|wac
+q17|cc|A visitor asks the LPN about the diagnosis of a neighbor who is a client on the unit. What is the best response?|"I'm not able to share information about other clients."~"You can ask the charge nurse about that."~"Your neighbor is doing well and should be going home soon."~"Let me check the chart for you."|0|Client information is shared only with people involved in the client's care. Even saying the person is doing well discloses information.|hipaa
+q18|cc|An LPN receives a prescription for a dose much higher than the usual range. What should the LPN do first?|Hold the medication and clarify the prescription with the prescriber~Give the medication as prescribed~Give the usual dose instead~Ask the pharmacist to change the dose|0|A nurse never carries out a prescription that seems unsafe and never changes it alone. Clarify with the prescriber, then follow the chain of command if needed.|plan
+q19|cc|A client refuses a scheduled antihypertensive. What should the LPN do?|Ask the reason for refusing, explain the purpose, and report and document the refusal~Document the refusal and give the next dose as scheduled~Ask a family member to convince the client to take it~Tell the client the provider requires that it be taken|0|Clients have the right to refuse. Find out why, give information without pressure, report to the RN or provider and document. Pressure from family or "the provider insists" doesn't respect autonomy.|plan
+q20|cc|An LPN gives a medication to the wrong client. After checking the client and notifying the RN and provider, how should the error be documented?|Chart the facts and the client's condition, and complete a separate incident report~Chart "incident report filed" in the nursing notes~Complete the incident report only~Chart that the wrong client received the medication because of LPN error|0|The chart holds objective facts of care and the client's condition. The incident report is a separate quality document; don't refer to it or assign blame in the chart.|text
+q21|cc|An LPN tells a client, "I'll be back in 15 minutes to help you walk," and returns on time. Which ethical principle does this show?|Fidelity~Autonomy~Veracity~Justice|0|Fidelity is keeping promises and commitments.|plan
+q22|cc|A client decides to stop chemotherapy. The LPN supports the client's right to make this choice. Which ethical principle is this?|Autonomy~Beneficence~Fidelity~Nonmaleficence|0|Autonomy is respecting a client's right to make their own decisions.|plan
+q23|cc|An older client has bruises in several stages of healing and seems afraid of the family member who provides care. What should the LPN do?|Report the findings per policy and state law, and document what was observed~Ask the family member how the bruises happened~Wait to see whether new bruises appear~Promise the client to keep what they say a secret|0|Nurses are mandatory reporters of suspected abuse (in Washington, RCW 74.34 for vulnerable adults). Report and document objective findings; don't confront the suspected abuser or promise secrecy.|plan
+q24|cc|An LPN assigns a fingerstick blood glucose check to a nursing assistant who has never been trained to do it. Which of the five rights is violated?|Right person~Right task~Right circumstance~Right supervision and evaluation|0|The right person must have the training and verified competence for the task. The task itself is appropriate; this assistant is not prepared to do it.|ana
+q25|cc|An LPN tells a nursing assistant, "Get Mr. Lee's vitals," without saying when or which results to report. Which of the five rights is missing?|Right directions and communication~Right person~Right task~Right supervision and evaluation|0|Clear directions say what to do, by when, and which findings to report right away.|ana
+q26|cc|An LPN assigns vital signs to a nursing assistant, then never checks the results or follows up. Which of the five rights is missing?|Right supervision and evaluation~Right task~Right person~Right directions and communication|0|The nurse stays accountable for assigned work and must follow up on and evaluate it.|ana
+q27|cc|A client's oxygen saturation has fallen from 96% to 89% over the last hour. Why should the LPN, not the nursing assistant, take over checking this client's vital signs?|The client is unstable, so the circumstance is no longer right for assistive personnel~Pulse oximetry is a sterile procedure~Nursing assistants may check vital signs only on newly admitted clients~The nursing assistant has not yet charted the earlier readings|0|The right circumstance means a stable client with a predictable outcome. A changing condition needs a licensed nurse to collect data and report to the RN.|ana
+q28|cc|Washington: according to WAC 246-840-705, what does an LPN do when a client's care becomes complex?|Assists the RN, who directs the care~Directs the care independently until the provider arrives~Continues the current plan and reports at end of shift~Assigns the client to another LPN|0|Washington LPNs work independently only in routine situations where the client is relatively stable. In complex situations they function as an assistant to the RN; they have no independent role.|wac`;
+const SRC={ana:"ANA & NCSBN, National Guidelines for Nursing Delegation (2019)",wac:"WAC 246-840-705, Washington LPN scope of practice",wabon:"Washington State Board of Nursing, LPN scope guidance (2026)",ncao:"WABON advisory opinion NCAO 24.00, Infusion Therapy (2020)",text:"Standard nursing texts (Open RN Nursing Management and Professional Concepts; Nursing Fundamentals) and the ANA Code of Ethics",plan:"NCLEX-PN Test Plan (2026), content outline",hipaa:"U.S. HHS, HIPAA Privacy Rule"};
+const AREAS=[["cc","Coordinated Care"]];const AREAN=Object.fromEntries(AREAS);
 const PLUR_RAW=`vertebra|vertebrae|-a → -ae|
 bursa|bursae|-a → -ae|bursas
 thorax|thoraces|-ax → -aces|thoraxes
@@ -879,10 +936,14 @@ const TERMS=TERMS_RAW.split("\n").map(l=>{const[sys,raw,def,pron]=l.split("|");
 const TBY={};TERMS.forEach(t=>{TBY[t.w]=t;if(!t.whole)t.segs.forEach(x=>{if(x.k&&PART[x.k]){const d=PART[x.k].d;if(!PDISP[d].terms.includes(t.w))PDISP[d].terms.push(t.w)}})});
 const ABBR=ABBR_RAW.split("\n").map(l=>{const[a,m,n,f]=l.split("|");return{a,m,n,dnu:f==="d"}});
 const ABY={};ABBR.forEach(x=>ABY[x.a]=x);
+const CARDS=CARDS_RAW.split("\n").map(l=>{const[id,area,f,b,src]=l.split("|");return{id,area,f,b,src,wa:/^Washington:/.test(f)}});
+const CBY={};CARDS.forEach(c=>CBY[c.id]=c);
+const SCEN=SCEN_RAW.split("\n").map(l=>{const[id,area,q,o,a,why,src]=l.split("|");const opts=o.split("~");return{id,area,q,opts,ans:opts[+a],why,src,wa:/^Washington:/.test(q)}});
 const PLUR=PLUR_RAW.split("\n").map(l=>{const[s,p,r,alt]=l.split("|");return{s,p,r,alt:alt||"",alts:alt?alt.split(","):[]}});
 /* deck order: each word part right before the first term that uses it; abbreviations last */
 const DECK=[],CARDSYS={};
 SYS.forEach(([k])=>{if(k==="abbr"){ABBR.forEach(x=>{const id="a:"+x.a;CARDSYS[id]="abbr";DECK.push(id)});return}
+  if(AREAN[k]){CARDS.filter(c=>c.area===k).forEach(c=>{const id="c:"+c.id;CARDSYS[id]=k;DECK.push(id)});return}
   TERMS.filter(t=>t.sys===k).forEach(t=>{if(!t.whole)t.segs.forEach(x=>{if(!x.k)return;const id="p:"+PART[x.k].d;if(!CARDSYS[id]){CARDSYS[id]=k;DECK.push(id)}});
     const id="t:"+t.w;CARDSYS[id]=k;DECK.push(id)})});
 
@@ -1025,16 +1086,18 @@ V.review=(focus)=>{if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=
   <label class="f" for="np">New cards per day</label><select id="np">${NP.map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
   <p class="note" id="sync" role="status">${esc(syncText)}</p>${appSection}
   <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></details>`;
-  const intro=S.intro?"":`<div class="intro"><b>How Termwise works</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>) or a <b>term</b> built from parts.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
+  const intro=S.intro?"":`<div class="intro"><b>How Termwise works</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>), a <b>term</b> built from parts, an abbreviation, or a nursing concept such as delegation. Pick topics under Study settings.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
   if(!qid){const nextDue=Object.entries(S.cards).filter(([id])=>active(id)).map(([,c])=>c.due).sort((a,b)=>a-b)[0];const more=unseen().length;
     app.innerHTML=`<h2 tabindex="-1">All caught up for today</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
     <div class="card"><p>Keep going with a quiz on a body system, or practise saying terms out loud.</p><div class="row"><a class="btn main" href="#quiz">Take a quiz</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>${settings}`;
     if($("#more"))$("#more").onclick=()=>{S.nt.n=Math.max(0,S.nt.n-5);save();qid=null;V.review("#show")};bindSettings();focusOn(focus);return}
   const kind=qid[0],key=qid.slice(2),c=S.cards[qid],isNew=!c;
-  const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
+  const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":kind==="c"?"Concept":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
   let front,back,ask;
   if(kind==="p"){const p=PDISP[key];ask="What does this part mean?";front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
     back=`<p class="def">${esc(p.m)}</p><p class="note">Found in: ${p.terms.slice(0,4).map(w=>`<b>${segHTML(TBY[w])}</b>`).join(", ")}</p>`}
+  else if(kind==="c"){const c=CBY[key];ask="Recall the answer";front=`<p class="def" style="font-size:22px;font-weight:700">${c.wa?'<span class="wa">WA</span> ':""}${esc(c.f.replace(/^Washington: /,""))}</p>`;
+    back=`<p class="def">${esc(c.b)}</p><p class="note">Source: ${esc(SRC[c.src]||c.src)}</p>`}
   else if(kind==="a"){const a=ABY[key];ask=a.dnu?"What's wrong with this, and what do you write instead?":"What does this abbreviation mean?";front=`<div class="term">${esc(a.a)}${a.dnu?'<span class="dnu">Do Not Use</span>':""}</div>`;
     back=`<p class="def">${esc(a.m)}</p>${a.n?`<p class="${a.dnu?"fb bad":"note"}">${esc(a.n)}</p>`:""}`}
   else{const t=TBY[key];ask="What does this term mean?";front=`<div class="term">${shown?segHTML(t,true):esc(t.w)}</div><div class="pron">${pronHTML(t.pron)}</div>`;back=`<p class="def">${esc(t.def)}</p>${partsHTML(t)}`}
@@ -1104,13 +1167,14 @@ function newChal(){const t=buildable[Math.floor(Math.random()*buildable.length)]
   chal={w:t.w,ans,pool:shuf(ans.concat(others)),pick:[],pidx:[],used:{},score:chal?chal.score:0,done:false,fb:"",tries:0}}
 
 /* ---------- Quiz ---------- */
-let QZ={sys:["cv"],mode:"d2t",run:null};
-const MODES=[["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
-const QSYS=SYS.filter(s=>s[0]!=="abbr");
+let QZ={sys:["cv"],mode:"scen",areas:AREAS.map(a=>a[0]),run:null};
+const MODES=[["scen","Exam-style scenarios"],["d2t","Definition → term"],["t2d","Term → definition"],["part","Word-part meanings"],["spell","Spell it"],["abbr","Abbreviations"],["plural","Plurals"]];
+const QSYS=SYS.filter(s=>s[0]!=="abbr"&&!AREAN[s[0]]);
 function plurDistractors(x){const w=x.s,st=w.replace(/(us|um|on|is|ix|ex|ax|nx|a|y)$/,"");
   const c=[w+"s",w+"es",st+"i",st+"a",st+"ae",st+"es",st+"ices",st+"ia",w+"e",st+"ides"];
   return shuf([...new Set(c)].filter(v=>v!==x.p&&!x.alts.includes(v)&&v!==w)).slice(0,3)}
 function makeQuiz(){
+  if(QZ.mode==="scen")return shuf(SCEN.filter(x=>QZ.areas.includes(x.area))).slice(0,10).map(x=>({q:x.q,qt:"scen",a:x.ans,opts:shuf(x.opts),sc:x}));
   if(QZ.mode==="abbr"){const QA=ABBR.filter(a=>/[a-z]/i.test(a.a[0]));/* the two decimal-point rules aren't abbreviations to expand */
     return shuf(QA).slice(0,10).map(a=>{const pool=shuf(QA.filter(b=>b.a!==a.a&&!clash(b.m,a.m))).slice(0,3);
     return{q:a.a,qt:"abbr",a:a.m,opts:shuf(pool.map(b=>b.m).concat(a.m)),ab:a}})}
@@ -1123,26 +1187,28 @@ function makeQuiz(){
     if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
     return{q:t.def,a:t.w,spell:1,t}})}
 const newRun=()=>({qs:makeQuiz(),i:0,score:0,miss:[],ans:null,ok:false});
-V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural"].includes(QZ.mode);
+V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;const usesSys=!["abbr","plural","scen"].includes(QZ.mode);
   if(!R){app.innerHTML=`<h2 tabindex="-1">Quiz</h2><p class="sub">Ten questions. Missed items can go straight into your review queue.</p>
     <div class="card"><p class="f" style="margin-top:0">Question type</p><div class="chips">${MODES.map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${n}</button>`).join("")}</div>
     ${usesSys?`<p class="f">Body systems</p>${sysChips(QZ.sys,"data-qs",QSYS)}<div class="row" style="margin-top:8px"><button class="chip" id="qall">Select all</button></div>`:""}
+    ${QZ.mode==="scen"?`<p class="f">Exam areas</p>${sysChips(QZ.areas,"data-qa",AREAS)}<p class="note">Original practice questions written for LPN scope, with Washington rules marked WA. Not actual NCLEX questions.</p>`:""}
     ${QZ.mode==="plural"?`<p class="note">Plurals follow the Greek and Latin rules listed in Glossary → Plurals.</p>`:""}
     <div class="row"><button class="btn main" id="qgo" style="flex:1">Start quiz</button></div></div>`;
+    app.querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{const k=b.dataset.qa;QZ.areas=QZ.areas.includes(k)?QZ.areas.filter(x=>x!==k):QZ.areas.concat(k);if(!QZ.areas.length)QZ.areas=[k];V.quiz(`[data-qa="${k}"]`)});
     app.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const k=b.dataset.qs;QZ.sys=QZ.sys.includes(k)?QZ.sys.filter(x=>x!==k):QZ.sys.concat(k);if(!QZ.sys.length)QZ.sys=[k];V.quiz(`[data-qs="${k}"]`)});
     if($("#qall"))$("#qall").onclick=()=>{QZ.sys=QSYS.map(s=>s[0]);V.quiz("#qall")};
     app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;V.quiz(`[data-qm="${QZ.mode}"]`)});
     $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus);return}
   if(R.i>=R.qs.length){const pct=Math.round(100*R.score/R.qs.length);
     app.innerHTML=`<h2 tabindex="-1">${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
-    ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
-    ${R.miss.some(m=>m.qt!=="plural")?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
+    ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:m.sc?`<li style="display:block"><span>${esc(m.q.replace(/^Washington: /,""))}</span><br><b>${esc(m.a)}</b></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
+    ${R.miss.some(m=>m.qt!=="plural"&&m.qt!=="scen")?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
     <div class="row"><button class="btn" id="qagain">New quiz, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
     if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:m.qt==="abbr"?"a:"+m.q:m.qt==="part"?"p:"+m.q:null;if(!id||!CARDSYS[id])return;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};c.due=day();c.u=Date.now();S.cards[id]=c;if(!S.set.sys.includes(CARDSYS[id]))S.set.sys.push(CARDSYS[id])});save();qid=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true;say("Added to today's review")};
     $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qnew").onclick=()=>{QZ.run=null;V.quiz("#qgo")};focusOn(focus||"h2");return}
   const q=R.qs[R.i],done=R.ans!==null;
-  const qText=q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
-  const extra=q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
+  const qText=q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
+  const extra=q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
   app.innerHTML=`<h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
   <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.score} correct</span></div>${qText}
   ${q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
@@ -1221,6 +1287,7 @@ V.glossary=(focus)=>{const app=$("#app");
     <p>Sources and conventions:</p><ul>
     <li>Definitions were checked against the Merriam-Webster Medical Dictionary.</li>
     <li>Word-part splits and labels follow the conventions of standard medical terminology textbooks, such as Chabner's <i>The Language of Medicine</i>.</li>
+    <li>Coordinated Care cards and scenarios follow the ANA &amp; NCSBN National Guidelines for Nursing Delegation (2019), the NCLEX-PN Test Plan (2026) and Washington's LPN rules (WAC 246-840-705; WABON guidance). Scenarios are original practice questions, not NCLEX items. Termwise is not affiliated with or endorsed by NCSBN.</li>
     <li>The "Do Not Use" abbreviations are The Joint Commission's official list; the notes on hs, SC/SQ, cc and µg come from ISMP's list of error-prone abbreviations.</li>
     <li>Pronunciations are simplified respellings; the stressed syllable is in capitals. Some terms have more than one accepted pronunciation.</li></ul>
     <p>Links: <a href="https://www.jointcommission.org/">The Joint Commission</a> · <a href="https://www.ismp.org/recommendations/error-prone-abbreviations-list">ISMP error-prone abbreviations</a> · <a href="https://medlineplus.gov/">MedlinePlus</a></p></div>`;
@@ -1250,7 +1317,7 @@ try{boot()}catch(e){
 if(NATIVE){try{NATIVE.pageReady()}catch(e){}}
 
 /* Test hook (used by the automated tests only). */
-window.__TW={TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
+window.__TW={CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
 
 /* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
 if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
