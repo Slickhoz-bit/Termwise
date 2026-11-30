@@ -377,7 +377,7 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
  for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]'))$(w6,'.opts [data-o]').click();else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
  check(!fbShown,'the practice exam shows no answers until the end');check(/Review every answer/.test($(w6,'#app').textContent),'the practice exam ends with a full answer review');
  // saved questions and cards
- const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();$(w7,'.opts button').click();$(w7,'[data-mark]').click();
+ const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();if($(w7,'[data-mo]')){$(w7,'[data-mo]').click();$(w7,'#mchk').click()}else $(w7,'.opts button').click();$(w7,'[data-mark]').click();
  check(w7.__TW.state().marks.length===1,'a question can be saved for later');w7.__TW.QZ.run=null;go(w7,'quiz');check(!!w7.document.querySelector('[data-qm="marked"]'),'Saved questions appear as a quiz type');
  // report saved locally without GitHub
  const w8=load({storage:JSON.stringify({intro:true,updated:1})});$(w8,'#show').click();$(w8,'[data-rep]').click();$(w8,'#repTxt').value='wrong range';$(w8,'#repCopy').click();
