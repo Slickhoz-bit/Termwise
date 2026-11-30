@@ -342,8 +342,8 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  w.document.querySelector('[data-subj="ph"]').click();check(/Pharmacological/.test($(w,'.subj').textContent)&&/Pharmacological/.test($(w,'.kind').textContent),'picking a subject studies only that subject');
  check(!!$(w,'#subjQuiz'),'a subject offers a matching quiz');$(w,'#subjQuiz').click();check(T.QZ.mode==='scen'&&T.QZ.areas.join()==='ph'&&/quiz/.test(w.location.hash),'Quiz this subject opens a quiz for it');
  go(w,'review');$(w,'#subjAll').click();check(/Today's mix/.test($(w,'.subj').textContent),'All subjects returns to the mix');
- check(!!w.document.querySelector('header a.gear[href="#settings"]'),'the gear in the header opens Study settings');go(w,'settings');check(/Study settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
- check(!!w.document.querySelector('#nav a[href="#progress"]'),'Progress has its own tab');
+ check(!!w.document.querySelector('#nav a[data-v="me"]'),'the Me tab holds progress and settings');go(w,'settings');check(/Study settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
+ check(w.document.querySelectorAll('#nav a').length===5,'the bottom bar has five tabs');
 T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent),'quiz types are grouped');
  check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
 
@@ -371,7 +371,7 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
  const w5=load({storage:JSON.stringify({intro:true,updated:1})});check(/Concept|Lab value/.test($(w5,'.kind').textContent),'a new student starts with NCLEX exam-area cards');
  check(/NCLEX-PN/.test(load({storage:JSON.stringify({updated:1})}).document.querySelector('.intro').textContent),'the welcome points to NCLEX prep');
  // quiz start at top
- const w6=load({storage:JSON.stringify({intro:true,updated:1})});w6.__TW.QZ.run=null;go(w6,'quiz');check(!!$(w6,'#qgoTop'),'Start button is at the top of the quiz page');
+ const w6=load({storage:JSON.stringify({intro:true,updated:1})});w6.__TW.QZ.run=null;go(w6,'quiz');check($(w6,'#qgo').classList.contains('stickyb'),'the quiz page has one sticky Start button');
  // exam hides answers until the end
  w6.__TW.QZ.mode='exam';w6.__TW.QZ.examN=25;w6.__TW.QZ.timed=false;w6.__TW.QZ.run=null;go(w6,'quiz');$(w6,'#qgo').click();let fbShown=false;
  for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]'))$(w6,'.opts [data-o]').click();else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
@@ -387,5 +387,11 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
  $(w9,'#planSet').click();check(w9.__TW.state().set.np>10,'the plan button raises new cards per day ('+w9.__TW.state().set.np+')');
  // drip rates realistic
  const g=T0.DOSE.find(x=>x[0]==='gtt')[2];let bad=0;for(let i=0;i<500;i++){const q=g();if(q.ans<8||q.ans>100)bad++}check(bad===0,'drip-rate problems use realistic rates');}
+
+// 29. Buttons and menus
+{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='practice'&&!!$(w,'.seg'),'Say and Build live under Practice with sub-tabs');
+ go(w,'settings');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='me','Study settings live under Me');
+ go(w,'review');$(w,'#subjBtn').click();check(!!$(w,'#subjPanel.sheet')&&!!$(w,'#subjX'),'the subject picker opens as a sheet with Close');$(w,'#subjX').click();check(!$(w,'#subjPanel'),'Close shuts the sheet');
+ go(w,'glossary');check(!!$(w,'.utabs [aria-selected="true"]'),'Glossary sections are one row of tabs');}
 
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);

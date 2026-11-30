@@ -119,20 +119,46 @@ table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px 
 .prose p,.prose li{max-width:66ch}
 @media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}h1 span{display:none}}
 @media(prefers-reduced-motion:no-preference){.card.flip{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:.4}}}
+
+:root{--edge:light-dark(#9bb3b4,#4d6b6e)}
+nav a{position:relative}
+nav a svg{padding:2px 14px;border-radius:999px;box-sizing:content-box}
+nav a[aria-current=page] svg{background:light-dark(#d4ecec,#1f4446)}
+nav a[aria-current=page]{color:var(--tealT)}
+header :focus-visible{outline-color:#fff}
+.btn,.chip{border-color:var(--edge)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:light-dark(#d4ecec,#1f4446);border-color:var(--teal);color:var(--ink);font-weight:700}
+.chip[aria-pressed=true]::before,.chip[aria-selected=true]::before{content:"✓ ";color:var(--tealT)}
+.btn:disabled,.btn[disabled]{opacity:1;background:var(--soft);border-color:var(--line);color:var(--mute)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin:0 0 14px}
+.seg a{flex:1;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:9px;text-decoration:none;color:var(--mute);font-weight:700}
+.seg a[aria-selected=true]{background:var(--bg,#fff);color:var(--tealT);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.utabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 12px;scrollbar-width:none}
+.utabs button{flex:none;min-height:46px;padding:0 12px;border:0;background:none;color:var(--mute);font-weight:700;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.utabs button[aria-selected=true]{color:var(--tealT);border-bottom-color:var(--teal)}
+.grades{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;background:var(--card,var(--bg));padding:6px 0;border-radius:12px}
+.grades button.g2{background:light-dark(#d4ecec,#1f4446);border-color:var(--teal)}
+.calc{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;max-width:none;margin:0;border-radius:18px 18px 0 0;background:var(--bg,#fff);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:8px 12px;max-height:52vh;overflow:auto}.calc .cdisp{min-height:40px;padding:4px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.calc .cres{font-size:22px}.calc .ckeys{gap:5px}.calc .ckeys button{min-height:42px;font-size:19px}.calc .row{margin-top:6px}.calc .row .btn{flex:1}#app.calcopen{padding-bottom:52vh}
+.calc #calcUse{background:var(--teal);border-color:var(--teal);color:#fff;flex:1}
+.calc #calcUse:disabled{background:var(--soft);color:var(--mute);border-color:var(--line)}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg,#fff);border-radius:18px 18px 0 0;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.sheethd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sheetbody{overflow:auto;padding:4px 16px 24px}
+.stickyb{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:5;padding:8px 0;background:var(--card,var(--bg))}label.mxl{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;cursor:pointer}
 </style>
 </head>
 <body>
 <header><div class="hrow">
 <h1>Termwise<span>medical terminology</span></h1>
-<a class="gear" href="#settings" aria-label="Study settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div>
+<div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div>
 </div><div class="upd" id="upd" hidden></div></header>
 <nav id="nav" aria-label="Sections">
 <a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
-<a href="#build" data-v="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/></svg>Build</a>
 <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz</a>
-<a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
-<a href="#say" data-v="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Say</a>
+<a href="#build" data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/></svg>Practice</a>
 <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
+<a href="#progress" data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</a>
 </nav>
 <main id="app"></main>
 <div class="sr" id="live" role="status" aria-live="polite"></div>
@@ -1950,7 +1976,7 @@ function progressView(focus){const app=$("#app"),t=day();const days=new Set(S.da
   const rl=S.rlog.filter(x=>x[0]>t-30&&x[1]),rp=rl.filter(x=>x[2]).length;const mature=Object.values(S.cards).filter(c=>c.iv>=21).length;
   const rows=AREAS.map(([k,n])=>[k,n,areaStats(k)]);const untouched=rows.filter(r=>!r[2].n).map(r=>r[1]);
   const topicsNot=SYS.filter(([k])=>!DECK.some(id=>CARDSYS[id]===k&&S.cards[id])).map(s=>s[1]);const weak=weakArea();
-  app.innerHTML=`<h2 tabindex="-1">Progress report</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>
+  app.innerHTML=`${segTabs(ME_TABS,"progress")}<h2 tabindex="-1">Progress report</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>
   ${examIn()>=0?`<div class="card"><p style="margin:0"><b>Exam ${examIn()===0?"today":"in "+examIn()+" day"+(examIn()===1?"":"s")}.</b> ${examIn()>0?"Reviews are scheduled so every started card comes up again before then.":"Good luck!"}</p></div>`:""}
   ${planInfo()&&planInfo().U?`<div class="card">${planHTML()}</div>`:""}<div class="card"><p class="f" style="margin-top:0">Study habit</p><p>Studied ${d7} of the last 7 days and ${d30} of the last 30.</p>
   <p class="f">Card memory</p><p>${mature} mature cards (next review 21+ days away). ${rl.length>=20?`In the last 30 days you recalled <b>${pct(rp,rl.length)}%</b> of mature cards (${rl.length} reviews); your target is ${effRet()}%${effRet()>S.set.ret?" (raised for your exam)":""}.`:`Not enough reviews of mature cards yet to measure recall (${rl.length} of 20 needed).`}</p></div>
@@ -2025,10 +2051,13 @@ function subjQuiz(k){if(k==="__saved")return null;if(AREAN[k])return()=>{QZ.mode
 function subjHTML(){const lab=FOCUS?subjName(FOCUS):"Today's mix (all your topics)";const q=FOCUS&&subjQuiz(FOCUS);
   let h=`<div class="subj"><div class="subjrow"><span>Studying: <b>${esc(lab)}</b></span>${FOCUS?"":`<button class="chip" id="subjBtn" aria-expanded="${SUBJ_OPEN}" aria-controls="subjPanel">${SUBJ_OPEN?"Close":"Choose subject"}</button>`}</div>`;
   if(FOCUS)h+=`<div class="chips" style="margin-top:8px"><button class="chip" id="subjBtn" aria-expanded="${SUBJ_OPEN}" aria-controls="subjPanel">${SUBJ_OPEN?"Close":"Change"}</button>${q?`<button class="chip" id="subjQuiz">Quiz this subject</button>`:""}<button class="chip" id="subjAll">All subjects</button></div>`;
-  if(SUBJ_OPEN)h+=`<div id="subjPanel">${SUBJ_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<p class="f">${esc(g)}</p><div class="chips">${ks.map(k=>{const c=subjCounts(k);return`<button class="chip" data-subj="${k}" aria-pressed="${FOCUS===k}">${esc(subjName(k))}<small class="cnt">${k==="__saved"?c.due+" cards":c.due?c.due+" due":c.nw?c.nw+" new":"done"}</small></button>`}).join("")}</div>`).join("")}</div>`;
+  if(SUBJ_OPEN)h+=`<div class="sheetbg" id="subjBg"></div><div id="subjPanel" class="sheet" role="dialog" aria-modal="true" aria-label="Choose a subject"><div class="sheethd"><b>Choose a subject</b><button class="chip" id="subjX">Close</button></div>`;
+  if(SUBJ_OPEN)h+=`<div class="sheetbody">${SUBJ_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<p class="f">${esc(g)}</p><div class="chips">${ks.map(k=>{const c=subjCounts(k);return`<button class="chip" data-subj="${k}" aria-pressed="${FOCUS===k}">${esc(subjName(k))}<small class="cnt">${k==="__saved"?c.due+" cards":c.due?c.due+" due":c.nw?c.nw+" new":"done"}</small></button>`}).join("")}</div>`).join("")}</div></div>`;
   return h+`</div>`}
 function bindSubj0(){}
 function bindSubj(){const b=$("#subjBtn");if(b)b.onclick=()=>{SUBJ_OPEN=!SUBJ_OPEN;V.review(SUBJ_OPEN?"[data-subj]":"#subjBtn")};
+  const close=()=>{SUBJ_OPEN=false;V.review("#subjBtn")};const x=$("#subjX"),bg=$("#subjBg");if(x)x.onclick=close;if(bg)bg.onclick=close;
+  const pnl=$("#subjPanel");if(pnl)pnl.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();close()}};
   document.querySelectorAll("[data-subj]").forEach(x=>x.onclick=()=>{FOCUS=x.dataset.subj;SUBJ_OPEN=false;qid=null;V.review("#show,[data-ro],#rin,h2");say("Studying "+subjName(FOCUS));saveSession()});
   const a=$("#subjAll");if(a)a.onclick=()=>{FOCUS=null;qid=null;V.review("#show,[data-ro],#rin,h2");say("Back to today's mix")};
   const q=$("#subjQuiz");if(q)q.onclick=()=>{subjQuiz(FOCUS)();QZ.run=newRun();location.hash="#quiz"}}
@@ -2047,15 +2076,19 @@ const resumeHTML=()=>{const r=QZ.run,c=CS;const bits=[];if(r&&r.i<r.qs.length)bi
   if(c&&c.i<c.c.items.length)bits.push(`<a class="btn resume${bits.length?"":" main"}" href="#cases">Resume case: ${esc(c.c.title)}</a>`);return bits.length?`<div class="row" style="margin:0 0 10px">${bits.join("")}</div>`:""};
 addEventListener("pagehide",saveSession);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveSession()});
 
+/* Segmented sub-tabs inside a bottom-nav section. */
+const segTabs=(items,curv)=>`<div class="seg" role="tablist">${items.map(([v,n])=>`<a role="tab" href="#${v}" aria-selected="${v===curv}"${v===curv?' aria-current="page"':""}>${n}</a>`).join("")}</div>`;
+const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],ME_TABS=[["progress","Progress"],["settings","Study settings"]];
+
 /* ======================= VIEWS ======================= */
 const V={};
-V.settings=(focus)=>{$("#app").innerHTML=`<h2 tabindex="-1">Study settings</h2>${settingsHTML()}<div class="row"><a class="btn" href="#review">Back to review</a></div>`;bindSettings();focusOn(focus)};V.progress=progressView;
+V.settings=(focus)=>{$("#app").innerHTML=`${segTabs(ME_TABS,"settings")}<h2 tabindex="-1">Study settings</h2>${settingsHTML()}`;bindSettings();focusOn(focus)};V.progress=progressView;
 const cur=()=>{const v=location.hash.slice(1);return has(V,v)?v:"review"};
 
 V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=false;RV.id=null}
   const app=$("#app");
-  const settings=`<div class="row" style="margin-top:18px"><a class="btn ghost" href="#settings">${GEAR}Study settings</a></div>`;
-  const intro=S.intro?"":`<div class="intro"><b>Getting ready for the NCLEX-PN?</b><ul><li>Set your <b>exam date</b> under Study settings (the gear) so reviews are planned around it.</li><li>The <b>Quiz</b> tab has exam-style questions, a timed practice exam, Next Generation case studies and dosage practice.</li></ul><b>How the cards work</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>), a <b>term</b> built from parts, an abbreviation, or a nursing concept such as delegation. Tap <b>Choose subject</b> to study one subject, or keep today's mix.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li><li>Prefer to be tested? Under <b>Study settings</b> (the gear), switch to multiple choice or say/type: Termwise checks the answer and suggests the rating.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
+  const settings=`<p class="note" style="margin-top:18px">Review style, daily goal, topics and exam date: <a href="#settings">Me → Study settings</a></p>`;
+  const intro=S.intro?"":`<div class="intro"><b>Getting ready for the NCLEX-PN?</b><ul><li>Set your <b>exam date</b> under <b>Me → Study settings</b> so reviews are planned around it.</li><li>The <b>Quiz</b> tab has exam-style questions, a timed practice exam, Next Generation case studies and dosage practice.</li></ul><b>How the cards work</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>), a <b>term</b> built from parts, an abbreviation, or a nursing concept such as delegation. Tap <b>Choose subject</b> to study one subject, or keep today's mix.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li><li>Prefer to be tested? Under <b>Me → Study settings</b>, switch to multiple choice or say/type: Termwise checks the answer and suggests the rating.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
   if(!qid){const weak=weakArea();const nextDue=Object.keys(S.cards).filter(id=>active(id)).map(dueOf).sort((a,b)=>a-b)[0];const more=unseen().length;
     app.innerHTML=`${resumeHTML()}${subjHTML()}<h2 tabindex="-1">${FOCUS?`All caught up in ${esc(subjName(FOCUS))}`:"All caught up for today"}</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
     <div class="card"><p>${weak?`Next: 10 exam-style questions from <b>${esc(AREA_NAMES[weak])}</b>, ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}.`:"Keep going with a quiz, or practise saying terms out loud."}</p><div class="row">${weak?`<button class="btn main" id="q10">Quick 10 questions</button>`:""}<a class="btn${weak?"":" main"}" href="#quiz">All quizzes</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>
@@ -2152,7 +2185,7 @@ function buildList(){const list=TERMS.filter(t=>matchTerm(t,bQ));const ul=$("#bl
 V.build=(focus)=>{const app=$("#app");
   const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-bm="break" aria-pressed="${bMode==="break"}">Break it down</button><button class="chip" data-bm="make" aria-pressed="${bMode==="make"}">Build it</button></div>`;
   if(bMode==="make"){if(!chal)newChal();const t=TBY[chal.w];
-    app.innerHTML=`<h2 tabindex="-1">Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
+    app.innerHTML=`${segTabs(PRACTICE_TABS,"build")}<h2 tabindex="-1">Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
     <div class="card"><div class="kind"><span>${esc(SYSN[t.sys])}</span><span>${chal.score} built</span></div><p class="def">${esc(t.def)}</p>
     <div class="slots" id="slots" aria-label="Your answer">${chal.pick.length?chal.pick.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-un="${i}" aria-label="Remove ${esc(d)}">${esc(d)}</button>`).join(""):'<span class="note" style="margin:0 6px">Your term appears here</span>'}</div>
     <div class="chips">${chal.pool.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-pk="${i}" ${chal.used[i]||chal.done?"disabled style='opacity:.3'":""}>${esc(d)}</button>`).join("")}</div>
@@ -2322,7 +2355,7 @@ const newRun=()=>{const r={qs:makeQuiz(),i:0,score:0,pts:0,max:0,miss:[],log:[],
 V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.length)QZ.mode="scen";if(QZ.mode==="marked"&&!savedQ())QZ.mode="scen";const usesSys=!["abbr","plural","scen","dose","doseG","miss","marked","labs","abg","exam"].includes(QZ.mode);
   if(!R){stopTimer();app.innerHTML=`<h2 tabindex="-1">Quiz</h2><p class="sub">Ten questions, or a longer timed practice exam.</p>
     ${NGN.length?`<div class="card"><p style="margin:0"><b>Case studies (Next Generation NCLEX)</b><br><span class="note">${NGN.length} cases and items: highlight, matrix, drop-down, bowtie and more.</span></p><div class="row" style="margin-top:8px"><a class="btn main" href="#cases">Open case studies</a></div></div>`:""}
-    <div class="card"><div class="row" style="margin-top:0"><button class="btn main" id="qgoTop" style="flex:1">Start: ${esc(MODES.find(m=>m[0]===QZ.mode)[1])}</button></div><p class="f">Or choose a question type</p><div class="chips">${[["NCLEX practice",["scen","miss","marked","exam"]],["Math and labs",["doseG","dose","labs","abg"]],["Terminology",["d2t","t2d","part","spell","abbr","plural"]]].map(([g,ks])=>`<p class="f" style="margin:10px 0 4px">${g}</p><div class="chips">${MODES.filter(([k])=>ks.includes(k)&&(k!=="miss"||S.miss.length)&&(k!=="marked"||savedQ())).map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${k==="miss"?`${n} (${S.miss.length})`:k==="marked"?`${n} (${savedQ()})`:n}</button>`).join("")}</div>`).join("")}</div>
+    <div class="card"><p class="f" style="margin-top:0">Question type</p><div class="chips">${[["NCLEX practice",["scen","miss","marked","exam"]],["Math and labs",["doseG","dose","labs","abg"]],["Terminology",["d2t","t2d","part","spell","abbr","plural"]]].map(([g,ks])=>`<p class="f" style="margin:10px 0 4px">${g}</p><div class="chips">${MODES.filter(([k])=>ks.includes(k)&&(k!=="miss"||S.miss.length)&&(k!=="marked"||savedQ())).map(([k,n])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${k==="miss"?`${n} (${S.miss.length})`:k==="marked"?`${n} (${savedQ()})`:n}</button>`).join("")}</div>`).join("")}</div>
     ${usesSys?`<p class="f">Body systems</p>${sysChips(QZ.sys,"data-qs",QSYS)}<div class="row" style="margin-top:8px"><button class="chip" id="qall">Select all</button></div>`:""}
     ${QZ.mode==="doseG"?`<p class="note">Each problem type starts as a fully worked example. Get two right in a row and the next one shows only the setup; two more and you solve it on your own. A miss steps back one level. Guided problems don't count toward your progress report until you're solving on your own.</p>`:""}
     ${QZ.mode==="miss"?`<p class="note">Exam-style and practice-exam questions you got wrong. Answer one correctly here and it leaves the list.</p>`:""}
@@ -2339,7 +2372,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
       <p class="note">Questions are mixed in proportion to the 2026 NCLEX-PN test plan, from the areas Termwise covers. No going back to earlier questions, as on the real exam. Original practice items: not actual NCLEX questions and not a prediction of passing.</p>`:""}
     ${QZ.mode==="scen"?`<p class="f">Exam areas</p>${sysChips(QZ.areas,"data-qa",AREAS)}<p class="note">Original practice questions written for LPN scope, with Washington rules marked WA. Not actual NCLEX questions.</p>`:""}
     ${QZ.mode==="plural"?`<p class="note">Plurals follow the Greek and Latin rules listed in Glossary → Plurals.</p>`:""}
-    <div class="row"><button class="btn main" id="qgo" style="flex:1">Start ${QZ.mode==="exam"?"practice exam":"quiz"}</button></div></div>${progressHTML()}`;
+    <div class="row stickyb"><button class="btn main" id="qgo" style="flex:1">Start ${QZ.mode==="exam"?"practice exam":"quiz"}</button></div></div>${progressHTML()}`;
     if($("#en")){$("#en").onchange=e=>{QZ.examN=+e.target.value};$("#et").onchange=e=>{QZ.timed=e.target.checked}}
     app.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{const k=b.dataset.dt,t=S.calc.types;S.calc.types=t.includes(k)?t.filter(x=>x!==k):t.concat(k);save();V.quiz(`[data-dt="${k}"]`)});
     if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
@@ -2347,7 +2380,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
     app.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const k=b.dataset.qs;QZ.sys=QZ.sys.includes(k)?QZ.sys.filter(x=>x!==k):QZ.sys.concat(k);if(!QZ.sys.length)QZ.sys=[k];V.quiz(`[data-qs="${k}"]`)});
     if($("#qall"))$("#qall").onclick=()=>{QZ.sys=QSYS.map(s=>s[0]);V.quiz("#qall")};
     app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;V.quiz(`[data-qm="${QZ.mode}"]`)});
-    $("#qgo").onclick=$("#qgoTop").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus);return}
+    $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus);return}
   if(R.i>=R.qs.length){stopTimer();const pct=Math.round(100*R.score/R.qs.length);
     const byArea=AREAS.map(([k,n])=>{const l=R.log.filter(x=>x.a===k);return[n,l.length,l.filter(x=>x.ok).length]}).filter(x=>x[1]);
     app.innerHTML=`<h2 tabindex="-1">${pct>=80?"Strong work":"Quiz complete"}</h2><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
@@ -2433,7 +2466,7 @@ function ngnItemHTML(it,a,done){const mark=(ok,picked)=>done?(ok&&picked?' <span
   if(it.type==="mr"||it.type==="mc")return`<div class="opts">${it.opts.map((x,i)=>{const pk=it.type==="mr"?(a.sel||[]).includes(i):a.pick===i,ok=it.type==="mr"?it.key.includes(i):it.key===i;return`<button data-${it.type==="mr"?"hs":"hp"}="${i}" aria-pressed="${pk}" class="${cls(ok,pk)}" ${done?"disabled":""}>${it.type==="mr"?`<span aria-hidden="true">${pk?"☑":"☐"}</span> `:""}${esc(x)}${mark(ok,pk)}</button>`}).join("")}</div>`;
   if(it.type==="matrix"||it.type==="matrixmulti"){const multi=it.type==="matrixmulti";
     return`<div class="scroll"><table class="rules mx"><thead><tr><th>Finding</th>${it.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${it.rows.map((r,i)=>`<tr><td>${esc(r)}</td>${it.cols.map((c,j)=>{const pk=multi?((a.cells||[])[i]||[]).includes(j):(a.rows||[])[i]===j,ok=multi?it.key[i].includes(j):it.key[i]===j;
-      return`<td class="${cls(ok,pk)}"><input type="${multi?"checkbox":"radio"}" name="mx${i}" data-mx="${i},${j}" aria-label="${esc(r)}: ${esc(c)}" ${pk?"checked":""} ${done?"disabled":""}>${mark(ok,pk)}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+      return`<td class="${cls(ok,pk)}"><label class="mxl"><input type="${multi?"checkbox":"radio"}" name="mx${i}" data-mx="${i},${j}" aria-label="${esc(r)}: ${esc(c)}" ${pk?"checked":""} ${done?"disabled":""}>${mark(ok,pk)}</label></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
   if(it.type==="cloze"){let k=0;return`<p class="def cloze">${esc(it.text).replace(/\{(\d+)\}/g,(_,n)=>{const i=+n,v=(a.bl||[])[i];return`<select data-cz="${i}" aria-label="Blank ${i+1}" ${done?"disabled":""} class="${done?(v===it.key[i]?"right":"wrong"):""}"><option value="">Select…</option>${it.opts[i].map((o,j)=>`<option value="${j}" ${v===j?"selected":""}>${esc(o)}</option>`).join("")}</select>${done&&v!==it.key[i]?` <b>(${esc(it.opts[i][it.key[i]])})</b>`:""}`})}</p>`}
   if(it.type==="bowtie"){const grp=(g,name,arr,keys,multi)=>`<fieldset class="bt"><legend>${name}${multi?" (choose 2)":" (choose 1)"}</legend>${arr.opts.map((x,i)=>{const pk=multi?(a[g]||[]).includes(i):a[g]===i,ok=multi?keys.includes(i):keys===i;return`<button data-bt="${g},${i}" aria-pressed="${pk}" class="${cls(ok,pk)}" ${done?"disabled":""}>${esc(x)}${mark(ok,pk)}</button>`}).join("")}</fieldset>`;
     return`<div class="bowtie">${grp("act","Actions to take",it.actions,it.actions.key,true)}${grp("cond","Condition most likely experiencing",it.condition,it.condition.key,false)}${grp("par","Parameters to monitor",it.params,it.params.key,true)}</div>`}
@@ -2459,7 +2492,7 @@ V.cases=(focus)=>{const app=$("#app");
   <p class="def" id="csStem" tabindex="-1" style="font-size:19px">${esc(it.stem||"")}</p>${ngnItemHTML(it,a,done)}
   ${done?`<div class="fb fbq ${pts===max?"good":"bad"}" role="status"><span class="vd">${pts===max?"Full credit.":`${pts} of ${max} points.`}</span><br>${esc(it.rationale)}<br><span class="note">Source: ${esc(SRC[it.source]||it.source||"")}</span></div>${repBtn(c.id+" item "+(CS.i+1),"question")}
    <div class="row"><button class="btn main" id="csNext" style="flex:1">${CS.i+1<c.items.length?"Next question":"See results"}</button></div>`
-   :`<div class="row"><button class="btn main" id="csChk" style="flex:1" ${ngnComplete(it,a)?"":"disabled"}>Submit</button></div>`}</div>
+   :`<div class="row"><button class="btn main" id="csChk" style="flex:1" ${ngnComplete(it,a)?"":"disabled"} aria-describedby="csHint">Submit</button></div><p class="note" id="csHint" style="margin:4px 0 0">${ngnComplete(it,a)?"":{matrix:"Choose an answer in every row to submit.",matrixmulti:"Choose at least one answer in every row to submit.",cloze:"Fill every blank to submit.",bowtie:"Choose 1 condition, 2 actions and 2 parameters to submit."}[it.type]||"Choose an answer to submit."}</p>`}</div>
   <div class="row"><button class="btn ghost" id="csQuit">Leave case</button></div>`;
   const re=f=>{V.cases(f)};
   app.querySelectorAll("[data-ctab]").forEach(b=>{b.onclick=()=>{CS.tab=+b.dataset.ctab;re(`[data-ctab="${CS.tab}"]`)};
@@ -2467,8 +2500,8 @@ V.cases=(focus)=>{const app=$("#app");
   if(!done){
     app.querySelectorAll("[data-hs]").forEach(b=>b.onclick=()=>{const i=+b.dataset.hs,s=a.sel||(a.sel=[]);a.sel=s.includes(i)?s.filter(x=>x!==i):s.concat(i);re(`[data-hs="${i}"]`)});
     app.querySelectorAll("[data-hp]").forEach(b=>b.onclick=()=>{a.pick=+b.dataset.hp;re(`[data-hp="${a.pick}"]`)});
-    app.querySelectorAll("[data-mx]").forEach(b=>b.onchange=()=>{const[i,j]=b.dataset.mx.split(",").map(Number);if(it.type==="matrix"){(a.rows||(a.rows=[]))[i]=j}else{const cs=a.cells||(a.cells=[]);const r=cs[i]||[];cs[i]=b.checked?[...new Set(r.concat(j))]:r.filter(x=>x!==j)}const s=$("#csChk");if(s)s.disabled=!ngnComplete(it,a)});
-    app.querySelectorAll("[data-cz]").forEach(s=>s.onchange=()=>{const i=+s.dataset.cz;(a.bl||(a.bl=[]))[i]=s.value===""?undefined:+s.value;const b=$("#csChk");if(b)b.disabled=!ngnComplete(it,a)});
+    app.querySelectorAll("[data-mx]").forEach(b=>b.onchange=()=>{const[i,j]=b.dataset.mx.split(",").map(Number);if(it.type==="matrix"){(a.rows||(a.rows=[]))[i]=j}else{const cs=a.cells||(a.cells=[]);const r=cs[i]||[];cs[i]=b.checked?[...new Set(r.concat(j))]:r.filter(x=>x!==j)}const s=$("#csChk");if(s){s.disabled=!ngnComplete(it,a);if(!s.disabled&&$("#csHint"))$("#csHint").textContent=""}});
+    app.querySelectorAll("[data-cz]").forEach(s=>s.onchange=()=>{const i=+s.dataset.cz;(a.bl||(a.bl=[]))[i]=s.value===""?undefined:+s.value;const b=$("#csChk");if(b){b.disabled=!ngnComplete(it,a);if(!b.disabled&&$("#csHint"))$("#csHint").textContent=""}});
     app.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{const[g,i0]=b.dataset.bt.split(","),i=+i0;if(g==="cond")a.cond=i;else{const s=a[g]||[];if(s.includes(i))a[g]=s.filter(x=>x!==i);else if(s.length<2)a[g]=s.concat(i);else{say("Two are already chosen. Unselect one first.");return}}re(`[data-bt="${g},${i}"]`)});
     if($("#csChk"))$("#csChk").onclick=()=>{CS.done[CS.i]=true;const p=ngnScore(it,a),m=ngnMax(it);record({area:c.area,qt:"ngn"},p===m,null);save();say(p===m?"Full credit":p+" of "+m+" points");re("#csNext")}}
   if($("#csNext"))$("#csNext").onclick=()=>{CS.i++;if(CS.i>=c.items.length){const got=c.items.reduce((s,x,i)=>s+ngnScore(x,CS.a[i]),0),mx=c.items.reduce((s,x)=>s+ngnMax(x),0);S.ngn[c.id]={p:got,m:mx,d:Date.now()};save()}CS.tab=0;const nx=c.items[CS.i];if(nx&&nx.update)say(nx.update.name+" updated.");re(CS.i>=c.items.length?"h2":"#csStem")};
@@ -2483,11 +2516,11 @@ function calcEval(s){const tk=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/�
   const add=()=>{let v=mul();while(tk[i]==="+"||tk[i]==="-"){const o=tk[i++],r=mul();v=o==="+"?v+r:v-r}return v};
   const v=add();if(i!==tk.length||!isFinite(v))throw 0;return Math.round(v*1e6)/1e6}
 const CKEYS=["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","(",")","C","⌫","+","="];
-function calcHTML(){if(!CALC.open)return`<div class="row" style="margin-top:8px"><button class="btn" id="calcOpen" aria-expanded="false">${CALCICON}Calculator</button></div>`;
+function calcHTML(){setTimeout(()=>{const a=document.getElementById("app");if(a)a.classList.toggle("calcopen",CALC.open&&!!document.querySelector(".calc"))},0);if(!CALC.open)return`<div class="row" style="margin-top:8px"><button class="btn" id="calcOpen" aria-expanded="false">${CALCICON}Calculator</button></div>`;
   return`<div class="calc" role="group" aria-label="Calculator"><div class="cdisp"><div class="cexpr" aria-label="Calculation">${esc(CALC.expr)||"&nbsp;"}</div><div class="cres" role="status">${CALC.res===""?"&nbsp;":esc(CALC.res)}</div></div>
   <div class="ckeys">${CKEYS.map(k=>`<button data-ck="${k}" aria-label="${{"÷":"divide","×":"times","−":"minus","+":"plus","=":"equals","C":"clear","⌫":"delete",".":"point","(":"open bracket",")":"close bracket"}[k]||k}" class="${"÷×−+=".includes(k)?"op":""}">${k}</button>`).join("")}</div>
-  <div class="row" style="margin-top:6px"><button class="btn" id="calcUse" ${CALC.res===""?"disabled":""}>Use result as my answer</button><button class="btn ghost" id="calcClose" aria-expanded="true">Hide calculator</button></div>
-  <p class="note" style="margin:4px 0 0">Like the NCLEX on-screen calculator. Round only at the end, as the question says.</p></div>`}
+  <div class="row" style="margin-top:6px"><button class="btn" id="calcUse" ${CALC.res===""?"disabled":""}>Use as answer</button><button class="btn ghost" id="calcClose" aria-expanded="true">Hide calculator</button></div>
+  </div>`}
 const CALCICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v3"/></svg>';
 function bindCalc(rerender){const o=$("#calcOpen");if(o)o.onclick=()=>{CALC.open=true;rerender("[data-ck='7']")};const c=$("#calcClose");if(c)c.onclick=()=>{CALC.open=false;rerender("#calcOpen")};
   document.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const k=b.dataset.ck;
@@ -2495,7 +2528,7 @@ function bindCalc(rerender){const o=$("#calcOpen");if(o)o.onclick=()=>{CALC.open
     else if(k==="="){try{CALC.res=String(calcEval(CALC.expr))}catch(e){CALC.res="Check the calculation"}}
     else{if(CALC.res!==""&&/^[\d.]/.test(k)&&!CALC.expr.endsWith("("))CALC.expr="";if(CALC.res!==""&&!/^[\d.(]/.test(k)&&CALC.expr===""&&/^-?[\d.]+$/.test(CALC.res))CALC.expr=CALC.res;CALC.expr+=k;CALC.res=""}
     const d=$(".cexpr"),r=$(".cres"),u=$("#calcUse");if(d)d.textContent=CALC.expr||" ";if(r)r.textContent=CALC.res===""?" ":CALC.res;if(u)u.disabled=!/^-?[\d.]+$/.test(CALC.res)});
-  const u=$("#calcUse");if(u)u.onclick=()=>{const sp=$("#sp");if(sp&&/^-?[\d.]+$/.test(CALC.res)){sp.value=CALC.res;focusOn("#sp");say("Copied "+CALC.res+" into your answer. Round it as the question says before checking.")}}}
+  const u=$("#calcUse");if(u)u.onclick=()=>{const sp=$("#sp");if(sp&&/^-?[\d.]+$/.test(CALC.res)){const v=CALC.res;if(QZ.run)QZ.run.draft=v;CALC.open=false;rerender("#sp");const s2=$("#sp");if(s2)s2.value=v;say("Copied "+v+" into your answer. Round it as the question says before checking.")}}}
 /* Why each method works, shown under the worked steps. */
 const DOSE_WHY={tab:"Desired ÷ have tells you how many times stronger the order is than one tablet; multiply by the quantity (1 tablet). Only scored tablets may be split.",
   liq:"The label gives a concentration (mg per mL). Dividing the ordered mg by the mg in each mL, then multiplying by the mL it comes in, gives the volume.",
@@ -2534,12 +2567,12 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
   else if(SY.heard!==null){const s=SY.score;fb=`<div class="fb ${s>=.85?"good":s>=.6?"":"bad"}" role="status"><b>${s>=.85?"Clear match.":s>=.6?"Close.":"Not recognised yet."}</b> Heard “${esc(SY.heard)}”.${s<.85?" Listen again and stress the bold syllable.":""}</div>`}
   const weak=Object.entries(S.pron).filter(([w,p])=>p.b>p.g&&TBY[w]).map(([w])=>w);
   const help=DICT?"":`<p class="note">${NATIVE?"This phone has no speech recognizer.":"Speech checking needs Chrome (or another browser with speech recognition)."} Rate yourself with the buttons below.</p>`;
-  app.innerHTML=`<h2 tabindex="-1">Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
+  app.innerHTML=`${segTabs(PRACTICE_TABS,"say")}<h2 tabindex="-1">Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
   <label class="f" for="ss">Body system</label><select id="ss"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${SY.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
   <div class="card flip" style="margin-top:14px"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div>
   <div class="pron" style="font-size:22px">${pronHTML(t.pron)}</div><p class="def">${esc(t.def)}</p>
   <div class="row">${canSpeak()?`<button class="btn" id="sl">${SPK}Listen</button><button class="btn" id="sls">Slowly</button>`:""}
-  ${DICT?`<button class="btn main" id="sd" style="flex:1">${SY.listening?"Listening… tap to stop":"Say it"}</button>`:""}</div>
+  ${DICT?`<button class="btn main" id="sd" style="flex:1 1 100%;min-height:56px;font-size:18px">${SY.listening?"Listening… tap to stop":"Say it"}</button>`:""}</div>
   ${fb}${help}
   <p class="f">How did it go?</p><div class="row" style="margin-top:0"><button class="btn" id="sg" style="flex:1 1 11em">I said it clearly</button><button class="btn" id="sb" style="flex:1 1 11em">Needs practice</button><button class="btn ghost" id="sn" style="flex:1 1 8em">Next term</button></div></div>
   ${weak.length?`<details open><summary>Needs practice (${weak.length})</summary><div class="chips">${weak.map(w=>`<button class="chip" data-sw="${esc(w)}">${esc(w)}</button>`).join("")}</div></details>`:""}`;
@@ -2570,7 +2603,7 @@ function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!
     ul.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{bSel=b.dataset.gt;bMode="break";location.hash="build"})}
   if(!n)ul.innerHTML='<li class="empty">No matches.</li>';$("#gcount").textContent=n+" result"+(n===1?"":"s")}
 V.glossary=(focus)=>{const app=$("#app");
-  const tabs=`<div class="chips" style="margin-bottom:12px">${GTABS.map(([k,n])=>`<button class="chip" data-gtab="${k}" aria-pressed="${GL.tab===k}">${n}</button>`).join("")}</div>`;
+  const tabs=`<div class="utabs" role="tablist" aria-label="Glossary sections">${GTABS.map(([k,n])=>`<button role="tab" data-gtab="${k}" aria-selected="${GL.tab===k}" aria-pressed="${GL.tab===k}">${n}</button>`).join("")}</div>`;
   let body="";
   if(GL.tab==="plural")body=`<p>Many medical words keep their Greek or Latin plural. Learn the ending rule, not each word.</p>
     <table class="rules"><thead><tr><th>Singular ends in</th><th>Example</th><th>Plural</th></tr></thead><tbody>${[...new Map(PLUR.map(x=>[x.r,x])).values()].map(x=>`<tr><td>${esc(x.r)}</td><td>${esc(x.s)}</td><td>${esc(x.p)}</td></tr>`).join("")}</tbody></table>
@@ -2624,7 +2657,8 @@ V.glossary=(focus)=>{const app=$("#app");
 
 /* ======================= ROUTER + KEYS ======================= */
 function route(){setTimeout(saveSession,0);const v=cur();stopListening();if(v!=="review")RV.id=null;
-  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const tab={build:"practice",say:"practice",progress:"me",settings:"me",cases:"quiz"}[v]||v;
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   V[v]()}
 addEventListener("hashchange",()=>{if(AUD.on&&cur()!=="review")audStop();route();scrollTo(0,0);focusOn("h2")});
 addEventListener("keydown",e=>{if(cur()!=="review"||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
