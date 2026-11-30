@@ -371,7 +371,7 @@ T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&
  const w5=load({storage:JSON.stringify({intro:true,updated:1})});check(/Concept|Lab value/.test($(w5,'.kind').textContent),'a new student starts with NCLEX exam-area cards');
  check(/NCLEX-PN/.test(load({storage:JSON.stringify({updated:1})}).document.querySelector('.intro').textContent),'the welcome points to NCLEX prep');
  // quiz start at top
- const w6=load({storage:JSON.stringify({intro:true,updated:1})});w6.__TW.QZ.run=null;go(w6,'quiz');check($(w6,'#qgo').classList.contains('stickyb'),'the quiz page has one sticky Start button');
+ const w6=load({storage:JSON.stringify({intro:true,updated:1})});w6.__TW.QZ.run=null;go(w6,'quiz');check($(w6,'#qgo').parentElement.classList.contains('stickyb'),'the quiz page has one sticky Start button');
  // exam hides answers until the end
  w6.__TW.QZ.mode='exam';w6.__TW.QZ.examN=25;w6.__TW.QZ.timed=false;w6.__TW.QZ.run=null;go(w6,'quiz');$(w6,'#qgo').click();let fbShown=false;
  for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]'))$(w6,'.opts [data-o]').click();else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
