@@ -347,4 +347,15 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent),'quiz types are grouped');
  check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
 
+// 27. Dosage calculator and math help
+{const T=load().__TW;const ok=(s,v)=>{try{return T.calcEval(s)===v}catch(e){return v===null}};
+ check(ok('250÷125×5',10)&&ok('1000×2.2',2200)&&ok('(500+250)÷3',250)&&ok('0.5×2',1)&&ok('−3+5',2)&&ok('5÷0',null)&&ok('alert(1)',null)&&ok('2..3',null),'calculator does arithmetic safely and rejects anything else');
+ const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;W.QZ.mode='dose';W.QZ.run=null;W.S=null;w.__TW.state().calc.types=['tab'];go(w,'quiz');$(w,'#qgo').click();
+ check(!!$(w,'#calcOpen')&&!!$(w,'.mh'),'dosage questions offer a calculator and math help');$(w,'#sp').value='1';$(w,'#sp').dispatchEvent(new w.Event('input'));$(w,'#calcOpen').click();
+ check(!!$(w,'.calc')&&$(w,'#sp').value==='1','opening the calculator keeps what you typed');
+ for(const k of ['7','×','3','='])w.document.querySelector(`[data-ck="${k}"]`).click();check($(w,'.cres').textContent==='21','calculator buttons work (7×3=21)');
+ $(w,'#calcUse').click();check($(w,'#sp').value==='21','Use result copies the answer into the box');
+ const q=W.QZ.run.qs[W.QZ.run.i];$(w,'#sp').value=W.fx(q.ans,q.d);$(w,'#spc').click();check(/Why this works/.test($(w,'.fb').textContent),'worked answers explain why the method works');
+ go(w,'glossary');$(w,'[data-gtab="math"]').click();check(/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'Glossary has a dosage math reference');}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
