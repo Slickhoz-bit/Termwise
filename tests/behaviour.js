@@ -245,10 +245,10 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(/Hands-free/.test($(w,'h2').textContent)&&spoken[0]===id.slice(2),'hands-free reads the prompt first');
  const before=JSON.stringify(w.__TW.state().cards);$(w,'#audS').click();check(JSON.stringify(w.__TW.state().cards)===before,'listening never changes the schedule');
  check(!/Hands-free/.test($(w,'h2').textContent),'the session ends after the last card');$(w,'#audGo').click();$(w,'#audX').click();check(!/Hands-free/.test($(w,'h2').textContent),'Stop returns to review');
- $(w,'#setd').open=true;check(!!$(w,'#remT'),'reminder setting shows on app 1.1');$(w,'#remT').value='07:30';$(w,'#remOn').click();check(nat.set===450,'reminder time is sent to the app ('+nat.set+')');
+ go(w,'settings');check(!!$(w,'#remT'),'reminder setting shows on app 1.1');$(w,'#remT').value='07:30';$(w,'#remOn').click();check(nat.set===450,'reminder time is sent to the app ('+nat.set+')');
  $(w,'#show').click();$(w,'[data-g="2"]').click();check(nat.st===t0,'studying tells the app, so today\'s reminder is skipped');
  const old=w2=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.0","versionCode":1,"page":1}',checkUpdates(){}});
- const w2=load({native:old,storage:JSON.stringify({intro:true,updated:1})});check(!$(w2,'#remT')&&/newest version/.test($(w2,'#setd').textContent),'older app versions explain reminders need the update');}
+ const w2=load({native:old,storage:JSON.stringify({intro:true,updated:1})});go(w2,'settings');check(!$(w2,'#remT')&&/newest version/.test($(w2,'#setd').textContent),'older app versions explain reminders need the update');}
 
 // 19. Feature review fixes
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;const known=T0.state().set.known;
@@ -273,7 +273,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 // 20. Final review fixes
 {const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){nat.ready=(nat.ready||0)+1},appInfo:()=>'{"versionName":"1.2","versionCode":3,"page":1,"downloadedPage":true}',checkUpdates(){},
    setReminder(){},reminderAt:()=>1140,canNotify:()=>false,studied(){},openNotifSettings(){nat.opened=1},pageFailed(){nat.failed=1}});
- const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});$(w,'#setd').open=true;
+ const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});go(w,'settings');
  check(/Blocked/.test($(w,'#remSt').textContent),'a reminder with notifications blocked says Blocked, not On');$(w,'#remSet').click();check(nat.opened===1,'Open notification settings goes to the phone settings');
  check(nat.ready===1&&!nat.failed,'a page that starts normally reports ready');
  const T=w.__TW;check(/Theophylline 5–15/.test(T.CARDS.find(c=>c.id==='ph47').b),'theophylline range updated');}
@@ -293,9 +293,9 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  for(let i=0;i<10&&$(w3,'#sp');i++){const q=T3.QZ.run.qs[T3.QZ.run.i];$(w3,'#sp').value=T3.fx(q.ans,q.d);$(w3,'#spc').click();if($(w3,'#qn'))$(w3,'#qn').click()}
  const lv=Object.values(T3.state().calc.fade).map(x=>x.l);check(lv.some(l=>l>0),'two right in a row moves a problem type up a level ('+JSON.stringify(T3.state().calc.fade)+')');
  const st=T0.state();const exp=JSON.stringify({app:'termwise',v:1,state:{cards:{[T0.DECK[0]]:{r:2,iv:4,ef:2.5,l:0,due:t0+3,u:9,s:4,d:5,lr:t0-1}},days:[t0-1],updated:5}});
- const w4=load({storage:JSON.stringify({intro:true,cards:{[T0.DECK[1]]:{r:1,iv:2,ef:2.5,l:0,due:t0+2,u:3}},updated:1})});$(w4,'#setd').open=true;$(w4,'#bkText').value=exp;$(w4,'#bkPaste').click();
+ const w4=load({storage:JSON.stringify({intro:true,cards:{[T0.DECK[1]]:{r:1,iv:2,ef:2.5,l:0,due:t0+2,u:3}},updated:1})});go(w4,'settings');$(w4,'#bkText').value=exp;$(w4,'#bkPaste').click();
  check(Object.keys(w4.__TW.state().cards).length===2&&/Restored/.test(w4.document.body.textContent),'restoring a backup merges it and keeps existing progress');
- $(w4,'#setd').open=true;$(w4,'#bkText').value='not json';$(w4,'#bkPaste').click();check(/isn't a Termwise backup/.test(w4.document.body.textContent)&&Object.keys(w4.__TW.state().cards).length===2,'a bad backup is rejected without changing anything');
+ go(w4,'settings');$(w4,'#bkText').value='not json';$(w4,'#bkPaste').click();check(/isn't a Termwise backup/.test(w4.document.body.textContent)&&Object.keys(w4.__TW.state().cards).length===2,'a bad backup is rejected without changing anything');
  const n=w4.__TW.normalize({qlog:[[1,99,1],[1,2,1],'x'],rlog:[[1,1,1]],miss:['q01',5],ngn:{n01:{p:5,m:4,d:1},bad:{p:1}}});check(n.qlog.length===1&&n.miss.join()==='q01'&&n.ngn.n01.p===4&&!n.ngn.bad,'bad saved logs are cleaned up');}
 
 // 22. Case-study scoring follows NCSBN rules
@@ -309,7 +309,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 // 23. Round-13 review fixes
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
  const fresh=load({storage:JSON.stringify({intro:true,updated:Date.now()})});const bk=JSON.stringify({app:'termwise',v:1,state:{cards:{[T0.DECK[0]]:{r:2,iv:4,ef:2.5,l:0,due:t0+3,u:9}},set:{np:20,rm:'choice',ret:95,exam:t0+20},calc:{method:'f',fade:{tab:{l:2,n:0}}},miss:[T0.SCEN[0].id],qlog:[[t0-5,2,1]],updated:5}});
- $(fresh,'#setd').open=true;$(fresh,'#bkText').value=bk;$(fresh,'#bkPaste').click();const S1=fresh.__TW.state();
+ go(fresh,'settings');$(fresh,'#bkText').value=bk;$(fresh,'#bkPaste').click();const S1=fresh.__TW.state();
  check(S1.set.rm==='choice'&&S1.set.exam===t0+20&&S1.set.ret===95&&S1.calc.method==='f'&&S1.calc.fade.tab.l===2&&S1.miss.length===1,'restoring onto a new phone keeps the backup\'s settings, exam date, levels and misses');
  const m=T0.merge({qlog:[[t0,1,1],[t0,1,0]],miss:['q01'],updated:9},{qlog:[[t0-5,2,1],[t0-4,2,1],[t0-3,2,0]],miss:['q02'],updated:1});check(m.qlog.length===5&&m.miss.length===2,'answer logs and misses from both devices are kept on merge');
  const m2=T0.merge({resetAt:Date.now(),updated:Date.now()},{qlog:[[t0-5,2,1]],ngn:{n01:{p:1,m:2,d:1}},updated:1});check(!m2.qlog.length&&!Object.keys(m2.ngn).length,'a reset is not undone by a later sync');
@@ -334,5 +334,17 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(!!$(w,'[data-rep]'),'every answered card has a Report a problem link');$(w,'[data-rep]').click();
  check(/github\.com\/Slickhoz-bit\/Termwise\/issues\/new\?title=Content%20problem/.test(opened)&&/Content%20version/.test(opened),'the report opens a prefilled issue with the item and content version');
  const T=w.__TW;if(T.DECK.some(x=>x.startsWith('d:'))){const w2=load({storage:JSON.stringify({intro:true,set:{np:5,sys:['pairs'],known:T.state().set.known},updated:1})});check(/Compare/.test($(w2,'.kind').textContent),'tell-them-apart cards appear in review')}}
+
+// 26. Subject picker, settings screen, grouped quiz, Progress tab
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;
+ check(!!$(w,'#subjBtn')&&/Today's mix/.test($(w,'.subj').textContent),'Review shows which subject you are studying');
+ $(w,'#subjBtn').click();const chips=[...w.document.querySelectorAll('[data-subj]')];check(chips.length>=20&&/NCLEX exam areas/.test($(w,'#subjPanel').textContent),'Choose subject lists every subject in groups ('+chips.length+')');
+ w.document.querySelector('[data-subj="ph"]').click();check(/Pharmacological/.test($(w,'.subj').textContent)&&/Pharmacological/.test($(w,'.kind').textContent),'picking a subject studies only that subject');
+ check(!!$(w,'#subjQuiz'),'a subject offers a matching quiz');$(w,'#subjQuiz').click();check(T.QZ.mode==='scen'&&T.QZ.areas.join()==='ph'&&/quiz/.test(w.location.hash),'Quiz this subject opens a quiz for it');
+ go(w,'review');$(w,'#subjAll').click();check(/Today's mix/.test($(w,'.subj').textContent),'All subjects returns to the mix');
+ check(!!w.document.querySelector('header a.gear[href="#settings"]'),'the gear in the header opens Study settings');go(w,'settings');check(/Study settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
+ check(!!w.document.querySelector('#nav a[href="#progress"]'),'Progress has its own tab');
+T.QZ.run=null;go(w,'quiz');check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent),'quiz types are grouped');
+ check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
 
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
