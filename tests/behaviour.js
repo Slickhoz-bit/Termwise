@@ -322,4 +322,17 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const T=load().__TW;let full=0,tot2=0;if(T.NGN&&T.NGN.length){for(let r=0;r<20;r++)for(const cs of T.NGN)for(const it0 of cs.items){const it=T.ngnShuffle(it0);if(it.type==='mc'){tot2++;if(it.key===0)full++}}
  check(tot2===0||full/tot2<0.5,'case-study answers are shuffled ('+full+' of '+tot2+' first-option picks right)')}else check(true,'no cases');}
 
+// 24. Single-fact drug cards with sibling spacing
+{const T0=load().__TW;const dk=T0.DECK.filter(x=>T0.DECK&&/^[gnweb]:/.test(x));const keys=new Set(dk.map(x=>x.slice(2)));
+ check(dk.length>=keys.size*4,'each drug has at least 4 single-fact cards ('+dk.length+' cards, '+keys.size+' drugs)');
+ const w=load({storage:JSON.stringify({intro:true,set:{np:30,sys:['drugs']},updated:1})});const seen=[];
+ for(let i=0;i<30&&$(w,'#show');i++){seen.push(w.__TW.state&&[...w.document.querySelectorAll('.term')].map(e=>e.textContent)[0]);$(w,'#show').click();$(w,'[data-g="2"]').click()}
+ const ids=Object.keys(w.__TW.state().cards).filter(x=>/^[gnweb]:/.test(x));const ks=ids.map(x=>x.slice(2));check(ks.length===new Set(ks).size,'no two cards of the same drug on one day ('+ids.length+' studied)');}
+
+// 25. Report a problem
+{let opened='';const w=load({storage:JSON.stringify({intro:true,updated:1})});w.open=u=>{opened=u};$(w,'#show').click();
+ check(!!$(w,'[data-rep]'),'every answered card has a Report a problem link');$(w,'[data-rep]').click();
+ check(/github\.com\/Slickhoz-bit\/Termwise\/issues\/new\?title=Content%20problem/.test(opened)&&/Content%20version/.test(opened),'the report opens a prefilled issue with the item and content version');
+ const T=w.__TW;if(T.DECK.some(x=>x.startsWith('d:'))){const w2=load({storage:JSON.stringify({intro:true,set:{np:5,sys:['pairs'],known:T.state().set.known},updated:1})});check(/Compare/.test($(w2,'.kind').textContent),'tell-them-apart cards appear in review')}}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
