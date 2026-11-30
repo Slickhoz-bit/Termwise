@@ -454,6 +454,15 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
 {const w=load({storage:JSON.stringify({intro:true,updated:1,calc:{types:['peds']}})}),W=w.__TW;W.state().calc.types=['peds'];pickMode(w,'dose');$(w,'#qgo').click();const q=W.QZ.run.qs[0];
  check(q.kind==='opt'&&q.opts.includes(q.a),'a pediatric question has its answer among the choices');const b=[...w.document.querySelectorAll('.opts button')].find(x=>x.textContent.trim().endsWith(q.a));b.click();check(/Correct/.test($(w,'.fb').textContent),'choosing the right pediatric answer is marked correct');}
 
+// 37. Fixes from the second full-app check
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;pickMode(w,'scen');$(w,'#qgo').click();w.document.querySelector('.opts button').click();
+ check(!!$(w,'#qquit'),'set started');$(w,'#qquit').click();check(!!W.QZ.run,'after answering one question, End and discard needs a second tap');
+ $(w,'.qbackb[href="#quiz"]').click();const before=W.QZ.run;if($(w,'#q10b')){$(w,'#q10b').click();check(W.QZ.run===before&&/Tap again/.test($(w,'#q10b').textContent),'Quick 10 asks before replacing an unfinished set');$(w,'#q10b').click();check(W.QZ.run!==before,'a second tap replaces it')}
+ const t=Date.now();const w2=load({storage:JSON.stringify({intro:true,updated:1}),session:JSON.stringify({t,d:0,qz:{mode:'scen',run:{qs:[{q:'x',qt:'scen',opts:['a','b'],a:'a'}],i:0}}})});go(w2,'quiz');check(!$(w2,'#qcont'),'a saved set missing its question data is not offered to continue');
+ const w3=load({storage:JSON.stringify({intro:true,updated:1})});go(w3,'settings');w3.document.querySelector('#topD').open=true;w3.document.querySelector('[data-rs]').click();check(w3.document.querySelector('#topD').open,'Topics stay open while you switch them on and off');
+ go(w3,'glossary');w3.document.querySelector('[data-gtab="labs"]').click();check(!/Low: Low:|High: High:/.test($(w3,'#glist').textContent),'lab notes are not doubled');
+ const ids=W.DECK.slice(0,3);const w4=load({storage:JSON.stringify({intro:true,updated:1,marks:ids,susp:[ids[0]],cards:Object.fromEntries(ids.map(id=>[id,{r:1,iv:3,ef:2.5,l:0,due:9e9,u:1,s:3,d:5,lr:1}]))})});go(w4,'saved');check(/2 cards you saved/.test($(w4,'#app').textContent),'paused cards are left out of the saved count');}
+
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
  const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});setTimeout(()=>{check(got.length>=1&&got[0].length===5,'the app sends due cards, streak and goal to the home-screen widget')},50);}

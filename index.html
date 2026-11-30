@@ -135,7 +135,7 @@ header :focus-visible{outline-color:#fff}
 .segtab a{flex:1;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:9px;text-decoration:none;color:var(--mute);font-weight:700}
 .segtab a[aria-selected=true]{background:var(--bg,#fff);color:var(--tealT);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .utabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 12px;scrollbar-width:none}
-.utabs button{flex:none;min-height:46px;padding:0 12px;border:0;background:none;color:var(--mute);font-weight:700;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.utabs button{flex:1 1 auto;min-height:46px;padding:0 6px;border:0;background:none;color:var(--mute);font-weight:700;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
 .utabs button[aria-selected=true]{color:var(--tealT);border-bottom-color:var(--teal)}
 .grades{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;background:var(--card,var(--bg));padding:6px 0;border-radius:12px}
 .grades button.g2{background:light-dark(#d4ecec,#1f4446);border-color:var(--teal)}
@@ -2366,7 +2366,7 @@ function progressView(focus){const app=$("#app"),t=day();const days=new Set(S.da
   const topicsNot=SYS.filter(([k])=>!DECK.some(id=>CARDSYS[id]===k&&S.cards[id])).map(s=>s[1]);const weak=weakArea();
   const ex=examIn();
   app.innerHTML=`<h2 tabindex="-1">Progress</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>
-  <div class="card"><p style="margin:0">${ex>=0?`<b>Exam ${ex===0?"today":"in "+ex+" day"+(ex===1?"":"s")}.</b> ${ex>0?"Reviews are scheduled so every started card comes up again before then.":"Good luck!"}`:S.set.exam?`<b>Your exam date has passed.</b> Set a new date if you're retaking it.`:`<b>No exam date yet.</b> Add it to get a week-by-week plan.`}</p>${ex<1?`<div class="row" style="margin-top:8px"><label class="sr" for="pex">Exam date</label><input type="date" id="pex" min="${isoDay(day()+1)}" max="${isoDay(day()+3650)}" style="min-height:48px"></div>`:""}</div>
+  <div class="card"><p style="margin:0">${ex>=0?`<b>Exam ${ex===0?"today":"in "+ex+" day"+(ex===1?"":"s")}.</b> ${ex>0?"Reviews are scheduled so every started card comes up again before then.":"Good luck!"}`:S.set.exam?`<b>Your exam date has passed.</b> Set a new date if you're retaking it.`:`<b>No exam date yet.</b> Add it to get a week-by-week plan.`}</p>${ex<1?`<div class="row" style="margin-top:8px"><label class="sr" for="pex">Exam date</label><input type="date" id="pex" min="${isoDay(day()+1)}" max="${isoDay(day()+3650)}" style="min-height:48px"></div><p class="note" id="pexMsg" role="status" style="font-weight:700;margin:4px 0 0"></p>`:""}</div>
   ${ex>=1?`<div class="card">${weekPlanHTML()}</div>`:""}${planInfo()&&planInfo().U?`<div class="card">${planHTML()}</div>`:""}<div class="card"><p class="f" style="margin-top:0">Study habit</p><p>Studied ${d7} of the last 7 days and ${d30} of the last 30.</p>
   <p class="f">Card memory</p><p>${mature} mature cards (next review 21+ days away). ${rl.length>=20?`In the last 30 days you recalled <b>${pct(rp,rl.length)}%</b> of mature cards (${rl.length} reviews); your target is ${effRet()}%${effRet()>S.set.ret?" (raised for your exam)":""}.`:`Not enough reviews of mature cards yet to measure recall (${rl.length} of 20 needed).`}</p></div>
   <div class="card"><p class="f" style="margin-top:0">Exam areas (exam-style, case study, dosage and lab questions)</p>
@@ -2377,11 +2377,11 @@ function progressView(focus){const app=$("#app"),t=day();const days=new Set(S.da
   ${leeches().length?`<div class="card"><p class="f" style="margin-top:0">Problem cards (${leeches().length})</p><p class="note" style="margin-top:0">Cards you've missed ${LEECH} or more times. A memory tip helps most; paused cards stay out of review until you bring them back.</p>
     <div class="row" style="margin:0 0 6px"><button class="btn" id="pstudy">Study problem cards</button></div><ul class="plist">${leeches().slice(0,30).map(x=>`<li><span>${esc(cardLabel(x.id))}<small>missed ${x.l} times${S.notes[x.id]?" · has a tip":""}${x.susp?" · paused":""}</small></span><button class="linkb" data-susp="${esc(x.id)}">${x.susp?"Bring back":"Pause"}</button></li>`).join("")}</ul></div>`:""}
   ${untouched.length||topicsNot.length?`<div class="card"><p class="f" style="margin-top:0">Not practised yet</p>${untouched.length?`<p>Exam areas: ${untouched.map(esc).join(", ")}.</p>`:""}${topicsNot.length?`<p>Card topics: ${topicsNot.map(esc).join(", ")}.</p>`:""}</div>`:""}
-  `;bindWeek();const px=$("#pex");if(px)px.onchange=()=>{const n=px.value?dayOfIso(px.value):0;if(num(n)&&n>day()&&n<day()+3660){S.set.exam=n;save();qid=null;V.progress("#app h2");say("Exam date saved")}};
-  document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{QZ.mode="scen";QZ.areas=[b.dataset.pa];QZ.n=10;QZ.run=newRun();location.hash="#quiz"});
+  `;bindWeek();const px=$("#pex");if(px)px.onchange=()=>{const n=px.value?dayOfIso(px.value):0;if(num(n)&&n>day()&&n<day()+3660){S.set.exam=n;save();qid=null;V.progress("#app h2");say("Exam date saved")}else if(px.value){px.value="";const m=$("#pexMsg");if(m)m.textContent="Pick a date after today."}};
+  document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[b.dataset.pa];QZ.n=10;QZ.run=newRun();location.hash="#quiz"})});
   const pst=$("#pstudy");if(pst)pst.onclick=()=>{FOCUS="__problem";qid=null;location.hash="#review"};
   const ps=$("#planSet");if(ps)ps.onclick=()=>{S.set.np=+ps.dataset.np;save();V.progress("h2");say("New cards per day set to "+S.set.np)};
-  if($("#pq10"))$("#pq10").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"};focusOn(focus)}
+  if($("#pq10"))$("#pq10").onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"})};focusOn(focus)}
 
 /* Problem cards ("leeches"): missed 8 or more times. They get a memory-tip prompt and can be paused. */
 const LEECH=8;
@@ -2401,7 +2401,7 @@ document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest
 
 /* Saved (bookmarked) cards and questions. */
 const SCENIDS=new Set(SCEN.map(q=>q.id));
-const savedQ=()=>S.marks.filter(x=>SCENIDS.has(x)).length,savedC=()=>S.marks.filter(x=>CARDSYS[x]).length;
+const savedQ=()=>S.marks.filter(x=>SCENIDS.has(x)).length,savedC=()=>S.marks.filter(x=>CARDSYS[x]&&!S.susp.includes(x)).length;
 const markBtn=id=>`<button class="linkb" data-mark="${esc(id)}" aria-pressed="${S.marks.includes(id)}">${S.marks.includes(id)?"★ Saved":"☆ Save for later"}</button>`;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mark]");if(!b)return;e.preventDefault();const id=b.dataset.mark,on=S.marks.includes(id);
   S.marks=on?S.marks.filter(x=>x!==id):S.marks.concat(id);save();b.setAttribute("aria-pressed",!on);b.textContent=on?"☆ Save for later":"★ Saved";say(on?"Removed from saved":"Saved for later")});
@@ -2442,7 +2442,7 @@ function settingsHTML(){
   <label class="f" for="cap">Most reviews per day</label><select id="cap">${CAPS.map(n=>`<option value="${n}" ${n===S.set.cap?"selected":""}>${n>5000?"No limit":n}</option>`).join("")}</select>
   <label class="f" for="ret">Target recall</label><select id="ret">${RETS.map(n=>`<option value="${n}" ${n===S.set.ret?"selected":""}>${n}%${n===90?" (recommended)":n===95?" (close to an exam: more reviews)":" (fewer reviews)"}</option>`).join("")}</select>
   <p class="note" style="margin-top:4px">Your streak counts days with at least one card or question. One missed day a week is a free rest day.</p></section>
-  <section class="sec"><details><summary><h3 style="display:inline">Topics in today's mix</h3> <span class="note">(${S.set.sys.length} on)</span></summary><p class="note" style="margin-top:6px">These topics are mixed together on Review. To study just one, tap Subject on Review.</p>${SUBJ_GROUPS().filter(g=>g[1].length&&g[0]!=="Saved and problem cards").map(([g,ks])=>`<p class="f" style="margin:12px 0 6px">${esc(g)}</p>${sysChips(S.set.sys,"data-rs",SYS.filter(s=>ks.includes(s[0])))}`).join("")}</details></section>
+  <section class="sec"><details id="topD" ${OPENTOP?"open":""}><summary><h3 style="display:inline">Topics in today's mix</h3> <span class="note">(${S.set.sys.length} on)</span></summary><p class="note" style="margin-top:6px">These topics are mixed together on Review. To study just one, tap Subject on Review.</p>${SUBJ_GROUPS().filter(g=>g[1].length&&g[0]!=="Saved and problem cards").map(([g,ks])=>`<p class="f" style="margin:12px 0 6px">${esc(g)}</p>${sysChips(S.set.sys,"data-rs",SYS.filter(s=>ks.includes(s[0])))}`).join("")}</details></section>
   <section class="sec"><details id="labD"><summary><h3 style="display:inline">Lab ranges</h3> <span class="note">(edit to match your program)</span></summary>${labEditHTML()}</details></section>
   ${S.reports.length?`<section class="sec"><h3>Problem reports</h3><details><summary>Your reports (${S.reports.length})</summary><textarea id="repAll" rows="5" style="width:100%;font-size:13px" readonly aria-label="Your problem reports">${esc(S.reports.map(reportText).join("\n"))}</textarea><div class="row"><button class="btn" id="repCopyAll">Copy all</button></div></details></section>`:""}
     <section class="sec"><details><summary><h3 style="display:inline">Washington LPN license</h3></summary>${waHTML()}</details></section>
@@ -2476,7 +2476,7 @@ function weekPlanHTML(){const p=weekPlan();if(!p)return"";
   <div class="qgroup wkdo">${w.tasks.map(x=>x.a?`<button class="qrow" data-wk="${esc(x.a)}">${qico(ico[x.a.split(":")[0]]||"play")}<span class="qt"><b>${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:""}</span><span class="qchev" aria-hidden="true">›</span></button>`:`<div class="qrow" style="cursor:default">${qico("play")}<span class="qt"><b>${esc(x.t)}</b></span></div>`).join("")}</div>
   ${p.W>1?`<details class="wkmore"><summary>Later weeks (${Math.min(p.W,10)-1})</summary><ol class="wkplan">${p.weeks.slice(1,10).map(w=>`<li><b>Week of ${dn(w.start)}${w.last?" · final review":""}</b><span>${w.last?"Practice exam, misses, rest":`Focus: ${esc(AREA_NAMES[w.areas[0]])}, ${esc(AREA_NAMES[w.areas[1]])}`}</span></li>`).join("")}</ol></details>`:""}
   <p class="note">Focus areas are ranked by how much each is tested and your recent accuracy, so the plan changes as you improve.</p>`}
-function bindWeek(){document.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.wk.split(":");
+function bindWeek(){document.querySelectorAll("[data-wk]").forEach(b=>b.onclick=function(){const[k,v]=b.dataset.wk.split(":");if((k==="q"||k==="miss")&&unfinished()&&!b.dataset.arm)return guardStart(b,()=>{});
   if(k==="q"){QZ.mode="scen";QZ.areas=[v];QZ.n=10;QZ.run=newRun();location.hash="#quiz"}
   else if(k==="exam"){QZ.mode="exam";QZ.examN=+v;QZ.timed=v==="85"?true:QZ.timed;QZ.run=null;QZ.view="setup";location.hash="#quiz"}
   else if(k==="miss"){if(!S.miss.length){say("No misses to redo right now");return}QZ.mode="miss";QZ.run=newRun();location.hash="#quiz"}
@@ -2503,7 +2503,7 @@ function bindSubj(){const wg=$("#wkGo");if(wg)wg.onclick=()=>{const p=weekPlan()
   const pnl=$("#subjPanel");if(pnl)pnl.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();close()}};
   document.querySelectorAll("[data-subj]").forEach(x=>x.onclick=()=>{FOCUS=x.dataset.subj||null;SUBJ_OPEN=false;qid=null;V.review("#show,[data-ro],#rin,h2");say("Studying "+(FOCUS?subjName(FOCUS):"today's mix"));saveSession()});
   const a=$("#subjAll");if(a)a.onclick=()=>{FOCUS=null;qid=null;V.review("#show,[data-ro],#rin,h2");say("Back to today's mix")};
-  const q=$("#subjQuiz");if(q)q.onclick=()=>{subjQuiz(FOCUS)();QZ.run=newRun();location.hash="#quiz"}}
+  const q=$("#subjQuiz");if(q)q.onclick=function(){guardStart(this,()=>{subjQuiz(FOCUS)();QZ.run=newRun();location.hash="#quiz"})}}
 
 /* ---------- Resume after the app is closed or reloaded (quiz, case study, review place, chosen subject) ---------- */
 const SKEY=KEY+".session";
@@ -2512,7 +2512,7 @@ function loadSession(){let s;try{s=JSON.parse(localStorage.getItem(SKEY)||"null"
   if(s.focus==="__saved"||s.focus==="__problem"||(typeof s.focus==="string"&&SYSN[s.focus]))FOCUS=s.focus;
   if(Date.now()-s.t>12*36e5)return;
   try{if(isObj(s.qz)){if(MODES.some(m=>m[0]===s.qz.mode))QZ.mode=s.qz.mode;if(Array.isArray(s.qz.areas)&&s.qz.areas.length)QZ.areas=s.qz.areas.filter(k=>AREAN[k]);if(Array.isArray(s.qz.sys)&&s.qz.sys.length)QZ.sys=s.qz.sys.filter(k=>SYSN[k]);
-    const r=s.qz.run;const okQ=q=>isObj(q)&&typeof q.q==="string"&&(Array.isArray(q.opts)||q.kind==="num"||q.spell||Array.isArray(q.keys));if(isObj(r)&&Array.isArray(r.qs)&&r.qs.length&&r.qs.every(okQ)&&num(r.i)&&r.i<r.qs.length){if(!(r.sel instanceof Set))r.sel=new Set();r.hist=r.hist||[];r.miss=r.miss||[];r.log=r.log||[];QZ.run=r}}
+    const r=s.qz.run;const okQ=q=>isObj(q)&&typeof q.q==="string"&&(Array.isArray(q.opts)||q.kind==="num"||q.spell||Array.isArray(q.keys))&&(q.qt!=="scen"||(isObj(q.sc)&&typeof q.sc.area==="string"))&&(q.qt!=="dose"||q.kind!=="num"||num(q.ans))&&(q.qt!=="pic"||isObj(q.pic))&&(q.qt!=="drug"||isObj(q.dr))&&(q.qt!=="lab"||typeof q.why==="string"||q.why===undefined);if(isObj(r)&&Array.isArray(r.qs)&&r.qs.length&&r.qs.every(okQ)&&num(r.i)&&r.i<r.qs.length){if(!(r.sel instanceof Set))r.sel=new Set();r.hist=r.hist||[];r.miss=r.miss||[];r.log=r.log||[];QZ.run=r}}
     if(isObj(s.cs)&&isObj(s.cs.c)&&Array.isArray(s.cs.c.items)&&s.cs.c.items.length&&s.cs.c.items.every(it=>isObj(it)&&typeof it.type==="string")&&Array.isArray(s.cs.a)&&s.cs.a.length===s.cs.c.items.length&&Array.isArray(s.cs.done)&&num(s.cs.i)&&s.cs.i<s.cs.c.items.length){CS=s.cs;CSL=true}
     if(s.d===day()&&Array.isArray(s.Q)){Q=s.Q.filter(id=>CARDSYS[id]);if(Q.includes(s.qid))qid=s.qid}}catch(e){QZ.run=null;CS=null}}
 addEventListener("pagehide",saveSession);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveSession()});
@@ -2523,20 +2523,20 @@ const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],pracHead=v=>`<div
 
 /* ======================= VIEWS ======================= */
 const V={};
-let OPENLAB=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#labSet"))OPENLAB=true},true);
+let OPENLAB=false,OPENTOP=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#labSet"))OPENLAB=true},true);
 V.settings=(focus)=>{$("#app").innerHTML=`<h2 tabindex="-1">Settings</h2>${settingsHTML()}`;bindSettings();if(OPENLAB){OPENLAB=false;const d=$("#labD");if(d){d.open=true;setTimeout(()=>{try{d.scrollIntoView({block:"start"})}catch(e){}},30)}}focusOn(focus)};V.progress=progressView;
 const cur=()=>{const v=location.hash.slice(1);return has(V,v)?v:"review"};
 
 V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=false;RV.id=null}
   const app=$("#app");
-  const intro=S.intro?"":`<div class="intro"><b>Welcome! Two things to get started</b><ol style="margin:6px 0 8px;padding-left:22px"><li><label for="introEx">When is your NCLEX-PN?</label> <input type="date" id="introEx" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam?isoDay(S.set.exam):""}" style="min-height:44px"> <span class="note">Reviews and your weekly plan are built around it. You can skip this.</span></li><li>Read the card, try to recall the answer, tap <b>Show answer</b>, then rate how well you knew it. The app schedules the next review.</li></ol><p class="note" style="margin:0 0 8px">Questions, case studies and dosage math are under <b>Practice</b>. Tap <b>Subject</b> to study one subject.</p><button class="btn main" id="introOk">Start studying</button></div>`;
+  const intro=S.intro?"":`<div class="intro"><b>Welcome! Two things to get started</b><ol style="margin:6px 0 8px;padding-left:22px"><li><label for="introEx">When is your NCLEX-PN?</label> <input type="date" id="introEx" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam?isoDay(S.set.exam):""}" style="min-height:44px"> <span class="note">Reviews and your weekly plan are built around it. You can skip this.</span><span class="note" id="introMsg" role="status" style="display:block;font-weight:700"></span></li><li>Read the card, try to recall the answer, tap <b>Show answer</b>, then rate how well you knew it. The app schedules the next review.</li></ol><p class="note" style="margin:0 0 8px">Questions, case studies and dosage math are under <b>Practice</b>. Tap <b>Subject</b> to study one subject.</p><button class="btn main" id="introOk">Start studying</button></div>`;
   if(!qid){const weak=weakArea();const nextDue=Object.keys(S.cards).filter(id=>active(id)).map(dueOf).sort((a,b)=>a-b)[0];const more=unseen().length;
     app.innerHTML=`${intro}<div class="topbar">${subjHTML()}</div><h2 tabindex="-1">${!FOCUS&&capLeft()===0&&dueIds().length?"Daily review limit reached":FOCUS?`All caught up in ${esc(subjName(FOCUS))}`:"All caught up for today"}</h2><p class="sub">${!FOCUS&&capLeft()===0&&dueIds().length?`${dueIds().length} more cards are due; they come up tomorrow. You can raise the limit in <a href="#settings">Settings</a>. `:""}${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
     <div class="card"><p>${weak?`Next: 10 exam-style questions from <b>${esc(AREA_NAMES[weak])}</b>, ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}.`:"Keep going in Practice: questions, case studies, dosage or Say it."}</p><div class="row">${weak?`<button class="btn main" id="q10">Quick 10 questions</button>`:""}<a class="btn${weak?"":" main"}" href="#quiz">Go to Practice</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>
     ${REM&&!S.set.remAsk&&remAt()<0&&S.days.length>=3?`<div class="card"><p style="margin-top:0"><b>Want a daily nudge?</b> One reminder a day at a time you pick, skipped on days you've already studied.</p><div class="row"><button class="btn" id="remGo">Choose a time</button><button class="btn ghost" id="remNo">No thanks</button></div></div>`:""}
     ${canSpeak()&&Object.keys(S.cards).length?`<div class="row"><button class="btn" id="audGo">Listen hands-free</button></div>`:""}
     <div class="card"><p class="f" style="margin-top:0">Reviews coming up</p><div class="fc">${forecast().map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div></div>`;
-    if($("#q10"))$("#q10").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"};
+    if($("#q10"))$("#q10").onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"})};
     if($("#more"))$("#more").onclick=()=>{newLeft();S.nt.n=Math.max(0,Math.min(S.nt.n,S.set.np)-5);save();qid=null;V.review("#show")};bindSettings();focusOn(focus);return}
   const kind=qid[0],key=qid.slice(2),c=S.cards[qid],isNew=isNewCard(c);
   if(RV.id!==qid)rvStart(qid,cardMode(qid,c));const mode=RV.mode;
@@ -2587,7 +2587,7 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
    ${(kind==="t"||sibOf(qid))&&canSpeak()&&!(mode==="recall"&&!RV.done)?`<div class="row"><button class="btn" id="hear">${SPK}Hear it</button></div>`:""}
    ${body}</div>
    ${shown&&kind==="t"?legend:""}`;
-  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("#show,h2")};const ix=$("#introEx");if(ix)ix.onchange=()=>{const n=ix.value?dayOfIso(ix.value):0;S.set.exam=num(n)&&n>=day()&&n<day()+3660?n:0;save();say(S.set.exam?"Exam date saved":"Exam date cleared")};
+  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("#show,h2")};const ix=$("#introEx");if(ix)ix.onchange=()=>{const n=ix.value?dayOfIso(ix.value):0,ok=num(n)&&n>=day()&&n<day()+3660;if(ix.value&&!ok){ix.value="";const m=$("#introMsg");if(m)m.textContent="Pick a date from today on.";return}S.set.exam=ok?n:0;save();const m=$("#introMsg");if(m)m.textContent=S.set.exam?"Exam date saved.":"";say(S.set.exam?"Exam date saved":"Exam date cleared")};
   if($("#hear"))$("#hear").onclick=()=>speak(kind==="t"?TBY[key].w:DBY[key].g);
   if($("#show"))$("#show").onclick=()=>{shown=true;V.review(".grades [data-g='2']")};
   app.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{if(RV.done)return;const i=+b.dataset.ro;RV.pick=i;rvFinish(RV.opts[i]===RV.a)});
@@ -2606,7 +2606,7 @@ function grade(g){setTimeout(saveSession,0);const id=qid,wasNew=!S.cards[id];if(
 function bindSettings(){bindLabEdit(()=>{V.settings("#labReset");const d=$("#labD");if(d)d.open=true});const ca=$("#repCopyAll");if(ca)ca.onclick=()=>{copyText($("#repAll").value);say("Copied")};
   const pn=$("#planSet");if(pn)pn.onclick=()=>{S.set.np=+pn.dataset.np;save();qid=null;reSettings();say("New cards per day set to "+S.set.np)};bindSubj();const ed=$("#exd");if(ed)ed.onchange=()=>{const v=ed.value,n=v?dayOfIso(v):0;S.set.exam=num(n)&&n>=day()&&n<day()+3660?n:0;save();qid=null;reSettings();focusOn("#exd")};
   const ec=$("#exClear");if(ec)ec.onclick=()=>{S.set.exam=0;save();qid=null;reSettings();focusOn("#exd")};bindBackup(()=>{qid=null;reSettings()});const ag=$("#audGo");if(ag)ag.onclick=()=>{audStart();focusOn("#audP")};bindRem(()=>{const o=$("#setd")&&$("#setd").open;V.review("#remOn");if(o&&$("#setd"))$("#setd").open=true});document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;const s=S.set.sys;
-    S.set.sys=s.includes(k)?s.filter(x=>x!==k):s.concat(k);if(!S.set.sys.length)S.set.sys=[k];save();qid=null;reSettings();focusOn(`[data-rs="${k}"]`)});
+    S.set.sys=s.includes(k)?s.filter(x=>x!==k):s.concat(k);if(!S.set.sys.length)S.set.sys=[k];save();qid=null;OPENTOP=true;const y=scrollY;reSettings();OPENTOP=false;scrollTo(0,y);focusOn(`[data-rs="${k}"]`)});
   const np=$("#np");if(np)np.onchange=()=>{S.set.np=+np.value;save();qid=null;reSettings();focusOn("#np")};
   const sel=(id,f)=>{const e=$("#"+id);if(e)e.onchange=ev=>{f(ev.target.value);save();qid=null;reSettings();focusOn("#"+id)}};
   sel("rm",v=>{S.set.rm=v});sel("goal",v=>{S.set.goal=+v});sel("cap",v=>{S.set.cap=+v});sel("ret",v=>{S.set.ret=+v});
@@ -2795,17 +2795,23 @@ function makeQuiz(){
     if(QZ.mode==="d2t")return{q:t.def,a:t.w,opts:shuf(others.map(x=>x.w).concat(t.w)),t};
     if(QZ.mode==="t2d")return{q:t.w,a:t.def,opts:shuf(others.map(x=>x.def).concat(t.def)),t};
     return{q:t.def,a:t.w,spell:1,t}})}
+/* Class names that are also true of drugs whose own class is worded differently (e.g. aspirin is a salicylate and an NSAID). */
+const ALSO=[[/nsaid|anti-inflammatory/,/salicylate|nsaid|cox-2/],[/antitubercular/,/rifamycin|antitubercular|antimycobacterial/],[/dopamine antagonist/,/antipsychotic|phenothiazine|dopamine/],[/antipsychotic/,/phenothiazine|antipsychotic/],[/glucocorticoid|corticosteroid/,/corticosteroid|glucocorticoid|steroid/],[/electrolyte|mineral|calcium salt|antacid/,/electrolyte|calcium|magnesium|potassium|antacid|mineral/],[/alpha-1/,/alpha-1/],[/beta blocker|adrenergic blocker/,/beta|adrenergic blocker/],[/anticoagulant/,/anticoagulant|thrombin|factor xa|vitamin k antagonist|heparin/],[/antiplatelet/,/antiplatelet|salicylate/],[/analgesic/,/analgesic|opioid|nsaid|salicylate/],[/anticonvulsant|antiepileptic/,/anticonvulsant|antiepileptic|seizure/],[/antihistamine/,/antihistamine|phenothiazine/],[/antiemetic/,/antiemetic|phenothiazine|serotonin.*antagonist|dopamine antagonist/],[/diuretic/,/diuretic/],[/vasodilator/,/vasodilator|nitrate|calcium channel/],[/insulin/,/insulin/],[/laxative|stool softener/,/laxative|softener/],[/bronchodilator|beta-2 agonist|anticholinergic/,/bronchodilator|beta-2|anticholinergic|antimuscarinic/],[/antidepressant|ssri|snri/,/antidepressant|ssri|snri|serotonin/],[/sedative|hypnotic|anxiolytic|benzodiazepine/,/sedative|hypnotic|anxiolytic|benzodiazepine/]];
+const alsoTrue=(c,full)=>ALSO.some(([a,b])=>a.test(c)&&b.test(full));
 const shortCls=d=>d.cls.replace(/\s*\([^)]*\)/g,"").replace(/;.*$/,"").trim();
 function drugQuiz(){return shuf(DRUGS).slice(0,10).map(d=>{const cl=shortCls(d);
   if(d.brand&&Math.random()<.4){const b=d.brand.split(", ")[0];const o=shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)===cl)).concat(shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)!==cl))).slice(0,3).map(x=>x.g);
     return{q:`${b} is the brand name of which drug?`,qt:"drug",a:d.g,opts:shuf(o.concat(d.g)),dr:d}}
-  const full=(d.cls+" "+d.uses).toLowerCase(),cll=cl.toLowerCase();const o=[...new Set(shuf(DRUGS.filter(x=>{const c=shortCls(x).toLowerCase();return c!==cll&&!full.includes(c)&&!x.cls.toLowerCase().includes(cll)&&!c.includes(cll)})).map(shortCls))].slice(0,3);
+  const full=(d.cls+" "+d.uses).toLowerCase(),cll=cl.toLowerCase();const o=[...new Set(shuf(DRUGS.filter(x=>{const c=shortCls(x).toLowerCase();return c!==cll&&!full.includes(c)&&!x.cls.toLowerCase().includes(cll)&&!c.includes(cll)&&!alsoTrue(c,full)})).map(shortCls))].slice(0,3);
   return{q:`${d.g[0].toUpperCase()+d.g.slice(1)} belongs to which drug class?`,qt:"drug",a:cl,opts:shuf(o.concat(cl)),dr:d}})}
 const picName=x=>x.back.split(/[:.]/)[0].replace(/\s*\([^)]*\)/g,"").trim();
 const PICQ=()=>PICS.filter(x=>x.topic!=="ppe"&&!["i15","i16"].includes(x.id)&&picName(x).length<40);
 function picQuiz(){const P=PICQ();return shuf(P).slice(0,10).map(x=>{const nm=picName(x);const same=[...new Set(shuf(P.filter(y=>y.topic===x.topic&&picName(y)!==nm)).map(picName).concat(shuf(P.filter(y=>y.topic!==x.topic)).map(picName)))].filter(n=>n!==nm).slice(0,3);
   return{q:"What does this picture show?",qt:"pic",a:nm,opts:shuf(same.concat(nm)),pic:x}})}
 const qsay=m=>say(QZ.mode==="exam"?"Answer saved.":m);
+/* Starting a new set never silently throws away an unfinished one: the first tap asks for a second. */
+const unfinished=()=>{const R=QZ.run;return!!(R&&R.i<R.qs.length&&(R.i>0||R.ans!==null))};
+function guardStart(el,fn){if(unfinished()&&el&&!el.dataset.arm){el.dataset.arm=1;const t=el.querySelector("b")||el;t.textContent="Tap again to replace your unfinished set";if(el.classList.contains("btn"))el.classList.add("main");say("You have an unfinished set. Tap again to replace it.");return}fn()}
 const newRun=()=>{QZ.view="run";const r={qs:makeQuiz(),i:0,score:0,pts:0,max:0,miss:[],log:[],hist:[],ans:null,ok:false,sel:new Set(),redo:QZ.mode==="miss"};stopTimer();if(QZ.mode==="exam"&&QZ.timed)r.deadline=Date.now()+r.qs.length*120000;return r};
 V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.length)QZ.mode="scen";if(QZ.mode==="marked"&&!savedQ())QZ.mode="scen";const usesSys=!["abbr","plural","scen","dose","doseG","miss","marked","labs","abg","exam","drugq","picq"].includes(QZ.mode);
   if(!R||QZ.view!=="run"){stopTimer();if(QZ.view==="setup")quizSetup(app,focus);else quizHome(app,focus);return}
@@ -2860,12 +2866,12 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
   if($("#sp")&&!done){const sp=$("#sp");if(R.draft!==undefined&&!sp.value)sp.value=R.draft;sp.addEventListener("input",()=>{R.draft=sp.value})}
   if($("#spc")){const sp=$("#sp");const go=()=>{const v=sp.value.trim();if(!v)return;if(q.qt==="dose"&&q.kind==="num"&&!isFinite(Number(v.replace(/,/g,"")))){const m=$("#spmsg");if(m)m.textContent="Enter a number only, without units.";return}answer(sp.value)};$("#spc").onclick=go;sp.onkeydown=e=>{if(e.key==="Enter")go()}}
   if($("#qn"))$("#qn").onclick=()=>{R.i++;R.ans=null;R.ok=false;R.sel=new Set();R.draft=undefined;CALC.expr="";CALC.res="";V.quiz(".opts button,#sp")};
-  $("#qquit").onclick=()=>{const b=$("#qquit");if(!b.dataset.arm&&R.i>0){b.dataset.arm=1;b.textContent="Tap again to discard this set";b.className="btn main";return}stopTimer();QZ.run=null;QZ.view="setup";saveSession();V.quiz("#qgo")};saveSession();focusOn(focus)};
+  $("#qquit").onclick=()=>{const b=$("#qquit");if(!b.dataset.arm&&(R.i>0||R.ans!==null)){b.dataset.arm=1;b.textContent="Tap again to discard this set";b.className="btn main";return}stopTimer();QZ.run=null;QZ.view="setup";saveSession();V.quiz("#qgo")};saveSession();focusOn(focus)};
 
 /* ---------- Case studies (Next Generation NCLEX item types) ----------
    Scoring follows NCSBN's published rules: +/− for highlight and select-all (each wrong pick cancels a right one, never below 0),
    0/1 per row for matrix, per blank for drop-downs, per choice for bowtie, and 0/1 for multiple choice. */
-let CS=null,CSL=true,CSF="";const confirmLeave=()=>true;
+let CS=null,CSL=true,CSF="";
 /* Options and matrix rows are shuffled every time a case starts, so answer positions can't be memorised. Highlight text stays in order. */
 function ngnShuffle(it){const o=JSON.parse(JSON.stringify(it));
   const remap=(opts,key)=>{const p=shuf([...opts.keys()]),inv=[];p.forEach((old,ni)=>inv[old]=ni);return{opts:p.map(i=>opts[i]),key:Array.isArray(key)?key.map(k=>inv[k]).sort((a,b)=>a-b):inv[key]}};
@@ -2909,8 +2915,8 @@ V.cases=(focus)=>{const app=$("#app");
     ${[["Try again (under 70%)",redo],["Not tried yet",fresh],["Done (70% or more)",good]].filter(x=>x[1].length).map(([h,l])=>`<h3 class="qsec">${h}</h3><div class="qgroup">${l.map(row).join("")}</div>`).join("")||`<p>No case studies in this area yet.</p>`}
     <p class="note">Scoring follows NCSBN's rules: each wrong pick cancels a right one on highlight and select-all items, and each row, blank or choice scores separately on matrix, drop-down and bowtie items. Original practice items, not actual NCLEX questions.</p>`;
     app.querySelectorAll("[data-csf]").forEach(b=>b.onclick=()=>{CSF=b.dataset.csf;V.cases(`[data-csf="${CSF}"]`)});
-    if($("#csCont"))$("#csCont").onclick=()=>{CSL=false;V.cases("h2");scrollTo(0,0)};
-    app.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{if(live&&CS.c.id!==b.dataset.case&&CS.i>0&&!confirmLeave())return;startCase(b.dataset.case);V.cases("h2");scrollTo(0,0)});focusOn(focus);return}
+    if($("#csCont"))$("#csCont").onclick=()=>{CSL=false;try{V.cases("h2")}catch(e){dropSession();V.cases("h2")}scrollTo(0,0)};
+    app.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{if(live&&CS.c.id!==b.dataset.case&&(CS.i>0||CS.done[0]||Object.keys(CS.a[0]||{}).length)&&!b.dataset.arm){b.dataset.arm=1;b.querySelector("b").textContent="Tap again to replace your unfinished case";say("You have an unfinished case. Tap again to replace it.");return}startCase(b.dataset.case);V.cases("h2");scrollTo(0,0)});focusOn(focus);return}
   const c=CS.c;
   if(CS.i>=c.items.length){const got=c.items.reduce((s,it,i)=>s+ngnScore(it,CS.a[i]),0),max=c.items.reduce((s,it)=>s+ngnMax(it),0);
     app.innerHTML=`<h2 tabindex="-1">${esc(c.title)}: results</h2><div class="card"><div class="big">${got}/${max}</div><div class="meter"><i style="width:${pct(got,max)}%"></i></div>
@@ -3007,7 +3013,7 @@ function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.le
    ${qrow('data-qm="scen"',"q","Exam-style questions",`${SCEN.length} questions across 8 exam areas`)}
    ${NGN.length?qrow('data-go="cases"',"doc","Case studies",`${NGN.length} Next Generation NCLEX cases and items`):""}
    ${qrow('data-qm="exam"',"clock","Practice exam","25 to 85 questions, scored at the end")}
-   ${savedQ()||savedC()||leeches().length||S.miss.length?qrow('data-go="saved"',"mark","Saved and problem items","Saved questions and cards, problem cards, misses",savedQ()+savedC()+leeches().length||""):""}</div>
+   ${savedQ()||savedC()||leeches().some(x=>!x.susp)||S.miss.length?qrow('data-go="saved"',"mark","Saved and problem items","Saved questions and cards, problem cards, misses",savedQ()+savedC()+leeches().filter(x=>!x.susp).length||""):""}</div>
   <h3 class="qsec">Pharmacology and skills</h3><div class="qgroup">
    ${qrow('data-qm="drugq"',"pill","Drug quiz",`Classes and brand names for ${DRUGS.length} drugs`)}
    ${PICS.length?qrow('data-qm="picq"',"doc","Skills pictures quiz","Positions, injection sites, pressure injuries, heart rhythms"):""}</div>
@@ -3022,10 +3028,10 @@ function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.le
    ${qrow('data-go="say"',"mic","Say it","Pronunciation with playback and speech checking")}</div>`;
   app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;QZ.view="setup";V.quiz("#qback")});
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="cases")CSL=true;location.hash="#"+b.dataset.go});
-  if($("#q10b"))$("#q10b").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();V.quiz(".opts button,#sp")};
+  if($("#q10b"))$("#q10b").onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();V.quiz(".opts button,#sp")})};
   if($("#qcase"))$("#qcase").onclick=()=>{CSL=false;location.hash="#cases"};
-  if($("#qcont"))$("#qcont").onclick=()=>{QZ.view="run";V.quiz(".opts button,#sp,#calcOpen,h2")};
-  if($("#qmiss"))$("#qmiss").onclick=()=>{QZ.mode="miss";QZ.run=newRun();V.quiz(".opts button,#sp")};
+  if($("#qcont"))$("#qcont").onclick=()=>{QZ.view="run";try{V.quiz(".opts button,#sp,#calcOpen,h2")}catch(e){dropSession();V.quiz("h2");say("That set couldn't be reopened, so it was cleared. Your progress is safe.")}};
+  if($("#qmiss"))$("#qmiss").onclick=function(){guardStart(this,()=>{QZ.mode="miss";QZ.run=newRun();V.quiz(".opts button,#sp")})};
   focusOn(focus)}
 const seg=(attr,items,curv)=>`<div class="segb" role="group">${items.map(([v,l,dis])=>`<button ${attr}="${v}" aria-pressed="${v===curv}" ${dis?"disabled":""}>${v===curv?'<span aria-hidden="true">✓ </span>':""}${l}</button>`).join("")}</div>`;
 const checklist=(attr,items,sel,counts)=>`<div class="ckl">${items.map(([k,n])=>`<label class="ckr"><input type="checkbox" ${attr}="${k}" ${sel.includes(k)?"checked":""}><span>${esc(n)}</span>${counts?`<small>${counts(k)}</small>`:""}</label>`).join("")}</div>`;
@@ -3075,7 +3081,7 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   app.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{const k=b.dataset.dt;let t=S.calc.types.length?S.calc.types:DOSE.map(g=>g[0]);t=t.includes(k)?t.filter(x=>x!==k):t.concat(k);S.calc.types=t.length===DOSE.length||!t.length?[]:t;save();re(`[data-dt="${k}"]`)});
   if($("#dtAll"))$("#dtAll").onclick=()=>{S.calc.types=[];save();re("#dtAll")};
   if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
-  $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus)}
+  $("#qgo").onclick=function(){guardStart(this,()=>{QZ.run=newRun();V.quiz(".opts button,#sp")})};focusOn(focus)}
 
 V.saved=(focus)=>{const sq=savedQ(),sc=savedC(),pc=leeches().filter(x=>!x.susp).length,ms=S.miss.length;
   $("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Saved and problem items</h2></div>
@@ -3142,7 +3148,7 @@ function bindGTabs(){document.querySelectorAll("[data-gtab]").forEach(b=>b.oncli
 function glossCounts(){const q=GL.q.toLowerCase().trim();return{terms:TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).length,drugs:DRUGS.filter(d=>gDrug(d,q)).length,abbr:ABBR.filter(a=>gAbbr(a,q)).length,labs:LABS.filter(x=>gLab(x,q)).length}}
 function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
   if(GL.tab==="labs"){const list=LABS.filter(x=>gLab(x,q));n=list.length;
-    ul.innerHTML=list.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.name)}</span>${S.labs[x.id]?' <span class="wa">edited</span>':""}<br><b>${esc(labRange(x))}</b> <span class="dd">· ${esc(x.group)}</span>${x.low!=="—"||x.high!=="—"?`<br><span class="dd">${x.low!=="—"?"Low: "+esc(x.low):""}${x.low!=="—"&&x.high!=="—"?" · ":""}${x.high!=="—"?"High: "+esc(x.high):""}</span>`:""}</li>`).join("")+`<li class="empty" style="text-align:left">Ranges differ between labs and textbooks. To use your program's ranges, edit them in <a href="#settings" id="labSet">Settings → Lab ranges</a>.</li>`}
+    ul.innerHTML=list.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.name)}</span>${S.labs[x.id]?' <span class="wa">edited</span>':""}<br><b>${esc(labRange(x))}</b> <span class="dd">· ${esc(x.group)}</span>${x.low!=="—"||x.high!=="—"?`<br><span class="dd">${x.low!=="—"?esc(x.low):""}${x.low!=="—"&&x.high!=="—"?" · ":""}${x.high!=="—"?esc(x.high):""}</span>`:""}</li>`).join("")+`<li class="empty" style="text-align:left">Ranges differ between labs and textbooks. To use your program's ranges, edit them in <a href="#settings" id="labSet">Settings → Lab ranges</a>.</li>`}
   else 
   if(GL.tab==="drugs"){const list=DRUGS.filter(d=>gDrug(d,q)).sort((a,b)=>a.g.localeCompare(b.g));n=list.length;
     const li=s=>s.split("; ").map(x=>`<li>${esc(x)}</li>`).join("");
