@@ -5,8 +5,8 @@ cd "$(dirname "$0")"
 page="${1:-../index.html}"
 for t in smoke.js behaviour.js; do
   echo "== $t"
-  out=$(node "$t" "$page")
+  out=$(node "$t" "$page" 2>&1) || rc=$?
   echo "$out"
-  if echo "$out" | grep -q "^FAIL"; then exit 1; fi
+  if [ -n "${rc:-}" ] || echo "$out" | grep -q "^FAIL"; then echo "FAILED: $t"; exit 1; fi
   echo "$out" | tail -1 | grep -q "NO ERRORS"
 done

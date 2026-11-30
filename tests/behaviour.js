@@ -55,7 +55,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  for(const dsp of order){const b=[...w.document.querySelectorAll('[data-pk]:not([disabled])')].find(b=>b.textContent===dsp);b.click()}
  $(w,'#chk').click();check(!$(w,'#chk')&&!!$(w,'#bnext'),'after a correct answer Check is replaced by Next');
  check(/1 built/.test($(w,'.kind').textContent),'score counts once');
- home(w);check($(w,'h2').textContent==='Quiz','quiz tab shows the quiz')}
+ home(w);check($(w,'h2').textContent==='Practice','the Practice tab shows the activity list')}
 
 // 7. Header due count respects topic filter; "Learn more" hidden when nothing is left
 {const w=load({storage:JSON.stringify({intro:true,set:{np:10,sys:['cv']},cards:{'t:gastritis':{r:1,iv:1,ef:2.5,l:0,due:0,u:1},'t:cardiology':{r:1,iv:1,ef:2.5,l:0,due:0,u:1}},updated:1})});
@@ -345,7 +345,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(!!$(w,'#subjQuiz'),'a subject offers a matching quiz');$(w,'#subjQuiz').click();check(T.QZ.mode==='scen'&&T.QZ.areas.join()==='ph'&&/quiz/.test(w.location.hash),'Quiz this subject opens a quiz for it');
  go(w,'review');$(w,'#subjAll').click();check(/Today's mix/.test($(w,'.subj').textContent),'All subjects returns to the mix');
  check(!!w.document.querySelector('#nav a[data-v="settings"]'),'Settings has its own tab');go(w,'settings');check(/Settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
- check(w.document.querySelectorAll('#nav a').length===5,'the bottom bar has five tabs');
+ check(w.document.querySelectorAll('#nav a').length===4,'the bottom bar has four tabs');
 home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent)&&w.document.querySelectorAll('.qrow').length>=6,'quiz activities are grouped rows');
  check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
 
@@ -391,7 +391,8 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  const g=T0.DOSE.find(x=>x[0]==='gtt')[2];let bad=0;for(let i=0;i<500;i++){const q=g();if(q.ans<8||q.ans>100)bad++}check(bad===0,'drip-rate problems use realistic rates');}
 
 // 29. Buttons and menus
-{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='practice'&&!!$(w,'.seg'),'Say and Build live under Practice with sub-tabs');
+{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='quiz'&&!!$(w,'.segtab')&&!!$(w,'.qbackb[href="#quiz"]'),'Say and Build live under Practice with sub-tabs and a back button');
+ home(w);check(!!$(w,'.qrow[data-go="build"]')&&!!$(w,'.qrow[data-go="say"]')&&/Practice/.test($(w,'h2').textContent)&&w.document.querySelectorAll('#nav a').length===4,'one Practice tab holds every activity, including Build words and Say it');
  go(w,'settings');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='settings'&&!$(w,'.seg')&&w.document.querySelectorAll('.sec h3').length>=5,'Settings is one page with clear sections');
  go(w,'review');check(!!w.document.querySelector('.today a[href="#progress"]'),'progress opens from the Today bar');
  go(w,'review');$(w,'#subjBtn').click();check(!!$(w,'#subjPanel.sheet')&&!!$(w,'#subjX')&&w.document.querySelectorAll('.sgrp .sgh').length>=3,'the subject menu has clearly labelled groups');$(w,'#subjX').click();check(!$(w,'#subjPanel'),'Close shuts the sheet');

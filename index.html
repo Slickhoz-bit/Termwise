@@ -197,8 +197,7 @@ header :focus-visible{outline-color:#fff}
 </div><div class="upd" id="upd" hidden></div></header>
 <nav id="nav" aria-label="Sections">
 <a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
-<a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz</a>
-<a href="#build" data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/></svg>Practice</a>
+<a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Practice</a>
 <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</a>
 <a href="#settings" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
 </nav>
@@ -2446,7 +2445,7 @@ function weekPlan(){const ex=examIn();if(ex<1)return null;const W=Math.max(1,Mat
     weeks.push({i,last,areas,tasks,start:day()+i*7})}
   return{W,weeks}}
 function weekBarHTML(){const p=weekPlan();if(!p)return"";const w=p.weeks[0];
-  return`<div class="wkbar"><span>${w.last?"<b>Final week:</b> review and a full practice exam":`<b>This week:</b> ${esc(AREA_NAMES[w.areas[0]])} and ${esc(AREA_NAMES[w.areas[1]])}`}</span>${w.last?`<a class="chip" href="#quiz">Quiz</a>`:`<button class="chip" id="wkGo">Study it</button>`}</div>`}
+  return`<div class="wkbar"><span>${w.last?"<b>Final week:</b> review and a full practice exam":`<b>This week:</b> ${esc(AREA_NAMES[w.areas[0]])} and ${esc(AREA_NAMES[w.areas[1]])}`}</span>${w.last?`<a class="chip" href="#quiz">Practice</a>`:`<button class="chip" id="wkGo">Study it</button>`}</div>`}
 function weekPlanHTML(){const p=weekPlan();if(!p)return`<p class="note" style="margin:0">Set your exam date in Settings to get a week-by-week plan.</p>`;
   const dn=d=>{const x=new Date(d*864e5);return x.toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"})};
   return`<ol class="wkplan">${p.weeks.slice(0,10).map(w=>`<li class="${w.i===0?"now":""}"><b>${w.i===0?"This week":`Week of ${dn(w.start)}`}${w.last?" · final review":""}</b><span>${w.last?"":`Focus: ${esc(AREA_NAMES[w.areas[0]])}, ${esc(AREA_NAMES[w.areas[1]])}`}</span><ul>${w.tasks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`).join("")}</ol>${p.W>10?`<p class="note">Showing the next 10 weeks.</p>`:""}
@@ -2491,7 +2490,7 @@ addEventListener("pagehide",saveSession);document.addEventListener("visibilitych
 
 /* Segmented sub-tabs inside a bottom-nav section. */
 const segTabs=(items,curv)=>`<div class="segtab" role="tablist">${items.map(([v,n])=>`<a role="tab" href="#${v}" aria-selected="${v===curv}"${v===curv?' aria-current="page"':""}>${n}</a>`).join("")}</div>`;
-const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],ME_TABS=[["progress","Progress"],["settings","Study settings"]];
+const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],pracHead=v=>`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><b>Practice</b></div>${segTabs(PRACTICE_TABS,v)}`,ME_TABS=[["progress","Progress"],["settings","Study settings"]];
 
 /* ======================= VIEWS ======================= */
 const V={};
@@ -2501,7 +2500,7 @@ const cur=()=>{const v=location.hash.slice(1);return has(V,v)?v:"review"};
 V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=false;RV.id=null}
   const app=$("#app");
   const settings=`<p class="note" style="margin-top:18px">Review style, daily goal, topics and exam date are in <a href="#settings">Settings</a>.</p>`;
-  const intro=S.intro?"":`<div class="intro"><b>Getting ready for the NCLEX-PN?</b><ul><li>Set your <b>exam date</b> in <b>Settings</b> so reviews are planned around it.</li><li>The <b>Quiz</b> tab has exam-style questions, a timed practice exam, Next Generation case studies and dosage practice.</li></ul><b>How the cards work</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>), a <b>term</b> built from parts, an abbreviation, or a nursing concept such as delegation. Tap <b>Choose subject</b> to study one subject, or keep today's mix.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li><li>Prefer to be tested? Under <b>Settings</b>, switch to multiple choice or say/type: Termwise checks the answer and suggests the rating.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
+  const intro=S.intro?"":`<div class="intro"><b>Getting ready for the NCLEX-PN?</b><ul><li>Set your <b>exam date</b> in <b>Settings</b> so reviews are planned around it.</li><li>The <b>Practice</b> tab has exam-style questions, a timed practice exam, Next Generation case studies and dosage practice.</li></ul><b>How the cards work</b><ul><li>Cards show a <b>word part</b> (like <span class="seg"><i class="s">-itis</i></span>), a <b>term</b> built from parts, an abbreviation, or a nursing concept such as delegation. Tap <b>Choose subject</b> to study one subject, or keep today's mix.</li><li>Try to recall the meaning, then tap <b>Show answer</b>.</li><li>Rate yourself: <b>Again</b> if you missed it, <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Easier cards come back less often.</li><li>Prefer to be tested? Under <b>Settings</b>, switch to multiple choice or say/type: Termwise checks the answer and suggests the rating.</li></ul><button class="btn" id="introOk">Got it</button></div>`;
   if(!qid){const weak=weakArea();const nextDue=Object.keys(S.cards).filter(id=>active(id)).map(dueOf).sort((a,b)=>a-b)[0];const more=unseen().length;
     app.innerHTML=`${resumeHTML()}${subjHTML()}<h2 tabindex="-1">${FOCUS?`All caught up in ${esc(subjName(FOCUS))}`:"All caught up for today"}</h2><p class="sub">${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
     <div class="card"><p>${weak?`Next: 10 exam-style questions from <b>${esc(AREA_NAMES[weak])}</b>, ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}.`:"Keep going with a quiz, or practise saying terms out loud."}</p><div class="row">${weak?`<button class="btn main" id="q10">Quick 10 questions</button>`:""}<a class="btn${weak?"":" main"}" href="#quiz">All quizzes</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>
@@ -2600,7 +2599,7 @@ function buildList(){const list=TERMS.filter(t=>matchTerm(t,bQ));const ul=$("#bl
 V.build=(focus)=>{const app=$("#app");
   const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-bm="break" aria-pressed="${bMode==="break"}">Break it down</button><button class="chip" data-bm="make" aria-pressed="${bMode==="make"}">Build it</button></div>`;
   if(bMode==="make"){if(!chal)newChal();const t=TBY[chal.w];
-    app.innerHTML=`${segTabs(PRACTICE_TABS,"build")}<h2 tabindex="-1">Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
+    app.innerHTML=`${pracHead("build")}<h2 tabindex="-1">Build the term</h2><p class="sub">Tap the parts in order. Combining vowels are added for you.</p>${tabs}
     <div class="card"><div class="kind"><span>${esc(SYSN[t.sys])}</span><span>${chal.score} built</span></div><p class="def">${esc(t.def)}</p>
     <div class="slots" id="slots" aria-label="Your answer">${chal.pick.length?chal.pick.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-un="${i}" aria-label="Remove ${esc(d)}">${esc(d)}</button>`).join(""):'<span class="note" style="margin:0 6px">Your term appears here</span>'}</div>
     <div class="chips">${chal.pool.map((d,i)=>`<button class="pc ${PDISP[d].t}" data-pk="${i}" ${chal.used[i]||chal.done?"disabled style='opacity:.3'":""}>${esc(d)}</button>`).join("")}</div>
@@ -2614,7 +2613,7 @@ V.build=(focus)=>{const app=$("#app");
       if(ok){chal.score++;chal.done=true;V.build("#bnext")}else{chal.tries=(chal.tries||0)+1;if(chal.tries>=2)chal.done=true;V.build(chal.done?"#bnext":"#chk")}};
     bindBM();focusOn(focus);return}
   const t=bSel&&TBY[bSel];
-  app.innerHTML=`<h2 tabindex="-1">Break a term into its parts</h2><p class="sub">Every medical term is built from a few reusable pieces. Tap a part to see where else it appears.</p>${tabs}
+  app.innerHTML=`${pracHead("build")}<h2 tabindex="-1">Break a term into its parts</h2><p class="sub">Every medical term is built from a few reusable pieces. Tap a part to see where else it appears.</p>${tabs}
   ${t?`<div class="card flip"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div><div class="pron">${pronHTML(t.pron)}</div>
    <p class="def">${esc(t.def)}</p>${t.whole?partsHTML(t):`<ul class="parts">${tparts(t).map(d=>{const p=PDISP[d];return`<li><button class="pc ${p.t}" data-part="${esc(d)}">${esc(d)}</button><span>${esc(p.m)}<span class="t">${TN[p.t]} · in ${p.terms.length} term${p.terms.length>1?"s":""}</span></span></li>`}).join("")}</ul>`}
    ${t.segs.some(x=>x.v)?'<p class="note">The grey letter is a combining vowel: it links a root to the next part and is usually dropped before a suffix that starts with a vowel.</p>':""}
@@ -2947,12 +2946,13 @@ const QI={
   drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
   ab:'<path d="M4 18l4-12 4 12M5.5 14h5M15 6h3a2.5 2.5 0 0 1 0 5h-3zM15 11h3.5a3.5 3.5 0 0 1 0 7H15z"/>',
   calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v3"/>',
+  blocks:'<rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',play:'<path d="M7 4l12 8-12 8z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
 const qico=k=>`<span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QI[k]}</svg></span>`;
 const qrow=(attr,icon,title,desc,badge)=>`<button class="qrow" ${attr}>${qico(icon)}<span class="qt"><b>${title}</b><small>${desc}</small></span>${badge?`<span class="qbadge">${badge}</span>`:""}<span class="qchev" aria-hidden="true">›</span></button>`;
 const TERM_MODES=["d2t","t2d","part","spell","abbr","plural"];
 function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.length;
-  app.innerHTML=`<div class="qhead"><h2 tabindex="-1">Quiz</h2><a class="btn ghost" href="#progress">Your progress</a></div><p class="sub">Pick an activity. You'll choose topics on the next screen.</p>
+  app.innerHTML=`<div class="qhead"><h2 tabindex="-1">Practice</h2><a class="btn ghost" href="#progress">Your progress</a></div><p class="sub">All practice in one place. Pick an activity; you'll choose topics on the next screen.</p>
   ${weak?`<button class="qbanner" id="q10b">${qico("bolt")}<span class="qt"><b>Quick 10</b><small>${esc(S.qa[weak]&&S.qa[weak].n>=10?"Your weakest area":"An area you haven't practised much")}: ${esc(AREA_NAMES[weak])}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}
   ${caseOn||S.miss.length?`<div class="qtiles">${caseOn?`<a class="qtile" href="#cases">${qico("play")}<b>Continue</b><small>Case: ${esc(CS.c.title)}</small></a>`:""}${S.miss.length?`<button class="qtile" id="qmiss">${qico("redo")}<b>Redo misses</b><small>${S.miss.length} question${S.miss.length===1?"":"s"}</small></button>`:""}</div>`:""}
   <h3 class="qsec">NCLEX practice</h3><div class="qgroup">
@@ -2966,7 +2966,9 @@ function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.le
    ${qrow('data-qm="labs"',"flask","Lab values",`${LABS.length} normal ranges`)}
    ${qrow('data-qm="abg"',"drop","ABG interpretation","Acid-base: pH, PaCO2, HCO3")}</div>
   <h3 class="qsec">Terminology</h3><div class="qgroup">
-   ${qrow('data-qm="d2t"',"ab","Terminology drills","Definitions, word parts, spelling, abbreviations, plurals")}</div>`;
+   ${qrow('data-qm="d2t"',"ab","Terminology drills","Definitions, word parts, spelling, abbreviations, plurals")}
+   ${qrow('data-go="build"',"blocks","Build words","Break terms into parts, or build them from parts")}
+   ${qrow('data-go="say"',"mic","Say it","Pronunciation with playback and speech checking")}</div>`;
   app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;QZ.view="setup";V.quiz("#qback")});
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash="#"+b.dataset.go});
   if($("#q10b"))$("#q10b").onclick=()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();V.quiz(".opts button,#sp")};
@@ -3002,7 +3004,7 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   else if(m==="abg")body=`<p class="note">Uses pH 7.35–7.45, PaCO2 35–45 mm Hg and HCO3 22–26 mEq/L. About half the questions include compensation.</p>`;
   else body=`<p class="f">Drill</p><div class="ckl">${TERM_MODES.map(k=>`<label class="ckr"><input type="radio" name="tm" data-qm="${k}" ${m===k?"checked":""}><span>${esc(MODES.find(x=>x[0]===k)[1])}</span></label>`).join("")}</div>
     ${usesSys?`<div class="ckhd"><span class="f" style="margin:0">Body systems</span><button class="linkb" id="qall">Select all</button></div>${checklist("data-qs",QSYS,QZ.sys)}`:""}`;
-  app.innerHTML=`<div class="qtop"><button class="qbackb" id="qback" aria-label="Back to all quiz activities">‹</button><h2 tabindex="-1">${title}</h2></div>${body}
+  app.innerHTML=`<div class="qtop"><button class="qbackb" id="qback" aria-label="Back to all practice activities">‹</button><h2 tabindex="-1">${title}</h2></div>${body}
     <div class="row stickyb"><button class="btn main" id="qgo" style="flex:1">Start ${m==="exam"?n+"-question exam":isDose?"10 problems":m==="marked"?Math.min(20,savedQ())+" questions":n+" questions"}</button></div>`;
   const re=f=>V.quiz(f);
   $("#qback").onclick=()=>{QZ.view=null;re("h2")};
@@ -3020,7 +3022,7 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
   $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus)}
 
-V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Quiz" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Dosage math guide</h2></div>
+V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Dosage math guide</h2></div>
   <p class="sub">How each kind of dosage problem works. The same help is under "Math help" on every dosage problem.</p>
   <div class="card">${MATH_HELP}</div>
   <div class="card"><p class="f" style="margin-top:0">Why each method works</p><div class="prose"><ul>${DOSE.filter(g=>DOSE_WHY[g[0]]).map(g=>`<li><b>${esc(g[1])}:</b> ${esc(DOSE_WHY[g[0]])}</li>`).join("")}</ul></div></div>
@@ -3047,7 +3049,7 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
   else if(SY.heard!==null){const s=SY.score;fb=`<div class="fb ${s>=.85?"good":s>=.6?"":"bad"}" role="status"><b>${s>=.85?"Clear match.":s>=.6?"Close.":"Not recognised yet."}</b> Heard “${esc(SY.heard)}”.${s<.85?" Listen again and stress the bold syllable.":""}</div>`}
   const weak=Object.entries(S.pron).filter(([w,p])=>p.b>p.g&&TBY[w]).map(([w])=>w);
   const help=DICT?"":`<p class="note">${NATIVE?"This phone has no speech recognizer.":"Speech checking needs Chrome (or another browser with speech recognition)."} Rate yourself with the buttons below.</p>`;
-  app.innerHTML=`${segTabs(PRACTICE_TABS,"say")}<h2 tabindex="-1">Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
+  app.innerHTML=`${pracHead("say")}<h2 tabindex="-1">Say it out loud</h2><p class="sub">Listen, then say the term. Stress the syllable in bold.</p>
   <label class="f" for="ss">Body system</label><select id="ss"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${SY.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select>
   <div class="card flip" style="margin-top:14px"><div class="kind"><span>${esc(SYSN[t.sys])}</span></div><div class="term">${segHTML(t,true)}</div>
   <div class="pron" style="font-size:22px">${pronHTML(t.pron)}</div><p class="def">${esc(t.def)}</p>
@@ -3137,7 +3139,7 @@ V.glossary=(focus)=>{const app=$("#app");
 
 /* ======================= ROUTER + KEYS ======================= */
 function route(){setTimeout(saveSession,0);const v=cur();stopListening();if(v!=="review")RV.id=null;
-  const tab={build:"practice",say:"practice",progress:"quiz",cases:"quiz",mathguide:"quiz"}[v]||v;
+  const tab={build:"quiz",say:"quiz",progress:"quiz",cases:"quiz",mathguide:"quiz"}[v]||v;
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   V[v]()}
 addEventListener("hashchange",()=>{if(AUD.on&&cur()!=="review")audStop();route();scrollTo(0,0);focusOn("h2")});
