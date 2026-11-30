@@ -2578,6 +2578,7 @@ const QI={
   flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7 15h10"/>',
   drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
   ab:'<path d="M4 18l4-12 4 12M5.5 14h5M15 6h3a2.5 2.5 0 0 1 0 5h-3zM15 11h3.5a3.5 3.5 0 0 1 0 7H15z"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v3"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',play:'<path d="M7 4l12 8-12 8z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
 const qico=k=>`<span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QI[k]}</svg></span>`;
 const qrow=(attr,icon,title,desc,badge)=>`<button class="qrow" ${attr}>${qico(icon)}<span class="qt"><b>${title}</b><small>${desc}</small></span>${badge?`<span class="qbadge">${badge}</span>`:""}<span class="qchev" aria-hidden="true">›</span></button>`;
@@ -2593,6 +2594,7 @@ function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.le
    ${savedQ()?qrow('data-qm="marked"',"mark","Saved questions","Questions you saved for later",savedQ()):""}</div>
   <h3 class="qsec">Math and labs</h3><div class="qgroup">
    ${qrow('data-qm="doseG"',"pill","Dosage practice",`${DOSE.length} problem types, guided or on your own`)}
+   ${qrow('data-go="mathguide"',"calc","Dosage math guide","Conversions, formulas, IV rates and rounding, step by step")}
    ${qrow('data-qm="labs"',"flask","Lab values",`${LABS.length} normal ranges`)}
    ${qrow('data-qm="abg"',"drop","ABG interpretation","Acid-base: pH, PaCO2, HCO3")}</div>
   <h3 class="qsec">Terminology</h3><div class="qgroup">
@@ -2626,7 +2628,8 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
       <label class="f" for="dp">Your program's pass mark</label><select id="dp">${[80,85,90,95,100].map(x=>`<option value="${x}" ${S.calc.pass===x?"selected":""}>${x}%</option>`).join("")}</select>
       <label class="f" for="dr">Round mL/hr to</label><select id="dr"><option value="0" ${S.calc.mlhr===0?"selected":""}>Whole number</option><option value="1" ${S.calc.mlhr===1?"selected":""}>Nearest tenth</option></select>
       <label class="swr"><span>Strict zeros<small>Missing leading zeros and extra trailing zeros count as wrong</small></span><input type="checkbox" id="dz" role="switch" ${S.calc.strict?"checked":""}></label></details>
-    <p class="note">Practice problems use made-up orders, not real drug doses. Follow your program's rounding rules.</p>`;
+    <p class="note">Practice problems use made-up orders, not real drug doses. Follow your program's rounding rules.</p>
+    <div class="row"><a class="btn" href="#mathguide">${CALCICON}Read the dosage math guide</a></div>`;
   else if(m==="labs")body=`<p class="note">Questions use your lab range table (Glossary → Lab ranges), which you can edit to match your program. ${esc(LABNOTE.split(".")[0])}.</p>`;
   else if(m==="abg")body=`<p class="note">Uses pH 7.35–7.45, PaCO2 35–45 mm Hg and HCO3 22–26 mEq/L. About half the questions include compensation.</p>`;
   else body=`<p class="f">Drill</p><div class="ckl">${TERM_MODES.map(k=>`<label class="ckr"><input type="radio" name="tm" data-qm="${k}" ${m===k?"checked":""}><span>${esc(MODES.find(x=>x[0]===k)[1])}</span></label>`).join("")}</div>
@@ -2648,6 +2651,13 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   if($("#dtAll"))$("#dtAll").onclick=()=>{S.calc.types=[];save();re("#dtAll")};
   if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
   $("#qgo").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};focusOn(focus)}
+
+V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Quiz" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Dosage math guide</h2></div>
+  <p class="sub">How each kind of dosage problem works. The same help is under "Math help" on every dosage problem.</p>
+  <div class="card">${MATH_HELP}</div>
+  <div class="card"><p class="f" style="margin-top:0">Why each method works</p><div class="prose"><ul>${DOSE.filter(g=>DOSE_WHY[g[0]]).map(g=>`<li><b>${esc(g[1])}:</b> ${esc(DOSE_WHY[g[0]])}</li>`).join("")}</ul></div></div>
+  <div class="row stickyb"><button class="btn main" id="mgGo" style="flex:1">Practise: guided dosage</button></div>`;
+  $("#mgGo").onclick=()=>{QZ.mode="doseG";QZ.view="setup";QZ.run=null;location.hash="#quiz"};focusOn(focus)};
 
 /* ---------- Say ---------- */
 let SY={sys:"all",w:null,heard:null,score:0,err:"",listening:false};
@@ -2690,7 +2700,7 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
 
 /* ---------- Glossary ---------- */
 let GL={q:"",sys:"all",tab:"terms"};
-const GTABS=[["terms","Terms"],["drugs","Drugs"],["math","Dosage math"],["abbr","Abbreviations"],["plural","Plurals"],["labs","Lab ranges"],["wa","WA license"],["about","About"]];
+const GTABS=[["terms","Terms"],["drugs","Drugs"],["abbr","Abbreviations"],["plural","Plurals"],["labs","Lab ranges"],["wa","WA license"],["about","About"]];
 function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
   if(GL.tab==="drugs"){const list=DRUGS.filter(d=>!q||[d.g,d.brand,d.cls,d.uses].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.g.localeCompare(b.g));n=list.length;
     const li=s=>s.split("; ").map(x=>`<li>${esc(x)}</li>`).join("");
@@ -2712,7 +2722,6 @@ V.glossary=(focus)=>{const app=$("#app");
     <p class="note">Exceptions: virus → viruses, sinus → sinuses. Many of these words also take an English plural (appendixes, carcinomas); both forms are correct, and the quiz never marks the English form wrong.</p>
     <p class="f">All ${PLUR.length} examples</p><ul class="list">${PLUR.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.s)}</span> → <b>${esc(x.p)}</b>${x.alt?` or ${esc(x.alts.join(", "))}`:""} <span class="dd">· ${esc(x.r)}</span></li>`).join("")}</ul>
     <div class="row"><a class="btn main" href="#quiz" id="toPlQuiz">Quiz me on plurals</a></div>`;
-  else if(GL.tab==="math")body=`${MATH_HELP}<div class="row"><a class="btn main" href="#quiz" id="toDoseG">Practise with guided dosage</a></div>`;
   else if(GL.tab==="labs")body=`<p>These are commonly taught adult ranges. Ranges differ between labs and textbooks, so replace any value with the one your program uses; quizzes and cards follow this table.</p>
     ${[...new Set(LABS.map(x=>x.group))].map(g=>`<p class="f" style="margin-top:18px">${esc(g)}</p><div class="scroll"><table class="rules"><thead><tr><th>Test (unit)</th><th>Low</th><th>High</th></tr></thead><tbody>${LABS.filter(x=>x.group===g).map(x=>{const[a,b]=labR(x);return`<tr><td>${esc(x.name)}${S.labs[x.id]?' <span class="wa">edited</span>':""}${x.unit?`<br><span class="note" style="margin:0">${esc(x.unit)}</span>`:""}</td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="0" value="${a}" aria-label="${esc(x.name)} low" style="width:4.5em;min-height:44px"></td><td><input type="text" inputmode="decimal" data-lab="${x.id}" data-end="1" value="${b}" aria-label="${esc(x.name)} high" style="width:4.5em;min-height:44px"></td></tr>`}).join("")}</tbody></table></div>`).join("")}
     <p class="note" id="labMsg" role="status"></p><div class="row"><button class="btn ghost" id="labReset">Reset all to defaults</button></div>`;
@@ -2759,7 +2768,7 @@ V.glossary=(focus)=>{const app=$("#app");
 
 /* ======================= ROUTER + KEYS ======================= */
 function route(){setTimeout(saveSession,0);const v=cur();stopListening();if(v!=="review")RV.id=null;
-  const tab={build:"practice",say:"practice",progress:"quiz",cases:"quiz"}[v]||v;
+  const tab={build:"practice",say:"practice",progress:"quiz",cases:"quiz",mathguide:"quiz"}[v]||v;
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   V[v]()}
 addEventListener("hashchange",()=>{if(AUD.on&&cur()!=="review")audStop();route();scrollTo(0,0);focusOn("h2")});

@@ -358,7 +358,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  for(const k of ['7','×','3','='])w.document.querySelector(`[data-ck="${k}"]`).click();check($(w,'.cres').textContent==='21','calculator buttons work (7×3=21)');
  $(w,'#calcUse').click();check($(w,'#sp').value==='21','Use result copies the answer into the box');
  const q=W.QZ.run.qs[W.QZ.run.i];$(w,'#sp').value=W.fx(q.ans,q.d);$(w,'#spc').click();check(/Why this works/.test($(w,'.fb').textContent),'worked answers explain why the method works');
- go(w,'glossary');$(w,'[data-gtab="math"]').click();check(/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'Glossary has a dosage math reference');}
+ home(w);w.document.querySelector('.qrow[data-go="mathguide"]').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(/Dosage math guide/.test($(w,'h2').textContent)&&/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'the dosage math guide is on the Quiz page under Math and labs');$(w,'#mgGo').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(w.__TW.QZ.mode==='doseG'&&/Dosage practice/.test($(w,'h2').textContent),'the guide leads straight into guided dosage practice');}
 
 // 28. Student-review fixes
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
