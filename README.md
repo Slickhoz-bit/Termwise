@@ -7,6 +7,9 @@ A spaced-repetition study app for practical-nursing and medical students: 322 te
   yourself, multiple choice, or say/type the answer, where the app checks the answer and suggests a rating from accuracy
   and response time. Includes a Today bar with a daily goal, a per-day review limit with catch-up mode, a streak with one
   free rest day a week, a 7-day forecast, Quick 10 exam questions from your weakest area, and a hands-free audio mode.
+- **Drug cards** — 127 common drugs (class, uses, checks, adverse effects, teaching, ISMP high-alert flag), checked against FDA labels; searchable under Glossary → Drugs.
+- **Case studies** — Next Generation NCLEX-style unfolding cases and bowtie/trend items (highlight, matrix, drop-down, select-all, bowtie) with NCSBN scoring.
+- **Progress report**, **exam-date mode**, **Redo my misses**, **guided dosage practice** (worked example → setup → on your own), and **backup/restore** (file on Android 1.3+, or copy/paste text).
 - **Daily reminder** (Android app 1.1+) — optional, set in Study settings; one a day, skipped on days you've studied.
 - **Build** — every term split into prefix / combining form / combining vowel / suffix, plus a "build the term" challenge.
 - **Quiz** — 256 NCLEX-PN style questions (34 select-all-that-apply) across the 8 exam areas, a timed practice exam,

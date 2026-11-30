@@ -64,6 +64,10 @@ public class MainActivity extends Activity {
     private static final int REQ_MIC = 7;
     private static final int REQ_DIALOG = 8;
     private static final int REQ_NOTIF = 9;
+    private static final int REQ_EXPORT = 10;
+    private static final int REQ_IMPORT = 11;
+    /* The backup text waits in a cache file (not memory) while the file picker is open, so it survives the app being restarted. */
+    private File exportCache() { return new File(getCacheDir(), "export.json"); }
     private static final Pattern PAGE_VERSION = Pattern.compile("name=\"tw-page-version\" content=\"(\\d+)\"");
 
     private WebView web;
@@ -414,6 +418,42 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == REQ_EXPORT) {
+            final File f = exportCache();
+            if (result != RESULT_OK || data == null || data.getData() == null) { f.delete(); emit("saved", "cancel"); return; }
+            final android.net.Uri uri = data.getData();
+            if (!f.exists()) {
+                try { android.provider.DocumentsContract.deleteDocument(getContentResolver(), uri); } catch (Exception ignored) { }
+                emit("saved", "error"); return;
+            }
+            new Thread(() -> {   // providers such as Google Drive may block on the network: never on the UI thread
+                java.io.OutputStream os = null;
+                try {
+                    try { os = getContentResolver().openOutputStream(uri, "wt"); } catch (Exception e) { os = getContentResolver().openOutputStream(uri, "w"); }
+                    try (java.io.InputStream in = new java.io.FileInputStream(f)) {
+                        byte[] buf = new byte[8192]; int n;
+                        while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+                    }
+                    os.close(); os = null;
+                    emit("saved", "ok");
+                } catch (Exception e) { emit("saved", "error"); }
+                finally { if (os != null) try { os.close(); } catch (Exception ignored) { } f.delete(); }
+            }, "termwise-export").start();
+            return;
+        }
+        if (req == REQ_IMPORT) {
+            if (result != RESULT_OK || data == null || data.getData() == null) return;
+            final android.net.Uri uri = data.getData();
+            new Thread(() -> {
+                try (java.io.InputStream is = getContentResolver().openInputStream(uri)) {
+                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[8192]; int n; long total = 0;
+                    while ((n = is.read(buf)) > 0) { total += n; if (total > 5_000_000L) throw new Exception("too big"); bo.write(buf, 0, n); }
+                    emit("import", bo.toString("UTF-8"));
+                } catch (Exception e) { emit("import", "\u0000error"); }
+            }, "termwise-import").start();
+            return;
+        }
         if (req != REQ_DIALOG) return;
         listening = false;
         ArrayList<String> r = (result == RESULT_OK && data != null) ? data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) : null;
@@ -464,6 +504,24 @@ public class MainActivity extends Activity {
                     try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))); }
                     catch (Exception ignored) { }
                 }
+            });
+        }
+        /* Backup: the user picks where to save (Downloads, Drive...) or which file to restore, via the system file picker. */
+        @JavascriptInterface public void exportFile(String name, String text) {
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(exportCache())) {
+                o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            } catch (Exception e) { emit("saved", "error"); return; }
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("application/json").putExtra(Intent.EXTRA_TITLE, name);
+                try { startActivityForResult(i, REQ_EXPORT); } catch (Exception e) { exportCache().delete(); emit("saved", "error"); }
+            });
+        }
+        @JavascriptInterface public void importFile() {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/plain", "application/octet-stream"});
+                try { startActivityForResult(i, REQ_IMPORT); } catch (Exception ignored) { }
             });
         }
         @JavascriptInterface public int reminderAt() { return Reminder.prefs(MainActivity.this).getInt("remindAt", -1); }

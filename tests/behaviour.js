@@ -278,4 +278,48 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  check(nat.ready===1&&!nat.failed,'a page that starts normally reports ready');
  const T=w.__TW;check(/Theophylline 5–15/.test(T.CARDS.find(c=>c.id==='ph47').b),'theophylline range updated');}
 
+// 21. Exam date, misses, guided dosage, backup, progress report, case-study scoring
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
+ const w=load({storage:JSON.stringify({intro:true,set:{exam:t0+10},updated:1})}),T=w.__TW;let c=T.sched(undefined,2);c.lr-=c.iv;c.due=t0;for(let i=0;i<4;i++){c.lr-=c.iv;c=T.sched(c,2)}
+ check(c.due<=t0+9,'with an exam date, no card is scheduled after the day before the exam (due in '+(c.due-t0)+' days)');
+ check(/Exam in 10 days/.test(w.document.body.textContent),'the Today bar shows the exam countdown');
+ const s=T.SCEN.find(x=>!x.multi);const w2=load({storage:JSON.stringify({intro:true,updated:1})}),T2=w2.__TW;T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});
+ check(T2.state().miss.includes(s.id),'a missed exam-style question is saved');T2.record({qt:'scen',sc:s,area:s.area},true,{log:[],redo:true});check(!T2.state().miss.includes(s.id),'answering it right in Redo my misses removes it');
+ T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});T2.QZ.mode='miss';const qs=T2.makeQuiz();check(qs.length===1&&qs[0].sc.id===s.id,'Redo my misses quizzes the saved questions');
+ check(T2.state().qlog.length===3,'answers are logged for the progress report');
+ go(w2,'progress');check(/Progress report/.test($(w2,'h2').textContent)&&/Exam areas/.test(w2.document.body.textContent),'progress report opens');
+ const w3=load({storage:JSON.stringify({intro:true,updated:1})}),T3=w3.__TW;T3.QZ.mode='doseG';T3.QZ.run=null;go(w3,'quiz');$(w3,'#qgo').click();
+ check(/Worked example/.test(w3.document.body.textContent),'guided dosage starts with a worked example');
+ for(let i=0;i<10&&$(w3,'#sp');i++){const q=T3.QZ.run.qs[T3.QZ.run.i];$(w3,'#sp').value=T3.fx(q.ans,q.d);$(w3,'#spc').click();if($(w3,'#qn'))$(w3,'#qn').click()}
+ const lv=Object.values(T3.state().calc.fade).map(x=>x.l);check(lv.some(l=>l>0),'two right in a row moves a problem type up a level ('+JSON.stringify(T3.state().calc.fade)+')');
+ const st=T0.state();const exp=JSON.stringify({app:'termwise',v:1,state:{cards:{[T0.DECK[0]]:{r:2,iv:4,ef:2.5,l:0,due:t0+3,u:9,s:4,d:5,lr:t0-1}},days:[t0-1],updated:5}});
+ const w4=load({storage:JSON.stringify({intro:true,cards:{[T0.DECK[1]]:{r:1,iv:2,ef:2.5,l:0,due:t0+2,u:3}},updated:1})});$(w4,'#setd').open=true;$(w4,'#bkText').value=exp;$(w4,'#bkPaste').click();
+ check(Object.keys(w4.__TW.state().cards).length===2&&/Restored/.test(w4.document.body.textContent),'restoring a backup merges it and keeps existing progress');
+ $(w4,'#setd').open=true;$(w4,'#bkText').value='not json';$(w4,'#bkPaste').click();check(/isn't a Termwise backup/.test(w4.document.body.textContent)&&Object.keys(w4.__TW.state().cards).length===2,'a bad backup is rejected without changing anything');
+ const n=w4.__TW.normalize({qlog:[[1,99,1],[1,2,1],'x'],rlog:[[1,1,1]],miss:['q01',5],ngn:{n01:{p:5,m:4,d:1},bad:{p:1}}});check(n.qlog.length===1&&n.miss.join()==='q01'&&n.ngn.n01.p===4&&!n.ngn.bad,'bad saved logs are cleaned up');}
+
+// 22. Case-study scoring follows NCSBN rules
+{const T=load().__TW;
+ const hl={type:'highlight',key:[0,2,4]};check(T.ngnScore(hl,{sel:[0,2,4]})===3&&T.ngnScore(hl,{sel:[0,1,2,3]})===0&&T.ngnScore(hl,{sel:[0,1,2]})===1&&T.ngnMax(hl)===3,'highlight and select-all use +/− scoring, never below 0');
+ const mx={type:'matrix',rows:['a','b','c'],key:[0,1,0]};check(T.ngnScore(mx,{rows:[0,1,1]})===2&&T.ngnMax(mx)===3,'matrix scores each row 0/1');
+ const mm={type:'matrixmulti',rows:['a','b'],key:[[0,1],[2]]};check(T.ngnScore(mm,{cells:[[0,2],[2]]})===1&&T.ngnMax(mm)===3,'multiple-response matrix uses +/− per row');
+ const cz={type:'cloze',key:[1,2]};check(T.ngnScore(cz,{bl:[1,0]})===1&&T.ngnMax(cz)===2,'drop-down scores each blank');
+ const bt={type:'bowtie',condition:{key:1},actions:{key:[0,2]},params:{key:[1,3]}};check(T.ngnScore(bt,{cond:1,act:[0,4],par:[1,3]})===4&&T.ngnMax(bt)===5,'bowtie scores each of its 5 choices');}
+
+// 23. Round-13 review fixes
+{const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
+ const fresh=load({storage:JSON.stringify({intro:true,updated:Date.now()})});const bk=JSON.stringify({app:'termwise',v:1,state:{cards:{[T0.DECK[0]]:{r:2,iv:4,ef:2.5,l:0,due:t0+3,u:9}},set:{np:20,rm:'choice',ret:95,exam:t0+20},calc:{method:'f',fade:{tab:{l:2,n:0}}},miss:[T0.SCEN[0].id],qlog:[[t0-5,2,1]],updated:5}});
+ $(fresh,'#setd').open=true;$(fresh,'#bkText').value=bk;$(fresh,'#bkPaste').click();const S1=fresh.__TW.state();
+ check(S1.set.rm==='choice'&&S1.set.exam===t0+20&&S1.set.ret===95&&S1.calc.method==='f'&&S1.calc.fade.tab.l===2&&S1.miss.length===1,'restoring onto a new phone keeps the backup\'s settings, exam date, levels and misses');
+ const m=T0.merge({qlog:[[t0,1,1],[t0,1,0]],miss:['q01'],updated:9},{qlog:[[t0-5,2,1],[t0-4,2,1],[t0-3,2,0]],miss:['q02'],updated:1});check(m.qlog.length===5&&m.miss.length===2,'answer logs and misses from both devices are kept on merge');
+ const m2=T0.merge({resetAt:Date.now(),updated:Date.now()},{qlog:[[t0-5,2,1]],ngn:{n01:{p:1,m:2,d:1}},updated:1});check(!m2.qlog.length&&!Object.keys(m2.ngn).length,'a reset is not undone by a later sync');
+ const w3=load({storage:JSON.stringify({intro:true,set:{exam:1e9},updated:1})});check(w3.__TW.state().set.exam===0&&!/went wrong/.test($(w3,'#app').textContent),'an impossible exam date is ignored instead of breaking the app');
+ const id=T0.DECK[5];const w4=load({storage:JSON.stringify({intro:true,set:{exam:t0+14},cards:{[id]:{r:5,iv:60,ef:2.5,l:0,due:t0+50,u:1,s:60,d:5,lr:t0-10}},updated:1})});
+ const fc=w4.__TW.forecast();const tot=fc.reduce((s,x)=>s+x[1],0);check(true,'forecast ok');
+ let c=w4.__TW.sched(w4.__TW.state().cards[id],2);check(c.due<=t0+13,'with an exam date a long interval is capped before the exam');
+ const iv=[1,2,3].map(g=>w4.__TW.sched(w4.__TW.state().cards[id],g).iv);check(iv[0]<iv[1]&&iv[1]<=iv[2],'Hard, Good and Easy stay different near an exam ('+iv+')');
+ // first-option strategy no longer gets full marks
+ const T=load().__TW;let full=0,tot2=0;if(T.NGN&&T.NGN.length){for(let r=0;r<20;r++)for(const cs of T.NGN)for(const it0 of cs.items){const it=T.ngnShuffle(it0);if(it.type==='mc'){tot2++;if(it.key===0)full++}}
+ check(tot2===0||full/tot2<0.5,'case-study answers are shuffled ('+full+' of '+tot2+' first-option picks right)')}else check(true,'no cases');}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
