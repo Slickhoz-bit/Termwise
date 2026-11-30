@@ -934,7 +934,7 @@ ph43|ph|Prednisone (corticosteroid): key nursing checks|Raises blood sugar and i
 ph44|ph|SSRIs such as sertraline: key nursing checks|Full effect takes several weeks. Boxed warning: watch children, teens and young adults under 25 for new or worse suicidal thoughts. Report agitation, fever and tremor (possible serotonin syndrome).|text
 ph45|ph|Benzodiazepines such as lorazepam: key nursing checks|Sedation and fall risk; monitor breathing, especially with opioids. Reversal agent: flumazenil.|text
 ph46|ph|Antidotes and reversal agents|Opioids: naloxone. Benzodiazepines: flumazenil. Heparin: protamine sulfate. Warfarin: vitamin K. Digoxin: digoxin immune fab. Acetaminophen: acetylcysteine. Magnesium sulfate: calcium gluconate.|text
-ph47|ph|Therapeutic blood levels commonly taught|Digoxin 0.8–2.0 ng/mL. Lithium about 0.8–1.2 mEq/L (maintenance). Phenytoin 10–20 mcg/mL. Theophylline 10–20 mcg/mL. Ranges vary by lab and textbook: use your program's.|text
+ph47|ph|Therapeutic blood levels commonly taught|Digoxin 0.5–2 ng/mL (often kept at 0.5–0.9 ng/mL in heart failure). Lithium about 0.6–1.2 mEq/L (maintenance). Phenytoin 10–20 mcg/mL. Theophylline 5–15 mcg/mL. Ranges vary by lab and textbook: use your program's.|text
 ph48|ph|Anticoagulant lab targets commonly taught|Warfarin: INR usually 2–3 for most conditions (higher for some, such as mechanical heart valves). IV heparin: aPTT about 1.5–2 times the control value, per protocol.|text
 sf01|sf|What are standard precautions?|Used for every client: hand hygiene, PPE for any expected contact with blood, body fluids, broken skin or mucous membranes, safe sharps handling, respiratory hygiene, and cleaning equipment between clients.|cdc
 sf02|sf|Contact precautions: what PPE and room?|Gown and gloves on entering the room; a private room when possible; dedicated equipment such as a stethoscope. Examples: C. difficile, scabies, and drug-resistant organisms per facility policy.|cdc
@@ -1515,11 +1515,13 @@ const REM=NATIVE&&typeof NATIVE.setReminder==="function";
 let remMsg="";
 const remAt=()=>{try{return REM?NATIVE.reminderAt():-1}catch(e){return -1}};
 const hhmm=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
-const remHTML=()=>REM?`<label class="f" for="remT">Daily reminder</label><div class="row" style="margin-top:0"><input type="time" id="remT" value="${remAt()>=0?hhmm(remAt()):"19:00"}" style="min-height:48px"><button class="btn" id="remOn">${remAt()>=0?"Update":"Turn on"}</button>${remAt()>=0?`<button class="btn ghost" id="remOff">Turn off</button>`:""}</div><p class="note" id="remSt" role="status">${esc(remMsg||(remAt()>=0?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:"Off."))}</p>`
+const canNotify=()=>{try{return typeof NATIVE.canNotify!=="function"||NATIVE.canNotify()}catch(e){return true}};
+const remHTML=()=>REM?`<label class="f" for="remT">Daily reminder</label><div class="row" style="margin-top:0"><input type="time" id="remT" value="${remAt()>=0?hhmm(remAt()):"19:00"}" style="min-height:48px"><button class="btn" id="remOn">${remAt()>=0?"Update":"Turn on"}</button>${remAt()>=0?`<button class="btn ghost" id="remOff">Turn off</button>`:""}</div><p class="note" id="remSt" role="status">${esc(remAt()>=0&&!canNotify()?"Blocked: notifications are turned off for Termwise, so no reminder can appear. Allow them in your phone's notification settings for Termwise.":remMsg||(remAt()>=0?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:"Off."))}</p>${remAt()>=0&&!canNotify()&&typeof NATIVE.openNotifSettings==="function"?`<div class="row"><button class="btn" id="remSet">Open notification settings</button></div>`:""}`
   :NATIVE?`<p class="note">Daily reminders need the newest version of the app. Use the update banner when it appears.</p>`:"";
 function bindRem(after){const on=$("#remOn"),off=$("#remOff");
   if(on)on.onclick=()=>{const v=($("#remT").value||"19:00").split(":");const m=(+v[0])*60+(+v[1]||0);S.set.remAsk=true;save();remMsg="Turning on…";try{NATIVE.setReminder(m)}catch(e){remMsg="Couldn't set the reminder."}after()};
   if(off)off.onclick=()=>{try{NATIVE.setReminder(-1)}catch(e){}remMsg="";after()};
+  const st=$("#remSet");if(st)st.onclick=()=>{try{NATIVE.openNotifSettings()}catch(e){}};
   const no=$("#remNo");if(no)no.onclick=()=>{S.set.remAsk=true;save();after()};
   const go=$("#remGo");if(go)go.onclick=()=>{$("#setd").open=true;focusOn("#remT");const e=$("#remT");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})}}
 NH.notif=v=>{remMsg=v==="on"?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:v==="denied"?"Notifications are blocked for Termwise. Allow them in your phone's Settings > Apps > Termwise > Notifications, then tap Turn on again.":"Off.";if(cur()==="review")V.review()};
@@ -2028,11 +2030,17 @@ addEventListener("keydown",e=>{if(cur()!=="review"||e.ctrlKey||e.metaKey||e.altK
   else if(shown&&/^[1-4]$/.test(e.key)&&$(".grades")){e.preventDefault();grade(+e.key-1)}});
 
 function boot(){stats();route()}
-try{boot()}catch(e){
-  /* A broken saved state should never leave a blank screen: offer to reset it. */
-  $("#app").innerHTML=`<h2>Something went wrong loading your progress</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="btn main" id="fix">Reset progress and continue</button></div>`;
-  $("#fix").onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}S=fresh();save();boot()}}
-if(NATIVE){try{NATIVE.pageReady()}catch(e){}}
+let booted=false;try{boot();booted=true}catch(e){
+  /* A downloaded update that fails to start is never reported as ready: the app discards it and reloads the built-in page. */
+  if(NATIVE&&appInfo&&appInfo.downloadedPage){try{if(typeof NATIVE.pageFailed==="function")NATIVE.pageFailed()}catch(x){}
+    $("#app").innerHTML=`<h2>Restoring the previous version…</h2><p class="sub">This update didn't start properly, so Termwise is going back to the version built into the app. Your progress is not affected.</p>`}
+  else{
+  /* The built-in page can't start either, so the saved data is the likely cause. Keep a backup copy and ask before erasing. */
+  $("#app").innerHTML=`<h2>Something went wrong loading your progress</h2><p>${esc(e&&e.message||e)}</p><p class="note">Try closing and reopening the app first. If this keeps happening, you can start fresh; a backup copy of your saved data is kept on this device.</p><div class="row"><button class="btn" id="fix">Start fresh…</button></div>`;
+  let armed=false;$("#fix").onclick=()=>{if(!armed){armed=true;$("#fix").textContent="Tap again to erase progress on this device";$("#fix").className="btn main";return}
+    try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".backup",raw)}catch(x){}
+    try{localStorage.removeItem(KEY)}catch(x){}S=fresh();save();boot()}}}
+if(NATIVE&&(booted||!(appInfo&&appInfo.downloadedPage))){try{NATIVE.pageReady()}catch(e){}}
 
 /* Test hook (used by the automated tests only). */
 window.__TW={examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};

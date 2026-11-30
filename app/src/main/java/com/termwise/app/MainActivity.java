@@ -198,19 +198,23 @@ public class MainActivity extends Activity {
             if (looksLikePage(html) && pageVersionOf(html) == dl) {
                 usingDownloaded = true;
                 web.loadDataWithBaseURL("file:///android_asset/index.html", html, "text/html", "utf-8", null);
-                web.postDelayed(() -> {
-                    if (!pageReady && usingDownloaded) {
-                        Log.w(TAG, "downloaded page did not start; reverting to the built-in page");
-                        try { f.delete(); } catch (Exception ignored) { }
-                        prefs.edit().putInt("pageVersion", 0).putInt("badPage", dl).apply();   // never download this version again
-                        usingDownloaded = false;
-                        web.loadUrl("file:///android_asset/index.html");
-                    }
-                }, 12000);
+                web.postDelayed(() -> { if (!pageReady && usingDownloaded) revertToBuiltIn("did not start"); }, 12000);
                 return;
             }
         }
         usingDownloaded = false;
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** Discards the downloaded page, never downloads that version again, and loads the page built into the APK. */
+    private void revertToBuiltIn(String why) {
+        if (!usingDownloaded) return;
+        int dl = prefs.getInt("pageVersion", 0);
+        Log.w(TAG, "downloaded page " + dl + " " + why + "; reverting to the built-in page");
+        try { pageFile().delete(); } catch (Exception ignored) { }
+        prefs.edit().putInt("pageVersion", 0).putInt("badPage", Math.max(dl, prefs.getInt("badPage", 0))).apply();
+        usingDownloaded = false;
+        pageReady = false;
         web.loadUrl("file:///android_asset/index.html");
     }
 
@@ -448,6 +452,19 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
                 runOnUiThread(() -> requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF));
             else emit("notif", "on");
+        }
+        /* The page calls this when a downloaded update throws while starting; revert at once instead of waiting 12 s. */
+        @JavascriptInterface public void pageFailed() { runOnUiThread(() -> revertToBuiltIn("failed to start")); }
+        @JavascriptInterface public void openNotifSettings() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))); }
+                    catch (Exception ignored) { }
+                }
+            });
         }
         @JavascriptInterface public int reminderAt() { return Reminder.prefs(MainActivity.this).getInt("remindAt", -1); }
         @JavascriptInterface public boolean canNotify() {

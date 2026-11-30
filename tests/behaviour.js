@@ -270,4 +270,12 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const old={r:2,iv:4,ef:2.5,l:0,due:t0,u:5},nw={r:2,iv:4,ef:2.5,l:0,due:t0,u:5,s:4,d:5,lr:t0-4};const idx=T0.DECK[0];
  const m=T0.merge({cards:{[idx]:old},updated:2},{cards:{[idx]:nw},updated:1});check(m.cards[idx].s===4,'sync never strips the new memory fields on a tie');}
 
+// 20. Final review fixes
+{const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){nat.ready=(nat.ready||0)+1},appInfo:()=>'{"versionName":"1.2","versionCode":3,"page":1,"downloadedPage":true}',checkUpdates(){},
+   setReminder(){},reminderAt:()=>1140,canNotify:()=>false,studied(){},openNotifSettings(){nat.opened=1},pageFailed(){nat.failed=1}});
+ const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});$(w,'#setd').open=true;
+ check(/Blocked/.test($(w,'#remSt').textContent),'a reminder with notifications blocked says Blocked, not On');$(w,'#remSet').click();check(nat.opened===1,'Open notification settings goes to the phone settings');
+ check(nat.ready===1&&!nat.failed,'a page that starts normally reports ready');
+ const T=w.__TW;check(/Theophylline 5–15/.test(T.CARDS.find(c=>c.id==='ph47').b),'theophylline range updated');}
+
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);

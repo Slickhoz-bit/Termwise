@@ -48,7 +48,8 @@ public class Reminder extends BroadcastReceiver {
         Calendar t = Calendar.getInstance();
         t.set(Calendar.HOUR_OF_DAY, mins / 60); t.set(Calendar.MINUTE, mins % 60); t.set(Calendar.SECOND, 0); t.set(Calendar.MILLISECOND, 0);
         if (t.getTimeInMillis() <= System.currentTimeMillis() + 60000) t.add(Calendar.DAY_OF_YEAR, 1);
-        am.setWindow(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), 20 * 60000L, alarmIntent(c));
+        // Inexact but allowed to fire while the phone is idle (Doze), so the reminder isn't held back for hours.
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), alarmIntent(c));
     }
 
     static void set(Context c, int minutesOfDay) { prefs(c).edit().putInt("remindAt", minutesOfDay).apply(); arm(c); }
