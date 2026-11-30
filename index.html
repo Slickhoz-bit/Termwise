@@ -2804,7 +2804,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!S.miss.lengt
   ${done?`<div class="fb fbq ${R.ok?"good":"bad"}" role="status"><span class="vd">${R.ok?"Correct.":"Answer:"}</span>${R.ok?"":" <b>"+esc(q.qt==="dose"&&q.kind==="num"?fx(q.ans,q.d)+" "+q.unit:q.multi?q.keys.join("; "):q.a)+"</b>"}${q.qt==="dose"&&R.ok?okNote:""}${q.multi?`<br>Partial credit: ${R.qpts} of ${q.keys.length} (each wrong pick cancels a right one).`:""}${extra}</div>
    ${q.sc?markBtn(q.sc.id):""}${q.sc?repBtn(q.sc.id,"question"):q.t?repBtn("t:"+q.t.w,"question"):q.qt==="dose"?repBtn("dose:"+(q.dt||"")+" "+q.q,"problem"):""}
    <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
-   :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>${q.qt==="dose"?calcHTML():""}`:q.multi?`<div class="row"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>Check</button></div>`:q.qt==="dose"?calcHTML():""}</div>
+   :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>${q.qt==="dose"?calcHTML():""}`:q.multi?`<div class="row"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>Check</button></div>`:q.qt==="dose"?calcHTML(false):""}</div>
   <div class="row"><button class="btn ghost" id="qquit">End quiz</button></div>`;
   const answer=a=>{R.msg="";if(q.qt==="dose"&&q.kind==="num"){const c=checkDose(q,a);R.ans=a;R.ok=c.ok;R.msg=c.msg;R.max++;if(R.ok){R.score++;R.pts++}else R.miss.push(q);
     if(q.dt){const f=S.calc.fade[q.dt]||{l:0,n:0};if(R.ok){f.n++;if(f.n>=2&&f.l<2){f.l++;f.n=0;R.msg=(R.msg?R.msg+" ":"")+(f.l===1?"Next time: setup only.":"Next time: on your own.")}}else{f.n=0;if(f.l>0){f.l--;R.msg=(R.msg?R.msg+" ":"")+"Stepping back one level for this type."}}S.calc.fade[q.dt]=f}
@@ -2903,10 +2903,10 @@ function calcEval(s){const tk=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/�
   const add=()=>{let v=mul();while(tk[i]==="+"||tk[i]==="-"){const o=tk[i++],r=mul();v=o==="+"?v+r:v-r}return v};
   const v=add();if(i!==tk.length||!isFinite(v))throw 0;return Math.round(v*1e6)/1e6}
 const CKEYS=["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","(",")","C","⌫","+","="];
-function calcHTML(){setTimeout(()=>{const a=document.getElementById("app");if(a)a.classList.toggle("calcopen",CALC.open&&!!document.querySelector(".calc"))},0);if(!CALC.open)return`<div class="row" style="margin-top:8px"><button class="btn" id="calcOpen" aria-expanded="false">${CALCICON}Calculator</button></div>`;
+function calcHTML(use=true){setTimeout(()=>{const a=document.getElementById("app");if(a)a.classList.toggle("calcopen",CALC.open&&!!document.querySelector(".calc"))},0);if(!CALC.open)return`<div class="row" style="margin-top:8px"><button class="btn" id="calcOpen" aria-expanded="false">${CALCICON}Calculator</button></div>`;
   return`<div class="calc" role="group" aria-label="Calculator"><div class="cdisp"><div class="cexpr" aria-label="Calculation">${esc(CALC.expr)||"&nbsp;"}</div><div class="cres" role="status">${CALC.res===""?"&nbsp;":esc(CALC.res)}</div></div>
   <div class="ckeys">${CKEYS.map(k=>`<button data-ck="${k}" aria-label="${{"÷":"divide","×":"times","−":"minus","+":"plus","=":"equals","C":"clear","⌫":"delete",".":"point","(":"open bracket",")":"close bracket"}[k]||k}" class="${"÷×−+=".includes(k)?"op":""}">${k}</button>`).join("")}</div>
-  <div class="row" style="margin-top:6px"><button class="btn" id="calcUse" ${CALC.res===""?"disabled":""}>Use as answer</button><button class="btn ghost" id="calcClose" aria-expanded="true">Hide calculator</button></div>
+  <div class="row" style="margin-top:6px">${use?`<button class="btn" id="calcUse" ${CALC.res===""&&CALC.expr===""?"disabled":""}>Use as answer</button>`:""}<button class="btn ghost" id="calcClose" aria-expanded="true">Hide calculator</button></div>
   </div>`}
 const CALCICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v3"/></svg>';
 function bindCalc(rerender){const o=$("#calcOpen");if(o)o.onclick=()=>{CALC.open=true;rerender("[data-ck='7']")};const c=$("#calcClose");if(c)c.onclick=()=>{CALC.open=false;rerender("#calcOpen")};
@@ -2914,8 +2914,9 @@ function bindCalc(rerender){const o=$("#calcOpen");if(o)o.onclick=()=>{CALC.open
     if(k==="C"){CALC.expr="";CALC.res=""}else if(k==="⌫")CALC.expr=CALC.expr.slice(0,-1);
     else if(k==="="){try{CALC.res=String(calcEval(CALC.expr))}catch(e){CALC.res="Check the calculation"}}
     else{if(CALC.res!==""&&/^[\d.]/.test(k)&&!CALC.expr.endsWith("("))CALC.expr="";if(CALC.res!==""&&!/^[\d.(]/.test(k)&&CALC.expr===""&&/^-?[\d.]+$/.test(CALC.res))CALC.expr=CALC.res;CALC.expr+=k;CALC.res=""}
-    const d=$(".cexpr"),r=$(".cres"),u=$("#calcUse");if(d)d.textContent=CALC.expr||" ";if(r)r.textContent=CALC.res===""?" ":CALC.res;if(u)u.disabled=!/^-?[\d.]+$/.test(CALC.res)});
-  const u=$("#calcUse");if(u)u.onclick=()=>{const sp=$("#sp");if(sp&&/^-?[\d.]+$/.test(CALC.res)){const v=CALC.res;if(QZ.run)QZ.run.draft=v;CALC.open=false;rerender("#sp");const s2=$("#sp");if(s2)s2.value=v;say("Copied "+v+" into your answer. Round it as the question says before checking.")}}}
+    const d=$(".cexpr"),r=$(".cres"),u=$("#calcUse");if(d)d.textContent=CALC.expr||" ";if(r)r.textContent=CALC.res===""?" ":CALC.res;if(u)u.disabled=CALC.expr===""&&!/^-?[\d.]+$/.test(CALC.res)});
+  const u=$("#calcUse");if(u)u.onclick=()=>{const sp=$("#sp");if(!/^-?[\d.]+$/.test(CALC.res)&&CALC.expr){try{CALC.res=String(calcEval(CALC.expr))}catch(e){CALC.res="Check the calculation";const r=$(".cres");if(r)r.textContent=CALC.res;say("Check the calculation. It can't be worked out as written.");return}}
+    if(sp&&/^-?[\d.]+$/.test(CALC.res)){const v=CALC.res;if(QZ.run)QZ.run.draft=v;CALC.open=false;rerender("#sp");const s2=$("#sp");if(s2)s2.value=v;say("Copied "+v+" into your answer. Round it as the question says before checking.")}}}
 /* Why each method works, shown under the worked steps. */
 const DOSE_WHY={tab:"Desired ÷ have tells you how many times stronger the order is than one tablet; multiply by the quantity (1 tablet). Only scored tablets may be split.",
   liq:"The label gives a concentration (mg per mL). Dividing the ordered mg by the mg in each mL, then multiplying by the mL it comes in, gives the volume.",
