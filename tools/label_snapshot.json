@@ -1,0 +1,734 @@
+{
+ "acetaminophen": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260102",
+  "set_id": "0005aafa-08f8-4990-a54d-cc097195708f"
+ },
+ "acyclovir": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240905",
+  "set_id": "01ae85df-d1a0-44f7-b4c0-0ac74d2216d4"
+ },
+ "albuterol": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20241231",
+  "set_id": "04c8a345-0a0d-5a01-e063-6294a90a40d2"
+ },
+ "alendronate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260206",
+  "set_id": "09765234-01bc-40f7-b9bb-c167056f3909"
+ },
+ "allopurinol": {
+  "boxed": true,
+  "boxed_hash": "e2fa3d69d5ec81ab",
+  "effective_time": "20240708",
+  "set_id": "005048dd-844f-468c-bf56-1a09727e3477"
+ },
+ "alprazolam": {
+  "boxed": true,
+  "boxed_hash": "f1b8148f843e375a",
+  "effective_time": "20250103",
+  "set_id": "02840ea6-e4a0-96a0-e063-6394a90a19ae"
+ },
+ "amiodarone": {
+  "boxed": true,
+  "boxed_hash": "8a45f323712783fc",
+  "effective_time": "20240202",
+  "set_id": "02f4a736-63ed-4ad4-a1f1-b21a71e928bd"
+ },
+ "amlodipine": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260420",
+  "set_id": "003dd1ec-16f8-4f96-b6a8-c4689d35892a"
+ },
+ "amoxicillin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260723",
+  "set_id": "00b86913-50c8-443f-8467-f4f499d358af"
+ },
+ "amoxicillin-clavulanate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260723",
+  "set_id": "00b86913-50c8-443f-8467-f4f499d358af"
+ },
+ "apixaban": {
+  "boxed": true,
+  "boxed_hash": "9cf2d989986afc4a",
+  "effective_time": "20210615",
+  "set_id": "095a08ac-cf0e-497e-a682-ddef38d6b29c"
+ },
+ "aripiprazole": {
+  "boxed": true,
+  "boxed_hash": "fc3e08e5299ea399",
+  "effective_time": "20260305",
+  "set_id": "02a4af27-c83c-4166-950c-7a1cb12d198d"
+ },
+ "aspirin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240416",
+  "set_id": "0058175f-3474-40c3-a046-6cfaec86d84b"
+ },
+ "atenolol": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20241126",
+  "set_id": "09b21985-1818-449d-9b29-98f733cf7b9f"
+ },
+ "atorvastatin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250828",
+  "set_id": "00afce9b-48c9-487a-a738-e359c005c707"
+ },
+ "azithromycin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260316",
+  "set_id": "003307c5-3f73-4a5d-a704-bfdea3c656e8"
+ },
+ "budesonide-formoterol": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20230206",
+  "set_id": "0ce4cd21-ac96-4b39-9e1c-49f86c87fa1a"
+ },
+ "bupropion": {
+  "boxed": true,
+  "boxed_hash": "e25ada2aec49debf",
+  "effective_time": "20251125",
+  "set_id": "004d8121-59d4-46c4-acb8-b2dd097bf556"
+ },
+ "buspirone": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20190503",
+  "set_id": "02628a0c-bfdb-4a58-8e48-bcd8ca12d53b"
+ },
+ "calcium-carbonate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20171222",
+  "set_id": "0108b97f-02e9-4f86-9f33-cde4f919affd"
+ },
+ "carbidopa-levodopa": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260319",
+  "set_id": "015bc056-ee86-4006-ae7c-689b95e566f4"
+ },
+ "carvedilol": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260511",
+  "set_id": "010290af-81f4-0037-e063-6394a90a4638"
+ },
+ "ceftriaxone": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260119",
+  "set_id": "03283208-8616-4117-9d2b-aa8046017a4f"
+ },
+ "celecoxib": {
+  "boxed": true,
+  "boxed_hash": "6cc8c22938cb977b",
+  "effective_time": "20230824",
+  "set_id": "00e67d5e-df6f-4dfd-8c2d-a001c8a99af0"
+ },
+ "cephalexin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250211",
+  "set_id": "02b5cd6f-3df8-43c1-879d-217fcf55231a"
+ },
+ "ciprofloxacin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20220502",
+  "set_id": "05b2836d-cd3d-4d7f-970c-66ec2d788667"
+ },
+ "citalopram": {
+  "boxed": true,
+  "boxed_hash": "a118ed1e96829e11",
+  "effective_time": "20260904",
+  "set_id": "0109f365-bebd-4810-a56f-4451e10245db"
+ },
+ "clindamycin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240322",
+  "set_id": "00fe3546-a166-412f-a543-0ae7763c0ca0"
+ },
+ "clonidine": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260908",
+  "set_id": "00c6d67a-bb11-4884-9eeb-4e1b8701a08b"
+ },
+ "clopidogrel": {
+  "boxed": true,
+  "boxed_hash": "f4fa10e8e4cb17ec",
+  "effective_time": "20240517",
+  "set_id": "0078fb3d-3595-4ae1-a059-1d5e81c879cf"
+ },
+ "dabigatran": {
+  "boxed": true,
+  "boxed_hash": "8115a0b719073485",
+  "effective_time": "20251120",
+  "set_id": "13649035-a498-4e31-a7ea-8b18cedceca7"
+ },
+ "diazepam": {
+  "boxed": true,
+  "boxed_hash": "dcb635c82cc4b339",
+  "effective_time": "20251027",
+  "set_id": "01f04ee4-fff9-499a-8213-984e16368084"
+ },
+ "digoxin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240904",
+  "set_id": "03612934-62f4-4002-85af-6c66cd172acb"
+ },
+ "diltiazem": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250820",
+  "set_id": "0089fc7a-a7aa-4873-b699-39a1b21616ca"
+ },
+ "docusate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260305",
+  "set_id": "025e03e0-e273-47ed-87f7-98e388abe047"
+ },
+ "donepezil": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20241129",
+  "set_id": "03e26183-3e07-45e8-a414-a8bad32483e2"
+ },
+ "doxycycline": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260501",
+  "set_id": "00b2aa98-dea2-90c3-e063-6294a90a35d6"
+ },
+ "empagliflozin": {
+  "boxed": true,
+  "boxed_hash": "7dcfb7f0148deb76",
+  "effective_time": "20260825",
+  "set_id": "0fdd0255-0055-65f3-b2c0-db8fbb87beae"
+ },
+ "enoxaparin": {
+  "boxed": true,
+  "boxed_hash": "0216250409d1a196",
+  "effective_time": "20240621",
+  "set_id": "014c6710-f2c4-fd1e-e063-6394a90ae525"
+ },
+ "escitalopram": {
+  "boxed": true,
+  "boxed_hash": "c0abf8269849ab65",
+  "effective_time": "20250305",
+  "set_id": "0458445b-e431-4c82-86b8-90373813c10a"
+ },
+ "famotidine": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20261028",
+  "set_id": "002875d2-8c30-2d2e-e063-6294a90ae01e"
+ },
+ "fentanyl-transdermal": {
+  "boxed": true,
+  "boxed_hash": "e8e486b2f218b24a",
+  "effective_time": "20260430",
+  "set_id": "e15a7e9b-8025-49dd-9a6d-bafcccf1959f"
+ },
+ "ferrous-sulfate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250721",
+  "set_id": "3a749d62-0e20-0c15-e063-6394a90ac1a8"
+ },
+ "finasteride": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260921",
+  "set_id": "00e934bb-c15b-490a-a852-839689a1231a"
+ },
+ "fluconazole": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20251117",
+  "set_id": "01df20c4-7b94-044e-e063-6394a90a406a"
+ },
+ "fluoxetine": {
+  "boxed": true,
+  "boxed_hash": "978e827a0297c0c6",
+  "effective_time": "20190201",
+  "set_id": "02283de9-6087-45f7-a9ce-3b082ce860de"
+ },
+ "folic-acid": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20221108",
+  "set_id": "025fee85-53a8-4161-a806-44fd95d0ca74"
+ },
+ "furosemide": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20230301",
+  "set_id": "01a5f094-b473-4e46-9e61-69d5ec6dd766"
+ },
+ "gabapentin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240402",
+  "set_id": "01b810b7-f4c8-4412-bbc5-b9220d8770d8"
+ },
+ "gentamicin": {
+  "boxed": true,
+  "boxed_hash": "3ac30828508fd57e",
+  "effective_time": "20231110",
+  "set_id": "09cf88af-59da-f147-e063-6294a90aac99"
+ },
+ "glipizide": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260827",
+  "set_id": "00729e82-150a-464a-abe7-a3319721fbdb"
+ },
+ "haloperidol": {
+  "boxed": true,
+  "boxed_hash": "f671966b6dbd53ff",
+  "effective_time": "20241115",
+  "set_id": "00bb61c8-db35-4c04-9ef7-47d447d2496b"
+ },
+ "heparin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250926",
+  "set_id": "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+ },
+ "hydralazine": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250701",
+  "set_id": "024ac6b8-5ce0-4435-9b11-b1806c511d7b"
+ },
+ "hydrochlorothiazide": {
+  "boxed": true,
+  "boxed_hash": "df8dae2499e2667b",
+  "effective_time": "20261001",
+  "set_id": "00b266d9-ac4a-e931-e063-6294a90a6a0b"
+ },
+ "hydrocortisone": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20261008",
+  "set_id": "00040bfe-001a-484e-bec0-e21e8b27f369"
+ },
+ "hydromorphone": {
+  "boxed": true,
+  "boxed_hash": "342520ba4139d06e",
+  "effective_time": "20251204",
+  "set_id": "18f6f54e-1537-4181-9d07-54ddf881a9ee"
+ },
+ "ibuprofen": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260429",
+  "set_id": "00653b7c-7099-487e-9a01-e89781c21323"
+ },
+ "insulin-aspart": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20261124",
+  "set_id": "13891e5a-e57a-46e8-911c-2f680352b52b"
+ },
+ "insulin-glargine": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260616",
+  "set_id": "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae"
+ },
+ "insulin-lispro": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250604",
+  "set_id": "0691def8-4a7b-4de3-866f-a280989f47f1"
+ },
+ "ipratropium": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20220701",
+  "set_id": "05c56190-e346-4674-a4f8-049ce632ce2d"
+ },
+ "isoniazid": {
+  "boxed": true,
+  "boxed_hash": "2e9498d0e408f57b",
+  "effective_time": "20260216",
+  "set_id": "03bf3bd5-64f9-4491-89fd-96c5c10d0129"
+ },
+ "isosorbide-mononitrate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260327",
+  "set_id": "06839534-85b8-42aa-b0e3-079ed236be44"
+ },
+ "ketorolac": {
+  "boxed": true,
+  "boxed_hash": "6468083e9f3fbcc2",
+  "effective_time": "20221012",
+  "set_id": "004588ba-e109-4a53-9c9d-a42dea9bb848"
+ },
+ "lactulose": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20220601",
+  "set_id": "00c42c5c-d19e-4130-aa08-a8bbd47d3e5b"
+ },
+ "levetiracetam": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20251121",
+  "set_id": "01aef7f7-6092-4e39-8451-dc02d8db9254"
+ },
+ "levofloxacin": {
+  "boxed": true,
+  "boxed_hash": "a9fdfb5647c730da",
+  "effective_time": "20250304",
+  "set_id": "05d179f5-b200-8597-e063-6394a90a10cc"
+ },
+ "levothyroxine": {
+  "boxed": true,
+  "boxed_hash": "23b2a22cc122a4eb",
+  "effective_time": "20260324",
+  "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7"
+ },
+ "lisinopril": {
+  "boxed": true,
+  "boxed_hash": "df8dae2499e2667b",
+  "effective_time": "20261001",
+  "set_id": "00b266d9-ac4a-e931-e063-6294a90a6a0b"
+ },
+ "lithium": {
+  "boxed": true,
+  "boxed_hash": "0d4e6409ca4f4bb8",
+  "effective_time": "20260427",
+  "set_id": "01c4facd-ed79-4078-ba33-2044de372d0f"
+ },
+ "loperamide": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250411",
+  "set_id": "01964f8a-f05c-4f72-9530-e0cffd981ffa"
+ },
+ "lorazepam": {
+  "boxed": true,
+  "boxed_hash": "f80e7fe1d502e6fa",
+  "effective_time": "20261123",
+  "set_id": "00960fbd-a5da-408b-9867-62982f20906f"
+ },
+ "losartan": {
+  "boxed": true,
+  "boxed_hash": "8983608226a01944",
+  "effective_time": "20260827",
+  "set_id": "021cd76a-b093-4704-8410-5e7d01e20a54"
+ },
+ "magnesium-sulfate": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260824",
+  "set_id": "03ebeabb-8386-4af4-3086-bdf3c3fc4a5a"
+ },
+ "memantine": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260901",
+  "set_id": "007d4cb9-3fa9-40f3-b5ca-4083eccd6038"
+ },
+ "metformin": {
+  "boxed": true,
+  "boxed_hash": "74fd2caedf823960",
+  "effective_time": "20260812",
+  "set_id": "0098dec4-f0e5-45d5-8aa4-5d0faf9ab142"
+ },
+ "methimazole": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250910",
+  "set_id": "05a8fed7-f805-4c59-8840-630174b6d130"
+ },
+ "methotrexate-low-dose": {
+  "boxed": true,
+  "boxed_hash": "ea3da0f52dd485db",
+  "effective_time": "20260518",
+  "set_id": "04a95db9-a124-4b97-bd71-1c37a6b3b0c8"
+ },
+ "metoclopramide": {
+  "boxed": true,
+  "boxed_hash": "423794eaf5586149",
+  "effective_time": "20260724",
+  "set_id": "0034a97a-fb05-418a-a234-de278907cd2a"
+ },
+ "metoprolol": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260727",
+  "set_id": "00940cc5-d2eb-4841-9138-de97d7b1c674"
+ },
+ "metronidazole": {
+  "boxed": true,
+  "boxed_hash": "be10e990221ec55b",
+  "effective_time": "20260318",
+  "set_id": "02046a22-a5eb-4bb7-bec7-e5a2aa55e142"
+ },
+ "mirtazapine": {
+  "boxed": true,
+  "boxed_hash": "7db370e7459869b6",
+  "effective_time": "20220801",
+  "set_id": "0f19ab40-1a30-4ac2-9bd7-c2f8199e29e1"
+ },
+ "montelukast": {
+  "boxed": true,
+  "boxed_hash": "0f9792c3c7cb39a9",
+  "effective_time": "20260305",
+  "set_id": "04b3faff-1ea1-4d2a-aa31-9d6e742e1759"
+ },
+ "morphine": {
+  "boxed": true,
+  "boxed_hash": "d7344fbf730a08fb",
+  "effective_time": "20261124",
+  "set_id": "07593aa4-f2c4-4d6e-b186-ab2a4ecaa38a"
+ },
+ "naloxone": {
+  "boxed": true,
+  "boxed_hash": "c039640faafea40e",
+  "effective_time": "20260113",
+  "set_id": "017ef042-40aa-44c9-baa8-037f06356845"
+ },
+ "naproxen": {
+  "boxed": true,
+  "boxed_hash": "074184d431902b68",
+  "effective_time": "20260129",
+  "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf"
+ },
+ "nitrofurantoin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240329",
+  "set_id": "04af8b73-7e15-7da8-e063-6294a90af284"
+ },
+ "nitroglycerin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20241015",
+  "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae"
+ },
+ "olanzapine": {
+  "boxed": true,
+  "boxed_hash": "b47a887fa27ae2eb",
+  "effective_time": "20230710",
+  "set_id": "002dd00f-7946-ea4f-e063-6294a90a5916"
+ },
+ "omeprazole": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20251208",
+  "set_id": "015b1c8f-9d5b-4afc-a55c-1a731b5fc72a"
+ },
+ "ondansetron": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240424",
+  "set_id": "00327696-c496-4c83-a63e-9e29fd6246d4"
+ },
+ "oseltamivir": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240515",
+  "set_id": "005b2784-e410-a50c-e063-6394a90a881c"
+ },
+ "oxybutynin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20230531",
+  "set_id": "02ff3be7-fc5c-4b91-8c67-ecdf6e19c42a"
+ },
+ "oxycodone": {
+  "boxed": true,
+  "boxed_hash": "cc5ea45564a5ba2d",
+  "effective_time": "20260114",
+  "set_id": "01db4606-d49c-4b10-a78a-1cf41880a9fb"
+ },
+ "oxytocin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20181222",
+  "set_id": "03dc86d3-575f-4c65-b06d-2613efbcd943"
+ },
+ "pantoprazole": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250627",
+  "set_id": "014f9762-6948-46b7-8659-5c89f35ad8bf"
+ },
+ "phenytoin": {
+  "boxed": true,
+  "boxed_hash": "aba4d8c78a8431c8",
+  "effective_time": "20240409",
+  "set_id": "035a8d4e-2063-4240-83cb-d7eebcabe301"
+ },
+ "polyethylene-glycol": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260902",
+  "set_id": "006a9eca-400f-47f5-bee5-facf7034043e"
+ },
+ "potassium-chloride-oral": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250923",
+  "set_id": "00615fad-ad3b-46e8-a89d-48290d937ae2"
+ },
+ "prednisone": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20230831",
+  "set_id": "0060b86b-0b79-4c54-a7be-97683a933a05"
+ },
+ "promethazine": {
+  "boxed": true,
+  "boxed_hash": "3b00d019de9c5ce5",
+  "effective_time": "20230630",
+  "set_id": "047b9a7c-586b-4635-a63e-2c7ce9ec34e7"
+ },
+ "quetiapine": {
+  "boxed": true,
+  "boxed_hash": "af8ddf03f7c51d28",
+  "effective_time": "20261028",
+  "set_id": "01261008-5f42-4844-8a65-d4545a67a309"
+ },
+ "rifampin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20231220",
+  "set_id": "0391f1e1-70d4-4b15-8b58-055bb6a385b8"
+ },
+ "risperidone": {
+  "boxed": true,
+  "boxed_hash": "f9da0cf28bf297be",
+  "effective_time": "20260625",
+  "set_id": "03d3b52d-3a7d-4595-84c9-332da6ca9171"
+ },
+ "rivaroxaban": {
+  "boxed": true,
+  "boxed_hash": "94d76f41acfa746d",
+  "effective_time": "20260910",
+  "set_id": "10db92f9-2300-4a80-836b-673e1ae91610"
+ },
+ "rosuvastatin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20261117",
+  "set_id": "02797697-300a-43db-92cf-9b78f08626be"
+ },
+ "semaglutide": {
+  "boxed": true,
+  "boxed_hash": "0fe35ec28109e180",
+  "effective_time": "20260130",
+  "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98"
+ },
+ "senna": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20231021",
+  "set_id": "02a5299c-4b0d-47ac-9838-afd0b0fdd4a6"
+ },
+ "sertraline": {
+  "boxed": true,
+  "boxed_hash": "a522b9794f496087",
+  "effective_time": "20191101",
+  "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37"
+ },
+ "simvastatin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260226",
+  "set_id": "00896fff-081d-4553-be8c-1999a8a73dda"
+ },
+ "sitagliptin": {
+  "boxed": true,
+  "boxed_hash": "74fd2caedf823960",
+  "effective_time": "20260812",
+  "set_id": "0098dec4-f0e5-45d5-8aa4-5d0faf9ab142"
+ },
+ "spironolactone": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20261008",
+  "set_id": "08738ad4-1607-4d55-af71-6790477353bd"
+ },
+ "sulfamethoxazole-trimethoprim": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20221009",
+  "set_id": "ede74118-32c5-4f52-9823-509538e674c8"
+ },
+ "tamsulosin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260101",
+  "set_id": "00097e78-9c04-4e62-8260-ddb50e9a6a93"
+ },
+ "tiotropium": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20250630",
+  "set_id": "01e15aee-40e0-23f3-537f-c96dd63e2cb1"
+ },
+ "tramadol": {
+  "boxed": true,
+  "boxed_hash": "ceb31be356a64bc3",
+  "effective_time": "20251120",
+  "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36"
+ },
+ "trazodone": {
+  "boxed": true,
+  "boxed_hash": "3bfd73125f2ce0d9",
+  "effective_time": "20260714",
+  "set_id": "007f38e0-653b-43e4-a1c1-b59997b2762a"
+ },
+ "vancomycin": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20260130",
+  "set_id": "00946db3-d6c5-4534-a870-1ec6e63eda43"
+ },
+ "venlafaxine": {
+  "boxed": true,
+  "boxed_hash": "8b0bce5a6e9fc0bc",
+  "effective_time": "20250204",
+  "set_id": "017a84aa-0e1f-f560-e063-6294a90a9069"
+ },
+ "verapamil": {
+  "boxed": false,
+  "boxed_hash": "",
+  "effective_time": "20240522",
+  "set_id": "006cf920-04ae-0b53-cb91-85481972abc2"
+ },
+ "warfarin": {
+  "boxed": true,
+  "boxed_hash": "8670c5fb9013d03f",
+  "effective_time": "20250617",
+  "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95"
+ }
+}
