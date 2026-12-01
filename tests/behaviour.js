@@ -480,7 +480,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
 // 40. Strategy guide and priority drills
 {const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;home(w);check(!!$(w,'[data-go="strategy"]')&&!!$(w,'[data-qm="prio"]'),'Practice lists the strategy guide and priority drills');
  go(w,'strategy');check(w.document.querySelectorAll('.strat').length>=8&&/Airway/.test($(w,'#app').textContent),'the strategy guide shows its sections');check(w.__back()===true&&w.location.hash==='#quiz','Back from the guide goes to Practice');
- pickMode(w,'prio');$(w,'#qgo').click();check(W.QZ.run.qs.length===10&&W.QZ.run.qs.every(q=>/first|priority|prioritize|urgent|immediately|important|initial|before/i.test(q.q)),'priority drills ask what-first questions');}
+ pickMode(w,'prio');$(w,'#qgo').click();check(W.QZ.run.qs.length===10&&W.QZ.run.qs.every(q=>/\b(first|priority|prioritize|most urgent|see first|attend to)\b/i.test(q.q)),'priority drills ask what-first questions');}
 
 // 41. Display settings
 {const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'settings');w.document.querySelector('[data-th="dark"]').click();check(w.document.documentElement.dataset.theme==='dark'&&w.__TW.state().set.theme==='dark','the theme can be set to dark');
