@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Termwise</string>
+    <string name="app_name">Lamplight PN</string>
     <string name="widget_desc">Cards due today and your study streak</string>
 </resources>

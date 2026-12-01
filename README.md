@@ -1,4 +1,4 @@
-# Termwise — medical terminology
+# Lamplight PN: NCLEX-PN study app (formerly Termwise)
 
 A spaced-repetition study app for practical-nursing and medical students: 322 terms, 290 word parts, 89 abbreviations
 (including The Joint Commission's "Do Not Use" list) and the Greek/Latin plural rules, across 13 topics.

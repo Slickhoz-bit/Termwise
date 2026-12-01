@@ -301,7 +301,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const st=T0.state();const exp=JSON.stringify({app:'termwise',v:1,state:{cards:{[T0.DECK[0]]:{r:2,iv:4,ef:2.5,l:0,due:t0+3,u:9,s:4,d:5,lr:t0-1}},days:[t0-1],updated:5}});
  const w4=load({storage:JSON.stringify({intro:true,cards:{[T0.DECK[1]]:{r:1,iv:2,ef:2.5,l:0,due:t0+2,u:3}},updated:1})});go(w4,'settings');$(w4,'#bkText').value=exp;$(w4,'#bkPaste').click();
  check(Object.keys(w4.__TW.state().cards).length===2&&/Restored/.test(w4.document.body.textContent),'restoring a backup merges it and keeps existing progress');
- go(w4,'settings');$(w4,'#bkText').value='not json';$(w4,'#bkPaste').click();check(/isn't a Termwise backup/.test(w4.document.body.textContent)&&Object.keys(w4.__TW.state().cards).length===2,'a bad backup is rejected without changing anything');
+ go(w4,'settings');$(w4,'#bkText').value='not json';$(w4,'#bkPaste').click();check(/isn't a Lamplight PN backup/.test(w4.document.body.textContent)&&Object.keys(w4.__TW.state().cards).length===2,'a bad backup is rejected without changing anything');
  const n=w4.__TW.normalize({qlog:[[1,99,1],[1,2,1],'x'],rlog:[[1,1,1]],miss:['q01',5],ngn:{n01:{p:5,m:4,d:1},bad:{p:1}}});check(n.qlog.length===1&&n.miss.join()==='q01'&&n.ngn.n01.p===4&&!n.ngn.bad,'bad saved logs are cleaned up');}
 
 // 22. Case-study scoring follows NCSBN rules
@@ -446,7 +446,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
 {const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'glossary');check(/Look up/.test($(w,'h2').textContent)&&w.document.querySelectorAll('[data-gtab]').length===4,'Look up has four sections');
  const g=$(w,'#gq');g.value='metoprolol';g.dispatchEvent(new w.Event('input'));check(/metoprolol/i.test($(w,'#glist').textContent)&&$(w,'[data-gtab="drugs"]').getAttribute('aria-selected')==='true','searching a drug name jumps to the Drugs section');
  const g2=$(w,'#gq');g2.value='potassium';g2.dispatchEvent(new w.Event('input'));check(/\d/.test($(w,'[data-gtab="labs"] .tcnt').textContent)&&+$(w,'[data-gtab="labs"] .tcnt').textContent>0,'search counts show matches in every section');
- go(w,'settings');check(/Washington LPN license/.test($(w,'#app').textContent)&&/About Termwise/.test($(w,'#app').textContent)&&!!$(w,'#labD'),'WA license, About and lab editing are in Settings');}
+ go(w,'settings');check(/Washington LPN license/.test($(w,'#app').textContent)&&/About Lamplight PN/.test($(w,'#app').textContent)&&!!$(w,'#labD'),'WA license, About and lab editing are in Settings');}
 
 // 35. A broken saved session never blocks the app or erases progress
 {const t=Date.now(),cards={[JSON.parse('"x"')]:0};const st=JSON.stringify({intro:true,cards:{},updated:1});

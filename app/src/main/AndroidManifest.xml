@@ -40,7 +40,7 @@
             </intent-filter>
         </activity>
         <!-- Home-screen widget: cards due and streak (updated by the app whenever it shows stats) -->
-        <receiver android:name=".Widget" android:exported="false" android:label="Termwise">
+        <receiver android:name=".Widget" android:exported="false" android:label="Lamplight PN">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

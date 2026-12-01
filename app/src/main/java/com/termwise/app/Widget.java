@@ -39,7 +39,7 @@ public class Widget extends AppWidgetProvider {
             v.setTextViewText(R.id.w_due, big);
             v.setTextViewText(R.id.w_sub, sub);
             v.setOnClickPendingIntent(R.id.w_root, tap);
-            v.setContentDescription(R.id.w_root, "Termwise: " + big + ". " + sub);
+            v.setContentDescription(R.id.w_root, "Lamplight PN: " + big + ". " + sub);
             m.updateAppWidget(id, v);
         }
     }

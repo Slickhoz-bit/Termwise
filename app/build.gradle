@@ -12,8 +12,8 @@ android {
         targetSdk 34
         // Bump versionCode only when the Android shell (Java, manifest, resources) changes.
         // Page-only changes reach installed phones as over-the-air updates and need no new APK.
-        versionCode 6
-        versionName '1.5'
+        versionCode 7
+        versionName '1.6'
     }
 
     // Release key: CI decodes the TERMWISE_KEYSTORE_B64 repository secret into a file and passes its path here.

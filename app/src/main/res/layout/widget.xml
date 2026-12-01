@@ -11,7 +11,7 @@
         android:id="@+id/w_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Termwise"
+        android:text="Lamplight PN"
         android:textColor="#FFFFFF"
         android:textSize="13sp"
         android:textStyle="bold" />
@@ -19,7 +19,7 @@
         android:id="@+id/w_due"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Open Termwise"
+        android:text="Open Lamplight PN"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
         android:textStyle="bold" />

@@ -23,7 +23,7 @@ public class Reminder extends BroadcastReceiver {
     private static final String[] MSG = {
             "A few cards are ready when you are.",
             "Two minutes of review keeps your streak going.",
-            "Quick check-in: a short Termwise session is waiting.",
+            "Quick check-in: a short Lamplight PN session is waiting.",
             "Ready for a few NCLEX-PN questions?"
     };
 
@@ -77,7 +77,7 @@ public class Reminder extends BroadcastReceiver {
             PendingIntent tap = PendingIntent.getActivity(c, 2, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             Notification note = new Notification.Builder(c, CHANNEL)
                     .setSmallIcon(R.drawable.ic_stat)
-                    .setContentTitle("Termwise")
+                    .setContentTitle("Lamplight PN")
                     .setContentText(MSG[n])
                     .setContentIntent(tap)
                     .setAutoCancel(true)

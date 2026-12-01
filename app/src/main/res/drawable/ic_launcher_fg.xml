@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A term cut into its parts: prefix (violet), root (white), suffix (rose), inside the adaptive-icon safe zone -->
+<!-- Lamplight PN: a white flame with the nursing cross cut out, inside the adaptive-icon safe zone -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#B49CFF" android:pathData="M30,46h14a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-14a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M53,46h10a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-10a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z" />
-    <path android:fillColor="#FF7D9C" android:pathData="M72,46h6a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z" />
-    <path android:fillColor="#7FFFFFFF" android:pathData="M30,67h48a1.5,1.5 0 0 1 0,3h-48a1.5,1.5 0 0 1 0,-3z" />
+    <group android:translateX="24" android:translateY="21.6" android:scaleX="0.3" android:scaleY="0.3">
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M100 14 C 70 54, 40 82, 40 130 C 40 172, 68 202, 100 202 C 132 202, 160 172, 160 130 C 160 96, 140 74, 126 54 C 124 76, 116 88, 104 94 C 112 66, 108 40, 100 14 Z M90 116 H 110 V 136 H 130 V 156 H 110 V 176 H 90 V 156 H 70 V 136 H 90 Z" />
+    </group>
 </vector>

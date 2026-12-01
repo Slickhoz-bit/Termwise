@@ -268,7 +268,7 @@ public class MainActivity extends Activity {
                     String pu = v.getString("pageUrl");
                     // Only pages from this app's own release branch; any other address is refused.
                     if (!pu.startsWith(RELEASE_BASE) || !pu.substring(RELEASE_BASE.length()).matches("page-[0-9]+\\.html"))
-                        throw new Exception("The update address is not Termwise's own, so it was not used.");
+                        throw new Exception("The update address is not Lamplight PN's own, so it was not used.");
                     String html = fetch(pu + "?t=" + System.currentTimeMillis());
                     if (looksLikePage(html) && pageVersionOf(html) == page) {
                         File dir = new File(getFilesDir(), "page");

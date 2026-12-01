@@ -144,12 +144,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          notes="Termwise ${{ needs.android.outputs.name }} (versionCode ${{ needs.android.outputs.code }}, content ${{ needs.android.outputs.page }}). Install once; the app updates its content by itself."
+          notes="Lamplight PN ${{ needs.android.outputs.name }} (versionCode ${{ needs.android.outputs.code }}, content ${{ needs.android.outputs.page }}). Install once; the app updates its content by itself."
           if gh release view latest -R ${{ github.repository }} >/dev/null 2>&1; then
             gh release upload latest Termwise.apk --clobber -R ${{ github.repository }}
-            gh release edit latest --title "Termwise ${{ needs.android.outputs.name }}" --notes "$notes" -R ${{ github.repository }}
+            gh release edit latest --title "Lamplight PN ${{ needs.android.outputs.name }}" --notes "$notes" -R ${{ github.repository }}
           else
-            gh release create latest Termwise.apk --title "Termwise ${{ needs.android.outputs.name }}" --notes "$notes" --latest -R ${{ github.repository }}
+            gh release create latest Termwise.apk --title "Lamplight PN ${{ needs.android.outputs.name }}" --notes "$notes" --latest -R ${{ github.repository }}
           fi
       - name: Remove key material
         if: always()

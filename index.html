@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="tw-page-version" content="0">
-<title>Termwise</title>
+<title>Lamplight PN</title>
 <meta name="theme-color" content="#0b6e75">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@ button{cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header{background:var(--teal);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px}
 .hrow{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;justify-content:space-between}
-h1{margin:0;font-size:24px;line-height:1.1}
+h1{margin:0;font-size:24px;line-height:1.1;display:flex;align-items:center;gap:8px}h1 .logo{flex:none}
 h1 span{font-weight:400;opacity:.8;font-size:15px;margin-left:8px}
 .stats{display:flex;gap:14px;font-size:13px;line-height:1.15;text-align:center}
 .stats b{font-size:19px;display:block}
@@ -122,7 +122,7 @@ table.rules{width:100%;border-collapse:collapse;font-size:16px}
 table.rules td:first-child{white-space:normal;overflow-wrap:anywhere}.scroll{max-width:100%;overflow-x:auto}table.rules input:not([type=radio]):not([type=checkbox]){width:4em!important;max-width:100%}.mx input{width:24px;height:24px}
 table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .prose p,.prose li{max-width:66ch}
-@media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}h1 span{display:none}}
+@media(max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.parts li{grid-template-columns:6em minmax(0,1fr)}h1 span:not(.pn){display:none}}@media(max-width:430px){h1{font-size:21px;gap:6px}h1 .pn{margin-left:2px;font-size:14px}.stats{gap:9px}.hrow{gap:6px 10px}}@media(max-width:380px){h1{font-size:19px}h1 .logo{width:18px;height:26px}.stats{gap:7px;font-size:12px}.stats b{font-size:17px}.gear{width:40px}}
 @media(prefers-reduced-motion:no-preference){.card.flip{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:.4}}}
 
 :root{--edge:light-dark(#9bb3b4,#4d6b6e)}
@@ -214,7 +214,7 @@ header :focus-visible{outline-color:#fff}
 </head>
 <body>
 <header><div class="hrow">
-<h1>Termwise<span>medical terminology</span></h1>
+<h1><svg class="logo" viewBox="30 10 140 200" width="22" height="31" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M100 14 C 70 54, 40 82, 40 130 C 40 172, 68 202, 100 202 C 132 202, 160 172, 160 130 C 160 96, 140 74, 126 54 C 124 76, 116 88, 104 94 C 112 66, 108 40, 100 14 Z M90 116 H 110 V 136 H 130 V 156 H 110 V 176 H 90 V 156 H 70 V 136 H 90 Z"/></svg>Lamplight<span class="pn">PN</span></h1>
 <div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div><a class="gear" href="#settings" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </div><div class="upd" id="upd" hidden></div></header>
 <main id="app"></main>
@@ -4612,7 +4612,7 @@ let updStatus="";
 NH.update=v=>{if(v==="quiet")return;
   if(v==="checking")updStatus="Checking for updates…";
   else if(v==="none")updStatus="You have the latest version.";
-  else if(v.startsWith("page:")){updStatus="An update was downloaded.";banner(`<span>An update to Termwise is ready.</span><button id="updGo">Reload now</button>`);$("#updGo").onclick=()=>{try{NATIVE.reload()}catch(e){}}}
+  else if(v.startsWith("page:")){updStatus="An update was downloaded.";banner(`<span>An update to Lamplight PN is ready.</span><button id="updGo">Reload now</button>`);$("#updGo").onclick=()=>{try{NATIVE.reload()}catch(e){}}}
   else if(v.startsWith("apk:")){const[name,url]=v.slice(4).split("|");updStatus=`Version ${name} is available.`;banner(`<span>A new version of the app (${esc(name)}) is available.</span><button id="updGo">Download</button>`);$("#updGo").onclick=()=>{try{NATIVE.openUrl(url)}catch(e){}}}
   else if(v.startsWith("error:"))updStatus="Couldn't check for updates: "+v.slice(6);
   const s=$("#updStatus");if(s)s.textContent=updStatus};
@@ -4761,7 +4761,7 @@ let remMsg="";
 const remAt=()=>{try{return REM?NATIVE.reminderAt():-1}catch(e){return -1}};
 const hhmm=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
 const canNotify=()=>{try{return typeof NATIVE.canNotify!=="function"||NATIVE.canNotify()}catch(e){return true}};
-const remHTML=()=>REM?`<label class="f" for="remT">Daily reminder</label><div class="row" style="margin-top:0"><input type="time" id="remT" value="${remAt()>=0?hhmm(remAt()):"19:00"}" style="min-height:48px"><button class="btn" id="remOn">${remAt()>=0?"Update":"Turn on"}</button>${remAt()>=0?`<button class="btn ghost" id="remOff">Turn off</button>`:""}</div><p class="note" id="remSt" role="status">${esc(remAt()>=0&&!canNotify()?"Blocked: notifications are turned off for Termwise, so no reminder can appear. Allow them in your phone's notification settings for Termwise.":remMsg||(remAt()>=0?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:"Off."))}</p>${remAt()>=0&&!canNotify()&&typeof NATIVE.openNotifSettings==="function"?`<div class="row"><button class="btn" id="remSet">Open notification settings</button></div>`:""}`
+const remHTML=()=>REM?`<label class="f" for="remT">Daily reminder</label><div class="row" style="margin-top:0"><input type="time" id="remT" value="${remAt()>=0?hhmm(remAt()):"19:00"}" style="min-height:48px"><button class="btn" id="remOn">${remAt()>=0?"Update":"Turn on"}</button>${remAt()>=0?`<button class="btn ghost" id="remOff">Turn off</button>`:""}</div><p class="note" id="remSt" role="status">${esc(remAt()>=0&&!canNotify()?"Blocked: notifications are turned off for Lamplight PN, so no reminder can appear. Allow them in your phone's notification settings for Lamplight PN.":remMsg||(remAt()>=0?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:"Off."))}</p>${remAt()>=0&&!canNotify()&&typeof NATIVE.openNotifSettings==="function"?`<div class="row"><button class="btn" id="remSet">Open notification settings</button></div>`:""}`
   :NATIVE?`<p class="note">Daily reminders need the newest version of the app. Use the update banner when it appears.</p>`:"";
 function bindRem(after){const on=$("#remOn"),off=$("#remOff");
   if(on)on.onclick=()=>{const v=($("#remT").value||"19:00").split(":");const m=(+v[0])*60+(+v[1]||0);S.set.remAsk=true;save();remMsg="Turning on…";try{NATIVE.setReminder(m)}catch(e){remMsg="Couldn't set the reminder."}after()};
@@ -4769,7 +4769,7 @@ function bindRem(after){const on=$("#remOn"),off=$("#remOff");
   const st=$("#remSet");if(st)st.onclick=()=>{try{NATIVE.openNotifSettings()}catch(e){}};
   const no=$("#remNo");if(no)no.onclick=()=>{S.set.remAsk=true;save();after()};
   const go=$("#remGo");if(go)go.onclick=()=>{location.hash="#settings";setTimeout(()=>{focusOn("#remT");const e=$("#remT");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})},50)}}
-NH.notif=v=>{remMsg=v==="on"?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:v==="denied"?"Notifications are blocked for Termwise. Allow them in your phone's Settings > Apps > Termwise > Notifications, then tap Turn on again.":"Off.";if(cur()==="settings")V.settings();else if(cur()==="review")V.review()};
+NH.notif=v=>{remMsg=v==="on"?`On: one reminder a day around ${hhmm(remAt())}, skipped on days you've already studied.`:v==="denied"?"Notifications are blocked for Lamplight PN. Allow them in your phone's Settings > Apps > Lamplight PN > Notifications, then tap Turn on again.":"Off.";if(cur()==="settings")V.settings();else if(cur()==="review")V.review()};
 
 /* ======================= REVIEW MODES ======================= */
 /* Multiple choice and say/type are scored by the app. Accuracy decides; response time only adjusts the rating:
@@ -4856,8 +4856,8 @@ const dayOfIso=s=>{const[y,m,d]=s.split("-").map(Number);return Math.floor(Date.
 const FILEIO=NATIVE&&typeof NATIVE.exportFile==="function";
 let bkMsg="";
 const backupText=()=>JSON.stringify({app:"termwise",v:1,saved:new Date().toISOString(),state:S});
-function restoreText(txt){let o;try{o=JSON.parse(String(txt).replace(/^\uFEFF/,"").trim())}catch(e){return"That isn't a Termwise backup (it couldn't be read)."}
-  const st=o&&o.app==="termwise"&&isObj(o.state)?o.state:o;if(!isObj(st)||!isObj(st.cards)||!(o.app==="termwise"||isObj(st.set)||Array.isArray(st.days)))return"That isn't a Termwise backup.";
+function restoreText(txt){let o;try{o=JSON.parse(String(txt).replace(/^\uFEFF/,"").trim())}catch(e){return"That isn't a Lamplight PN backup (it couldn't be read)."}
+  const st=o&&o.app==="termwise"&&isObj(o.state)?o.state:o;if(!isObj(st)||!isObj(st.cards)||!(o.app==="termwise"||isObj(st.set)||Array.isArray(st.days)))return"That isn't a Lamplight PN backup.";
   /* Restoring after a reset brings the backup's progress back (that's usually why someone restores). */
   if(S.resetAt){const lift=S.resetAt;for(const c of Object.values(st.cards))if(isObj(c)&&(c.u||0)<=lift)c.u=lift+1;S.resetAt=0;st.resetAt=0}
   const before=Object.keys(S.cards).length,setsFromBackup=JSON.stringify(normalize(S).set)===JSON.stringify(fresh().set)||!before;
@@ -4876,7 +4876,7 @@ function restoreKept(){const t=keptCopy();if(!t)return"There's no kept copy on t
   return r.startsWith("Restored")?r:"The kept copy is damaged and can't be read. If you saved a backup file, restore that instead."}
 function bindBackup(after){const st=m=>{bkMsg=m;const e=$("#bkSt");if(e)e.textContent=m};
   if($("#bkOld"))$("#bkOld").onclick=()=>{bkMsg=restoreKept();after()};
-  const name=`termwise-backup-${isoDay(day())}.json`;
+  const name=`lamplight-backup-${isoDay(day())}.json`;
   if($("#bkSave"))$("#bkSave").onclick=()=>{if(FILEIO){try{NATIVE.exportFile(name,backupText())}catch(e){st("Couldn't save the file. Use the copy option below.")}return}
     try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);st("Backup saved to your downloads.")}catch(e){st("Couldn't save the file. Use the copy option below.")}};
   if($("#bkLoad"))$("#bkLoad").onclick=()=>{if(FILEIO){try{NATIVE.importFile()}catch(e){st("Couldn't open the file picker.")}return}const f=$("#bkFile");if(f)f.click()};
@@ -4971,7 +4971,7 @@ function settingsHTML(){
   <section class="sec"><h3>Reviewing cards</h3>
   <label class="f" for="np" style="margin-top:0">New cards per day</label><select id="np">${NP.map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
   <label class="f" for="rm">Review style</label><select id="rm">${RMS.map(([k,n])=>`<option value="${k}" ${k===S.set.rm?"selected":""}>${n}</option>`).join("")}</select>
-  <p class="note" style="margin-top:4px">New cards are always shown first as flip cards. In multiple choice and say/type, Termwise checks your answer and suggests a rating from accuracy and speed; you can still pick a different one.</p>
+  <p class="note" style="margin-top:4px">New cards are always shown first as flip cards. In multiple choice and say/type, Lamplight PN checks your answer and suggests a rating from accuracy and speed; you can still pick a different one.</p>
   <label class="f" for="goal">Daily goal (cards and questions)</label><select id="goal">${GOALS.map(n=>`<option ${n===S.set.goal?"selected":""}>${n}</option>`).join("")}</select>
   <label class="f" for="cap">Most reviews per day</label><select id="cap">${CAPS.map(n=>`<option value="${n}" ${n===S.set.cap?"selected":""}>${n>5000?"No limit":n}</option>`).join("")}</select>
   <label class="f" for="ret">Target recall</label><select id="ret">${RETS.map(n=>`<option value="${n}" ${n===S.set.ret?"selected":""}>${n}%${n===90?" (recommended)":n===95?" (close to an exam: more reviews)":" (fewer reviews)"}</option>`).join("")}</select>
@@ -4980,7 +4980,7 @@ function settingsHTML(){
   <section class="sec"><details id="labD"><summary><h3 style="display:inline">Lab ranges</h3> <span class="note">(edit to match your program)</span></summary>${labEditHTML()}</details></section>
   ${S.reports.length?`<section class="sec"><h3>Problem reports</h3><details><summary>Your reports (${S.reports.length})</summary><textarea id="repAll" rows="5" style="width:100%;font-size:13px" readonly aria-label="Your problem reports">${esc(S.reports.map(reportText).join("\n"))}</textarea><div class="row"><button class="btn" id="repCopyAll">Copy all</button></div></details></section>`:""}
     <section class="sec"><details><summary><h3 style="display:inline">Washington LPN license</h3></summary>${waHTML()}</details></section>
-  <section class="sec"><details><summary><h3 style="display:inline">About Termwise</h3></summary>${aboutHTML()}</details></section>
+  <section class="sec"><details><summary><h3 style="display:inline">About Lamplight PN</h3></summary>${aboutHTML()}</details></section>
   <section class="sec"><h3>App</h3><p class="note" id="sync" role="status" style="margin-top:0">${esc(syncText)}</p>${appSection}
   <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></section></div>`;}
 /* ---------- Study plan for the exam date ---------- */
@@ -5300,7 +5300,7 @@ function checkDose(q,raw){const s=String(raw).trim().replace(/,/g,"");if(!s)retu
   return{ok:false,msg:""}}
 
 /* ---------- Practice exam ----------
-   Items are drawn in proportion to the 2026 NCLEX-PN test-plan midpoints, from the areas Termwise covers;
+   Items are drawn in proportion to the 2026 NCLEX-PN test-plan midpoints, from the areas Lamplight PN covers;
    pharmacology and reduction-of-risk pools are topped up with generated dosage and lab items. */
 const scenItem=x=>({q:x.q,qt:"scen",a:x.ans,keys:x.keys,multi:x.multi,opts:shuf(x.opts),sc:x,area:x.area});
 const WEIGHT={cc:21,sf:13,hp:9,ps:12,bc:10,ph:13,rr:12,pa:10};
@@ -5725,7 +5725,7 @@ function heard(reason){const t=TBY[SY.w];
   else if(!SAYS.got.length){SY.err=reason&&reason.startsWith("recognizer")?"rec":"nothing"}
   else{let best=SAYS.got[0],bs=-1;for(const a of SAYS.got){const s=sim(a,t.w);if(s>bs){bs=s;best=a}}SY.heard=best;SY.score=bs;SY.err="";markPron(bs>=.85)}
   if(cur()==="say")V.say("#sd")}
-const ERR={mic:"Microphone access is blocked. Allow the microphone for Termwise in your phone's settings (or this site's settings in your browser), then try again.",
+const ERR={mic:"Microphone access is blocked. Allow the microphone for Lamplight PN in your phone's settings (or this site's settings in your browser), then try again.",
   norec:"This device has no speech recognizer, so rate yourself with the buttons below.",
   rec:"The speech recognizer had a problem. Try again, or rate yourself below.",
   nothing:"Didn't catch anything. Hold the phone closer and say the term after tapping Say it."};
@@ -5800,17 +5800,17 @@ const waHTML=()=>`<div class="prose"><p><b>Getting your Washington LPN license.<
       <li><b>After you're licensed:</b> complete a 6-hour suicide-prevention course by the end of your first full year; each year, 8 continuing-education hours (2 on health equity) and 96 practice hours.</li>
     </ol>
     <p>Official pages: <a href="https://nursing.wa.gov/node/949">WABON: LPN license by exam</a> · <a href="https://nursing.wa.gov/licensing/nurse-license-fees">WABON license fees</a> · <a href="https://nclex.com/fees-payment.htm">NCLEX fees</a> · <a href="https://nursing.wa.gov/node/942">Required training</a></p></div>`;
-const aboutHTML=()=>`<div class="prose"><p><b>Termwise is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
+const aboutHTML=()=>`<div class="prose"><p><b>Lamplight PN is a study aid, not a clinical reference.</b> Always follow your program's textbook, your instructor, and your facility's approved abbreviation list.</p>
     <p>Content: ${TERMS.length} terms, ${Object.keys(PDISP).length} word parts, ${ABBR.length} abbreviations and ${PLUR.length} plural forms across ${QSYS.length} body-system topics; plus ${CARDS.length} concept cards, ${DRUGS.length} drug cards, ${SCEN.length} exam-style questions, ${NGN.length} Next Generation NCLEX case studies and items, ${LABS.length} lab and vital-sign ranges, and generated dosage, lab and ABG practice across ${AREAS.length} NCLEX-PN exam areas.</p>
     <p>Every concept card and exam-style answer names its source. Main sources: the 2026 NCLEX-PN Test Plan; ANA &amp; NCSBN delegation guidelines; Washington's WAC 246-840-705 and WABON guidance; CDC infection-control guidance and milestone checklists; NPIAP staging; and open nursing textbooks (Open RN, CC BY 4.0). Lab ranges are commonly taught adult values; use your program's.</p>
     <p><b>Content checked: November 2026.</b> Drug cards are compared with FDA labels every month, and any card whose boxed warning changes is flagged for review. Immunization items avoid exact schedule ages because the US childhood schedule changed in 2026: check the current CDC or AAP schedule. Lab ranges vary by laboratory: use your program's.</p>
     <p>Spot an error? Every card and question has a "Report a problem" link that opens a short form (a free GitHub account is needed to submit it). No personal data is sent.</p>
     <p>Drug cards were checked against FDA labeling (DailyMed), MedlinePlus and ISMP's high-alert medication lists (acute care 2024, community/ambulatory 2021, long-term care 2021) in November 2026. A card is marked high alert if the drug is on any of the three. Labels change: always follow your facility's drug reference and the order.</p>
-    <p>Practice questions are original, written for LPN scope, and reviewed against these sources. They are not actual NCLEX questions, and scores are not a prediction of passing. NCLEX-PN® is a registered trademark of NCSBN, which does not endorse Termwise.</p>
+    <p>Practice questions are original, written for LPN scope, and reviewed against these sources. They are not actual NCLEX questions, and scores are not a prediction of passing. NCLEX-PN® is a registered trademark of NCSBN, which does not endorse Lamplight PN.</p>
     <p>Sources and conventions:</p><ul>
     <li>Definitions were checked against the Merriam-Webster Medical Dictionary.</li>
     <li>Word-part splits and labels follow the conventions of standard medical terminology textbooks, such as Chabner's <i>The Language of Medicine</i>.</li>
-    <li>Coordinated Care cards and scenarios follow the ANA &amp; NCSBN National Guidelines for Nursing Delegation (2019), the NCLEX-PN Test Plan (2026) and Washington's LPN rules (WAC 246-840-705; WABON guidance). Scenarios are original practice questions, not NCLEX items. Termwise is not affiliated with or endorsed by NCSBN.</li>
+    <li>Coordinated Care cards and scenarios follow the ANA &amp; NCSBN National Guidelines for Nursing Delegation (2019), the NCLEX-PN Test Plan (2026) and Washington's LPN rules (WAC 246-840-705; WABON guidance). Scenarios are original practice questions, not NCLEX items. Lamplight PN is not affiliated with or endorsed by NCSBN.</li>
     <li>The "Do Not Use" abbreviations are The Joint Commission's official list; the notes on hs, SC/SQ, cc and µg come from ISMP's list of error-prone abbreviations.</li>
     <li>Pronunciations are simplified respellings; the stressed syllable is in capitals. Some terms have more than one accepted pronunciation.</li></ul>
     <p>Links: <a href="https://www.jointcommission.org/">The Joint Commission</a> · <a href="https://www.ismp.org/recommendations/error-prone-abbreviations-list">ISMP error-prone abbreviations</a> · <a href="https://medlineplus.gov/">MedlinePlus</a></p></div>`;
@@ -5852,7 +5852,7 @@ function dropSession(){QZ.run=null;QZ.view="home";CS=null;CSL=true;FOCUS=null;Q=
 let booted=false;try{try{boot()}catch(e0){dropSession();boot()}booted=true}catch(e){
   /* A downloaded update that fails to start is never reported as ready: the app discards it and reloads the built-in page. */
   if(NATIVE&&appInfo&&appInfo.downloadedPage){try{if(typeof NATIVE.pageFailed==="function")NATIVE.pageFailed()}catch(x){}
-    $("#app").innerHTML=`<h2>Restoring the previous version…</h2><p class="sub">This update didn't start properly, so Termwise is going back to the version built into the app. Your progress is not affected.</p>`}
+    $("#app").innerHTML=`<h2>Restoring the previous version…</h2><p class="sub">This update didn't start properly, so Lamplight PN is going back to the version built into the app. Your progress is not affected.</p>`}
   else{
   /* The built-in page can't start either, so the saved data is the likely cause. Keep a backup copy and ask before erasing. */
   $("#app").innerHTML=`<h2>Something went wrong loading your progress</h2><p>${esc(e&&e.message||e)}</p><p class="note">Try closing and reopening the app first. If this keeps happening, you can start fresh; a backup copy of your saved data is kept on this device.</p><div class="row"><button class="btn" id="fix">Start fresh…</button></div>`;
@@ -5862,7 +5862,7 @@ let booted=false;try{try{boot()}catch(e0){dropSession();boot()}booted=true}catch
 if(NATIVE&&(booted||!(appInfo&&appInfo.downloadedPage))){try{NATIVE.pageReady()}catch(e){}}
 /* Saved progress that couldn't be read is never dropped silently: say so and offer the kept copy. */
 if(booted&&LOADFAIL){const h=document.querySelector("header");if(h){const b=document.createElement("div");b.className="upd";b.id="loadfail";b.setAttribute("role","alert");
-  b.innerHTML='<span id="lfmsg">Your saved progress couldn\'t be read, so Termwise started fresh. A copy was kept on this device.</span><span style="display:flex;gap:8px"><button id="lfTry">Try to restore it</button><button id="lfX">Dismiss</button></span>';h.appendChild(b);
+  b.innerHTML='<span id="lfmsg">Your saved progress couldn\'t be read, so Lamplight PN started fresh. A copy was kept on this device.</span><span style="display:flex;gap:8px"><button id="lfTry">Try to restore it</button><button id="lfX">Dismiss</button></span>';h.appendChild(b);
   $("#lfTry").onclick=()=>{const m=restoreKept();$("#lfmsg").textContent=m;$("#lfTry").remove();if(m.startsWith("Restored"))route()};$("#lfX").onclick=()=>b.remove()}}
 
 /* Test hook (used by the automated tests only). */
