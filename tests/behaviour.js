@@ -308,7 +308,8 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
 {const T=load().__TW;
  const hl={type:'highlight',key:[0,2,4]};check(T.ngnScore(hl,{sel:[0,2,4]})===3&&T.ngnScore(hl,{sel:[0,1,2,3]})===0&&T.ngnScore(hl,{sel:[0,1,2]})===1&&T.ngnMax(hl)===3,'highlight and select-all use +/− scoring, never below 0');
  const mx={type:'matrix',rows:['a','b','c'],key:[0,1,0]};check(T.ngnScore(mx,{rows:[0,1,1]})===2&&T.ngnMax(mx)===3,'matrix scores each row 0/1');
- const mm={type:'matrixmulti',rows:['a','b'],key:[[0,1],[2]]};check(T.ngnScore(mm,{cells:[[0,2],[2]]})===1&&T.ngnMax(mm)===3,'multiple-response matrix uses +/− per row');
+ const mm={type:'matrixmulti',cols:['x','y','z'],rows:['a','b'],key:[[0,1],[2]]};check(T.ngnScore(mm,{cells:[[0,2],[2]]})===1&&T.ngnMax(mm)===3,'multiple-response matrix uses +/− per column');
+ const mm2={type:'matrixmulti',cols:['x','y'],rows:['a','b','c'],key:[[0],[0],[0]]};check(T.ngnScore(mm2,{cells:[[0,1],[0,1],[0]]})===3,'a wrong pick in one column does not cancel right picks in another column');
  const cz={type:'cloze',key:[1,2]};check(T.ngnScore(cz,{bl:[1,0]})===1&&T.ngnMax(cz)===2,'drop-down scores each blank');
  const bt={type:'bowtie',condition:{key:1},actions:{key:[0,2]},params:{key:[1,3]}};check(T.ngnScore(bt,{cond:1,act:[0,4],par:[1,3]})===4&&T.ngnMax(bt)===5,'bowtie scores each of its 5 choices');}
 
@@ -528,6 +529,41 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  const vars=[...css.matchAll(/(--[\w]+):light-dark\(/g)].map(x=>x[1]);const fb=css.slice(css.indexOf('@supports not (color:light-dark'));
  check(!/light-dark\(/.test(inl)&&vars.every(v=>fb.includes(v+':')),'every light-dark() colour has a fallback for older phones');
  check(html.indexOf('<main id="app">')<html.indexOf('<nav id="nav"'),'main content comes before the tab bar for keyboard and screen-reader users');}
+
+// 45. New NGN item types: scoring rules and the full UI path
+{const T=load().__TW;
+ const sn={type:'selectn',n:3,opts:['a','b','c','d','e','f'],key:[0,2,4]};check(T.ngnScore(sn,{sel:[0,1,2]})===2&&T.ngnMax(sn)===3,'select-N scores 1 per right pick');
+ const mg={type:'mrgroup',groups:[{label:'A',opts:['1','2','3'],key:[0,1]},{label:'B',opts:['1','2','3'],key:[2]}]};check(T.ngnScore(mg,{grp:[[0,2],[2]]})===1&&T.ngnScore(mg,{grp:[[0,1],[1]]})===2&&T.ngnMax(mg)===3,'grouping scores +/− per group, each floored at 0');
+ const dd={type:'ddtable',rows:[{label:'x',opts:['a','b'],key:1},{label:'y',opts:['a','b'],key:0}]};check(T.ngnScore(dd,{bl:[1,1]})===1&&T.ngnMax(dd)===2,'drop-down table scores each row');
+ const dy={type:'rationale',opts:[['a','b'],['c','d']],key:[0,1]};check(T.ngnScore(dy,{bl:[0,0]})===0&&T.ngnScore(dy,{bl:[0,1]})===1&&T.ngnMax(dy)===1,'a rationale dyad is all or nothing');
+ const tr={type:'rationale',opts:[['a','b'],['c','d'],['e','f']],key:[0,1,0]};check(T.ngnScore(tr,{bl:[1,1,0]})===0&&T.ngnScore(tr,{bl:[0,1,1]})===1&&T.ngnScore(tr,{bl:[0,1,0]})===2&&T.ngnMax(tr)===2,'a rationale triad needs the first blank right, then 1 point for each other');
+ const dn={type:'dnd',tokens:['a','b','c','d'],key:[2,0]};check(T.ngnScore(dn,{bl:[2,1]})===1&&T.ngnMax(dn)===2,'drag-and-drop cloze scores each blank');}
+{const w=load({storage:JSON.stringify({intro:true,updated:1}),hash:'#cases'}),T=w.__TW;
+ T.NGN.push({id:'zz1',kind:'single',area:'rr',title:'Test trend',client:'c',tabs:[{name:'Flow sheet',series:{times:['0800','1200'],rows:[{label:'Pulse',vals:['88','124']}]}}],
+  items:[{type:'selectn',step:'act',n:2,stem:'Select 2.',opts:['a','b','c','d'],key:[0,1],rationale:'r',source:'text'}]});
+ T.NGN.push({id:'zz2',kind:'case',area:'cc',title:'Test types',client:'c',tabs:[{name:'Notes',text:'0800: x'}],items:[
+  {type:'highlight',layout:'table',cols:['System','Finding'],labels:['Neuro','Cardio'],parts:['alert','pulse 130'],key:[1],step:'recognize',stem:'s',rationale:'r',source:'text'},
+  {type:'mrgroup',step:'analyze',stem:'s',groups:[{label:'G1',opts:['a','b'],key:[0]},{label:'G2',opts:['c','d'],key:[1]}],rationale:'r',source:'text'},
+  {type:'rationale',step:'prioritize',stem:'s',text:'At risk for {0} as shown by {1}.',opts:[['a','b'],['c','d']],key:[0,1],rationale:'r',source:'text'},
+  {type:'ddtable',step:'generate',stem:'s',cols:['Order','Action'],rows:[{label:'o1',opts:['give','hold'],key:0},{label:'o2',opts:['give','hold'],key:1}],rationale:'r',source:'text'},
+  {type:'dnd',step:'act',stem:'s',text:'First {0}, then {1}.',tokens:['x','y','z'],key:[0,1],rationale:'r',source:'text'},
+  {type:'matrixmulti',step:'evaluate',stem:'s',cols:['A','B'],rows:['r1','r2'],key:[[0],[1]],rationale:'r',source:'text'}]});
+ go(w,'review');go(w,'cases');const d=w.document;
+ d.querySelector('[data-case="zz1"]').click();check(!!$(w,'.trend')&&/124/.test($(w,'.trend').textContent),'a trend tab shows findings over time as a table');
+ const byTxt=(sel,t)=>[...d.querySelectorAll(sel)].find(x=>x.textContent.replace(/[☐☑✓✗]/g,'').trim().startsWith(t));const selOpt=(s,t)=>{s.value=String([...s.options].findIndex(o=>o.textContent===t)-1);s.dispatchEvent(new w.Event('change'))};
+ byTxt('[data-hs]','a').click();byTxt('[data-hs]','b').click();byTxt('[data-hs]','c').click();check(d.querySelectorAll('[data-hs][aria-pressed="true"]').length===2,'select-N stops at N picks');
+ $(w,'#csChk').click();check(/Full credit/.test($(w,'.fb').textContent),'select-N with the right picks gets full credit');$(w,'#csNext').click();$(w,'#csList').click();
+ d.querySelector('[data-case="zz2"]').click();
+ check(!!$(w,'.hlt'),'highlight-in-table renders as a table');byTxt('[data-hs]','pulse 130').click();$(w,'#csChk').click();$(w,'#csNext').click();
+ const mgB=(g,t)=>[...d.querySelectorAll(`[data-mg^="${g},"]`)].find(x=>x.textContent.includes(t));mgB(0,'a').click();check($(w,'#csChk').disabled,'grouping needs a pick in every group');mgB(1,'d').click();$(w,'#csChk').click();$(w,'#csNext').click();
+ const cz=[...d.querySelectorAll('[data-cz]')];selOpt(cz[0],'a');selOpt(cz[1],'d');$(w,'#csChk').click();$(w,'#csNext').click();
+ const dz=[...d.querySelectorAll('[data-cz]')];selOpt(dz[0],'give');selOpt(dz[1],'hold');$(w,'#csChk').click();$(w,'#csNext').click();
+ $(w,'[data-dz="1"]').click();byTxt('[data-dt]','y').click();byTxt('[data-dt]','x').click();check(/x/.test($(w,'[data-dz="0"]').textContent)&&/y/.test($(w,'[data-dz="1"]').textContent),'drag-and-drop: tap a blank, then a word, places it there');
+ $(w,'[data-dz="0"]').click();check(!/x/.test($(w,'[data-dz="0"]').textContent)&&!byTxt('[data-dt]','x').disabled,'tapping a filled blank clears it and frees the word');byTxt('[data-dt]','x').click();$(w,'#csChk').click();$(w,'#csNext').click();
+ const rowOf=t=>[...d.querySelectorAll('.mx tbody tr')].findIndex(r=>r.cells[0].textContent===t);const cb=(r,c)=>d.querySelector(`[data-mx="${rowOf(r)},${c}"]`);
+ cb('r1',0).checked=true;cb('r1',0).dispatchEvent(new w.Event('change'));check($(w,'#csChk').disabled,'multiple-response matrix needs a pick in every column');
+ cb('r2',1).checked=true;cb('r2',1).dispatchEvent(new w.Event('change'));$(w,'#csChk').click();$(w,'#csNext').click();
+ check(/10\/10/.test($(w,'.big').textContent),'a case using every new item type scores full marks when answered right (got '+$(w,'.big').textContent+')');}
 
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
