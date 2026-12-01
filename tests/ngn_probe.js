@@ -1,6 +1,6 @@
 // Drives every case study in a page (default /tmp/scratch.html) to the end, answering with the first options.
 const {JSDOM}=require('jsdom');const fs=require('fs');const html=fs.readFileSync(process.argv[2]||'/tmp/scratch.html','utf8');const errs=[];
-const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/#cases',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message));w.localStorage.setItem('termwise.v1','{"intro":true}')}});
+const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/#cases',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.__fastTaps=true;w.addEventListener('error',e=>errs.push(e.message));w.localStorage.setItem('termwise.v1','{"intro":true}')}});
 const w=dom.window,d=w.document,$=s=>d.querySelector(s);
 console.log('list cases',d.querySelectorAll('[data-case]').length);
 for(const b of [...d.querySelectorAll('[data-case]')].map(b=>b.dataset.case)){d.querySelector(`[data-case="${b}"]`).click();let n=0,stuck=false;

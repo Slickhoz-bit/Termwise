@@ -5,7 +5,7 @@ const errs=[],ok=m=>console.log('ok  '+m),bad=m=>errs.push('FAIL '+m);
 const check=(c,m)=>c?ok(m):bad(m);
 function load(opts={}){
   const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/'+(opts.hash||''),pretendToBeVisual:true,beforeParse(w){
-    w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push('page error: '+e.message));
+    w.scrollTo=()=>{};w.__fastTaps=true;w.addEventListener('error',e=>errs.push('page error: '+e.message));
     if(opts.storage!==undefined)w.localStorage.setItem('termwise.v1',opts.storage);
     if(opts.session!==undefined)w.localStorage.setItem('termwise.v1.session',opts.session);
     if(opts.native)w.Android=opts.native(w)}});
@@ -564,6 +564,19 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  cb('r1',0).checked=true;cb('r1',0).dispatchEvent(new w.Event('change'));check($(w,'#csChk').disabled,'multiple-response matrix needs a pick in every column');
  cb('r2',1).checked=true;cb('r2',1).dispatchEvent(new w.Event('change'));$(w,'#csChk').click();$(w,'#csNext').click();
  check(/10\/10/.test($(w,'.big').textContent),'a case using every new item type scores full marks when answered right (got '+$(w,'.big').textContent+')');}
+
+// 46. Fixes from the pre-release review
+{const html2=html;const i=html2.indexOf('DRUGS_RAW=`')+11,j=html2.indexOf('`',i);const bad=html2.slice(i,j).split('\n').filter(l=>l.trim()).flatMap(l=>l.split('|')).filter(f=>f.split('; ').some(x=>(x.match(/\(/g)||[]).length!==(x.match(/\)/g)||[]).length));
+ check(!bad.length,'no drug-card list item is split inside parentheses ('+bad.slice(0,2).join(' / ')+')');
+ const T=load().__TW;const linked=T.NGN.flatMap(c=>c.items.filter(it=>it.type==='cloze'&&it.key.length===2&&/as (evidenced|shown) by \{1\}|because \{1\}|sign of \{1\}|spreads by \{1\}|involve the \{1\}/.test(it.text)).map(()=>c.id));
+ check(!linked.length,'linked "X as evidenced by Y" drop-downs are scored as rationale items ('+linked.join(',')+')');
+ check(!T.NGN.some(c=>c.items.some(it=>/drag/i.test(it.stem||''))),'no item tells the student to drag (the app uses tap to place)');}
+{const w=load({storage:JSON.stringify({intro:true,updated:1}),hash:'#cases'});w.__fastTaps=false;const T=w.__TW,d=w.document;
+ T.NGN.push({id:'zz9',kind:'single',area:'rr',title:'Guard test',client:'c',tabs:[{name:'N',text:'x'}],items:[{type:'mc',step:'act',stem:'s',opts:['a','b','c','d'],key:0,rationale:'r',source:'text'}]});
+ let clk=1e12;w.Date.now=()=>clk;go(w,'review');go(w,'cases');d.querySelector('[data-case="zz9"]').click();[...d.querySelectorAll('[data-hp]')].find(b=>b.textContent.startsWith('a')).click();$(w,'#csChk').click();
+ const opt=[...d.querySelectorAll('[data-hp]')];check(!!$(w,'#csNext'),'feedback shows after submit');$(w,'#csNext').click();check(!!$(w,'#csNext'),'a second tap right after Submit does not skip the feedback');
+ clk+=1000;$(w,'#csNext').click();
+ const before=$(w,'h2').textContent;$(w,'#csList').click();check($(w,'h2').textContent===before&&/results/.test(before),'a double tap on Next does not skip past the results screen');}
 
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
