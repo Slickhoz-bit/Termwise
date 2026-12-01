@@ -101,30 +101,6 @@ jobs:
           name: apk-unsigned
           path: Termwise-unsigned.apk
 
-      - name: Site files
-        run: |
-          mkdir site
-          cp index.html sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png .nojekyll site/
-          # A per-version copy: its URL is new on every release, so no download cache can serve an older page.
-          cp index.html "site/page-${{ steps.stamp.outputs.page }}.html"
-          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then code=${{ steps.ver.outputs.code }}; else code=0; fi
-          cat > site/version.json <<JSON
-          {
-            "pageVersion": ${{ steps.stamp.outputs.page }},
-            "pageUrl": "https://raw.githubusercontent.com/${{ github.repository }}/release/page-${{ steps.stamp.outputs.page }}.html",
-            "apkVersionCode": $code,
-            "apkVersionName": "${{ steps.ver.outputs.name }}",
-            "apkUrl": "https://github.com/${{ github.repository }}/releases/download/latest/Termwise.apk",
-            "commit": "${{ github.sha }}"
-          }
-          JSON
-          python3 -c "import json;json.load(open('site/version.json'))"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: site
-          path: site
-          include-hidden-files: true
-
   sign:
     needs: android
     if: needs.android.outputs.signed == 'true'
@@ -180,17 +156,51 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.jks"
 
   release:
+    # Builds the published page from a clean checkout of the tested commit. Nothing from the android job (which ran
+    # third-party Gradle code) reaches the page that phones download.
     needs: [android, sign]
     if: always() && needs.android.result == 'success' && (needs.sign.result == 'success' || needs.sign.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      promote: ${{ steps.promote.outputs.promote }}
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Stamp page version
+        run: |
+          page=${{ needs.android.outputs.page }}
+          sed -i "s/name=\"tw-page-version\" content=\"[0-9]*\"/name=\"tw-page-version\" content=\"$page\"/" index.html
+          grep -q "name=\"tw-page-version\" content=\"$page\"" index.html
+          sed -i "s/const CACHE = \"termwise-v[0-9a-z]*\"/const CACHE = \"termwise-v$page\"/" sw.js
+      - name: Site files
+        run: |
+          mkdir site
+          cp index.html sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png .nojekyll site/
+          # A per-version copy: its URL is new on every release, so no download cache can serve an older page.
+          cp index.html "site/page-${{ needs.android.outputs.page }}.html"
+          if [ "${{ needs.android.outputs.signed }}" = "true" ]; then code=${{ needs.android.outputs.code }}; else code=0; fi
+          cat > site/version.json <<JSON
+          {
+            "pageVersion": ${{ needs.android.outputs.page }},
+            "pageUrl": "https://raw.githubusercontent.com/${{ github.repository }}/release/page-${{ needs.android.outputs.page }}.html",
+            "apkVersionCode": $code,
+            "apkVersionName": "${{ needs.android.outputs.name }}",
+            "apkUrl": "https://github.com/${{ github.repository }}/releases/download/latest/Termwise.apk",
+            "commit": "${{ github.sha }}"
+          }
+          JSON
+          python3 -c "import json;json.load(open('site/version.json'))"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: site
           path: site
+          include-hidden-files: true
+
       - name: Promote to the release branch (over-the-air updates)
+        id: promote
         run: |
           # Never move phones backwards: skip if the release branch already holds this or a newer page.
           current=$(curl -fsSL "https://api.github.com/repos/${{ github.repository }}/contents/version.json?ref=release" \
@@ -198,7 +208,7 @@ jobs:
             | python3 -c "import json,sys;print(json.load(sys.stdin).get('pageVersion',0))" 2>/dev/null || echo 0)
           if [ "$current" -ge "${{ needs.android.outputs.page }}" ]; then
             echo "::warning::release branch already has page $current; not replacing it with ${{ needs.android.outputs.page }} (an older commit was re-run)"
-            exit 0
+            echo "promote=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           cd site
           git init -q -b release
@@ -207,10 +217,12 @@ jobs:
           git add -A
           git commit -q -m "Release page ${{ github.run_number }} from ${{ github.sha }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" release
+          echo "promote=true" >> "$GITHUB_OUTPUT"
 
   pages:
-    needs: [android, sign]
-    if: always() && needs.android.result == 'success' && (needs.sign.result == 'success' || needs.sign.result == 'skipped')
+    # Only when the release job promoted this page, so re-running an old workflow can't roll the website back.
+    needs: [release]
+    if: always() && needs.release.outputs.promote == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

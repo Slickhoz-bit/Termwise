@@ -7,7 +7,10 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  const net = fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; });
+  // A server error (e.g. a GitHub Pages outage) counts as no network, so the cached app is shown instead.
+  const net = fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }
+    if (r.status >= 500) return caches.match(req).then(c => c || (req.mode === "navigate" ? caches.match("index.html") : null)).then(c => c || r);
+    return r; });
   const cached = () => caches.match(req).then(r => r || (req.mode === "navigate" ? caches.match("index.html") : undefined));
   const slow = new Promise(res => setTimeout(res, 3000)).then(cached);
   e.respondWith(Promise.race([net.catch(cached), slow.then(r => r || net)]).then(r => r || net));

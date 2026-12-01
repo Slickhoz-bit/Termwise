@@ -59,7 +59,8 @@ import java.util.regex.Pattern;
 public class MainActivity extends Activity {
 
     private static final String TAG = "Termwise";
-    private static final String UPDATE_URL = "https://raw.githubusercontent.com/Slickhoz-bit/Termwise/release/version.json";
+    private static final String RELEASE_BASE = "https://raw.githubusercontent.com/Slickhoz-bit/Termwise/release/";
+    private static final String UPDATE_URL = RELEASE_BASE + "version.json";
     private static final long CHECK_EVERY_MS = 3L * 3600 * 1000;
     private static final int REQ_MIC = 7;
     private static final int REQ_DIALOG = 8;
@@ -264,7 +265,11 @@ public class MainActivity extends Activity {
                 String name = v.optString("apkVersionName", "");
                 boolean any = false;
                 if (page > Math.max(builtinPage, prefs.getInt("pageVersion", 0)) && page > prefs.getInt("badPage", 0) && v.has("pageUrl")) {
-                    String html = fetch(v.getString("pageUrl") + "?t=" + System.currentTimeMillis());
+                    String pu = v.getString("pageUrl");
+                    // Only pages from this app's own release branch; any other address is refused.
+                    if (!pu.startsWith(RELEASE_BASE) || !pu.substring(RELEASE_BASE.length()).matches("page-[0-9]+\\.html"))
+                        throw new Exception("The update address is not Termwise's own, so it was not used.");
+                    String html = fetch(pu + "?t=" + System.currentTimeMillis());
                     if (looksLikePage(html) && pageVersionOf(html) == page) {
                         File dir = new File(getFilesDir(), "page");
                         dir.mkdirs();
@@ -279,7 +284,7 @@ public class MainActivity extends Activity {
                         }
                     } else emit("update", "error:The downloaded update failed its safety check, so it was not applied.");
                 }
-                if (code > myVersionCode() && apkUrl.startsWith("https://")) {
+                if (code > myVersionCode() && apkUrl.startsWith("https://github.com/Slickhoz-bit/Termwise/releases/")) {
                     emit("update", "apk:" + name + "|" + apkUrl);
                     any = true;
                 }

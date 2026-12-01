@@ -17,7 +17,7 @@
    PICTURE: the live review card, the term split into coloured prefix / combining form / suffix segments.
    COLOUR and TYPE: scrub teal field, white ground, violet prefixes, teal roots, rose suffixes; Atkinson Hyperlegible.
    LAYOUT: slim teal bar with stats, one calm column of work, tab bar fixed at the bottom on phones. */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--ld1:light-dark(#d4ecec,#1f4446);--ld2:light-dark(#e3f2f2,#183638);--ld3:light-dark(#fff4e5,#3a2a12);
 --bg:light-dark(#ffffff,#0d1718);--soft:light-dark(#f1f6f6,#152325);--line:light-dark(#d5e2e2,#25393b);
 --ink:light-dark(#10292b,#e7f1f1);--mute:light-dark(#4d6567,#9db3b4);
 --teal:light-dark(#0b6e75,#0f7d85);--tealT:light-dark(#0b6e75,#5fd0d7);
@@ -67,7 +67,7 @@ nav a[aria-current=page]{color:var(--tealT)}
 .parts .t{font-size:13px;color:var(--mute);display:block}
 .def{font-size:19px;margin:10px 0 4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit}
+.btn{min-height:46px;padding:4px 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;white-space:normal;text-align:center;line-height:1.25;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit}
 .btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
 .btn.ghost{background:transparent}
 .btn:disabled{opacity:.45;cursor:default}
@@ -124,11 +124,11 @@ table.rules th,table.rules td{text-align:left;padding:8px 6px;border-bottom:1px 
 :root{--edge:light-dark(#9bb3b4,#4d6b6e)}
 nav a{position:relative}
 nav a svg{padding:2px 14px;border-radius:999px;box-sizing:content-box}
-nav a[aria-current=page] svg{background:light-dark(#d4ecec,#1f4446)}
+nav a[aria-current=page] svg{background:var(--ld1)}
 nav a[aria-current=page]{color:var(--tealT)}
 header :focus-visible{outline-color:#fff}
 .btn,.chip{border-color:var(--edge)}
-.chip[aria-pressed=true],.chip[aria-selected=true]{background:light-dark(#d4ecec,#1f4446);border-color:var(--teal);color:var(--ink);font-weight:700}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ld1);border-color:var(--teal);color:var(--ink);font-weight:700}
 .chip[aria-pressed=true]::before,.chip[aria-selected=true]::before{content:"✓ ";color:var(--tealT)}
 .btn:disabled,.btn[disabled]{opacity:1;background:var(--soft);border-color:var(--line);color:var(--mute)}
 .segtab{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin:0 0 14px}
@@ -138,7 +138,7 @@ header :focus-visible{outline-color:#fff}
 .utabs button{flex:1 1 auto;min-height:46px;padding:0 6px;border:0;background:none;color:var(--mute);font-weight:700;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
 .utabs button[aria-selected=true]{color:var(--tealT);border-bottom-color:var(--teal)}
 .grades{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;background:var(--card,var(--bg));padding:6px 0;border-radius:12px}
-.grades button.g2{background:light-dark(#d4ecec,#1f4446);border-color:var(--teal)}
+.grades button.g2{background:var(--ld1);border-color:var(--teal)}
 .calc{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;max-width:none;margin:0;border-radius:18px 18px 0 0;background:var(--bg,#fff);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:8px 12px;max-height:52vh;overflow:auto}.calc .cdisp{min-height:40px;padding:4px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.calc .cres{font-size:22px}.calc .ckeys{gap:5px}.calc .ckeys button{min-height:42px;font-size:19px}.calc .row{margin-top:6px}.calc .row .btn{flex:1}#app.calcopen{padding-bottom:52vh}
 .calc #calcUse{background:var(--teal);border-color:var(--teal);color:#fff;flex:1}
 .calc #calcUse:disabled{background:var(--soft);color:var(--mute);border-color:var(--line)}
@@ -161,7 +161,7 @@ header :focus-visible{outline-color:#fff}
 .meter.thin{height:5px;margin:4px 0 0;background:var(--line)}
 .tdh b{color:var(--ink)}
 .srow{width:100%;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.srow[aria-pressed=true]{background:light-dark(#e3f2f2,#183638);font-weight:700}
+.srow[aria-pressed=true]{background:var(--ld2);font-weight:700}
 .srow .sname{flex:1;display:flex;flex-direction:column}.srow .sname small{font-size:13px;color:var(--mute);font-weight:400}
 .srow .scnt{font-size:13px;color:var(--mute);white-space:nowrap}.srow .schk{color:var(--tealT);font-weight:800}
 .srow.mix{border:1px solid var(--line);border-radius:12px;margin:10px 0 6px}
@@ -172,7 +172,7 @@ header :focus-visible{outline-color:#fff}
 .sgrp .srow:last-child{border-bottom:0}
 
 .qbanner{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px;border:0;border-radius:14px;background:var(--teal);color:#fff;text-align:left;font:inherit;cursor:pointer;margin:4px 0 10px}
-.qbanner .qi{background:rgba(255,255,255,.16);color:#fff}.qbanner .qt small{color:#e2f3f3}
+.qbanner .qi{background:rgba(255,255,255,.16);color:#fff}.qbanner .qt small{color:#fff}
 .qi{width:40px;height:40px;flex:none;border-radius:12px;background:var(--bg,#fff);color:var(--tealT);display:flex;align-items:center;justify-content:center}
 .qt{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.25}.qt b{font-size:16px}.qt small{font-size:14px;color:var(--mute)}
 .qchev{font-size:24px;color:var(--mute);line-height:1}.qbanner .qchev{color:#fff}
@@ -184,13 +184,13 @@ header :focus-visible{outline-color:#fff}
 .qbadge{font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--bg,#fff)}
 .qtop{display:flex;align-items:center;gap:6px;margin-bottom:8px}.qtop h2{margin:0}
 .qbackb{min-width:44px;min-height:44px;border:0;background:none;font-size:32px;line-height:1;color:inherit;cursor:pointer;margin-left:-8px}
-.segb{display:flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}.segb button{flex:1;min-height:44px;border:0;border-right:1px solid var(--edge);background:none;color:inherit;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.segb button:last-child{border-right:0}
-.segb button[aria-pressed=true]{background:light-dark(#d4ecec,#1f4446)}.segb button:disabled{color:var(--mute);opacity:.6}
+.segb{display:flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}.segb button{flex:1;min-height:44px;padding:2px 2px;letter-spacing:-.01em;line-height:1.2;border:0;border-right:1px solid var(--edge);background:none;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.segb button:last-child{border-right:0}
+.segb button[aria-pressed=true]{background:var(--ld1)}.segb button:disabled{color:var(--mute);opacity:.6}
 .ckhd{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px}
 .ckl{background:var(--soft);border-radius:14px;overflow:hidden}.ckr{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-bottom:1px solid var(--line);cursor:pointer}.ckr:last-child{border-bottom:0}.ckr span{flex:1;font-size:15px}.ckr small{color:var(--mute);font-size:13px}
 .ckr input{width:22px;height:22px;accent-color:var(--teal);flex:none}
 .swr{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;background:var(--soft);border-radius:14px;margin-top:14px;cursor:pointer}.swr span{flex:1;display:flex;flex-direction:column;font-weight:700}.swr small{font-weight:400;color:var(--mute);font-size:13px}.swr input{width:24px;height:24px;accent-color:var(--teal)}
-.leech{background:light-dark(#fff4e5,#3a2a12);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}.mtip{background:var(--soft);border-left:4px solid var(--teal);border-radius:8px;padding:8px 10px;margin:10px 0 0}.notebox{margin-top:8px}.plist{list-style:none;padding:0;margin:0}.plist li{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line)}.plist li span{flex:1;display:flex;flex-direction:column}.plist small{color:var(--mute);font-size:13px}
+.leech{background:var(--ld3);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}.mtip{background:var(--soft);border-left:4px solid var(--teal);border-radius:8px;padding:8px 10px;margin:10px 0 0}.notebox{margin-top:8px}.plist{list-style:none;padding:0;margin:0}.plist li{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line)}.plist li span{flex:1;display:flex;flex-direction:column}.plist small{color:var(--mute);font-size:13px}
 .wkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:14px}.wkbar .chip{min-height:38px;flex:none}
 .strat summary{min-height:48px;display:flex;align-items:center;cursor:pointer}.strat ul{margin:6px 0 0;padding-left:20px}.strat li{margin:0 0 6px}
 .whyn{margin-top:10px;color:var(--ink)}.whyn summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--tealT);font-weight:700}.whyn ul{margin:4px 0 0;padding-left:18px}.whyn li{margin:0 0 8px}.whyn li.yours{border-left:3px solid var(--bad);padding-left:8px;margin-left:-11px;list-style:none}
@@ -199,6 +199,13 @@ header :focus-visible{outline-color:#fff}
 .csf{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 6px;padding-bottom:4px}.csf .chip{flex:none}
 .csst{flex:none;font-size:13px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--soft)}.csst.ok{color:var(--ok)}.csst.lo{color:var(--bad)}.csst.nw{color:var(--tealT)}.wkplan{padding-left:0;list-style:none;margin:0}.wkplan>li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:2px}.wkplan>li.now{border:2px solid var(--teal)}.wkplan span{color:var(--mute);font-size:14px}.wkplan ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 .pic{margin:4px 0 8px;color:var(--ink)}.pic svg{width:100%;height:auto;max-height:240px;display:block}
+
+/* Older browsers (Safari before 17.5, so all iOS 16 phones; Chrome/WebView before 123) don't know light-dark().
+   They get plain light colours, and dark ones when the phone or the Theme setting asks for dark. */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#ffffff;--soft:#f1f6f6;--line:#d5e2e2;--ink:#10292b;--mute:#4d6567;--teal:#0b6e75;--tealT:#0b6e75;--pre:#6d3fd6;--root:#0b6e75;--suf:#d3204f;--vow:#7b8b8c;--ok:#137a3a;--bad:#c0263f;--warn:#9a5b00;--edge:#9bb3b4;--ld1:#d4ecec;--ld2:#e3f2f2;--ld3:#fff4e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1718;--soft:#152325;--line:#25393b;--ink:#e7f1f1;--mute:#9db3b4;--teal:#0f7d85;--tealT:#5fd0d7;--pre:#b49cff;--root:#5fd0d7;--suf:#ff7d9c;--vow:#8ea2a3;--ok:#5fd38b;--bad:#ff7d8f;--warn:#f3b65b;--edge:#4d6b6e;--ld1:#1f4446;--ld2:#183638;--ld3:#3a2a12}}
+:root[data-theme=dark]{--bg:#0d1718;--soft:#152325;--line:#25393b;--ink:#e7f1f1;--mute:#9db3b4;--teal:#0f7d85;--tealT:#5fd0d7;--pre:#b49cff;--root:#5fd0d7;--suf:#ff7d9c;--vow:#8ea2a3;--ok:#5fd38b;--bad:#ff7d8f;--warn:#f3b65b;--edge:#4d6b6e;--ld1:#1f4446;--ld2:#183638;--ld3:#3a2a12}}
 </style>
 </head>
 <body>
@@ -206,13 +213,13 @@ header :focus-visible{outline-color:#fff}
 <h1>Termwise<span>medical terminology</span></h1>
 <div class="stats" aria-label="Study stats"><div><b id="stDue">0</b>due</div><div><b id="stSeen">0</b>learned</div><div><b id="stStreak">0</b>streak</div></div><a class="gear" href="#settings" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </div><div class="upd" id="upd" hidden></div></header>
+<main id="app"></main>
 <nav id="nav" aria-label="Sections">
 <a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
 <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Practice</a>
 <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Look up</a>
 <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
 </nav>
-<main id="app"></main>
 <div class="sr" id="live" role="status" aria-live="polite"></div>
 
 <script>
@@ -4517,7 +4524,7 @@ function normalize(v){const s=fresh();if(!isObj(v))return s;
   if(isObj(v.qa))for(const[k,x]of Object.entries(v.qa))if(AREA_NAMES[k]&&isObj(x)&&num(x.n)&&num(x.c))s.qa[k]={n:x.n,c:Math.min(x.c,x.n)};
   if(isObj(v.rt))for(const k of["c","p"])if(Array.isArray(v.rt[k]))s.rt[k]=v.rt[k].filter(x=>num(x)&&x>0&&x<6e4).slice(-200);
   if(isObj(v.dc)&&num(v.dc.d)&&num(v.dc.n))s.dc={d:v.dc.d,n:Math.max(0,v.dc.n)};
-  const tri=a=>Array.isArray(a)&&a.length===3&&a.every(num);
+  const tri=a=>Array.isArray(a)&&(a.length===3||a.length===4)&&a.every(num);
   if(Array.isArray(v.qlog))s.qlog=v.qlog.filter(x=>tri(x)&&AREA_KEYS[x[1]]).slice(-3000);
   if(Array.isArray(v.rlog))s.rlog=v.rlog.filter(tri).slice(-4000);
   if(Array.isArray(v.miss)){const ids=new Set(SCEN.map(q=>q.id));s.miss=[...new Set(v.miss.filter(x=>typeof x==="string"&&ids.has(x)))].slice(-300)}
@@ -4530,8 +4537,11 @@ function normalize(v){const s=fresh();if(!isObj(v))return s;
   if(isObj(v.ngn))for(const[k,x]of Object.entries(v.ngn))if(typeof k==="string"&&k.length<40&&isObj(x)&&num(x.p)&&num(x.m)&&x.m>0)s.ngn[k]={p:Math.min(x.p,x.m),m:x.m,d:num(x.d)?x.d:0};
   s.intro=!!v.intro;s.resetAt=num(v.resetAt)?v.resetAt:0;s.updated=num(v.updated)?v.updated:0;return s}
 /* Merges two states card by card, so progress made on two devices is never overwritten wholesale. */
+/* Log entries carry an id (4th item), so answers made the same day on two devices are combined, not one side dropped.
+   Older entries without ids fall back to keeping the fuller side of that day. */
+const logId=()=>Math.floor(Math.random()*2147483647);
 const mergeLog=(x,y,cap)=>{const by=new Map();[x,y].forEach((arr,s)=>arr.forEach(e=>{if(!by.has(e[0]))by.set(e[0],[[],[]]);by.get(e[0])[s].push(e)}));
-  return[...by.keys()].sort((p,q)=>p-q).flatMap(k=>{const[p,q]=by.get(k);return p.length>=q.length?p:q}).slice(-cap)};
+  return[...by.keys()].sort((p,q)=>p-q).flatMap(k=>{const[p,q]=by.get(k);if([...p,...q].every(e=>e.length===4)){const ids=new Set(p.map(e=>e[3]));return[...p,...q.filter(e=>!ids.has(e[3]))]}return p.length>=q.length?p:q}).slice(-cap)};
 /* restore=true: an explicit backup restore. Settings come from the backup when this phone still has default settings. */
 const FSIZES=[90,100,112,125];
 /* Display: light/dark/automatic theme and text size (scales the page content; the header and tab bar stay put). */
@@ -4542,7 +4552,7 @@ function merge(a,b,restore){a=normalize(a);b=normalize(b);const m=fresh();const 
   m.days=[...new Set([...a.days,...b.days])].sort((p,q)=>p-q).slice(-400);
   m.nt=a.nt.d===b.nt.d?{d:a.nt.d,n:Math.max(a.nt.n,b.nt.n)}:(a.nt.d>b.nt.d?a.nt:b.nt);m.dc=a.dc.d===b.dc.d?{d:a.dc.d,n:Math.max(a.dc.n,b.dc.n)}:(a.dc.d>b.dc.d?a.dc:b.dc);for(const k of["c","p"])m.rt[k]=(a.rt[k].length>=b.rt[k].length?a.rt[k]:b.rt[k]).slice();
   if(m.resetAt){const rd=Math.floor(m.resetAt/864e5)-1;for(const s of[a,b]){s.qlog=s.qlog.filter(x=>x[0]>rd);s.rlog=s.rlog.filter(x=>x[0]>rd);for(const k in s.ngn)if(s.ngn[k].d<=m.resetAt)delete s.ngn[k];if(s.updated<=m.resetAt)s.miss=[]}}
-  m.marks=[...new Set([...a.marks,...b.marks])].slice(-500);m.notes=Object.assign({},b.notes,a.notes);m.susp=newer.susp.slice();m.seenQ=Object.assign({},b.seenQ);for(const[k,x]of Object.entries(a.seenQ))m.seenQ[k]=Math.max(x,m.seenQ[k]||0);
+  m.marks=[...new Set([...a.marks,...b.marks])].slice(-500);m.notes=Object.assign({},b.notes,a.notes);m.susp=restore?[...new Set([...a.susp,...b.susp])]:newer.susp.slice();m.seenQ=Object.assign({},b.seenQ);for(const[k,x]of Object.entries(a.seenQ))m.seenQ[k]=Math.max(x,m.seenQ[k]||0);
   m.reports=[...a.reports,...b.reports.filter(r=>!a.reports.some(q=>q.d===r.d&&q.id===r.id))].sort((p,q)=>p.d-q.d).slice(-100);
   m.qlog=mergeLog(a.qlog,b.qlog,3000);m.rlog=mergeLog(a.rlog,b.rlog,4000);m.miss=[...new Set([...a.miss,...b.miss])].slice(-300);m.missD={};for(const id of m.miss){const x=a.missD[id],y=b.missD[id];const z=!x?y:!y?x:(x.st<=y.st?x:y);if(z)m.missD[id]=z}
   for(const k of new Set([...Object.keys(a.ngn),...Object.keys(b.ngn)])){const x=a.ngn[k],y=b.ngn[k];m.ngn[k]=!x?y:!y?x:(x.d>=y.d?x:y)}
@@ -4550,11 +4560,12 @@ function merge(a,b,restore){a=normalize(a);b=normalize(b);const m=fresh();const 
   const pristine=s=>JSON.stringify(s.set)===JSON.stringify(fresh().set)||!Object.keys(s.cards).length;const src=restore&&pristine(a)?b:newer;
   m.set=JSON.parse(JSON.stringify(src.set));if(!m.set.exam)m.set.exam=a.set.exam||b.set.exam;m.calc=JSON.parse(JSON.stringify(src.calc));
   for(const k of new Set([...Object.keys(a.calc.fade),...Object.keys(b.calc.fade)])){const x=a.calc.fade[k],y=b.calc.fade[k];m.calc.fade[k]=!x?y:!y?x:(x.l>=y.l?x:y)}
-  m.labs=Object.assign({},b.labs,a.labs);for(const k of new Set([...Object.keys(a.qa),...Object.keys(b.qa)])){const x=a.qa[k]||{n:0,c:0},y=b.qa[k]||{n:0,c:0};m.qa[k]=x.n>=y.n?x:y}m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
+  m.labs=Object.assign({},b.labs,a.labs);for(const k of new Set([...Object.keys(a.qa),...Object.keys(b.qa)])){const x=a.qa[k]||{n:0,c:0},y=b.qa[k]||{n:0,c:0},base=x.n>=y.n?a:b,z=x.n>=y.n?x:y,i=AREA_KEYS.indexOf(k);
+    const cnt=l=>{let n=0,c=0;for(const e of l)if(e[1]===i){n++;if(e[2])c++}return[n,c]},[mn,mc]=cnt(m.qlog),[bn,bc]=cnt(base.qlog);m.qa[k]={n:z.n+Math.max(0,mn-bn),c:z.c+Math.max(0,mc-bc)}}m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
 /* Dosage problem types that saved settings may name. Defined here because saved data is read before the generators below exist; a test checks it matches DOSE. */
 const DOSE_KEYS=["tab","liq","wt","mlhr","gtt","time","conv","recon","im","hep","ins","peds"];
-let S=fresh();
-try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".backup",raw)}catch(x){}S=fresh()}
+let S=fresh(),LOADFAIL=false;
+try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){try{const raw=localStorage.getItem(KEY);if(raw){localStorage.setItem(KEY+".backup",raw);LOADFAIL=true}}catch(x){}S=fresh()}
 
 /* ======================= HELPERS ======================= */
 const $=q=>document.querySelector(q);
@@ -4642,8 +4653,19 @@ if(NATIVE)setupDict(nativeDict());else if(window.top===window)setupDict(webDict(
 /* ======================= SAVE + SYNC ======================= */
 let dbRef=null,writing=Promise.resolve(),wt=0,syncText="Progress is saved on this device.";
 const syncMsg=t=>{syncText=t;const e=$("#sync");if(e)e.textContent=t};
-function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+/* seenUpd: the newest save this tab knows about. If another tab (or window) saved since, its progress is merged in first,
+   so two open copies of the app never erase each other's work. */
+let seenUpd=S.updated,saveFail=false;
+function otherTab(){try{const raw=localStorage.getItem(KEY);if(!raw)return null;const o=JSON.parse(raw);return o&&num(o.updated)&&o.updated>seenUpd?o:null}catch(e){return null}}
+function save(){S.updated=Date.now();const o=otherTab();if(o){S.updated=Math.max(S.updated,o.updated+1);S=merge(S,o)}seenUpd=S.updated;
+  try{localStorage.setItem(KEY,JSON.stringify(S));if(saveFail){saveFail=false;saveWarn()}}catch(e){if(!saveFail){saveFail=true;saveWarn()}}
   if(dbRef){clearTimeout(wt);wt=setTimeout(push,1500)}stats()}
+/* Storage can fail (full, or a private window). Say so plainly and offer a backup file, instead of claiming it saved. */
+function saveWarn(){let b=document.getElementById("savewarn");if(!saveFail){if(b)b.remove();syncMsg("Progress is saved on this device.");return}
+  syncMsg("This device isn't saving your progress right now. Save a backup file in Settings so you don't lose it.");
+  if(!b){b=document.createElement("div");b.id="savewarn";b.className="upd";b.setAttribute("role","alert");b.innerHTML='<span>Your progress isn\'t being saved on this device (storage is full or blocked). Save a backup file now.</span><a class="btn" href="#gear">Settings</a>';const h=document.querySelector("header");if(h)h.appendChild(b)}}
+window.addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(o&&num(o.updated)&&o.updated>seenUpd){S=merge(S,o);seenUpd=S.updated;stats()}}catch(x){}});
+if(!NATIVE&&navigator.storage&&navigator.storage.persist)try{navigator.storage.persist().catch(()=>{})}catch(e){}
 function push(){writing=writing.then(async()=>{let remote=null;try{const s=await dbRef.get();if(s.exists)remote=JSON.parse(s.data().json)}catch(e){}
     if(remote){S=merge(S,remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
     await dbRef.set({json:JSON.stringify(S),updated:S.updated});syncMsg("Progress synced to your account.")})
@@ -4841,8 +4863,14 @@ const backupHTML=()=>`<p class="note" style="margin-top:0">Saves your progress t
   ${!NATIVE?`<input type="file" id="bkFile" accept="application/json,.json" hidden>`:""}
   <details><summary>Copy or paste backup text instead</summary><textarea id="bkText" rows="4" style="width:100%;font-size:13px" aria-label="Backup text"></textarea>
   <div class="row"><button class="btn" id="bkCopy">Show and copy my backup</button><button class="btn" id="bkPaste">Restore pasted text</button></div></details>
+  ${keptCopy()?`<div class="row"><button class="btn" id="bkOld">Restore the copy kept when loading failed</button></div>`:""}
   <p class="note" id="bkSt" role="status">${esc(bkMsg)}</p>`;
+/* The copy kept when saved progress couldn't be read at start-up (see LOADFAIL). */
+const keptCopy=()=>{try{return localStorage.getItem(KEY+".backup")}catch(e){return null}};
+function restoreKept(){const t=keptCopy();if(!t)return"There's no kept copy on this device.";const r=restoreText(t);
+  return r.startsWith("Restored")?r:"The kept copy is damaged and can't be read. If you saved a backup file, restore that instead."}
 function bindBackup(after){const st=m=>{bkMsg=m;const e=$("#bkSt");if(e)e.textContent=m};
+  if($("#bkOld"))$("#bkOld").onclick=()=>{bkMsg=restoreKept();after()};
   const name=`termwise-backup-${isoDay(day())}.json`;
   if($("#bkSave"))$("#bkSave").onclick=()=>{if(FILEIO){try{NATIVE.exportFile(name,backupText())}catch(e){st("Couldn't save the file. Use the copy option below.")}return}
     try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);st("Backup saved to your downloads.")}catch(e){st("Couldn't save the file. Use the copy option below.")}};
@@ -4933,8 +4961,8 @@ function settingsHTML(){
   <p class="note" style="margin-top:4px">With a date set, reviews get more frequent in the last month and every card comes up again before the exam. Your week-by-week plan is on <a href="#progress">Progress</a>.</p></section>
   <section class="sec"><h3>Backup and restore</h3>${backupHTML()}</section>
   ${remHTML()?`<section class="sec"><h3>Daily reminder</h3>${remHTML()}</section>`:""}
-  <section class="sec"><h3>Display</h3><p class="f" style="margin-top:0">Theme</p>${seg("data-th",[["auto","Automatic"],["light","Light"],["dark","Dark"]],S.set.theme)}
-  <p class="f">Text size</p>${seg("data-fs",[[90,"Small"],[100,"Normal"],[112,"Large"],[125,"Larger"]],S.set.fs)}<p class="note" style="margin-top:4px">Automatic follows your phone's light or dark setting.</p></section>
+  <section class="sec"><h3>Display</h3><p class="f" style="margin-top:0">Theme</p>${seg("data-th",[["auto","Auto"],["light","Light"],["dark","Dark"]],S.set.theme)}
+  <p class="f">Text size</p>${seg("data-fs",[[90,"Small"],[100,"Normal"],[112,"Large"],[125,"Larger"]],S.set.fs)}<p class="note" style="margin-top:4px">Auto follows your phone's light or dark setting.</p></section>
   <section class="sec"><h3>Reviewing cards</h3>
   <label class="f" for="np" style="margin-top:0">New cards per day</label><select id="np">${NP.map(n=>`<option ${n===S.set.np?"selected":""}>${n}</option>`).join("")}</select>
   <label class="f" for="rm">Review style</label><select id="rm">${RMS.map(([k,n])=>`<option value="${k}" ${k===S.set.rm?"selected":""}>${n}</option>`).join("")}</select>
@@ -5090,7 +5118,7 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
    ${shown&&kind==="t"?legend:""}`;
   if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("#show,h2")};const ix=$("#introEx");if(ix)ix.onchange=()=>{const n=ix.value?dayOfIso(ix.value):0,ok=num(n)&&n>=day()&&n<day()+3660;if(ix.value&&!ok){ix.value="";const m=$("#introMsg");if(m)m.textContent="Pick a date from today on.";return}S.set.exam=ok?n:0;save();const m=$("#introMsg");if(m)m.textContent=S.set.exam?"Exam date saved.":"";say(S.set.exam?"Exam date saved":"Exam date cleared")};
   if($("#hear"))$("#hear").onclick=()=>speak(kind==="t"?TBY[key].w:DBY[key].g);
-  if($("#show"))$("#show").onclick=()=>{shown=true;V.review(".grades [data-g='2']")};
+  if($("#show"))$("#show").onclick=()=>{shown=true;V.review(".grades [data-g='2']");const ab=$("#ansBack");if(ab)say("Answer: "+ab.textContent.replace(/\s+/g," ").trim().slice(0,400))};
   app.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{if(RV.done)return;const i=+b.dataset.ro;RV.pick=i;rvFinish(RV.opts[i]===RV.a)});
   if($("#rin")){$("#rin").addEventListener("input",()=>{if(!RV.onset)RV.onset=Date.now()},{once:true})}
   if($("#rform"))$("#rform").onsubmit=e=>{e.preventDefault();const v=$("#rin").value.trim();if(!v){focusOn("#rin");return}RV.typed=true;const s=rvMatch(qid,v);rvFinish(s>=(kind==="a"?1:.85),v,s)};
@@ -5101,9 +5129,11 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   bindSettings();focusOn(focus);
   if(shown)setTimeout(()=>{const ab=$("#ansBack"),gr=$(".grades");try{if(ab&&gr&&ab.getBoundingClientRect){const r=ab.getBoundingClientRect(),gt=innerHeight-76-gr.getBoundingClientRect().height;if(r.top>gt-40||r.top<0)window.scrollBy(0,r.top-Math.max(90,gt-r.height-12))}else if(gr&&gr.scrollIntoView)gr.scrollIntoView({block:"nearest"})}catch(e){}},80)};
-function grade(g){setTimeout(saveSession,0);const id=qid,wasNew=!S.cards[id];if(XSET()&&g>0)passSet().add(id);const extra=XSET()&&!wasNew&&dueOf(id)>day();if(!isNewCard(S.cards[id])&&!extra){const c0=S.cards[id];S.rlog.push([day(),c0.iv>=21?1:0,g>0?1:0]);if(S.rlog.length>4000)S.rlog=S.rlog.slice(-4000)}if(!(S.cards[id]&&S.cards[id].lr===day()))countDone();stopListening();RV.id=null;if(wasNew){newLeft();S.nt.n++}if(!extra)S.cards[id]=sched(S.cards[id],g);markDay();
+function grade(g){setTimeout(saveSession,0);const id=qid,wasNew=!S.cards[id];if(XSET()&&g>0)passSet().add(id);const extra=XSET()&&!wasNew&&dueOf(id)>day();if(!isNewCard(S.cards[id])&&!extra){const c0=S.cards[id];S.rlog.push([day(),c0.iv>=21?1:0,g>0?1:0,logId()]);if(S.rlog.length>4000)S.rlog=S.rlog.slice(-4000)}if(!(S.cards[id]&&S.cards[id].lr===day()))countDone();stopListening();RV.id=null;if(wasNew){newLeft();S.nt.n++}if(!extra)S.cards[id]=sched(S.cards[id],g);markDay();
   Q.shift();if(g===0)Q.splice(Math.min(3,Q.length),0,id);else if(g===1&&S.cards[id].iv===0)Q.splice(Math.min(6,Q.length),0,id);
-  qid=Q[0]||null;shown=false;save();say(["Again","Hard","Good","Easy"][g]+". "+(qid?Q.length+" left.":"Done for today."));V.review(qid?"#show,[data-ro],#rin":"h2")}
+  qid=Q[0]||null;shown=false;save();V.review(qid?"#show,[data-ro],#rin":"h2");
+  /* Screen readers: announce the next card too, since focus lands on its button rather than the card. */
+  const nt=qid&&$(".term");say(["Again","Hard","Good","Easy"][g]+". "+(qid?Q.length+" left. Next: "+(nt?nt.textContent.trim():""):"Done for today."))}
 function bindSettings(){document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.set.theme=b.dataset.th;save();applyLook();reSettings();focusOn(`[data-th="${S.set.theme}"]`)});document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{S.set.fs=+b.dataset.fs;save();applyLook();reSettings();focusOn(`[data-fs="${S.set.fs}"]`)});bindLabEdit(()=>{V.settings("#labReset");const d=$("#labD");if(d)d.open=true});const ca=$("#repCopyAll");if(ca)ca.onclick=()=>{copyText($("#repAll").value);say("Copied")};
   const pn=$("#planSet");if(pn)pn.onclick=()=>{S.set.np=+pn.dataset.np;save();qid=null;reSettings();say("New cards per day set to "+S.set.np)};bindSubj();const ed=$("#exd");if(ed)ed.onchange=()=>{const v=ed.value,n=v?dayOfIso(v):0;S.set.exam=num(n)&&n>=day()&&n<day()+3660?n:0;save();qid=null;reSettings();focusOn("#exd")};
   const ec=$("#exClear");if(ec)ec.onclick=()=>{S.set.exam=0;save();qid=null;reSettings();focusOn("#exd")};bindBackup(()=>{qid=null;reSettings()});const ag=$("#audGo");if(ag)ag.onclick=()=>{audStart();focusOn("#audP")};bindRem(()=>{const o=$("#setd")&&$("#setd").open;V.review("#remOn");if(o&&$("#setd"))$("#setd").open=true});document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;const s=S.set.sys;
@@ -5289,7 +5319,7 @@ function missRecord(sid,ok){if(!ok){if(!S.miss.includes(sid))S.miss.push(sid);S.
   if(S.miss.length>300){const drop=S.miss.slice(0,S.miss.length-300);S.miss=S.miss.slice(-300);drop.forEach(i=>delete S.missD[i])}}
 const missDue=()=>S.miss.filter(id=>!S.missD[id]||S.missD[id].due<=day());
 const missNext=()=>{const d=S.miss.map(id=>S.missD[id]?S.missD[id].due:0).filter(x=>x>day()).sort((a,b)=>a-b)[0];return d?d-day():0};
-function record(q,ok,R){countDone();markDay();if(q.sc&&q.sc.id)S.seenQ[q.sc.id]=day();const a=areaOf(q);if(!a)return;S.qlog.push([day(),AREA_KEYS.indexOf(a),ok?1:0]);if(S.qlog.length>3000)S.qlog=S.qlog.slice(-3000);
+function record(q,ok,R){countDone();markDay();if(q.sc&&q.sc.id)S.seenQ[q.sc.id]=day();const a=areaOf(q);if(!a)return;S.qlog.push([day(),AREA_KEYS.indexOf(a),ok?1:0,logId()]);if(S.qlog.length>3000)S.qlog=S.qlog.slice(-3000);
   const sid=q.sc&&q.sc.id;if(sid){missRecord(sid,ok)}const x=S.qa[a]||{n:0,c:0};x.n++;if(ok)x.c++;S.qa[a]=x;if(R)R.log.push({a,ok})}
 let TIMER=0;const stopTimer=()=>{clearInterval(TIMER);TIMER=0};
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`};
@@ -5331,7 +5361,7 @@ function makeQuiz(){
 /* Class names that are also true of drugs whose own class is worded differently (e.g. aspirin is a salicylate and an NSAID). */
 const ALSO=[[/nsaid|anti-inflammatory/,/salicylate|nsaid|cox-2/],[/antitubercular/,/rifamycin|antitubercular|antimycobacterial/],[/dopamine antagonist/,/antipsychotic|phenothiazine|dopamine/],[/antipsychotic/,/phenothiazine|antipsychotic/],[/glucocorticoid|corticosteroid/,/corticosteroid|glucocorticoid|steroid/],[/electrolyte|mineral|calcium salt|antacid/,/electrolyte|calcium|magnesium|potassium|antacid|mineral/],[/alpha-1/,/alpha-1/],[/beta blocker|adrenergic blocker/,/beta|adrenergic blocker/],[/anticoagulant/,/anticoagulant|thrombin|factor xa|vitamin k antagonist|heparin/],[/antiplatelet/,/antiplatelet|salicylate/],[/analgesic/,/analgesic|opioid|nsaid|salicylate/],[/anticonvulsant|antiepileptic/,/anticonvulsant|antiepileptic|seizure/],[/antihistamine/,/antihistamine|phenothiazine/],[/antiemetic/,/antiemetic|phenothiazine|serotonin.*antagonist|dopamine antagonist/],[/diuretic/,/diuretic/],[/vasodilator/,/vasodilator|nitrate|calcium channel/],[/insulin/,/insulin/],[/laxative|stool softener/,/laxative|softener/],[/bronchodilator|beta-2 agonist|anticholinergic/,/bronchodilator|beta-2|anticholinergic|antimuscarinic/],[/antidepressant|ssri|snri/,/antidepressant|ssri|snri|serotonin/],[/sedative|hypnotic|anxiolytic|benzodiazepine/,/sedative|hypnotic|anxiolytic|benzodiazepine/]];
 const alsoTrue=(c,full)=>ALSO.some(([a,b])=>a.test(c)&&b.test(full));
-const PRIO_RE=/\b(first|priority|prioritize|most urgent|see first|attend to)\b/i,PRIOQ=()=>SCEN.filter(x=>PRIO_RE.test(x.q));
+const PRIO_RE=/\b(first|priority|prioritize|most urgent|see first|attend to)\b(?! (day|week|month|year|time|dose|trimester|hour|visit|meal|step|sign|line|aid))/i,PRIOQ=()=>SCEN.filter(x=>PRIO_RE.test(x.q));
 const shortCls=d=>d.cls.replace(/\s*\([^)]*\)/g,"").replace(/;.*$/,"").trim();
 function drugQuiz(){return shuf(DRUGS).slice(0,10).map(d=>{const cl=shortCls(d);
   if(d.brand&&Math.random()<.4){const b=d.brand.split(", ")[0];const o=shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)===cl)).concat(shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)!==cl))).slice(0,3).map(x=>x.g);
@@ -5376,7 +5406,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
     :`<p class="note">On your own (level 3 of 3).</p>`):"";
   const okNote=R.ok&&R.msg?`<br>${esc(R.msg)}`:"";
   const extra=q.qt==="pic"?`<br>${esc(q.pic.back)}`:q.qt==="drug"?`<br>${esc(q.dr.g)}${q.dr.brand?` (${esc(q.dr.brand)})`:""}: ${esc(q.dr.cls)}. <a href="#glossary" data-gdrug="${esc(q.dr.key)}">Drug summary</a>`:q.qt==="lab"?`<br>${esc(q.why)}`:q.qt==="dose"?`${R.msg?`<br>${esc(R.msg)}`:""}<ol style="margin:8px 0 4px;padding-left:20px;color:var(--ink)">${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><span class="note">Sense check: ${esc(q.sense)}</span>${DOSE_WHY[q.dtype]?`<br><span class="note"><b>Why this works:</b> ${esc(DOSE_WHY[q.dtype])}</span>`:""}`:q.sc?`<br>${esc(q.sc.why)}<br><span class="note">Source: ${esc(SRC[q.sc.src]||q.sc.src)}</span>${whyNotHTML(q.sc,R.ans)}`:q.t?`<br>${segHTML(q.t,true)} <span class="pron">${pronHTML(q.t.pron)}</span>`:q.ab&&q.ab.n?`<br>${esc(q.ab.n)}`:q.pl?`<br>Rule: ${esc(q.pl.r)}${q.pl.alt?` (${esc(q.pl.alts.join(", "))} is also used)`:""}`:"";
-  app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice (your place is kept)" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2></div><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
+  app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice (your place is kept)" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">${MODES.find(m=>m[0]===QZ.mode)[1]}</h2></div><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${R.qs.length}" aria-valuenow="${R.i}"><i style="width:${100*R.i/R.qs.length}%"></i></div>
   <div class="card"><div class="kind"><span>Question ${R.i+1} of ${R.qs.length}</span><span>${R.deadline?`<span aria-label="Time left" id="tmr">${mmss(R.deadline-Date.now())}</span>`:`${R.score} correct`}</span></div>${qText}
   ${guideHTML}${q.qt==="dose"&&!done?`<details class="mh"><summary>Math help</summary>${MATH_HELP}</details>`:""}${q.qt==="dose"&&q.kind==="num"?`<label class="f" for="sp">Your answer (${esc(q.unit)})</label><input type="text" id="sp" inputmode="decimal" autocomplete="off" ${done?"disabled":""} value="${done?esc(R.ans):""}"><p class="note" id="spmsg" role="status" style="margin:4px 0 0"></p>`
    :q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
@@ -5594,7 +5624,7 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   else if(m==="picq")body=`<p class="note">10 pictures to name: positions, injection sites, pressure injury stages and heart rhythms. The full card explanation shows after each answer.</p>`;
   else if(isDose)body=`<p class="f">How to practise</p>${seg("data-qm",[["doseG","Guided"],["dose","On your own"]],m)}
     <p class="note" style="margin-top:6px">${m==="doseG"?"Each type starts as a worked example, then shows only the setup, then you solve it alone. Two right in a row moves you up a level.":"Problems without help. A built-in calculator and Math help are on every problem."}</p>
-    <div class="ckhd"><span class="f" style="margin:0">Problem types</span><button class="linkb" id="dtAll">${S.calc.types.length?"Select all":""}</button></div>
+    <div class="ckhd"><span class="f" style="margin:0">Problem types</span>${S.calc.types.length?`<button class="linkb" id="dtAll">Select all</button>`:""}</div>
     <div class="chips">${DOSE.map(g=>`<button class="chip" data-dt="${g[0]}" aria-pressed="${!S.calc.types.length||S.calc.types.includes(g[0])}">${esc(g[1])}</button>`).join("")}</div>
     <details class="mh"><summary>Rounding and method</summary>
       <label class="f" for="dm">Method shown in worked steps</label><select id="dm"><option value="da" ${S.calc.method==="da"?"selected":""}>Dimensional analysis</option><option value="f" ${S.calc.method==="f"?"selected":""}>Formula (desired ÷ have × quantity)</option></select>
@@ -5690,7 +5720,7 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
 let GL={q:"",sys:"all",tab:"terms",open:""};
 const GTABS=[["terms","Terms"],["drugs","Drugs"],["abbr","Abbrev."],["labs","Labs"]];
 const gDrug=(d,q)=>!q||[d.g,d.brand,d.cls,d.uses].join(" ").toLowerCase().includes(q),gAbbr=(a,q)=>!q||a.a.toLowerCase().includes(q)||a.m.toLowerCase().includes(q),gLab=(x,q)=>!q||[x.name,x.group,x.unit].join(" ").toLowerCase().includes(q);
-function gTabsHTML(){const cnt=glossCounts();return`<div class="utabs" role="tablist" aria-label="Look up sections">${GTABS.map(([k,n])=>`<button role="tab" data-gtab="${k}" aria-selected="${GL.tab===k}" aria-pressed="${GL.tab===k}">${n}${GL.q.trim()?` <span class="tcnt">${cnt[k]}</span>`:""}</button>`).join("")}</div>`}
+function gTabsHTML(){const cnt=glossCounts();return`<div class="utabs" role="tablist" aria-label="Look up sections">${GTABS.map(([k,n])=>`<button role="tab" data-gtab="${k}" aria-selected="${GL.tab===k}">${n}${GL.q.trim()?` <span class="tcnt">${cnt[k]}</span>`:""}</button>`).join("")}</div>`}
 function bindGTabs(){document.querySelectorAll("[data-gtab]").forEach(b=>b.onclick=()=>{GL.tab=b.dataset.gtab;V.glossary(`[data-gtab="${GL.tab}"]`)})}
 function glossCounts(){const q=GL.q.toLowerCase().trim();return{terms:TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).length,drugs:DRUGS.filter(d=>gDrug(d,q)).length,abbr:ABBR.filter(a=>gAbbr(a,q)).length,labs:LABS.filter(x=>gLab(x,q)).length}}
 function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
@@ -5793,9 +5823,13 @@ let booted=false;try{try{boot()}catch(e0){dropSession();boot()}booted=true}catch
     try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".backup",raw)}catch(x){}
     try{localStorage.removeItem(KEY);localStorage.removeItem(SKEY)}catch(x){}dropSession();S=fresh();save();boot()}}}
 if(NATIVE&&(booted||!(appInfo&&appInfo.downloadedPage))){try{NATIVE.pageReady()}catch(e){}}
+/* Saved progress that couldn't be read is never dropped silently: say so and offer the kept copy. */
+if(booted&&LOADFAIL){const h=document.querySelector("header");if(h){const b=document.createElement("div");b.className="upd";b.id="loadfail";b.setAttribute("role","alert");
+  b.innerHTML='<span id="lfmsg">Your saved progress couldn\'t be read, so Termwise started fresh. A copy was kept on this device.</span><span style="display:flex;gap:8px"><button id="lfTry">Try to restore it</button><button id="lfX">Dismiss</button></span>';h.appendChild(b);
+  $("#lfTry").onclick=()=>{const m=restoreKept();$("#lfmsg").textContent=m;$("#lfTry").remove();if(m.startsWith("Restored"))route()};$("#lfX").onclick=()=>b.remove()}}
 
 /* Test hook (used by the automated tests only). */
-window.__TW={DOSE_KEYS,WHYNOT,dueOf:id=>dueOf(id),calcEval,ngnScore,ngnMax,ngnShuffle,NGN,examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
+window.__TW={PRIO_RE,DOSE_KEYS,WHYNOT,dueOf:id=>dueOf(id),calcEval,ngnScore,ngnMax,ngnShuffle,NGN,examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
 
 /* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
 if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

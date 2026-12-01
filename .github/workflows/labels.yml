@@ -12,13 +12,16 @@ concurrency:
   group: termwise-labels
   cancel-in-progress: false
 jobs:
+  # Read-only: fetches labels and compares. Its output is data, handed to the job below as an artifact.
   check:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       issues: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Compare drug cards with current labels
         run: python3 tools/check_labels.py index.html tools/label_snapshot.json label_report.md
       - name: Open an issue if a card needs review
@@ -29,12 +32,33 @@ jobs:
             gh issue create -R "${{ github.repository }}" --title "Drug label check: cards need review ($(date -u +%Y-%m))" --body-file label_report.md
           fi
           cat label_report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: snapshot
+          path: tools/label_snapshot.json
+
+  # Commits only the snapshot file, and only to main (never the release branch phones update from).
+  save:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: snapshot
+          path: newsnap
       - name: Save the new snapshot
         run: |
-          if ! git diff --quiet -- tools/label_snapshot.json 2>/dev/null || [ -n "$(git status --porcelain tools/label_snapshot.json)" ]; then
+          python3 -c "import json;json.load(open('newsnap/label_snapshot.json'))"
+          cp newsnap/label_snapshot.json tools/label_snapshot.json
+          if [ -n "$(git status --porcelain tools/label_snapshot.json)" ]; then
             git config user.name "termwise-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add tools/label_snapshot.json
             git commit -m "Drug label snapshot $(date -u +%Y-%m-%d) [skip ci]"
-            git push
+            git push origin HEAD:main
           fi

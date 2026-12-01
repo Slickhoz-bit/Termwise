@@ -503,6 +503,32 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  const G=Object.fromEntries(T.DOSE.map(g=>[g[0],g[2]]));let big=0,hot=0;for(let i=0;i<400;i++){if(G.recon().ans>3)big++;const q=G.hep();if(q.unit==='units/hr'&&q.ans>2000)hot++}check(!big&&!hot,'reconstituted IM volumes stay at 3 mL or less and heparin stays at 2,000 units/hr or less');
  check(!/\d+ unit/.test(G.ins().da.slice(-1)[0].replace(/=\s*[^=]*$/,'= ?')),'guided level 2 hides the sliding-scale answer');}
 
+// 44. Fixes from the second whole-app review
+{// Two open tabs: a save merges what the other tab saved since, instead of overwriting it.
+ const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;const ids=T.DECK.slice(0,12);const other={};ids.slice(0,10).forEach((id,i)=>other[id]={r:1,iv:1,ef:2.5,l:0,due:30000+i,u:5000+i});
+ w.localStorage.setItem('termwise.v1',JSON.stringify({intro:true,cards:other,updated:Date.now()+1000}));
+ go(w,'settings');w.document.querySelector('[data-th="dark"]').click();const st=JSON.parse(w.localStorage.getItem('termwise.v1'));
+ check(Object.keys(st.cards).length===10&&st.set.theme==='dark','a save keeps progress another tab saved meanwhile, plus this tab\'s change');
+ // Same-day answers from two devices are combined
+ const mk=(n,ok,seed)=>Array.from({length:n},(_,i)=>[20000,1,i<ok?1:0,seed+i]);const A={updated:2,qlog:mk(30,20,1),qa:{[T.AREAS[0][0]]:{n:30,c:20}}},B={updated:3,qlog:mk(20,10,1000),qa:{[T.AREAS[0][0]]:{n:20,c:10}}};
+ const m=T.merge(A,B);check(m.qlog.length===50&&m.qa[T.AREAS[0][0]].n===50&&m.qa[T.AREAS[0][0]].c===30,'answers made the same day on two devices are combined (got '+m.qlog.length+', '+JSON.stringify(m.qa[T.AREAS[0][0]])+')');
+ check(T.merge(A,A).qlog.length===30,'merging the same backup twice does not double-count answers');
+ const r=T.merge({updated:9,susp:[ids[0]],cards:{}},{updated:10,susp:[ids[1]],cards:{}},true);check(r.susp.includes(ids[0])&&r.susp.includes(ids[1]),'restoring a newer backup keeps this phone\'s paused cards');
+ // Priority drills skip "first day" style wording
+ check(!T.PRIO_RE.test('On the first day after abdominal surgery, which findings should the LPN report?')&&T.PRIO_RE.test('Which client should the LPN see first?'),'priority drills match what-first questions, not "first day"');
+ const np=T.SCEN.filter(q=>T.PRIO_RE.test(q.q)).map(q=>q.id);check(!np.includes('nra038'),'nra038 is not a priority drill');}
+{// Unreadable saved progress: a notice and a way to restore the kept copy
+ const w=load({storage:'{"cards":{"x":'});check(!!$(w,'#loadfail')&&/couldn.t be read/.test($(w,'#loadfail').textContent),'unreadable saved progress shows a notice instead of a silent fresh start');
+ go(w,'settings');check(!!$(w,'#bkOld'),'Settings offers to restore the copy kept when loading failed');$(w,'#bkOld').click();check(/damaged/.test($(w,'#bkSt').textContent),'a damaged kept copy says so plainly');}
+{// Storage failing: warn instead of claiming progress is saved
+ const w=load({storage:JSON.stringify({intro:true,updated:1})});w.Storage.prototype.setItem=function(){throw new Error('QuotaExceededError')};
+ go(w,'settings');w.document.querySelector('[data-th="dark"]').click();check(!!$(w,'#savewarn')&&/isn.t saving/.test($(w,'#sync').textContent),'a failed save shows a warning and a backup prompt');}
+{// Older browsers without light-dark(): plain colour fallbacks exist for every colour variable
+ const css=html.slice(0,html.indexOf('</style>'));const inl=css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/--[\w]+:light-dark\([^)]*\)/g,'').replace(/@supports not \(color:light-dark\(#000,#fff\)\)/,'');
+ const vars=[...css.matchAll(/(--[\w]+):light-dark\(/g)].map(x=>x[1]);const fb=css.slice(css.indexOf('@supports not (color:light-dark'));
+ check(!/light-dark\(/.test(inl)&&vars.every(v=>fb.includes(v+':')),'every light-dark() colour has a fallback for older phones');
+ check(html.indexOf('<main id="app">')<html.indexOf('<nav id="nav"'),'main content comes before the tab bar for keyboard and screen-reader users');}
+
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
  const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});setTimeout(()=>{check(got.length>=1&&got[0].length===5,'the app sends due cards, streak and goal to the home-screen widget')},50);}
