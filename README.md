@@ -12,7 +12,7 @@ A spaced-repetition study app for practical-nursing and medical students: 322 te
 - **Progress report**, **exam-date mode**, **Redo my misses**, **guided dosage practice** (worked example → setup → on your own), and **backup/restore** (file on Android 1.3+, or copy/paste text).
 - **Daily reminder** (Android app 1.1+) — optional, set in Study settings; one a day, skipped on days you've studied.
 - **Build** — every term split into prefix / combining form / combining vowel / suffix, plus a "build the term" challenge.
-- **Practice** — every activity in one tab: 516 NCLEX-PN style questions across the 8 exam areas, 44 case studies and standalone NGN items, a timed
+- **Practice** — every activity in one tab: 1,500 NCLEX-PN style questions, each with explanations for every wrong choice, across the 8 exam areas, 44 case studies and standalone NGN items, a timed
   practice exam, dosage calculation with a built-in calculator and math guide, 84 lab values, ABGs, and terminology quizzes.
 - **Picture cards** — 31 drawn cards: positioning, injection sites, pressure injury stages, ECG rhythm strips and PPE order.
 - **Problem cards** — cards missed 8 or more times are flagged; add a memory tip or pause them. Listed on Progress.
