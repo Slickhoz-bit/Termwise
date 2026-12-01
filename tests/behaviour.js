@@ -496,6 +496,13 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
   q=G.ins();const bg=+q.q.match(/glucose is (\d+) mg\/dL/)[1],rows=[...q.q.matchAll(/(\d+) to (\d+): (\d+) unit/g)].map(x=>x.slice(1).map(Number)),row=rows.find(x=>bg>=x[0]&&bg<=x[1]);if((row?row[2]:0)!==q.ans)bad++}
  check(!bad,'reconstitution, injection volume, heparin and sliding-scale answers match an independent recomputation ('+bad+' wrong of 1200)');}
 
+// 43. Fixes from the newest-features check
+{const w=load({storage:JSON.stringify({intro:true,updated:1,calc:{types:['hep','tab'],fade:{ins:{l:2,n:0}}}})}),T=w.__TW;const c=T.state().calc;check(c.types.join()==='hep,tab'&&c.fade.ins&&c.fade.ins.l===2&&T.state().intro===true,'choices and levels for the new dosage types survive a reload');
+ {const full={intro:true,updated:1,set:{np:20,theme:'dark',fs:112,exam:0},calc:{types:['hep'],fade:{tab:{l:1,n:0}},pass:90,mlhr:1,method:'f'},labs:{},qa:{},miss:[],missD:{},marks:[],notes:{},susp:[],ngn:{},seenQ:{},reports:[],pron:{}};const wf=load({storage:JSON.stringify(full)});check(!wf.localStorage.getItem('termwise.v1.backup')&&wf.__TW.state().set.np===20&&wf.__TW.state().set.fs===112,'a fully filled saved state loads without falling back to a fresh start')}
+ check(T.DOSE_KEYS.slice().sort().join()===T.DOSE.map(g=>g[0]).sort().join(),'the saved-settings list of dosage types matches the generators');
+ const G=Object.fromEntries(T.DOSE.map(g=>[g[0],g[2]]));let big=0,hot=0;for(let i=0;i<400;i++){if(G.recon().ans>3)big++;const q=G.hep();if(q.unit==='units/hr'&&q.ans>2000)hot++}check(!big&&!hot,'reconstituted IM volumes stay at 3 mL or less and heparin stays at 2,000 units/hr or less');
+ check(!/\d+ unit/.test(G.ins().da.slice(-1)[0].replace(/=\s*[^=]*$/,'= ?')),'guided level 2 hides the sliding-scale answer');}
+
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
  const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});setTimeout(()=>{check(got.length>=1&&got[0].length===5,'the app sends due cards, streak and goal to the home-screen widget')},50);}

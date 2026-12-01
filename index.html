@@ -2544,7 +2544,7 @@ function normalize(v){const s=fresh();if(!isObj(v))return s;
     /* Topics added since this list was saved are switched on, so content delivered by an update is never hidden. */
     const known=new Set(Array.isArray(v.set.known)?v.set.known:BASE_SYS.map(x=>x[0]));SYS.forEach(([k])=>{if(!known.has(k)&&!s.set.sys.includes(k))s.set.sys.push(k)});s.set.known=SYS.map(x=>x[0])}
   if(isObj(v.pron))for(const[w,p]of Object.entries(v.pron))if(TBY[w]&&isObj(p))s.pron[w]={g:num(p.g)?p.g:0,b:num(p.b)?p.b:0};
-  if(isObj(v.calc)){const c=v.calc;if([80,85,90,95,100].includes(c.pass))s.calc.pass=c.pass;if(c.mlhr===0||c.mlhr===1)s.calc.mlhr=c.mlhr;s.calc.strict=c.strict!==false;if(c.method==="f")s.calc.method="f";if(isObj(c.fade))for(const[k,x]of Object.entries(c.fade))if(["tab","liq","wt","mlhr","gtt","time","conv","peds"].includes(k)&&[0,1,2].includes(x&&x.l)&&num(x.n))s.calc.fade[k]={l:x.l,n:Math.max(0,Math.min(5,x.n))};if(Array.isArray(c.types))s.calc.types=c.types.filter(t=>["tab","liq","wt","mlhr","gtt","time","conv","peds"].includes(t))}
+  if(isObj(v.calc)){const c=v.calc;if([80,85,90,95,100].includes(c.pass))s.calc.pass=c.pass;if(c.mlhr===0||c.mlhr===1)s.calc.mlhr=c.mlhr;s.calc.strict=c.strict!==false;if(c.method==="f")s.calc.method="f";if(isObj(c.fade))for(const[k,x]of Object.entries(c.fade))if(DOSE_KEYS.includes(k)&&[0,1,2].includes(x&&x.l)&&num(x.n))s.calc.fade[k]={l:x.l,n:Math.max(0,Math.min(5,x.n))};if(Array.isArray(c.types))s.calc.types=c.types.filter(t=>DOSE_KEYS.includes(t))}
   if(isObj(v.labs))for(const[id,r]of Object.entries(v.labs))if(LBY[id]&&Array.isArray(r)&&r.length===2&&num(r[0])&&num(r[1])&&r[0]<r[1])s.labs[id]=[r[0],r[1]];
   if(isObj(v.qa))for(const[k,x]of Object.entries(v.qa))if(AREA_NAMES[k]&&isObj(x)&&num(x.n)&&num(x.c))s.qa[k]={n:x.n,c:Math.min(x.c,x.n)};
   if(isObj(v.rt))for(const k of["c","p"])if(Array.isArray(v.rt[k]))s.rt[k]=v.rt[k].filter(x=>num(x)&&x>0&&x<6e4).slice(-200);
@@ -2583,6 +2583,8 @@ function merge(a,b,restore){a=normalize(a);b=normalize(b);const m=fresh();const 
   m.set=JSON.parse(JSON.stringify(src.set));if(!m.set.exam)m.set.exam=a.set.exam||b.set.exam;m.calc=JSON.parse(JSON.stringify(src.calc));
   for(const k of new Set([...Object.keys(a.calc.fade),...Object.keys(b.calc.fade)])){const x=a.calc.fade[k],y=b.calc.fade[k];m.calc.fade[k]=!x?y:!y?x:(x.l>=y.l?x:y)}
   m.labs=Object.assign({},b.labs,a.labs);for(const k of new Set([...Object.keys(a.qa),...Object.keys(b.qa)])){const x=a.qa[k]||{n:0,c:0},y=b.qa[k]||{n:0,c:0};m.qa[k]=x.n>=y.n?x:y}m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
+/* Dosage problem types that saved settings may name. Defined here because saved data is read before the generators below exist; a test checks it matches DOSE. */
+const DOSE_KEYS=["tab","liq","wt","mlhr","gtt","time","conv","recon","im","hep","ins","peds"];
 let S=fresh();
 try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".backup",raw)}catch(x){}S=fresh()}
 
@@ -3253,7 +3255,7 @@ const DOSE=[
    ()=>{const o=pick([2,4,6,8]);return[`${o} fluid ounces`,"mL",o*30,0,`${o} oz × 30 mL/oz`]}])();
    return{q:`Convert ${t[0]} to ${t[1]}.`,ans:t[2],d:t[3],unit:t[1],da:[`${t[4]} = ${fx(t[2],t[3])} ${t[1]}`],f:[`${t[4]} = ${fx(t[2],t[3])} ${t[1]}`],
    sense:/÷/.test(t[4])?"Going to a larger unit gives a smaller number.":"Going to a smaller unit gives a bigger number."}}],
- ["recon","Reconstitution",()=>{const[vial,dil,conc]=pick([[500,1.8,250],[1000,3.6,250],[1000,2.1,350],[2000,7.2,250],[500,1,350]]),ord=pick([250,500,750,1000,1500,2000].filter(x=>x<=vial&&x!==vial||x===vial&&vial<=1000)),ans=rnd(ord/conc,1);
+ ["recon","Reconstitution",()=>{const[vial,dil,conc]=pick([[500,1.8,250],[1000,3.6,250],[1000,2.1,350],[2000,7.2,250],[500,1,350]]),ord=pick([250,500,750,1000,1500,2000].filter(x=>(x<vial||x===vial&&vial<=1000)&&x/conc<=3)),ans=rnd(ord/conc,1);
    return{q:`A vial holds ${vial>=1000?fx(vial/1000,1)+" g":vial+" mg"} of powder. The label says to add ${fx(dil,1)} mL of diluent to make ${conc} mg/mL. Prescribed: ${ord} mg IM. How many mL do you give?`,ans,d:1,unit:"mL",
    da:[`Use the concentration after mixing: ${conc} mg/mL (not the ${fx(dil,1)} mL of diluent)`,`${ord} mg × (1 mL ÷ ${conc} mg) = ${fx(ord/conc,3)} mL${Math.abs(ord/conc-ans)>1e-9?` ≈ ${fx(ans,1)} mL`:""}`],f:[`Desired ÷ Have × Quantity = ${ord} mg ÷ ${conc} mg × 1 mL = ${fx(ans,1)} mL`],
    sense:`Each mL holds ${conc} mg; ${ord} mg is ${ord>conc?"more":ord<conc?"less":"exactly"} ${ord===conc?"that":"than that"}, so ${ord>conc?"more than":ord<conc?"less than":""} 1 mL makes sense.`}}],
@@ -3266,7 +3268,7 @@ const DOSE=[
      return{q:`Heparin ${u.toLocaleString("en-US")} units in ${v} mL is infusing. Prescribed: ${o.toLocaleString("en-US")} units/hr. What rate do you verify on the pump, in mL/hr?`,ans,d,unit:"mL/hr",
      da:[`Concentration: ${u.toLocaleString("en-US")} units ÷ ${v} mL = ${c} units/mL`,`${o.toLocaleString("en-US")} units/hr ÷ ${c} units/mL = ${fx(ans,d)} mL/hr`],f:[`Desired ÷ Have × Quantity = ${o} units ÷ ${u} units × ${v} mL = ${fx(ans,d)} mL/hr`],
      sense:`Each mL holds ${c} units, so ${o} units needs ${o/c>1?"many":"less than one"} mL each hour: about ${fx(ans,0)}.`}}
-   const r=pick([8,10,12,14,15,16,18,20,24,25,30]),ans=r*c;
+   const r=pick([8,10,12,14,15,16,18,20,24,25,30].filter(x=>x*c<=2000)),ans=r*c;
    return{q:`Heparin ${u.toLocaleString("en-US")} units in ${v} mL is running at ${r} mL/hr. How many units per hour is the client receiving?`,ans,d:0,unit:"units/hr",
    da:[`Concentration: ${u.toLocaleString("en-US")} units ÷ ${v} mL = ${c} units/mL`,`${r} mL/hr × ${c} units/mL = ${fx(ans,0)} units/hr`],f:[`Rate × concentration = ${r} mL/hr × ${c} units/mL = ${fx(ans,0)} units/hr`],
    sense:`${r} mL each hour × ${c} units in each mL; check it against the order and report any mismatch to the RN.`}}],
@@ -3274,7 +3276,7 @@ const DOSE=[
    const g=pick([0,1,1,2,2,3,3]);const bg=g===0?sc[0][0]-1-Math.floor(Math.random()*40):sc[g-1][0]+Math.floor(Math.random()*(sc[g-1][1]-sc[g-1][0]+1));const row=sc.find(x=>bg>=x[0]&&bg<=x[1]);const ans=row?row[2]:0;
    const tbl=`Under ${sc[0][0]} mg/dL: no insulin; ${sc.map(x=>`${x[0]} to ${x[1]}: ${x[2]} unit${x[2]===1?"":"s"}`).join("; ")}; over ${sc[3][1]}: call the provider`;
    return{q:`Rapid-acting insulin sliding scale before meals: ${tbl}. The client's glucose is ${bg} mg/dL. How many units do you give?`,ans,d:0,unit:ans===1?"unit":"units",
-   da:[`Find the row that contains ${bg} mg/dL: ${row?`${row[0]} to ${row[1]}`:`under ${sc[0][0]}`}`,`That row says ${ans} unit${ans===1?"":"s"}${ans?"":" (give none)"}`],f:null,
+   da:[`Find the row that contains ${bg} mg/dL: ${row?`${row[0]} to ${row[1]}`:`under ${sc[0][0]}`}`,`Dose for that row = ${ans} unit${ans===1?"":"s"}${ans?"":" (give none)"}`],f:null,
    sense:`Higher glucose needs more insulin. Check the client can eat, and if the glucose were over ${sc[3][1]}, you'd call the provider instead.`}}],
  ["peds","Pediatric safe range",()=>{const kg=pick([4,6,8,10,12,15,18,20,25]),lo=pick([5,10,15]),hi=lo+pick([5,10]),k=pick(["in","in","lo","hi"]),
    ord=k==="in"?kg*(lo+Math.round((hi-lo)/2)):k==="lo"?Math.max(1,Math.round(kg*lo*0.6)):Math.round(kg*hi*1.5),
@@ -3361,7 +3363,7 @@ function makeQuiz(){
 /* Class names that are also true of drugs whose own class is worded differently (e.g. aspirin is a salicylate and an NSAID). */
 const ALSO=[[/nsaid|anti-inflammatory/,/salicylate|nsaid|cox-2/],[/antitubercular/,/rifamycin|antitubercular|antimycobacterial/],[/dopamine antagonist/,/antipsychotic|phenothiazine|dopamine/],[/antipsychotic/,/phenothiazine|antipsychotic/],[/glucocorticoid|corticosteroid/,/corticosteroid|glucocorticoid|steroid/],[/electrolyte|mineral|calcium salt|antacid/,/electrolyte|calcium|magnesium|potassium|antacid|mineral/],[/alpha-1/,/alpha-1/],[/beta blocker|adrenergic blocker/,/beta|adrenergic blocker/],[/anticoagulant/,/anticoagulant|thrombin|factor xa|vitamin k antagonist|heparin/],[/antiplatelet/,/antiplatelet|salicylate/],[/analgesic/,/analgesic|opioid|nsaid|salicylate/],[/anticonvulsant|antiepileptic/,/anticonvulsant|antiepileptic|seizure/],[/antihistamine/,/antihistamine|phenothiazine/],[/antiemetic/,/antiemetic|phenothiazine|serotonin.*antagonist|dopamine antagonist/],[/diuretic/,/diuretic/],[/vasodilator/,/vasodilator|nitrate|calcium channel/],[/insulin/,/insulin/],[/laxative|stool softener/,/laxative|softener/],[/bronchodilator|beta-2 agonist|anticholinergic/,/bronchodilator|beta-2|anticholinergic|antimuscarinic/],[/antidepressant|ssri|snri/,/antidepressant|ssri|snri|serotonin/],[/sedative|hypnotic|anxiolytic|benzodiazepine/,/sedative|hypnotic|anxiolytic|benzodiazepine/]];
 const alsoTrue=(c,full)=>ALSO.some(([a,b])=>a.test(c)&&b.test(full));
-const PRIO_RE=/\b(first|priority|prioritize|most urgent|immediately|see first|most important|initial|before)\b/i,PRIOQ=()=>SCEN.filter(x=>PRIO_RE.test(x.q));
+const PRIO_RE=/\b(first|priority|prioritize|most urgent|see first|attend to)\b/i,PRIOQ=()=>SCEN.filter(x=>PRIO_RE.test(x.q));
 const shortCls=d=>d.cls.replace(/\s*\([^)]*\)/g,"").replace(/;.*$/,"").trim();
 function drugQuiz(){return shuf(DRUGS).slice(0,10).map(d=>{const cl=shortCls(d);
   if(d.brand&&Math.random()<.4){const b=d.brand.split(", ")[0];const o=shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)===cl)).concat(shuf(DRUGS.filter(x=>x.g!==d.g&&shortCls(x)!==cl))).slice(0,3).map(x=>x.g);
@@ -3387,7 +3389,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
     ${QZ.mode==="exam"&&byArea.length?`<table class="rules" style="margin:12px 0"><thead><tr><th>Exam area</th><th>Correct</th></tr></thead><tbody>${byArea.map(([n,t,c])=>`<tr><td>${esc(n)}</td><td>${c} of ${t}</td></tr>`).join("")}</tbody></table><p class="note">Practice feedback only, not a prediction of passing.</p>`:""}
     ${QZ.mode==="dose"?`<p class="${pct>=S.calc.pass?"fb good":"fb bad"}">${pct}%: ${pct>=S.calc.pass?"meets":"below"} your program's pass mark of ${S.calc.pass}%.</p>`:""}
     ${QZ.mode==="exam"&&R.hist&&R.hist.length?`<details><summary>Review every answer (${R.hist.length})</summary><ol class="rv">${R.hist.map(h=>{const q=h.q,right=q.qt==="dose"&&q.kind==="num"?fx(q.ans,q.d)+" "+q.unit:q.multi?q.keys.join("; "):q.a;
-      return`<li><p>${esc(q.q.replace(/^Washington: /,""))}</p><p class="${h.ok?"okt":"badt"}">${h.ok?"Correct":"Your answer"}: ${esc(String(h.a))}</p>${h.ok?"":`<p><b>Answer:</b> ${esc(right)}</p>`}${q.sc?`<p class="note">${esc(q.sc.why)}</p>${h.ok?"":whyNotHTML(q.sc,h.a)}`:q.why?`<p class="note">${esc(q.why)}</p>`:""}</li>`}).join("")}</ol></details>`:""}
+      return`<li><p>${esc(q.q.replace(/^Washington: /,""))}</p><p class="${h.ok?"okt":"badt"}">${h.ok?"Correct":"Your answer"}: ${esc(String(h.a))}</p>${h.ok?"":`<p><b>Answer:</b> ${esc(right)}</p>`}${q.sc?`<p class="note">${esc(q.sc.why)}</p>${h.ok?"":whyNotHTML(q.sc,h.picks||h.a)}`:q.why?`<p class="note">${esc(q.why)}</p>`:""}</li>`}).join("")}</ol></details>`:""}
     ${R.miss.length?`<p><b>Missed</b></p><ul class="parts">${R.miss.map(m=>m.qt==="lab"?`<li style="display:block"><span>${esc(m.q)}</span><br><b>${esc(m.a)}</b></li>`:m.qt==="dose"?`<li style="display:block"><span>${esc(m.q)}</span><br><b>${esc(m.kind==="opt"?m.ans:fx(m.ans,m.d)+" "+m.unit)}</b></li>`:m.t?`<li><b>${segHTML(m.t)}</b><span>${esc(m.t.def)}</span></li>`:m.sc?`<li style="display:block"><span>${esc(m.q.replace(/^Washington: /,""))}</span><br><b>${esc(m.multi?m.keys.join("; "):m.a)}</b></li>`:`<li><b>${esc(m.q)}</b><span>${esc(m.a)}</span></li>`).join("")}</ul>
     ${R.miss.some(m=>!["plural","scen","dose","lab"].includes(m.qt))&&QZ.mode!=="exam"?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
     <div class="row"><button class="btn" id="qagain">Another set, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
@@ -3425,7 +3427,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
   app.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mo;R.sel.has(i)?R.sel.delete(i):R.sel.add(i);V.quiz(`[data-mo="${i}"]`)});
   if($("#mchk"))$("#mchk").onclick=()=>{const picks=[...R.sel].map(i=>q.opts[i]),right=picks.filter(p=>q.keys.includes(p)).length,wrong=picks.length-right;
     R.qpts=Math.max(0,right-wrong);R.pts+=R.qpts;R.max+=q.keys.length;R.ans=picks;R.ok=right===q.keys.length&&wrong===0;if(R.ok)R.score++;else R.miss.push(q);record(q,R.ok,R);save();
-    R.hist.push({q,a:picks.join("; "),ok:R.ok});qsay(R.ok?"Correct":"Partial credit "+R.qpts+" of "+q.keys.length);V.quiz("#qn")};
+    R.hist.push({q,a:picks.join("; "),picks,ok:R.ok});qsay(R.ok?"Correct":"Partial credit "+R.qpts+" of "+q.keys.length);V.quiz("#qn")};
   bindCalc(f=>V.quiz(f));
   if($("#sp")&&!done){const sp=$("#sp");if(R.draft!==undefined&&!sp.value)sp.value=R.draft;sp.addEventListener("input",()=>{R.draft=sp.value})}
   if($("#spc")){const sp=$("#sp");const go=()=>{const v=sp.value.trim();if(!v)return;if(q.qt==="dose"&&q.kind==="num"&&!isFinite(Number(v.replace(/,/g,"")))){const m=$("#spmsg");if(m)m.textContent="Enter a number only, without units.";return}answer(sp.value)};$("#spc").onclick=go;sp.onkeydown=e=>{if(e.key==="Enter")go()}}
@@ -3825,7 +3827,7 @@ let booted=false;try{try{boot()}catch(e0){dropSession();boot()}booted=true}catch
 if(NATIVE&&(booted||!(appInfo&&appInfo.downloadedPage))){try{NATIVE.pageReady()}catch(e){}}
 
 /* Test hook (used by the automated tests only). */
-window.__TW={WHYNOT,dueOf:id=>dueOf(id),calcEval,ngnScore,ngnMax,ngnShuffle,NGN,examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
+window.__TW={DOSE_KEYS,WHYNOT,dueOf:id=>dueOf(id),calcEval,ngnScore,ngnMax,ngnShuffle,NGN,examItems,record,WEIGHT,LABS,labQuestion,abgQuestion,labR,DOSE,checkDose,fx,rnd,CARDS,SCEN,SRC,AREAS,TERMS,PART,PDISP,ABBR,PLUR,DECK,CARDSYS,merge,normalize,sched,autoGrade,rtLimits,streak,weakArea,forecast,catchUp,clash,clashPart,SYN,makeQuiz,QZ,matchTerm,state:()=>S};
 
 /* ======================= OFFLINE + CLAUDE CAPABILITIES ======================= */
 if(!NATIVE&&window.top===window&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
