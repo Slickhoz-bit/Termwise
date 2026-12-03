@@ -305,7 +305,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  T2.record({qt:'scen',sc:s,area:s.area},false,{log:[]});T2.QZ.mode='miss';check(T2.makeQuiz().length===0,'a question missed today is not due until tomorrow');T2.state().missD[s.id].due=0;const qs=T2.makeQuiz();check(qs.length===1&&qs[0].sc.id===s.id,'due missed questions are quizzed');
  check(T2.state().qlog.length===6,'answers are logged for the progress report ('+T2.state().qlog.length+')');
  go(w2,'progress');check(/Progress/.test($(w2,'h2').textContent)&&/Exam areas/.test(w2.document.body.textContent),'progress report opens');
- const w3=load({storage:JSON.stringify({intro:true,updated:1})}),T3=w3.__TW;T3.QZ.mode='doseG';T3.QZ.run=null;go(w3,'quiz');$(w3,'#qgo').click();
+ const w3=load({storage:JSON.stringify({intro:true,updated:1})}),T3=w3.__TW;T3.state().calc.types=['tab','mlhr'];T3.QZ.mode='doseG';T3.QZ.run=null;go(w3,'quiz');$(w3,'#qgo').click();
  check(/Worked example/.test(w3.document.body.textContent),'guided dosage starts with a worked example');
  for(let i=0;i<10&&$(w3,'#sp');i++){const q=T3.QZ.run.qs[T3.QZ.run.i];$(w3,'#sp').value=T3.fx(q.ans,q.d);$(w3,'#spc').click();if($(w3,'#qn'))$(w3,'#qn').click()}
  const lv=Object.values(T3.state().calc.fade).map(x=>x.l);check(lv.some(l=>l>0),'two right in a row moves a problem type up a level ('+JSON.stringify(T3.state().calc.fade)+')');
@@ -365,7 +365,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  go(w,'review');$(w,'#subjAll').click();check(/Today's mix/.test($(w,'.subj').textContent),'All subjects returns to the mix');
  check(!!w.document.querySelector('#gear[href="#settings"]')&&!!w.document.querySelector('#nav a[data-v="progress"]'),'Settings is a gear in the header and Progress has its own tab');go(w,'settings');check(/Settings/.test($(w,'h2').textContent)&&!!$(w,'#np'),'settings have their own screen');
  check(w.document.querySelectorAll('#nav a').length===4,'the bottom bar has four tabs');
-home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.test($(w,'#app').textContent)&&/Terminology/.test($(w,'#app').textContent)&&w.document.querySelectorAll('.qrow').length>=6,'quiz activities are grouped rows');
+home(w);check(/Exam-style questions/.test($(w,'#app').textContent)&&/Math, labs and drugs/.test($(w,'#app').textContent)&&/Medical terminology/.test($(w,'#app').textContent)&&w.document.querySelectorAll('.qrow').length>=6,'quiz activities are grouped rows');
  check(!T.QZ.sys.includes('drugs'),'card-only topics are not offered as term-quiz systems');}
 
 // 27. Dosage calculator and math help
@@ -381,7 +381,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  {const K=k=>w.document.querySelector(`[data-ck="${k}"]`).click();K('C');for(const k of ['2','+','3','=','×','2','='])K(k);check($(w,'.cres').textContent==='10','after =, an operator continues from the result (2+3=5, ×2=10)');
   for(const k of ['4','='])K(k);check($(w,'.cres').textContent==='4','after =, a number starts a new sum');K('⌫');check($(w,'.cres').textContent.trim()===''&&$(w,'#calcUse').disabled===false,'⌫ after = clears the old result');K('C');}
  const q=W.QZ.run.qs[W.QZ.run.i];$(w,'#sp').value=W.fx(q.ans,q.d);$(w,'#spc').click();check(/Why this works/.test($(w,'.fb').textContent),'worked answers explain why the method works');
- home(w);w.document.querySelector('.qrow[data-go="mathguide"]').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(/Dosage math guide/.test($(w,'h2').textContent)&&/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'the dosage math guide is on the Quiz page under Math and labs');$(w,'#mgGo').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(w.__TW.QZ.mode==='doseG'&&/Dosage practice/.test($(w,'h2').textContent),'the guide leads straight into guided dosage practice');}
+ home(w);w.document.querySelector('.qrow[data-qm="doseG"]').click();w.document.querySelector('a.qrow[href="#mathguide"]').click();w.location.hash='#mathguide';w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(/Dosage math guide/.test($(w,'h2').textContent)&&/Dimensional analysis/.test($(w,'#app').textContent)&&/2.2 lb/.test($(w,'#app').textContent),'the dosage setup screen leads to the math guide');$(w,'#mgGo').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(w.__TW.QZ.mode==='doseG'&&/Dosage practice/.test($(w,'h2').textContent),'the guide leads straight into guided dosage practice');}
 
 // 28. Student-review fixes
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
@@ -399,7 +399,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  const w6=load({storage:JSON.stringify({intro:true,updated:1})});w6.__TW.QZ.run=null;go(w6,'quiz');check($(w6,'#qgo').parentElement.classList.contains('stickyb'),'the quiz page has one sticky Start button');
  // exam hides answers until the end
  w6.__TW.QZ.mode='exam';w6.__TW.QZ.examN=25;w6.__TW.QZ.timed=false;w6.__TW.QZ.run=null;go(w6,'quiz');$(w6,'#qgo').click();let fbShown=false;
- for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]'))$(w6,'.opts [data-o]').click();else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
+ for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]')){const q0=w6.__TW.QZ.run.i;$(w6,'.opts [data-o]').click();if(i===0)check(w6.__TW.QZ.run.i===q0&&!!$(w6,'#xsub')&&!$(w6,'#xsub').disabled,'a practice exam answer is selected first, not committed on one tap');$(w6,'#xsub').click()}else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
  check(!fbShown,'the practice exam shows no answers until the end');check(/Review every answer/.test($(w6,'#app').textContent),'the practice exam ends with a full answer review');
  // saved questions and cards
  const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();if($(w7,'[data-mo]')){$(w7,'[data-mo]').click();$(w7,'#mchk').click()}else $(w7,'.opts button').click();$(w7,'[data-mark]').click();
@@ -415,8 +415,8 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  const g=T0.DOSE.find(x=>x[0]==='gtt')[2];let bad=0;for(let i=0;i<500;i++){const q=g();if(q.ans<8||q.ans>100)bad++}check(bad===0,'drip-rate problems use realistic rates');}
 
 // 29. Buttons and menus
-{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='quiz'&&!!$(w,'.segtab')&&!!$(w,'.qbackb[href="#quiz"]'),'Say and Build live under Practice with sub-tabs and a back button');
- home(w);check(!!$(w,'.qrow[data-go="build"]')&&!!$(w,'.qrow[data-go="say"]')&&/Practice/.test($(w,'h2').textContent)&&w.document.querySelectorAll('#nav a').length===4,'one Practice tab holds every activity, including Build words and Say it');
+{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'say');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='quiz'&&!!$(w,'.segtab')&&!!$(w,'.qbackb[href="#terms"]'),'Say and Build live under Practice with sub-tabs and a back button');
+ home(w);check(!!$(w,'.qrow[data-go="terms"]')&&(go(w,'terms'),!!$(w,'.qrow[data-go="build"]')&&!!$(w,'.qrow[data-go="say"]'))&&(home(w),/Practice/.test($(w,'h2').textContent)&&w.document.querySelectorAll('#nav a').length===4),'the terminology hub in Practice holds drills, Build words and Say it');
  go(w,'settings');check(w.document.querySelector('#gear').getAttribute('aria-current')==='page'&&!$(w,'.seg')&&w.document.querySelectorAll('.sec h3').length>=5,'Settings is one page with clear sections');
  go(w,'progress');check(w.document.querySelector('#nav a[aria-current="page"]').dataset.v==='progress','Progress is a bottom tab');
  go(w,'review');$(w,'#subjBtn').click();check(!!$(w,'#subjPanel.sheet')&&!!$(w,'#subjX')&&w.document.querySelectorAll('.sgrp .sgh').length>=3,'the subject menu has clearly labelled groups');$(w,'#subjX').click();check(!$(w,'#subjPanel'),'Close shuts the sheet');
@@ -430,7 +430,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  $(w,'#qgo').click();check(T.QZ.run.qs.length===20,'the quiz has the chosen number of questions');T.QZ.run=null;
  $(w,'#qback')&&0;home(w);w.document.querySelector('.qrow[data-qm="doseG"]').click();check(!!w.document.querySelector('.segb [data-qm="dose"]')&&!!$(w,'details.mh'),'dosage setup offers guided or on your own, with rounding options tucked away');
  $(w,'#qback').click();check(w.document.querySelectorAll('.qrow').length>=7,'Back returns to the activity list');
- home(w);w.document.querySelector('.qrow[data-qm="d2t"]').click();check(w.document.querySelectorAll('input[name="tm"]').length===6,'terminology drills are one activity with 6 drill types');}
+ go(w,'terms');w.document.querySelector('.qrow[data-qm="d2t"]').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));check(w.document.querySelectorAll('input[name="tm"]').length===6,'terminology drills are one activity with 6 drill types');}
 
 // 31. Problem cards and weekly plan
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;const id=T0.DECK.find(x=>x[0]==='c');
@@ -447,14 +447,16 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
 {const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;
  for(const m of ['drugq','picq']){pickMode(w,m);$(w,'#qgo').click();const q=W.QZ.run.qs[0];check(W.QZ.run.qs.length===10&&q.opts.length===4&&q.opts.includes(q.a)&&new Set(q.opts).size===4,m+' builds 10 four-option questions with the answer among them');
   const b=[...w.document.querySelectorAll('.opts button')].find(x=>x.textContent.trim().endsWith(q.a));b.click();check(/Correct|Right|✓/i.test($(w,'#app').textContent),m+' marks the right answer correct')}
- check(!!$(w,'.qbackb[href="#quiz"]'),'a running set has a back button');$(w,'.qbackb[href="#quiz"]').click();check(/Practice/.test($(w,'h2').textContent)&&!!$(w,'#qcont')&&!!W.QZ.run,'back shows the Practice menu and keeps the set');
- $(w,'#qcont').click();check(W.QZ.view==='run'&&!!$(w,'.opts'),'Continue returns to the set');
+ check(!!$(w,'.qbackb[href="#quiz"]'),'a running set has a back button');$(w,'.qbackb[href="#quiz"]').click();check(/Practice/.test($(w,'h2').textContent)&&!!$(w,'#tcont')&&!!W.QZ.run,'back shows the Practice menu and keeps the set');
+ $(w,'#tcont').click();check(W.QZ.view==='run'&&!!$(w,'.opts'),'Continue returns to the set');
  W.QZ.view='run';go(w,'quiz');check(w.__back()===true&&W.QZ.view==='home','Android Back from a set goes to the Practice menu');
  go(w,'cases');check(w.__back()===true&&w.location.hash==='#quiz','Android Back from case studies goes to Practice');
  go(w,'review');$(w,'#subjBtn').click();check(w.__back()===true&&!$(w,'#subjPanel'),'Android Back closes the subject sheet first');check(w.__back()===false,'Android Back on Review leaves the app');}
 
 // 34. Look up: one search across sections, drug links
-{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'glossary');check(/Look up/.test($(w,'h2').textContent)&&w.document.querySelectorAll('[data-gtab]').length===4,'Look up has four sections');
+{const w=load({storage:JSON.stringify({intro:true,updated:1})});go(w,'glossary');check(/Look up/.test($(w,'h2').textContent)&&w.document.querySelectorAll('[data-gtab]').length===5,'Look up has five sections, including Guides');
+ {w.__TW.GL&&(w.__TW.GL.tab='guides');w.document.querySelector('[data-gtab="guides"]').click();const t=$(w,'#app').textContent;check(/Dosage math guide/.test(t)&&/Percentages and solutions/.test(t),'the Guides section lists the study guides');
+  const q=$(w,'#gq');q.value='Maslow';q.dispatchEvent(new w.Event('input'));check(w.document.querySelectorAll('#glist a.qrow').length>=1&&w.document.querySelectorAll('#glist a.qrow').length<6,'searching finds text inside the guides');}
  const g=$(w,'#gq');g.value='metoprolol';g.dispatchEvent(new w.Event('input'));check(/metoprolol/i.test($(w,'#glist').textContent)&&$(w,'[data-gtab="drugs"]').getAttribute('aria-selected')==='true','searching a drug name jumps to the Drugs section');
  const g2=$(w,'#gq');g2.value='potassium';g2.dispatchEvent(new w.Event('input'));check(/\d/.test($(w,'[data-gtab="labs"] .tcnt').textContent)&&+$(w,'[data-gtab="labs"] .tcnt').textContent>0,'search counts show matches in every section');
  go(w,'settings');check(/Washington LPN license/.test($(w,'#app').textContent)&&/About Lamplight PN/.test($(w,'#app').textContent)&&!!$(w,'#labD'),'WA license, About and lab editing are in Settings');}
@@ -473,7 +475,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
 {const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;pickMode(w,'scen');$(w,'#qgo').click();if(W.QZ.run.qs[0].multi){w.document.querySelector('[data-mo]').click();$(w,'#mchk').click()}else w.document.querySelector('.opts button').click();
  check(!!$(w,'#qquit'),'set started');$(w,'#qquit').click();check(!!W.QZ.run,'after answering one question, End and discard needs a second tap');
  $(w,'.qbackb[href="#quiz"]').click();const before=W.QZ.run;if($(w,'#q10b')){$(w,'#q10b').click();check(W.QZ.run===before&&/Tap again/.test($(w,'#q10b').textContent),'Quick 10 asks before replacing an unfinished set');$(w,'#q10b').click();check(W.QZ.run!==before,'a second tap replaces it')}
- const t=Date.now();const w2=load({storage:JSON.stringify({intro:true,updated:1}),session:JSON.stringify({t,d:0,qz:{mode:'scen',run:{qs:[{q:'x',qt:'scen',opts:['a','b'],a:'a'}],i:0}}})});go(w2,'quiz');check(!$(w2,'#qcont'),'a saved set missing its question data is not offered to continue');
+ const t=Date.now();const w2=load({storage:JSON.stringify({intro:true,updated:1}),session:JSON.stringify({t,d:0,qz:{mode:'scen',run:{qs:[{q:'x',qt:'scen',opts:['a','b'],a:'a'}],i:0}}})});go(w2,'quiz');check(!$(w2,'#tcont'),'a saved set missing its question data is not offered to continue');
  const w3=load({storage:JSON.stringify({intro:true,updated:1})});go(w3,'settings');w3.document.querySelector('#topD').open=true;w3.document.querySelector('[data-rs]').click();check(w3.document.querySelector('#topD').open,'Topics stay open while you switch them on and off');
  go(w3,'glossary');w3.document.querySelector('[data-gtab="labs"]').click();check(!/Low: Low:|High: High:/.test($(w3,'#glist').textContent),'lab notes are not doubled');
  const ids=W.DECK.slice(0,3);const w4=load({storage:JSON.stringify({intro:true,updated:1,marks:ids,susp:[ids[0]],cards:Object.fromEntries(ids.map(id=>[id,{r:1,iv:3,ef:2.5,l:0,due:9e9,u:1,s:3,d:5,lr:1}]))})});go(w4,'saved');check(/2 cards you saved/.test($(w4,'#app').textContent),'paused cards are left out of the saved count');}
@@ -490,7 +492,7 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  if(q.multi){w.document.querySelector('[data-mo]').click();$(w,'#mchk').click()}else wrong.click();check(!!$(w,'.whyn')&&$(w,'.whyn li').textContent.length>10,'after answering, the why-not list appears');}
 
 // 40. Strategy guide and priority drills
-{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;home(w);check(!!$(w,'[data-go="strategy"]')&&!!$(w,'[data-qm="prio"]'),'Practice lists the strategy guide and priority drills');
+{const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;home(w);check(!!$(w,'[data-gt="guides"]')&&!!$(w,'[data-qm="prio"]'),'Practice links the study guides and lists priority drills');
  go(w,'strategy');check(w.document.querySelectorAll('.strat').length>=8&&/Airway/.test($(w,'#app').textContent),'the strategy guide shows its sections');check(w.__back()===true&&w.location.hash==='#quiz','Back from the guide goes to Practice');
  pickMode(w,'prio');$(w,'#qgo').click();check(W.QZ.run.qs.length===10&&W.QZ.run.qs.every(q=>/\b(first|priority|prioritize|most urgent|see first|attend to)\b/i.test(q.q)),'priority drills ask what-first questions');}
 

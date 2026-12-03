@@ -210,6 +210,7 @@ header :focus-visible{outline-color:#fff}
 :root{--bg:#ffffff;--soft:#f1f6f6;--line:#d5e2e2;--ink:#10292b;--mute:#4d6567;--teal:#0b6e75;--tealT:#0b6e75;--pre:#6d3fd6;--root:#0b6e75;--suf:#d3204f;--vow:#7b8b8c;--ok:#137a3a;--bad:#c0263f;--warn:#9a5b00;--edge:#9bb3b4;--ld1:#d4ecec;--ld2:#e3f2f2;--ld3:#fff4e5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1718;--soft:#152325;--line:#25393b;--ink:#e7f1f1;--mute:#9db3b4;--teal:#0f7d85;--tealT:#5fd0d7;--pre:#b49cff;--root:#5fd0d7;--suf:#ff7d9c;--vow:#8ea2a3;--ok:#5fd38b;--bad:#ff7d8f;--warn:#f3b65b;--edge:#4d6b6e;--ld1:#1f4446;--ld2:#183638;--ld3:#3a2a12}}
 :root[data-theme=dark]{--bg:#0d1718;--soft:#152325;--line:#25393b;--ink:#e7f1f1;--mute:#9db3b4;--teal:#0f7d85;--tealT:#5fd0d7;--pre:#b49cff;--root:#5fd0d7;--suf:#ff7d9c;--vow:#8ea2a3;--ok:#5fd38b;--bad:#ff7d8f;--warn:#f3b65b;--edge:#4d6b6e;--ld1:#1f4446;--ld2:#183638;--ld3:#3a2a12}}
+.tag.warn{display:inline-block;font-size:.72em;font-weight:600;padding:1px 6px;border-radius:8px;border:1px solid var(--bad);color:var(--bad);vertical-align:1px}
 </style>
 </head>
 <body>
@@ -219,7 +220,7 @@ header :focus-visible{outline-color:#fff}
 </div><div class="upd" id="upd" hidden></div></header>
 <main id="app"></main>
 <nav id="nav" aria-label="Sections">
-<a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Review</a>
+<a href="#review" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 3h8"/></svg>Today</a>
 <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Practice</a>
 <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Look up</a>
 <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
@@ -4568,7 +4569,7 @@ function merge(a,b,restore){a=normalize(a);b=normalize(b);const m=fresh();const 
   m.labs=Object.assign({},b.labs,a.labs);for(const k of new Set([...Object.keys(a.qa),...Object.keys(b.qa)])){const x=a.qa[k]||{n:0,c:0},y=b.qa[k]||{n:0,c:0},base=x.n>=y.n?a:b,z=x.n>=y.n?x:y,i=AREA_KEYS.indexOf(k);
     const cnt=l=>{let n=0,c=0;for(const e of l)if(e[1]===i){n++;if(e[2])c++}return[n,c]},[mn,mc]=cnt(m.qlog),[bn,bc]=cnt(base.qlog);m.qa[k]={n:z.n+Math.max(0,mn-bn),c:z.c+Math.max(0,mc-bc)}}m.intro=a.intro||b.intro;m.updated=Math.max(a.updated,b.updated);return m}
 /* Dosage problem types that saved settings may name. Defined here because saved data is read before the generators below exist; a test checks it matches DOSE. */
-const DOSE_KEYS=["tab","liq","wt","mlhr","gtt","time","conv","recon","im","hep","ins","peds","pct","ratio","dilute","pchg"];
+const DOSE_KEYS=["tab","liq","wt","mlhr","gtt","time","conv","recon","im","hep","ins","peds","pct","ratio","dilute","pchg","io","units","burn"];
 let S=fresh(),LOADFAIL=false;
 try{S=normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){try{const raw=localStorage.getItem(KEY);if(raw){localStorage.setItem(KEY+".backup",raw);LOADFAIL=true}}catch(x){}S=fresh()}
 
@@ -4617,13 +4618,15 @@ NH.update=v=>{if(v==="quiet")return;
   else if(v.startsWith("error:"))updStatus="Couldn't check for updates: "+v.slice(6);
   const s=$("#updStatus");if(s)s.textContent=updStatus};
 /* Android Back: close what's open, then go up one level; only leave the app from Review. */
-let LASTTAB="review";
+let LASTTAB="review",GUIDE_FROM="glossary",MG_PCT=false,STRAT_OPEN=null;
 window.__back=()=>{const v=cur();
   if(typeof SUBJ_OPEN!=="undefined"&&SUBJ_OPEN){SUBJ_OPEN=false;V.review("#subjBtn");return true}
   if(v==="review"){if(FOCUS){FOCUS=null;qid=null;V.review("h2");say("Back to today's mix");return true}return false}
   if(v==="quiz"){if(QZ.view!=="home"){QZ.view="home";route();scrollTo(0,0);focusOn("h2");return true}location.hash="review";return true}
   if(v==="cases"&&CS&&!CSL){CSL=true;V.cases("h2");scrollTo(0,0);return true}
-  if(["cases","mathguide","build","say","saved","strategy"].includes(v)){QZ.view="home";location.hash="quiz";return true}
+  if(["build","say"].includes(v)){location.hash="terms";return true}
+  if(["mathguide","strategy"].includes(v)){location.hash=GUIDE_FROM||"glossary";return true}
+  if(["cases","saved","terms"].includes(v)){QZ.view="home";location.hash="quiz";return true}
   if(v==="settings"){location.hash=LASTTAB==="settings"?"review":LASTTAB;return true}
   location.hash="review";return true};
 
@@ -4894,21 +4897,21 @@ function areaStats(k){const i=AREA_KEYS.indexOf(k),l=S.qlog.filter(x=>x[1]===i);
   return{n:l.length,ln:last.length,lc:last.filter(x=>x[2]).length,pn:prev.length,pc:prev.filter(x=>x[2]).length}}
 function progressView(focus){const app=$("#app"),t=day();const days=new Set(S.days);const d7=[...Array(7)].filter((_,i)=>days.has(t-i)).length,d30=[...Array(30)].filter((_,i)=>days.has(t-i)).length;
   const rl=S.rlog.filter(x=>x[0]>t-30&&x[1]),rp=rl.filter(x=>x[2]).length;const mature=Object.values(S.cards).filter(c=>c.iv>=21).length;
-  const rows=AREAS.map(([k,n])=>[k,n,areaStats(k)]);const untouched=rows.filter(r=>!r[2].n).map(r=>r[1]);
+  const rows0=AREAS.map(([k,n])=>[k,n,areaStats(k)]);const untouched=rows0.filter(r=>!r[2].n).map(r=>r[1]);const sc=r=>r[2].ln>=5?pct(r[2].lc,r[2].ln):999;const rows=rows0.filter(r=>r[2].n).sort((a,b)=>sc(a)-sc(b));const lowCut=rows.length>1?sc(rows[0]):null;
   const topicsNot=SYS.filter(([k])=>!DECK.some(id=>CARDSYS[id]===k&&S.cards[id])).map(s=>s[1]);const weak=weakArea();
   const ex=examIn();
-  app.innerHTML=`<h2 tabindex="-1">Progress</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>
+  app.innerHTML=`<h2 tabindex="-1">Progress</h2><p class="sub">Practice feedback with the numbers behind it. Not a prediction of passing.</p>${(()=>{const l=S.qlog.slice(-200),bits=[`studied ${d7} of the last 7 days`];if(l.length>=10)bits.unshift(`${pct(l.filter(x=>x[2]).length,l.length)}% of your last ${l.length} answers`);if(weak)bits.push(`${S.qa[weak]&&S.qa[weak].n>=10?"weakest area":"least practised area"}: ${AREA_NAMES[weak]}`);return`<div class="card psum"><p style="margin:0"><b>In short:</b> ${esc(bits.join(" · "))}.</p></div>`})()}
   <div class="card"><p style="margin:0">${ex>=0?`<b>Exam ${ex===0?"today":"in "+ex+" day"+(ex===1?"":"s")}.</b> ${ex>0?"Reviews are scheduled so every started card comes up again before then.":"Good luck!"}`:S.set.exam?`<b>Your exam date has passed.</b> Set a new date if you're retaking it.`:`<b>No exam date yet.</b> Add it to get a week-by-week plan.`}</p>${ex<1?`<div class="row" style="margin-top:8px"><label class="sr" for="pex">Exam date</label><input type="date" id="pex" min="${isoDay(day()+1)}" max="${isoDay(day()+3650)}" style="min-height:48px"></div><p class="note" id="pexMsg" role="status" style="font-weight:700;margin:4px 0 0"></p>`:""}</div>
-  ${ex>=1?`<div class="card">${weekPlanHTML()}</div>`:""}${planInfo()&&planInfo().U?`<div class="card">${planHTML()}</div>`:""}<div class="card"><p class="f" style="margin-top:0">Study habit</p><p>Studied ${d7} of the last 7 days and ${d30} of the last 30.</p>
-  <p class="f">Card memory</p><p>${mature} mature cards (next review 21+ days away). ${rl.length>=20?`In the last 30 days you recalled <b>${pct(rp,rl.length)}%</b> of mature cards (${rl.length} reviews); your target is ${effRet()}%${effRet()>S.set.ret?" (raised for your exam)":""}.`:`Not enough reviews of mature cards yet to measure recall (${rl.length} of 20 needed).`}</p></div>
-  <div class="card"><p class="f" style="margin-top:0">Exam areas (exam-style, case study, dosage and lab questions)</p>
-  <div class="scroll"><table class="rules"><thead><tr><th>Area</th><th>Last 40</th><th>Trend</th></tr></thead><tbody>
-  ${rows.map(([k,n,s])=>`<tr><td>${esc(n)}<br><span class="note">${s.n} answered</span><br><button class="linkb" data-pa="${k}">Quick 10</button></td><td>${!s.ln?`<span class="note">none yet</span>`:s.ln<5?`<span class="note">${s.ln} so far</span>`:`${pct(s.lc,s.ln)}%${s.ln<20?`<br><span class="note">early (${s.ln})</span>`:""}`}</td><td>${s.ln>=20&&s.pn>=20?(()=>{const d=pct(s.lc,s.ln)-pct(s.pc,s.pn);return d>=5?`<span aria-hidden="true">▲</span> ${d}<span class="sr"> points up</span>`:d<=-5?`<span aria-hidden="true">▼</span> ${-d}<span class="sr"> points down</span>`:"steady"})():`<span class="note">—</span>`}</td></tr>`).join("")}
-  </tbody></table></div><p class="note">Based on your last 40 answers in each area. Under 20 answers it's an early estimate; trends compare your last 40 with the 40 before.</p>${(()=>{const l=S.qlog.slice(-200);return l.length>=10?`<p><b>Overall: ${pct(l.filter(x=>x[2]).length,l.length)}%</b> of your last ${l.length} answers.</p>`:""})()}
-  ${weak?`<div class="row"><button class="btn main wrapb" id="pq10">Quick 10 in your weakest area: ${esc(AREA_NAMES[weak])}</button></div>`:""}</div>
+  ${ex>=1?`<div class="card">${weekPlanHTML()}</div>`:""}${planInfo()&&planInfo().U?`<div class="card">${planHTML()}</div>`:""}<div class="card"><p class="f" style="margin-top:0">Exam areas (exam-style, case study, dosage and lab questions)</p>
+  <div class="scroll"><table class="rules"><thead><tr><th>Area (weakest first)</th><th>Last 40</th><th>Trend</th></tr></thead><tbody>
+  ${rows.map(([k,n,s])=>`<tr><td>${esc(n)}${lowCut!==null&&sc([k,n,s])===lowCut&&lowCut<999?` <span class="tag warn">needs work</span>`:""}<br><span class="note">${s.n} answered</span><br><button class="linkb" data-pa="${k}">Quick 10</button></td><td>${!s.ln?`<span class="note">none yet</span>`:s.ln<5?`<span class="note">${s.ln} so far</span>`:`${pct(s.lc,s.ln)}%${s.ln<20?`<br><span class="note">early (${s.ln})</span>`:""}`}</td><td>${s.ln>=20&&s.pn>=20?(()=>{const d=pct(s.lc,s.ln)-pct(s.pc,s.pn);return d>=5?`<span aria-hidden="true">▲</span> ${d}<span class="sr"> points up</span>`:d<=-5?`<span aria-hidden="true">▼</span> ${-d}<span class="sr"> points down</span>`:"steady"})():`<span class="note">—</span>`}</td></tr>`).join("")}
+  </tbody></table></div>${untouched.length?`<p class="note">Not answered yet: ${untouched.map(esc).join(", ")}.</p>`:""}<p class="note">Based on your last 40 answers in each area. Under 20 answers it's an early estimate; trends compare your last 40 with the 40 before.</p>${(()=>{const l=S.qlog.slice(-200);return l.length>=10?`<p><b>Overall: ${pct(l.filter(x=>x[2]).length,l.length)}%</b> of your last ${l.length} answers.</p>`:""})()}
+  ${weak?`<div class="row"><button class="btn main wrapb" id="pq10">Quick 10 in ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area":"an area you haven't practised much"}: ${esc(AREA_NAMES[weak])}</button></div>`:""}</div>
+  <div class="card"><p class="f" style="margin-top:0">Study habit</p><p>Studied ${d7} of the last 7 days and ${d30} of the last 30.</p>
+  <p class="f">How well you remember older cards</p><p>${mature} mature cards (next review 21+ days away). ${rl.length>=20?`In the last 30 days you recalled <b>${pct(rp,rl.length)}%</b> of mature cards (${rl.length} reviews); your target is ${effRet()}%${effRet()>S.set.ret?" (raised for your exam)":""}.`:`Not enough reviews of mature cards yet to measure recall (${rl.length} of 20 needed).`}</p></div>
   ${leeches().length?`<div class="card"><p class="f" style="margin-top:0">Problem cards (${leeches().length})</p><p class="note" style="margin-top:0">Cards you've missed ${LEECH} or more times. A memory tip helps most; paused cards stay out of review until you bring them back.</p>
     <div class="row" style="margin:0 0 6px"><button class="btn" id="pstudy">Study problem cards</button></div><ul class="plist">${leeches().slice(0,30).map(x=>`<li><span>${esc(cardLabel(x.id))}<small>missed ${x.l} times${S.notes[x.id]?" · has a tip":""}${x.susp?" · paused":""}</small></span><button class="linkb" data-susp="${esc(x.id)}">${x.susp?"Bring back":"Pause"}</button></li>`).join("")}</ul></div>`:""}
-  ${untouched.length||topicsNot.length?`<div class="card"><p class="f" style="margin-top:0">Not practised yet</p>${untouched.length?`<p>Exam areas: ${untouched.map(esc).join(", ")}.</p>`:""}${topicsNot.length?`<p>Card topics: ${topicsNot.map(esc).join(", ")}.</p>`:""}</div>`:""}
+  ${topicsNot.length?`<div class="card"><details><summary class="f" style="margin:0">Flashcard topics not started (${topicsNot.length})</summary><p>${topicsNot.map(esc).join(", ")}.</p></details></div>`:""}
   `;bindWeek();const px=$("#pex");if(px)px.onchange=()=>{const n=px.value?dayOfIso(px.value):0;if(num(n)&&n>day()&&n<day()+3660){S.set.exam=n;save();qid=null;V.progress("#app h2");say("Exam date saved")}else if(px.value){px.value="";const m=$("#pexMsg");if(m)m.textContent="Pick a date after today."}};
   document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[b.dataset.pa];QZ.n=10;QZ.run=newRun();location.hash="#quiz"})});
   const pst=$("#pstudy");if(pst)pst.onclick=()=>{FOCUS="__problem";qid=null;location.hash="#review"};
@@ -4976,8 +4979,8 @@ function settingsHTML(){
   <label class="f" for="cap">Most reviews per day</label><select id="cap">${CAPS.map(n=>`<option value="${n}" ${n===S.set.cap?"selected":""}>${n>5000?"No limit":n}</option>`).join("")}</select>
   <label class="f" for="ret">Target recall</label><select id="ret">${RETS.map(n=>`<option value="${n}" ${n===S.set.ret?"selected":""}>${n}%${n===90?" (recommended)":n===95?" (close to an exam: more reviews)":" (fewer reviews)"}</option>`).join("")}</select>
   <p class="note" style="margin-top:4px">Your streak counts days with at least one card or question. One missed day a week is a free rest day.</p></section>
-  <section class="sec"><details id="topD" ${OPENTOP?"open":""}><summary><h3 style="display:inline">Topics in today's mix</h3> <span class="note">(${S.set.sys.length} on)</span></summary><p class="note" style="margin-top:6px">These topics are mixed together on Review. To study just one, tap Subject on Review.</p>${SUBJ_GROUPS().filter(g=>g[1].length&&g[0]!=="Saved and problem cards").map(([g,ks])=>`<p class="f" style="margin:12px 0 6px">${esc(g)}</p>${sysChips(S.set.sys,"data-rs",SYS.filter(s=>ks.includes(s[0])))}`).join("")}</details></section>
-  <section class="sec"><details id="labD"><summary><h3 style="display:inline">Lab ranges</h3> <span class="note">(edit to match your program)</span></summary>${labEditHTML()}</details></section>
+  <section class="sec"><details id="topD" ${OPENTOP?"open":""}><summary><h3 style="display:inline">Topics in today's mix</h3> <span class="note">(${S.set.sys.length} on)</span></summary><p class="note" style="margin-top:6px">These flashcard topics are mixed together on Today. To study just one, tap Subject on Today.</p>${SUBJ_GROUPS().filter(g=>g[1].length&&g[0]!=="Saved and problem cards").map(([g,ks])=>`<p class="f" style="margin:12px 0 6px">${esc(g)}</p>${sysChips(S.set.sys,"data-rs",SYS.filter(s=>ks.includes(s[0])))}`).join("")}</details></section>
+  <section class="sec"><details id="labD"><summary><h3 style="display:inline">Lab value ranges</h3> <span class="note">(edit to match your program)</span></summary>${labEditHTML()}</details></section>
   ${S.reports.length?`<section class="sec"><h3>Problem reports</h3><details><summary>Your reports (${S.reports.length})</summary><textarea id="repAll" rows="5" style="width:100%;font-size:13px" readonly aria-label="Your problem reports">${esc(S.reports.map(reportText).join("\n"))}</textarea><div class="row"><button class="btn" id="repCopyAll">Copy all</button></div></details></section>`:""}
     <section class="sec"><details><summary><h3 style="display:inline">Washington LPN license</h3></summary>${waHTML()}</details></section>
   <section class="sec"><details><summary><h3 style="display:inline">About Lamplight PN</h3></summary>${aboutHTML()}</details></section>
@@ -4985,6 +4988,17 @@ function settingsHTML(){
   <div class="row"><button class="btn ghost" id="reset">Reset all progress</button></div><div id="resetBox"></div></section></div>`;}
 /* ---------- Study plan for the exam date ---------- */
 function planInfo(){const ex=examIn();if(ex<=7)return null;const U=DECK.filter(id=>activeAll(id)&&!S.cards[id]).length;if(!U)return{U,need:0,days:ex-7};const days=ex-7;return{U,days,need:Math.ceil(U/days)}}
+/* Anything left open, shown first wherever the student lands. */
+function contHTML(any){const R=QZ.run,runOn=R&&R.i<R.qs.length&&(any||R.i>0||R.ans!==null),caseOn=CS&&CS.i<CS.c.items.length;if(!runOn&&!caseOn)return"";
+  return`<div class="qgroup contg">${runOn?`<button class="qbanner" id="tcont">${qico("play")}<span class="qt"><b>Continue</b><small>${esc(runLabel())}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}${caseOn?`<button class="qbanner" id="tcase">${qico("play")}<span class="qt"><b>Continue case study</b><small>${esc(CS.c.title)} · question ${CS.i+1} of ${CS.c.items.length}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}</div>`}
+function bindCont(){if($("#tcont"))$("#tcont").onclick=()=>{QZ.view="run";location.hash="#quiz";try{V.quiz(".opts button,#sp,#calcOpen,h2")}catch(e){dropSession();V.quiz("h2")}};
+  if($("#tcase"))$("#tcase").onclick=()=>{CSL=false;location.hash="#cases"}}
+/* Last-7-days progress on a weekly-plan task. */
+function taskProg(a){const[k,v]=a.split(":"),from=day()-6;
+  if(k==="q"){const i=AREA_KEYS.indexOf(v),n=S.qlog.filter(e=>e[0]>=from&&e[1]===i).length;return{n:Math.min(n,30),of:30,txt:`${Math.min(n,30)} of 30 questions in the last 7 days`}}
+  if(k==="cases"){const n=Object.values(S.ngn).filter(r=>r.d&&r.d>=Date.now()-7*864e5).length;return{n:Math.min(n,2),of:2,txt:`${Math.min(n,2)} of 2 done in the last 7 days`}}
+  if(k==="review"){const dn=doneToday();return{n:Math.min(dn,S.set.goal),of:S.set.goal,txt:`${Math.min(dn,S.set.goal)} of ${S.set.goal} today`}}
+  return null}
 function planHTML(){const p=planInfo();if(!p)return"";if(!p.U)return`<p class="note">You've started every card in your topics. Reviews will keep them fresh until the exam.</p>`;
   const opt=NP.find(n=>n>=p.need)||NP[NP.length-1];
   return`<div class="plan"><p style="margin:0"><b>Plan for your exam:</b> ${p.U} cards in your topics are still new. To see them all at least a week before the exam, you'd learn about <b>${p.need} new cards a day</b> (you're set to ${S.set.np}).</p>
@@ -5007,7 +5021,7 @@ function weekPlanHTML(){const p=weekPlan();if(!p)return"";
   const dn=d=>{const x=new Date(d*864e5);return x.toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"})};const w=p.weeks[0];
   const ico={exam:"clock",miss:"redo",q:"bolt",cases:"doc",review:"play"};
   return`<p class="f" style="margin-top:0">${w.last?"Final week: review and a full practice exam":`This week: ${esc(AREA_NAMES[w.areas[0]])} and ${esc(AREA_NAMES[w.areas[1]])}`}</p>
-  <div class="qgroup wkdo">${w.tasks.map(x=>x.a?`<button class="qrow" data-wk="${esc(x.a)}">${qico(ico[x.a.split(":")[0]]||"play")}<span class="qt"><b>${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:""}</span><span class="qchev" aria-hidden="true">›</span></button>`:`<div class="qrow" style="cursor:default">${qico("play")}<span class="qt"><b>${esc(x.t)}</b></span></div>`).join("")}</div>
+  <div class="qgroup wkdo">${w.tasks.map(x=>{const pr=x.a?taskProg(x.a):null,done=pr&&pr.n>=pr.of;return x.a?`<button class="qrow${done?" wkdone":""}" data-wk="${esc(x.a)}">${qico(done?"check":ico[x.a.split(":")[0]]||"play")}<span class="qt"><b>${done?'<span class="sr">Done: </span>':""}${esc(x.t)}</b>${pr?`<small>${esc(pr.txt)}${done?" ✓":""}</small>`:x.n?`<small>${esc(x.n)}</small>`:""}</span><span class="qchev" aria-hidden="true">›</span></button>`:`<div class="qrow" style="cursor:default">${qico("play")}<span class="qt"><b>${esc(x.t)}</b></span></div>`}).join("")}</div>
   ${p.W>1?`<details class="wkmore"><summary>Later weeks (${Math.min(p.W,10)-1})</summary><ol class="wkplan">${p.weeks.slice(1,10).map(w=>`<li><b>Week of ${dn(w.start)}${w.last?" · final review":""}</b><span>${w.last?"Practice exam, misses, rest":`Focus: ${esc(AREA_NAMES[w.areas[0]])}, ${esc(AREA_NAMES[w.areas[1]])}`}</span></li>`).join("")}</ol></details>`:""}
   <p class="note">Focus areas are ranked by how much each is tested and your recent accuracy, so the plan changes as you improve.</p>`}
 function bindWeek(){document.querySelectorAll("[data-wk]").forEach(b=>b.onclick=function(){const[k,v]=b.dataset.wk.split(":");if((k==="q"||k==="miss")&&unfinished()&&!b.dataset.arm)return guardStart(b,()=>{});
@@ -5053,31 +5067,34 @@ addEventListener("pagehide",saveSession);document.addEventListener("visibilitych
 
 /* Segmented sub-tabs inside a bottom-nav section. */
 const segTabs=(items,curv)=>`<div class="segtab" role="tablist">${items.map(([v,n])=>`<a role="tab" href="#${v}" aria-selected="${v===curv}"${v===curv?' aria-current="page"':""}>${n}</a>`).join("")}</div>`;
-const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],pracHead=v=>`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><b>Practice</b></div>${segTabs(PRACTICE_TABS,v)}`,ME_TABS=[["progress","Progress"],["settings","Study settings"]];
+const PRACTICE_TABS=[["build","Build words"],["say","Say it"]],pracHead=v=>`<div class="qtop"><a class="qbackb" href="#terms" aria-label="Back to Medical terminology" style="text-decoration:none;display:flex;align-items:center">‹</a><b>Medical terminology</b></div>${segTabs(PRACTICE_TABS,v)}`,ME_TABS=[["progress","Progress"],["settings","Study settings"]];
 
 /* ======================= VIEWS ======================= */
 const V={};
 let OPENLAB=false,OPENTOP=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#labSet"))OPENLAB=true},true);
-V.settings=(focus)=>{$("#app").innerHTML=`<h2 tabindex="-1">Settings</h2>${settingsHTML()}`;bindSettings();if(OPENLAB){OPENLAB=false;const d=$("#labD");if(d){d.open=true;setTimeout(()=>{try{d.scrollIntoView({block:"start"})}catch(e){}},30)}}focusOn(focus)};V.progress=progressView;
+V.settings=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#${LASTTAB}" aria-label="Back" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Settings</h2></div>${settingsHTML()}`;bindSettings();if(OPENLAB){OPENLAB=false;const d=$("#labD");if(d){d.open=true;setTimeout(()=>{try{d.scrollIntoView({block:"start"})}catch(e){}},30)}}focusOn(focus)};V.progress=progressView;
 const cur=()=>{const v=location.hash.slice(1);return has(V,v)?v:"review"};
 
 V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){buildQueue();qid=Q[0]||null;shown=false;RV.id=null}
   const app=$("#app");
-  const intro=S.intro?"":`<div class="intro"><b>Welcome! Two things to get started</b><ol style="margin:6px 0 8px;padding-left:22px"><li><label for="introEx">When is your NCLEX-PN?</label> <input type="date" id="introEx" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam?isoDay(S.set.exam):""}" style="min-height:44px"> <span class="note">Reviews and your weekly plan are built around it. You can skip this.</span><span class="note" id="introMsg" role="status" style="display:block;font-weight:700"></span></li><li>Read the card, try to recall the answer, tap <b>Show answer</b>, then rate how well you knew it. The app schedules the next review.</li></ol><p class="note" style="margin:0 0 8px">Questions, case studies and dosage math are under <b>Practice</b>. Tap <b>Subject</b> to study one subject.</p><button class="btn main" id="introOk">Start studying</button></div>`;
+  const intro=S.intro?"":`<div class="intro"><b>Welcome! Two things to get started</b><ol style="margin:6px 0 8px;padding-left:22px"><li><label for="introEx">When is your NCLEX-PN?</label> <input type="date" id="introEx" min="${isoDay(day())}" max="${isoDay(day()+3650)}" value="${S.set.exam?isoDay(S.set.exam):""}" style="min-height:44px"> <span class="note">Reviews and your weekly plan are built around it. You can skip this.</span><span class="note" id="introMsg" role="status" style="display:block;font-weight:700"></span></li><li>Read the card, try to recall the answer, tap <b>Show answer</b>, then rate how well you knew it. The app schedules the next review.</li></ol><p class="note" style="margin:0 0 8px">Exam-style questions, case studies and dosage math are under <b>Practice</b>. Text size and dark mode are in Settings (the gear).</p><div class="row"><button class="btn main" id="introOk">Start with flashcards</button><button class="btn" id="introQ">Try 10 NCLEX-style questions</button></div></div>`;
   if(!qid){const weak=weakArea();const nextDue=Object.keys(S.cards).filter(id=>active(id)).map(dueOf).sort((a,b)=>a-b)[0];const more=unseen().length;
     app.innerHTML=`${intro}<div class="topbar">${subjHTML()}</div><h2 tabindex="-1">${!FOCUS&&capLeft()===0&&dueIds().length?"Daily review limit reached":FOCUS?`All caught up in ${esc(subjName(FOCUS))}`:"All caught up for today"}</h2><p class="sub">${!FOCUS&&capLeft()===0&&dueIds().length?`${dueIds().length} more cards are due; they come up tomorrow. You can raise the limit in <a href="#settings">Settings</a>. `:""}${Object.keys(S.cards).length} of ${DECK.length} cards started.${nextDue?` Next reviews ${nextDue-day()<=1?"tomorrow":"in "+(nextDue-day())+" days"}.`:""}</p>
-    <div class="card"><p>${weak?`Next: 10 exam-style questions from <b>${esc(AREA_NAMES[weak])}</b>, ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}.`:"Keep going in Practice: questions, case studies, dosage or Say it."}</p><div class="row">${weak?`<button class="btn main" id="q10">Quick 10 questions</button>`:""}<a class="btn${weak?"":" main"}" href="#quiz">Go to Practice</a>${more?`<button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button>`:""}</div></div>
+    ${contHTML()}
+    ${S.set.exam&&weekPlan()?`<div class="card">${weekPlanHTML()}</div>`:`<div class="card"><p class="f" style="margin-top:0">Next for today</p><div class="qgroup wkdo">${weak&&!unfinished()?`<button class="qrow" id="q10">${qico("bolt")}<span class="qt"><b>Quick 10 questions</b><small>${esc(AREA_NAMES[weak])}: ${S.qa[weak]&&S.qa[weak].n>=10?"your weakest area so far":"the area you've practised least"}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}<button class="qrow" data-wk="cases">${qico("doc")}<span class="qt"><b>One case study</b><small>${esc(taskProg("cases").txt)}</small></span><span class="qchev" aria-hidden="true">›</span></button><a class="qrow" href="#quiz">${qico("list")}<span class="qt"><b>Everything else in Practice</b><small>Exams, dosage, drugs, terminology</small></span><span class="qchev" aria-hidden="true">›</span></a></div>
+      <p class="note" style="margin-bottom:0">Add your exam date in <a href="#settings">Settings</a> for a week-by-week plan.</p></div>`}
+    ${more?`<div class="row"><button class="btn" id="more">Learn ${Math.min(5,more)} more new cards</button></div>`:""}
     ${REM&&!S.set.remAsk&&remAt()<0&&S.days.length>=3?`<div class="card"><p style="margin-top:0"><b>Want a daily nudge?</b> One reminder a day at a time you pick, skipped on days you've already studied.</p><div class="row"><button class="btn" id="remGo">Choose a time</button><button class="btn ghost" id="remNo">No thanks</button></div></div>`:""}
     ${canSpeak()&&Object.keys(S.cards).length?`<div class="row"><button class="btn" id="audGo">Listen hands-free</button></div>`:""}
     <div class="card"><p class="f" style="margin-top:0">Reviews coming up</p><div class="fc">${forecast().map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div></div>`;
     if($("#q10"))$("#q10").onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();location.hash="#quiz"})};
-    if($("#more"))$("#more").onclick=()=>{newLeft();S.nt.n=Math.max(0,Math.min(S.nt.n,S.set.np)-5);save();qid=null;V.review("#show")};bindSettings();focusOn(focus);return}
+    if($("#more"))$("#more").onclick=()=>{newLeft();S.nt.n=Math.max(0,Math.min(S.nt.n,S.set.np)-5);save();qid=null;V.review("#show")};bindCont();bindWeek();bindSettings();focusOn(focus);return}
   const kind=qid[0],key=qid.slice(2),c=S.cards[qid],isNew=isNewCard(c);
   if(RV.id!==qid)rvStart(qid,cardMode(qid,c));const mode=RV.mode;
   const due=dueIds().length,cu=catchUp(),shownDue=cu?Math.min(due,capLeft()):due,nw=cu?0:Math.min(newLeft(),unseen().length),dn=doneToday(),gl=S.set.goal;
   const last=S.days.length?S.days[S.days.length-1]:null,away=last!==null&&day()-last>=3&&dn===0;
-  const today=`<div class="today" role="group" aria-label="Today"><div class="tdh"><span><b>${shownDue}</b> due${nw?` · <b>${nw}</b> new`:""} · ~${Math.max(1,Math.ceil((shownDue*8+nw*15)/60))} min</span><span>${examIn()>=0?`${examIn()===0?"Exam today":examIn()===1?"Exam tomorrow":"Exam in "+examIn()+" d"} · `:""}${dn>=gl?"Goal met ✓":`Goal ${dn}/${gl}`}</span></div><div class="meter thin"><i style="width:${Math.min(100,Math.round(100*dn/gl))}%"></i></div>
-   ${away?`<p class="note" style="margin:6px 0 0">Welcome back. One card keeps your streak going.</p>`:""}${catchUp()?`<p class="note" style="margin:6px 0 0">Catch-up mode: showing the ${shownDue} of ${due} due cards you're most likely to forget. New cards wait.</p>`:""}</div>`;
+  const today=`<div class="today" role="group" aria-label="Today"><div class="tdh"><span>${shownDue+nw?`<b>${shownDue}</b> due${nw?` · <b>${nw}</b> new`:""} · ~${Math.max(1,Math.ceil((shownDue*8+nw*15)/60))} min`:"No cards due"}</span><span>${examIn()>=0?`${examIn()===0?"Exam today":examIn()===1?"Exam tomorrow":"Exam in "+examIn()+" d"} · `:""}${dn>=gl?"Goal met ✓":`Goal ${dn}/${gl}`}</span></div><div class="meter thin"><i style="width:${Math.min(100,Math.round(100*dn/gl))}%"></i></div>
+   ${away?`<p class="note" style="margin:6px 0 0">Welcome back. One card keeps your streak going.</p>`:""}${catchUp()?`<p class="note" style="margin:6px 0 0">Catch-up mode: showing the ${shownDue} of ${due} due cards you're most likely to forget. New cards wait.</p>`:""}</div>${contHTML()}`;
   const head=`<div class="kind"><span>${kind==="p"?"Word part":kind==="a"?"Abbreviation":kind==="c"?"Concept":kind==="l"?"Lab value":sibOf(qid)?"Drug":kind==="d"?"Compare":kind==="i"?"Picture":"Term"} · ${esc(SYSN[CARDSYS[qid]])}</span><span>${isNew?"New":"Review"} · ${Q.length} left</span></div>`;
   let front,back,ask;
   if(kind==="p"){const p=PDISP[key];ask="What does this part mean?";front=`<div class="term seg"><i class="${p.t}">${esc(p.d)}</i></div><div class="pron">${TN[p.t]}</div>`;
@@ -5121,7 +5138,7 @@ V.review=(focus)=>{if(AUD.on){audView(focus);return}if(!qid||!Q.includes(qid)){b
    ${(kind==="t"||sibOf(qid))&&canSpeak()&&!(mode==="recall"&&!RV.done)?`<div class="row"><button class="btn" id="hear">${SPK}Hear it</button></div>`:""}
    ${body}</div>
    ${shown&&kind==="t"?legend:""}`;
-  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("#show,h2")};const ix=$("#introEx");if(ix)ix.onchange=()=>{const n=ix.value?dayOfIso(ix.value):0,ok=num(n)&&n>=day()&&n<day()+3660;if(ix.value&&!ok){ix.value="";const m=$("#introMsg");if(m)m.textContent="Pick a date from today on.";return}S.set.exam=ok?n:0;save();const m=$("#introMsg");if(m)m.textContent=S.set.exam?"Exam date saved.":"";say(S.set.exam?"Exam date saved":"Exam date cleared")};
+  if($("#introOk"))$("#introOk").onclick=()=>{S.intro=true;save();V.review("#show,h2")};if($("#introQ"))$("#introQ").onclick=()=>{S.intro=true;save();QZ.mode="scen";QZ.areas=AREAS.map(x=>x[0]);QZ.n=10;QZ.src="new";QZ.run=newRun();location.hash="#quiz"};bindCont();const ix=$("#introEx");if(ix)ix.onchange=()=>{const n=ix.value?dayOfIso(ix.value):0,ok=num(n)&&n>=day()&&n<day()+3660;if(ix.value&&!ok){ix.value="";const m=$("#introMsg");if(m)m.textContent="Pick a date from today on.";return}S.set.exam=ok?n:0;save();const m=$("#introMsg");if(m)m.textContent=S.set.exam?"Exam date saved.":"";say(S.set.exam?"Exam date saved":"Exam date cleared")};
   if($("#hear"))$("#hear").onclick=()=>speak(kind==="t"?TBY[key].w:DBY[key].g);
   if($("#show"))$("#show").onclick=()=>{shown=true;V.review(".grades [data-g='2']");const ab=$("#ansBack");if(ab)say("Answer: "+ab.textContent.replace(/\s+/g," ").trim().slice(0,400))};
   app.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{if(RV.done)return;const i=+b.dataset.ro;RV.pick=i;rvFinish(RV.opts[i]===RV.a)});
@@ -5199,7 +5216,7 @@ function newChal(){const t=buildable[Math.floor(Math.random()*buildable.length)]
 const labR=x=>S.labs[x.id]||[x.lo,x.hi];
 const labDec=x=>Math.max(...[x.loS,x.hiS].map(v=>(String(v==null?"":v).split(".")[1]||"").length));
 const labRange=x=>{const[a,b]=labR(x);return`${a}–${b}${x.unit?" "+x.unit:""}`};
-const LABNOTE="Ranges vary by lab and textbook. Set your program's in Settings → Lab ranges.";
+const LABNOTE="Ranges vary by lab and textbook. Set your program's in Settings → Lab value ranges.";
 function labQuestion(){for(;;){const x=pick(LABS),[a,b]=labR(x),k=pick(["low","in","high"]);if(k==="low"&&x.low==="—")continue;if(k==="high"&&x.high==="—")continue;
   const d=labDec(x),w=b-a,v=k==="in"?a+w*(0.2+Math.random()*0.6):k==="low"?a-w*(0.1+Math.random()*0.4):b+w*(0.1+Math.random()*0.5);if(v<=0)continue;
   const val=rnd(v,d);if(k==="in"&&(val<=a||val>=b))continue;if(k==="low"&&val>=a)continue;if(k==="high"&&val<=b)continue;
@@ -5362,7 +5379,55 @@ const DOSE=[
      return{q:`A ${tot} mL IV bag is ${p}% infused. How many mL have infused?`,ans:a,d,unit:"mL",
    errs:[{v:tot-a,why:`That is what is left in the bag. ${p}% infused means ${p}% of ${tot} mL has gone in.`},{v:p*tot,why:`You forgot that percent means per 100. Divide by 100.`}],
      da:[`${p}% = ${p} ÷ 100 = ${fx(p/100,2)}`,`${fx(p/100,2)} × ${tot} mL = ${fx(a,d)} mL`],f:[`(Percent ÷ 100) × total = (${p} ÷ 100) × ${tot} = ${fx(a,d)} mL`],
-     sense:`${p<50?"Less than half":"More than half"} the bag, so ${p<50?"under":"over"} ${tot/2} mL.`}}])();return t}]];
+     sense:`${p<50?"Less than half":"More than half"} the bag, so ${p<50?"under":"over"} ${tot/2} mL.`}}])();return t}],
+ ["io","Intake and output",()=>{const t=pick([
+   ()=>{const items=[["milk",8],["coffee",6],["juice",4],["water",8],["soup",6]],fr=[["3/4",0.75],["1/2",0.5],["1/4",0.25]];const a1=pick(items),f1=pick(fr);let a2;do a2=pick(items);while(a2===a1);const f2=pick(fr),r=pick([50,75,100,125]),h=pick([4,8]);
+     const m1=a1[1]*30*f1[1],m2=a2[1]*30*f2[1],iv=r*h,a=m1+m2+iv;
+     return{q:`During ${h===8?"an":"a"} ${h}-hour shift a client drank ${f1[0]} of ${a1[1]===8?"an":"a"} ${a1[1]} oz cup of ${a1[0]} and ${f2[0]} of ${a2[1]===8?"an":"a"} ${a2[1]} oz cup of ${a2[0]}, and IV fluid ran at ${r} mL/hr the whole shift. What is the total intake in mL? (1 oz = 30 mL)`,ans:a,d:0,unit:"mL",
+     errs:[{v:m1+m2,why:`You left out the IV fluid. IV intake counts: ${r} mL/hr × ${h} hr = ${iv} mL.`},{v:a1[1]*f1[1]+a2[1]*f2[1]+iv,why:`You added the drinks in ounces. Change ounces to mL first: × 30.`},{v:a1[1]*30+a2[1]*30+iv,why:`You counted the full cups. Count only what was drunk: ${f1[0]} and ${f2[0]} of each cup.`},{v:m1+m2+r,why:`You counted the IV for 1 hour. It ran the whole ${h}-hour shift: ${r} × ${h} = ${iv} mL.`}],
+     da:[`${a1[0]}: ${a1[1]} oz × 30 mL/oz × ${f1[0]} = ${m1} mL`,`${a2[0]}: ${a2[1]} oz × 30 mL/oz × ${f2[0]} = ${m2} mL`,`IV: ${r} mL/hr × ${h} hr = ${iv} mL`,`Total: ${m1} + ${m2} + ${iv} = ${a} mL`],
+     f:[`Oral: (${a1[1]} × 30 × ${f1[1]}) + (${a2[1]} × 30 × ${f2[1]}) = ${m1+m2} mL`,`IV: ${r} × ${h} = ${iv} mL`,`Total = ${m1+m2} + ${iv} = ${a} mL`],
+     sense:`Intake includes everything that goes in: oral fluids and IV fluids. Count what was taken, not what was served.`}},
+   ()=>{const[kc,wp]=pick([["1 kcal/mL",84],["1.5 kcal/mL",76]]),v=pick([1000,1200,1440,1500]),[ev,n]=pick([["every 4 hours",6],["every 6 hours",4]]),fl=pick([30,60]),fw=v*wp/100,a=fw+n*fl;
+     return{q:`A tube feeding of a ${kc} formula runs ${v} mL a day. The formula is ${wp}% water. Flushes are ${fl} mL of water ${ev}. How many mL of free water does the client get in a day?`,ans:a,d:0,unit:"mL",
+     errs:[{v:fw,why:`You left out the flushes: ${fl} mL × ${n} flushes a day = ${n*fl} mL.`},{v:v+n*fl,why:`You counted all ${v} mL of formula as water. Only ${wp}% of it is water: ${v} × ${wp/100}.`},{v:fw+fl,why:`You counted one flush. ${ev[0].toUpperCase()+ev.slice(1)} is ${n} flushes a day.`}],
+     da:[`Water in the formula: ${v} mL × ${wp}% = ${fx(fw,0)} mL`,`Flushes: ${n} a day × ${fl} mL = ${n*fl} mL`,`Total: ${fx(fw,0)} + ${n*fl} = ${fx(a,0)} mL`],f:[`(Volume × percent water ÷ 100) + flushes = (${v} × ${wp} ÷ 100) + (${n} × ${fl}) = ${fx(a,0)} mL`],
+     sense:`Not all of the formula is water, so the free water from it is less than ${v} mL; the flushes are all water.`}},
+   ()=>{const b=pick([68.5,74,78.2,82,90.4]),g=pick([0.5,1,1.5,2]),n=rnd(b+g,1),a=g*1000;
+     return{q:`A client with heart failure weighed ${fx(b,1)} kg yesterday and ${fx(n,1)} kg this morning, on the same scale before breakfast. About how many mL of fluid does the gain represent? (1 kg of weight ≈ 1 L of fluid)`,ans:a,d:0,unit:"mL",
+     errs:[{v:g,why:`${fx(g,1)} is the gain in kg (and L). The question asks for mL: 1 L = 1,000 mL.`},{v:g*2.2,why:`You changed kg to pounds. Use 1 kg ≈ 1 L of fluid, then L to mL.`}],
+     da:[`Gain: ${fx(n,1)} kg − ${fx(b,1)} kg = ${fx(g,1)} kg`,`${fx(g,1)} kg ≈ ${fx(g,1)} L × 1,000 mL/L = ${a} mL`],f:[`(New − old weight) × 1,000 = ${fx(g,1)} × 1,000 = ${a} mL`],
+     sense:`A gain of more than about 1 kg (2 lb) in a day, or 2 kg (5 lb) in a week, is a heart failure warning sign to report.`}}])();return t}],
+ ["units","Units, mEq and topicals",()=>{const t=pick([
+   ()=>{const o=pick([10,20,40]),a=o/20*15;return{q:`Prescribed: potassium chloride ${o} mEq by mouth. Available: potassium chloride oral solution 20 mEq per 15 mL. How many mL do you give?`,ans:a,d:1,unit:"mL",
+     errs:[{v:20/o*15,why:`You divided what is on hand by the order. Put the ordered ${o} mEq on top: ${o} ÷ 20 × 15 mL.`},{v:o/20,why:`${fx(o/20,1)} is how many 20 mEq portions you need; each portion is 15 mL. Multiply by 15.`},{v:o/15*20,why:`You flipped the label: it is 20 mEq in 15 mL, so ${o} mEq × (15 mL ÷ 20 mEq).`}],
+     da:[`${o} mEq × (15 mL ÷ 20 mEq) = ${fx(a,1)} mL`],f:[`Desired ÷ Have × Quantity = ${o} mEq ÷ 20 mEq × 15 mL = ${fx(a,1)} mL`],
+     sense:`mEq works like mg: ${o===20?"the order matches the 20 mEq in 15 mL, so 15 mL":`${o} mEq is ${o>20?"more":"less"} than the 20 mEq in 15 mL, so ${o>20?"more":"less"} than 15 mL`}. Dilute oral potassium in juice or water per the label.`}},
+   ()=>{const u=pick([4,6,8,12,15,24,35,50]),a=u/100;return{q:`Insulin is U-100 (100 units per mL). How many mL is ${u} units?`,ans:a,d:2,unit:"mL",
+     errs:[{v:u/10,why:`U-100 means 100 units in each mL, not 10. Divide by 100.`},{v:u,why:`That is the dose in units. To get mL, divide by 100 units/mL.`}],
+     da:[`${u} units × (1 mL ÷ 100 units) = ${fx(a,2)} mL`],f:[`Desired ÷ Have × Quantity = ${u} units ÷ 100 units × 1 mL = ${fx(a,2)} mL`],
+     sense:`Always give insulin in an insulin syringe marked in units, which avoids this conversion; the mL value is for checking only.`}},
+   ()=>{const[r,c]=pick([["1:100,000",10],["1:200,000",5]]);return{q:`Lidocaine 1% with epinephrine ${r}. How many mcg of epinephrine are in each mL? (${r} = 1 g in ${r.slice(2)} mL)`,ans:c,d:0,unit:"mcg/mL",
+     errs:[{v:c/1000,why:`That is mg per mL. The question asks for mcg: 1 mg = 1,000 mcg.`},{v:c*1000,why:`You converted one step too many. 1,000,000 mcg ÷ ${r.slice(2)} mL is already in mcg: ${c} mcg/mL. Multiplying by 1,000 again gives 1,000 times too much.`}],
+     da:[`1 g = 1,000,000 mcg, so ${r} = 1,000,000 mcg in ${r.slice(2)} mL`,`1,000,000 mcg ÷ ${r.slice(2)} mL = ${c} mcg/mL`],f:[`1,000,000 mcg ÷ ${r.slice(2)} mL = ${c} mcg/mL`],
+     sense:`Local anesthetics with epinephrine still print ratios. Very dilute: only ${c} millionths of a gram in each mL.`}},
+   ()=>{const[p,v]=pick([[5,500],[5,1000],[10,500],[10,1000]]),g=p*v/100,a=g*3.4;return{q:`How many kilocalories does ${v} mL of D${p}W provide? (Dextrose for IV use provides 3.4 kcal per gram.)`,ans:a,d:0,unit:"kcal",
+     errs:[{v:g,why:`${g} g is the dextrose in grams. Multiply by 3.4 kcal per gram.`},{v:g*4,why:`You used 4 kcal/g. IV dextrose is hydrated and provides 3.4 kcal per gram.`},{v:p*v*3.4,why:`You forgot that percent means per 100 mL. Find the grams first: ${v} × ${p} ÷ 100 = ${g} g.`}],
+     da:[`Grams: ${v} mL × (${p} g ÷ 100 mL) = ${g} g`,`${g} g × 3.4 kcal/g = ${fx(a,0)} kcal`],f:[`(Volume × percent ÷ 100) × 3.4 = ${g} × 3.4 = ${fx(a,0)} kcal`],
+     sense:`D${p}W gives fluid and a little energy, not full nutrition: ${v} mL of D${p}W gives only about ${fx(a,0)} kcal.`}},
+   ()=>{const[nm,p,gt]=pick([["hydrocortisone 1% cream",1,28],["hydrocortisone 1% cream",1,30],["silver sulfadiazine 1% cream",1,50],["hydrocortisone 2.5% cream",2.5,30]]),a=p*10*gt;return{q:`A tube holds ${gt} g of ${nm}. Percent in a cream means grams of drug per 100 g. How many mg of drug are in the tube?`,ans:a,d:0,unit:"mg",
+     errs:[{v:p*gt,why:`You treated ${p}% as ${p} mg per gram. ${p}% = ${p} g in 100 g = ${p*10} mg in each gram.`},{v:p*gt/100,why:`That is grams. Multiply by 1,000 for mg.`}],
+     da:[`${p}% = ${p} g in 100 g = ${p*1000} mg in 100 g = ${p*10} mg/g`,`${gt} g × ${p*10} mg/g = ${fx(a,0)} mg`],f:[`(Percent × 10) mg/g × grams = ${p*10} × ${gt} = ${fx(a,0)} mg`],
+     sense:`The 1% = 10 mg rule works for creams too: per gram instead of per mL.`}}])();return t}],
+ ["burn","Burns: rule of nines",()=>{const A=[["head and neck",9],["right arm",9],["left arm",9],["front of the trunk",18],["back of the trunk",18],["right leg",18],["left leg",18],["genital area",1]];
+   const n=pick([2,3]),sel=[];while(sel.length<n){const x=pick(A);if(!sel.includes(x))sel.push(x)}const a=sel.reduce((s,x)=>s+x[1],0),names=sel.map(x=>x[0]);
+   const legs=sel.filter(x=>x[0].endsWith("leg")).length,arms=sel.filter(x=>x[0].endsWith("arm")).length,tr=sel.filter(x=>x[0].includes("trunk"));
+   return{q:`An adult has partial- and full-thickness burns covering the entire ${names.slice(0,-1).join(", the entire ")} and the entire ${names[names.length-1]}. Using the rule of nines, what percent of total body surface area (TBSA) is burned?`,ans:a,d:0,unit:"%",
+   errs:[{v:a-9*legs,why:legs&&tr.length===legs?`Each whole leg is 18% (front 9% + back 9%), and so is each half of the trunk (front 18%, back 18%); not 9%.`:`Each whole leg is 18% (front 9% + back 9%), not 9%.`},{v:a+9*arms,why:arms===2&&tr.length===1?`Each whole arm is 9%, not 18%; and one half of the trunk is 18%, not the whole trunk's 36%.`:`Each whole arm is 9%, not 18%.`},{v:a-9*tr.length,why:`The front of the trunk is 18% and the back of the trunk is 18%, not 9% each.`},{v:a+18*tr.length,why:tr.length===2?`You counted 36% for each half of the trunk. The front is 18% and the back is 18%; together they make 36%.`:tr.length?`Only the ${tr[0][0].replace(" of the trunk","")} of the trunk is burned: 18%. The whole trunk (front and back) is 36%.`:""}],
+   da:sel.map(x=>`${x[0]}: ${x[1]}%`).concat([`Total: ${sel.map(x=>x[1]).join(" + ")} = ${a}%`]),f:[`Add the areas: ${sel.map(x=>x[1]).join(" + ")} = ${a}%`],
+   sense:`Adult rule of nines: head 9, each arm 9, front trunk 18, back trunk 18, each leg 18, genital area 1; total 100. Count only partial- and full-thickness burns; superficial (first-degree) burns are not counted.`}}]];
+/* Problem types that aren't pharmacology: kept out of the exam's pharmacology share and counted toward their own area. */
+const NONPH={pchg:"bc",io:"bc",burn:"pa"};
 const DOSEN=Object.fromEntries(DOSE.map(x=>[x[0],x[1]]));
 /* Checks a typed answer against the exact answer, the decimals required and the zero rules. */
 function checkDose(q,raw){const s=String(raw).trim().replace(/,/g,"");if(!s)return{ok:false,msg:"Enter a number."};
@@ -5378,7 +5443,8 @@ function checkDose(q,raw){const s=String(raw).trim().replace(/,/g,"");if(!s)retu
    general patterns (off by 10, 100 or 1,000; double or half). Returns a plain explanation, or "" if nothing matches. */
 function diagnose(q,raw){const n=Number(String(raw).trim().replace(/,/g,""));if(!isFinite(n))return"";
   const near=(x,y)=>Math.abs(x-y)<=Math.max(0.5*10**-q.d,Math.abs(y)*0.01)+1e-9;
-  for(const e of q.errs||[])if(isFinite(e.v)&&e.v>=0&&Math.abs(rnd(e.v,q.d)-rnd(q.ans,q.d))>1e-9&&near(n,e.v))return e.why;
+  for(const e of q.errs||[])if(e.why&&isFinite(e.v)&&e.v>=0&&Math.abs(rnd(e.v,q.d)-rnd(q.ans,q.d))>1e-9&&Math.abs(n-rnd(e.v,q.d))<1e-9)return e.why;
+  for(const e of q.errs||[])if(e.why&&isFinite(e.v)&&e.v>=0&&Math.abs(rnd(e.v,q.d)-rnd(q.ans,q.d))>1e-9&&near(n,e.v))return e.why;
   if(q.d!==undefined&&Math.abs(n-rnd(q.ans,q.d))>1e-9&&Math.abs(n-q.ans)<10**-q.d-1e-9&&Math.abs(rnd(n,q.d)-n)<1e-9)return`Very close: check your rounding. Look at the digit after the place you're rounding to: 5 or more rounds up; under 5 stays the same. Don't just cut the extra digits off.`;
   if(q.ans>0&&n>0){const r=n/q.ans,pl={10:"one place",100:"two places",1000:"three places"};
     for(const f of[10,100,1000]){if(Math.abs(r/f-1)<0.02)return`Your answer is ${f} times too big. A decimal point moved ${pl[f]}, or a conversion went the wrong way (1 g = 1,000 mg; 1 mg = 1,000 mcg; percent means per 100).`;
@@ -5395,7 +5461,7 @@ const WEIGHT={cc:21,sf:13,hp:9,ps:12,bc:10,ph:13,rr:12,pa:10};
 function examItems(n){const pools={};
   for(const[k]of AREAS){let p=freshFirst(SCEN.filter(x=>x.area===k&&!x.wa)).map(scenItem);
     /* About 1 in 3 pharmacology questions is a dosage calculation and 1 in 3 risk-reduction questions is a lab or ABG item, mixed in from the start. */
-    const gen=k==="ph"?()=>{const g=pick(DOSE.filter(g=>g[0]!=="pchg"));return Object.assign({qt:"dose",kind:"num",area:"ph",dtype:g[0]},g[2]())}:k==="rr"?()=>Object.assign(Math.random()<.5?labQuestion():abgQuestion(),{area:"rr"}):null;
+    const gen=k==="ph"?()=>{const g=pick(DOSE.filter(g=>!NONPH[g[0]]));return Object.assign({qt:"dose",kind:"num",area:"ph",dtype:g[0]},g[2]())}:k==="rr"?()=>Object.assign(Math.random()<.5?labQuestion():abgQuestion(),{area:"rr"}):null;
     if(gen){const out=[];p.forEach((x,i)=>{if(i%2===1)out.push(gen());out.push(x)});for(let i=0;i<12;i++)out.push(gen());p=out}
     pools[k]=p}
   const ks=Object.keys(pools),tw=ks.reduce((t,k)=>t+(WEIGHT[k]||10),0),cnt={};let used=0;
@@ -5433,12 +5499,12 @@ function makeQuiz(){
   if(QZ.mode==="picq")return picQuiz();
   if(QZ.mode==="labs")return Array.from({length:10},labQuestion);
   if(QZ.mode==="abg")return Array.from({length:10},abgQuestion);
-  if(QZ.mode==="dose"){const on=DOSE.filter(g=>!S.calc.types.length||S.calc.types.includes(g[0]));return Array.from({length:10},()=>(()=>{const g=pick(on);return Object.assign({qt:"dose",kind:"num",dtype:g[0]},g[0]==="pchg"?{area:"bc"}:{},g[2]())})())}
+  if(QZ.mode==="dose"){const on=DOSE.filter(g=>!S.calc.types.length||S.calc.types.includes(g[0]));return Array.from({length:10},()=>(()=>{const g=pick(on);return Object.assign({qt:"dose",kind:"num",dtype:g[0]},NONPH[g[0]]?{area:NONPH[g[0]]}:{},g[2]())})())}
   if(QZ.mode==="scen")return(QZ.src==="all"?shuf(SCEN.filter(x=>QZ.areas.includes(x.area))):freshFirst(SCEN.filter(x=>QZ.areas.includes(x.area)))).slice(0,QZ.n||10).map(scenItem).sort(()=>Math.random()-.5);
   if(QZ.mode==="marked")return shuf(SCEN.filter(x=>S.marks.includes(x.id))).slice(0,20).map(scenItem);
   if(QZ.mode==="miss"){const due=new Set(missDue());return shuf(SCEN.filter(x=>due.has(x.id))).slice(0,QZ.n||10).map(scenItem)}
   if(QZ.mode==="doseG"){let on=DOSE.filter(g=>g[0]!=="peds"&&(!S.calc.types.length||S.calc.types.includes(g[0])));if(!on.length)on=DOSE.filter(g=>g[0]!=="peds");const out=[];let guard=0;
-    while(out.length<10&&guard++<500){const g=pick(on),q=g[2]();if(q.kind==="opt")continue;out.push(Object.assign({qt:"dose",kind:"num",dt:g[0],dtype:g[0]},g[0]==="pchg"?{area:"bc"}:{},q))}return out}
+    while(out.length<10&&guard++<500){const g=pick(on),q=g[2]();if(q.kind==="opt")continue;out.push(Object.assign({qt:"dose",kind:"num",dt:g[0],dtype:g[0]},NONPH[g[0]]?{area:NONPH[g[0]]}:{},q))}return out}
   if(QZ.mode==="exam")return examItems(QZ.examN);
   if(QZ.mode==="abbr"){const QA=ABBR.filter(a=>/[a-z]/i.test(a.a[0]));/* the two decimal-point rules aren't abbreviations to expand */
     return shuf(QA).slice(0,10).map(a=>{const pool=shuf(QA.filter(b=>b.a!==a.a&&!clash(b.m,a.m))).slice(0,3);
@@ -5468,13 +5534,20 @@ function picQuiz(){const P=PICQ();return shuf(P).slice(0,10).map(x=>{const nm=pi
 const qsay=m=>say(QZ.mode==="exam"?"Answer saved.":m);
 /* Starting a new set never silently throws away an unfinished one: the first tap asks for a second. */
 const unfinished=()=>{const R=QZ.run;return!!(R&&R.i<R.qs.length&&(R.i>0||R.ans!==null))};
-function guardStart(el,fn){if(unfinished()&&el&&!el.dataset.arm){el.dataset.arm=1;const t=el.querySelector("b")||el;t.textContent="Tap again to replace your unfinished set";if(el.classList.contains("btn"))el.classList.add("main");say("You have an unfinished set. Tap again to replace it.");return}fn()}
+/* Name of the open set, e.g. "Practice exam, question 3 of 25, 41 min left". */
+function runLabel(){const R=QZ.run;if(!R)return"";const left=R.deadline?Math.max(0,Math.round((R.deadline-Date.now())/60000)):null;
+  return`${(MODES.find(m=>m[0]===QZ.mode)||["","Practice set"])[1]}, question ${Math.min(R.i+1,R.qs.length)} of ${R.qs.length}${left!==null?`, ${left} min left`:""}`}
+function guardStart(el,fn){if(unfinished()&&el&&!el.dataset.arm){el.dataset.arm=1;const t=el.querySelector("b")||el;t.textContent="Tap again to end it and start this";
+  if(!document.getElementById("guardNote")){const n=document.createElement("p");n.id="guardNote";n.className="note";n.setAttribute("role","status");n.style.margin="6px 0";
+    n.innerHTML=`This will end your unfinished ${esc(runLabel())}. <button class="btn main" id="guardCont" style="margin-top:6px">Continue it instead</button>`;el.insertAdjacentElement("afterend",n);
+    $("#guardCont").onclick=()=>{QZ.view="run";location.hash="#quiz";V.quiz(".opts button,#sp,h2")}}
+  say("This will end your unfinished "+runLabel()+". Tap again to replace it, or choose Continue it instead.");return}fn()}
 const newRun=()=>{QZ.view="run";const r={qs:makeQuiz(),i:0,score:0,pts:0,max:0,miss:[],log:[],hist:[],ans:null,ok:false,sel:new Set(),redo:QZ.mode==="miss"};stopTimer();if(QZ.mode==="exam"&&QZ.timed)r.deadline=Date.now()+r.qs.length*120000;return r};
 V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().length&&!(R&&QZ.view==="run"))QZ.mode="scen";if(QZ.mode==="marked"&&!savedQ())QZ.mode="scen";const usesSys=!["prio","abbr","plural","scen","dose","doseG","miss","marked","labs","abg","exam","drugq","picq"].includes(QZ.mode);
   if(!R||QZ.view!=="run"){stopTimer();if(QZ.view==="setup")quizSetup(app,focus);else quizHome(app,focus);return}
   if(R.i>=R.qs.length){stopTimer();const pct=Math.round(100*R.score/R.qs.length);
     const byArea=AREAS.map(([k,n])=>{const l=R.log.filter(x=>x.a===k);return[n,l.length,l.filter(x=>x.ok).length]}).filter(x=>x[1]);
-    app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">${pct>=80?"Strong work":"Set complete"}</h2></div><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
+    app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">${pct>=80?"Strong work":"Set complete"}</h2></div><div class="row" style="margin:0 0 10px"><button class="btn main" id="qagain2" style="flex:1 1 9em">Another set</button><button class="btn" id="qdone" style="flex:1 1 9em">Done</button></div><div class="card"><div class="big">${R.score}/${R.qs.length}</div><div class="meter"><i style="width:${pct}%"></i></div>
     ${R.timeout?`<p class="fb bad">Time ran out after ${R.log.length} of ${R.qs.length} questions; unanswered questions count as incorrect.</p>`:""}
     ${R.max>R.qs.length?`<p class="note">Points with partial credit for select-all-that-apply: ${R.pts} of ${R.max}.</p>`:""}
     ${QZ.mode==="exam"&&byArea.length?`<table class="rules" style="margin:12px 0"><thead><tr><th>Exam area</th><th>Correct</th></tr></thead><tbody>${byArea.map(([n,t,c])=>`<tr><td>${esc(n)}</td><td>${c} of ${t}</td></tr>`).join("")}</tbody></table><p class="note">Practice feedback only, not a prediction of passing.</p>`:""}
@@ -5485,10 +5558,10 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
     ${R.miss.some(m=>!["plural","scen","dose","lab"].includes(m.qt))&&QZ.mode!=="exam"?`<div class="row"><button class="btn main" id="qadd">Add misses to review</button></div>`:""}`:"<p>No misses. Try another topic or the Spell it mode.</p>"}
     <div class="row"><button class="btn" id="qagain">Another set, same settings</button><button class="btn ghost" id="qnew">Change settings</button></div></div>`;
     if($("#qadd"))$("#qadd").onclick=()=>{R.miss.forEach(m=>{const id=m.t?"t:"+m.t.w:m.qt==="abbr"?"a:"+m.q:m.qt==="part"?"p:"+m.q:null;if(!id||!CARDSYS[id])return;const c=S.cards[id]||{r:0,iv:0,ef:2.5,l:0};if(!num(c.s)&&c.r>0&&c.iv>0){c.s=Math.max(1,c.iv);c.d=clampD(5+(2.5-c.ef)*(4/1.2));c.lr=c.due-c.iv}c.due=day();c.u=Date.now();S.cards[id]=c;if(!S.set.sys.includes(CARDSYS[id]))S.set.sys.push(CARDSYS[id])});save();qid=null;$("#qadd").textContent="Added to today's review";$("#qadd").disabled=true;say("Added to today's review")};
-    $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qnew").onclick=()=>{QZ.run=null;QZ.view="setup";V.quiz("#qgo")};focusOn(focus||"h2");return}
+    $("#qagain").onclick=()=>{QZ.run=newRun();V.quiz(".opts button,#sp")};$("#qagain2").onclick=$("#qagain").onclick;$("#qdone").onclick=()=>{QZ.run=null;QZ.view="home";V.quiz("h2")};$("#qnew").onclick=()=>{QZ.run=null;QZ.view="setup";V.quiz("#qgo")};focusOn(focus||"h2");return}
   const q=R.qs[R.i],done=R.ans!==null;
   /* Practice exam: like the real NCLEX, no feedback until the end. */
-  if(done&&QZ.mode==="exam"){R.i++;R.ans=null;R.ok=false;R.sel=new Set();R.draft=undefined;CALC.expr="";CALC.res="";return V.quiz(".opts button,#sp,h2")}
+  if(done&&QZ.mode==="exam"){R.i++;R.ans=null;R.ok=false;R.sel=new Set();R.pick=null;R.draft=undefined;CALC.expr="";CALC.res="";return V.quiz(".opts button,#sp,h2")}
   if(R.deadline&&!TIMER)TIMER=setInterval(()=>{const left=R.deadline-Date.now(),t=$("#tmr");if(t)t.textContent=mmss(left);if(left<=0){stopTimer();if(QZ.run===R){R.timeout=true;R.i=R.qs.length;if(cur()==="quiz")V.quiz("h2")}}},1000);
   const qText=q.qt==="pic"?`<figure class="pic" role="img" aria-label="${esc(q.pic.alt)}">${q.pic.svg}</figure><p class="def" style="font-size:19px;font-weight:700">${esc(q.q)}</p>`:q.qt==="lab"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>`:q.qt==="dose"?`<p class="def" style="font-size:20px">${esc(q.q)}</p>${q.kind==="num"?`<p class="note">${DEC[q.d]}</p>`:""}`:q.qt==="scen"?`<p class="def" style="font-size:20px">${q.sc.wa?'<span class="wa">WA</span> ':""}${esc(q.q.replace(/^Washington: /,""))}</p><p class="note">${esc(AREAN[q.sc.area])}</p>`:q.qt==="part"?`<div class="term seg"><i class="${PDISP[q.q].t}">${esc(q.q)}</i></div>`:q.qt==="abbr"?`<div class="term">${esc(q.q)}${q.ab.dnu?'<span class="dnu">Do Not Use</span>':""}</div><p class="note">What does it stand for?</p>`:q.qt==="plural"?`<p class="note" style="margin:8px 0 0">What is the plural of</p><div class="term">${esc(q.q)}</div>`:QZ.mode==="t2d"?`<div class="term">${esc(q.q)}</div>`:`<p class="def" style="font-size:22px">${esc(q.q)}</p>`;
   const steps=q.qt==="dose"?(S.calc.method==="f"&&q.f?q.f:q.da):null;
@@ -5510,11 +5583,11 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
   ${guideHTML}${tutorHTML}${q.qt==="dose"&&!done?`<details class="mh" ${R.tries&&PCT_TYPES.includes(q.dt||q.dtype)?"open":""}><summary>Math help</summary>${PCT_TYPES.includes(q.dt||q.dtype)?PCT_LESSON:MATH_HELP}</details>`:""}${q.qt==="dose"&&q.kind==="num"?`<label class="f" for="sp">Your answer (${esc(q.unit)})</label><input type="text" id="sp" inputmode="decimal" autocomplete="off" ${done?"disabled":""} value="${done?esc(R.ans):R.tries?esc(R.tryVal):""}"><p class="note" id="spmsg" role="status" style="margin:4px 0 0"></p>`
    :q.spell?`<label class="f" for="sp">Type the term</label><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${done?esc(R.ans):""}">`
    :q.multi?`<div class="opts">${q.opts.map((o,i)=>{const key=q.keys.includes(o),pk=done&&R.ans.includes(o);return`<button data-mo="${i}" aria-pressed="${done?pk:R.sel.has(i)}" class="${done?(key&&pk?"right":pk?"wrong":key?"missed":""):R.sel.has(i)?"sel":""}" ${done?"disabled":""}><span aria-hidden="true">${R.sel.has(i)||pk?"☑":"☐"}</span> ${esc(o)}${done&&key&&!pk?'<span class="sr"> (correct answer, not selected)</span>':""}</button>`}).join("")}</div>`
-   :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
+   :`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" class="${done?(o===q.a?"right":o===R.ans?"wrong":""):R.pick===i?"sel":""}"${QZ.mode==="exam"&&!done?` aria-pressed="${R.pick===i}"`:""} ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
   ${done?`<div class="fb fbq ${R.ok?"good":"bad"}" role="status"><span class="vd">${R.ok?"Correct.":"Answer:"}</span>${R.ok?"":" <b>"+esc(q.qt==="dose"&&q.kind==="num"?fx(q.ans,q.d)+" "+q.unit:q.multi?q.keys.join("; "):q.a)+"</b>"}${q.qt==="dose"&&R.ok?okNote:""}${q.multi?`<br>Partial credit: ${R.qpts} of ${q.keys.length} (each wrong pick cancels a right one).`:""}${extra}</div>
    ${q.sc?markBtn(q.sc.id):""}${q.sc?repBtn(q.sc.id,"question"):q.t?repBtn("t:"+q.t.w,"question"):q.qt==="dose"?repBtn("dose:"+(q.dt||"")+" "+q.q,"problem"):""}
-   <div class="row"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
-   :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>${q.qt==="dose"?calcHTML():""}`:q.multi?`<div class="row"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>Check</button></div>`:q.qt==="dose"?calcHTML(false):""}</div>
+   <div class="row stickyb"><button class="btn main" id="qn" style="flex:1">${R.i+1<R.qs.length?"Next":"See results"}</button></div>`
+   :q.spell||(q.qt==="dose"&&q.kind==="num")?`<div class="row"><button class="btn main" id="spc" style="flex:1">Check</button></div>${q.qt==="dose"?calcHTML():""}`:q.multi?`<div class="row stickyb"><button class="btn main" id="mchk" style="flex:1" ${R.sel.size?"":"disabled"}>${QZ.mode==="exam"?"Submit answer":"Check"}</button></div>`:(QZ.mode==="exam"&&!done&&!q.spell&&q.opts?`<div class="row stickyb"><button class="btn main" id="xsub" style="flex:1" ${R.pick!=null?"":"disabled"}>Submit answer</button></div>`:"")+(q.qt==="dose"?calcHTML(false):"")}</div>
   <div class="row"><button class="btn ghost" id="qquit">End and discard</button></div>`;
   const answer=a=>{R.msg="";if(q.qt==="dose"&&q.kind==="num"){const c=checkDose(q,a);
     /* Practice (not the exam): a wrong answer gets a diagnosis and a hint, and up to 2 more tries. Only the first try is scored. */
@@ -5529,7 +5602,9 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
     if(!R.ok)R.tut=c.msg||diagnose(q,a);
     if(!q.dt||q.guide===2)record(q,R.ok,R);else{countDone();markDay()}save();R.hist.push({q,a,ok:R.ok});qsay(R.ok?"Correct":"Incorrect. The answer is "+fx(q.ans,q.d)+" "+q.unit);V.quiz("#qn");return}
     R.ans=a;R.ok=q.spell?a.trim().toLowerCase().replace(/\s+/g,"")===q.a:a===q.a;R.max++;if(R.ok){R.score++;R.pts++}else R.miss.push(q);if(areaOf(q)){record(q,R.ok,R);save()}R.hist.push({q,a,ok:R.ok});qsay(R.ok?"Correct":"Incorrect. The answer is "+q.a);V.quiz("#qn")};
-  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(q.opts[+b.dataset.o]));
+  /* Practice exam: tap to select, then Submit, so one stray tap doesn't commit an answer. */
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(QZ.mode==="exam"){R.pick=+b.dataset.o;V.quiz(`[data-o="${R.pick}"]`);return}answer(q.opts[+b.dataset.o])});
+  if($("#xsub"))$("#xsub").onclick=()=>{if(R.pick==null)return;const o=q.opts[R.pick];R.pick=null;answer(o)};
   app.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mo;R.sel.has(i)?R.sel.delete(i):R.sel.add(i);V.quiz(`[data-mo="${i}"]`)});
   if($("#mchk"))$("#mchk").onclick=()=>{const picks=[...R.sel].map(i=>q.opts[i]),right=picks.filter(p=>q.keys.includes(p)).length,wrong=picks.length-right;
     R.qpts=Math.max(0,right-wrong);R.pts+=R.qpts;R.max+=q.keys.length;R.ans=picks;R.ok=right===q.keys.length&&wrong===0;if(R.ok)R.score++;else R.miss.push(q);record(q,R.ok,R);save();
@@ -5544,7 +5619,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
 /* ---------- Case studies (Next Generation NCLEX item types) ----------
    Scoring follows NCSBN's published rules: +/− for highlight and select-all (each wrong pick cancels a right one, never below 0),
    0/1 per row for matrix, per blank for drop-downs, per choice for bowtie, and 0/1 for multiple choice. */
-let CS=null,CSL=true,CSF="";
+let CS=null,CSL=true,CSF="",CST="";
 /* Options and matrix rows are shuffled every time a case starts, so answer positions can't be memorised. Highlight text stays in order. */
 function ngnShuffle(it){const o=JSON.parse(JSON.stringify(it));
   const remap=(opts,key)=>{const p=shuf([...opts.keys()]),inv=[];p.forEach((old,ni)=>inv[old]=ni);return{opts:p.map(i=>opts[i]),key:Array.isArray(key)?key.map(k=>inv[k]).sort((a,b)=>a-b):inv[key]}};
@@ -5605,15 +5680,19 @@ function ngnItemHTML(it,a,done){const mark=(ok,picked)=>done?(ok&&picked?' <span
     return`<div class="bowtie">${grp("act","Actions to take",it.actions,it.actions.key,true)}${grp("cond","Condition most likely experiencing",it.condition,it.condition.key,false)}${grp("par","Parameters to monitor",it.params,it.params.key,true)}</div>`}
   return""}
 V.cases=(focus)=>{const app=$("#app");
-  if(!CS||CSL){const live=CS&&CS.i<CS.c.items.length,list=NGN.filter(c=>!CSF||c.area===CSF),areas=AREAS.map(a=>a[0]).filter(a=>NGN.some(c=>c.area===a));
+  if(!CS||CSL){const live=CS&&CS.i<CS.c.items.length,ctype=c=>c.kind==="case"?"case":c.trend?"trend":"bowtie",list=NGN.filter(c=>(!CSF||c.area===CSF)&&(!CST||ctype(c)===CST)),areas=AREAS.map(a=>a[0]).filter(a=>NGN.some(c=>c.area===a));
     const row=c=>{const r=S.ngn[c.id],p=r?pct(r.p,r.m):null;return`<button class="qrow csrow" data-case="${esc(c.id)}">${qico(c.kind==="case"?"doc":"bolt")}<span class="qt"><b>${esc(c.title)}</b><small>${c.kind==="case"?"Case · 6 questions":c.trend?"Trend · 1 question":c.items[0].type==="bowtie"?"Bowtie · 1 question":"Single item"} · ${esc(AREA_NAMES[c.area]||"")}</small></span><span class="csst ${r?(p>=70?"ok":"lo"):"nw"}">${r?p+"%":"New"}</span></button>`};
     const fresh=list.filter(c=>!S.ngn[c.id]),redo=list.filter(c=>S.ngn[c.id]&&pct(S.ngn[c.id].p,S.ngn[c.id].m)<70),good=list.filter(c=>S.ngn[c.id]&&pct(S.ngn[c.id].p,S.ngn[c.id].m)>=70);
     app.innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Case studies</h2></div><p class="sub">${NGN.filter(c=>c.kind==="case").length} unfolding cases that follow the six clinical judgment steps, plus ${NGN.filter(c=>c.kind!=="case").length} stand-alone bowtie and trend questions, as on the Next Generation NCLEX.</p>
     ${live?`<div class="qtiles"><button class="qtile" id="csCont">${qico("play")}<b>Continue</b><small>${esc(CS.c.title)} · question ${CS.i+1} of ${CS.c.items.length}</small></button></div>`:""}
+    <div class="chips csf" role="group" aria-label="Filter by type">${[["","All types"],["case","Case studies"],["bowtie","Bowties"],["trend","Trends"]].map(([k,l])=>`<button class="chip" data-cst="${k}" aria-pressed="${CST===k}">${l}</button>`).join("")}</div>
+    ${(fresh[0]||redo[0])?`<button class="btn" id="csSug" style="width:100%;margin:4px 0 10px">Start the next suggested ${ctype(fresh[0]||redo[0])==="case"?"case study":ctype(fresh[0]||redo[0])}: ${esc((fresh[0]||redo[0]).title)}</button>`:""}
     <div class="chips csf" role="group" aria-label="Filter by exam area"><button class="chip" data-csf="" aria-pressed="${!CSF}">All</button>${areas.map(a=>`<button class="chip" data-csf="${a}" aria-pressed="${CSF===a}">${esc(AREA_NAMES[a])}</button>`).join("")}</div>
     ${[["Try again (under 70%)",redo],["Not tried yet",fresh],["Done (70% or more)",good]].filter(x=>x[1].length).map(([h,l])=>`<h3 class="qsec">${h}</h3><div class="qgroup">${l.map(row).join("")}</div>`).join("")||`<p>No case studies in this area yet.</p>`}
     <p class="note">Scoring follows NCSBN's rules: a wrong pick cancels a right one on highlight, select-all and grouping items (and within each column of a multiple-response grid); each row, blank or choice scores separately on matrix, drop-down, drag-and-drop and bowtie items; rationale items need the first blank right. Original practice items, not actual NCLEX questions.</p>`;
     app.querySelectorAll("[data-csf]").forEach(b=>b.onclick=()=>{CSF=b.dataset.csf;V.cases(`[data-csf="${CSF}"]`)});
+    app.querySelectorAll("[data-cst]").forEach(b=>b.onclick=()=>{CST=b.dataset.cst;V.cases(`[data-cst="${CST}"]`)});
+    if($("#csSug"))$("#csSug").onclick=function(){const id=(fresh[0]||redo[0]).id;if(live&&CS.c.id!==id&&(CS.i>0||CS.done[0]||Object.keys(CS.a[0]||{}).length)&&!this.dataset.arm){this.dataset.arm=1;this.textContent="Tap again to replace your unfinished case";say("You have an unfinished case. Tap again to replace it.");return}startCase(id);CSL=false;V.cases("h2");scrollTo(0,0)};
     if($("#csCont"))$("#csCont").onclick=()=>{CSL=false;try{V.cases("h2")}catch(e){dropSession();V.cases("h2")}scrollTo(0,0)};
     app.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{if(live&&CS.c.id!==b.dataset.case&&(CS.i>0||CS.done[0]||Object.keys(CS.a[0]||{}).length)&&!b.dataset.arm){b.dataset.arm=1;b.querySelector("b").textContent="Tap again to replace your unfinished case";say("You have an unfinished case. Tap again to replace it.");return}startCase(b.dataset.case);V.cases("h2");scrollTo(0,0)});focusOn(focus);return}
   const c=CS.c;
@@ -5630,7 +5709,7 @@ V.cases=(focus)=>{const app=$("#app");
   <div class="card"><div class="kind"><span>Question ${CS.i+1} of ${c.items.length}${it.step?` · ${esc(STEPN[it.step]||"")}`:""}</span><span>${max} point${max===1?"":"s"}</span></div>
   <p class="def" id="csStem" tabindex="-1" style="font-size:19px">${esc(it.stem||"")}</p>${ngnItemHTML(it,a,done)}
   ${done?`<div class="fb fbq ${pts===max?"good":"bad"}" role="status"><span class="vd">${pts===max?"Full credit.":`${pts} of ${max} points.`}</span><br>${esc(it.rationale)}<br><span class="note">Source: ${esc(SRC[it.source]||it.source||"")}</span></div>${repBtn(c.id+" item "+(CS.i+1),"question")}
-   <div class="row"><button class="btn main" id="csNext" style="flex:1">${CS.i+1<c.items.length?"Next question":"See results"}</button></div>`
+   <div class="row stickyb"><button class="btn main" id="csNext" style="flex:1">${CS.i+1<c.items.length?"Next question":"See results"}</button></div>`
    :`<div class="row"><button class="btn main" id="csChk" style="flex:1" ${ngnComplete(it,a)?"":"disabled"} aria-describedby="csHint">Submit</button></div><p class="note" id="csHint" style="margin:4px 0 0">${ngnComplete(it,a)?"":{matrix:"Choose an answer in every row to submit.",matrixmulti:"Choose at least one answer in every column to submit.",cloze:"Fill every blank to submit.",rationale:"Fill every blank to submit.",dnd:"Fill every blank to submit.",ddtable:"Choose an answer in every row to submit.",selectn:`Choose up to ${it.n} to submit.`,mrgroup:"Choose at least one in every group to submit.",bowtie:"Choose 1 condition, 2 actions and 2 parameters to submit."}[it.type]||"Choose an answer to submit."}</p>`}</div>
   <div class="row"><button class="btn ghost" id="csQuit">End and discard</button></div>`;
   const re=f=>{V.cases(f)};
@@ -5689,10 +5768,13 @@ const DOSE_WHY={tab:"Desired ÷ have tells you how many times stronger the order
   pct:"A percent solution is grams per 100 mL: 5% = 5 g in 100 mL. To find the grams in any volume, multiply the volume by percent ÷ 100. A 1% solution always holds 10 mg in each mL.",
   ratio:"Ratio strength is grams to mL: 1:1,000 = 1 g in 1,000 mL = 1 mg/mL; 1:10,000 = 0.1 mg/mL. Since 2016, single-drug labels print mg/mL; ratios still appear in older texts and on local anesthetics with epinephrine (lidocaine with epinephrine 1:200,000 = 5 mcg/mL).",
   dilute:"The strength is the fraction of the final volume that is the full-strength product; the rest is diluent. For stock solutions, C1 × V1 = C2 × V2.",
+  io:"Intake is everything that goes in: oral fluids changed to mL (1 oz = 30 mL), IV fluids (rate × hours), tube feedings (only the water part) and flushes. A weight gain of 1 kg is about 1 L of fluid.",
+  units:"The same Desired ÷ Have × Quantity setup works for mEq and units. For ratios and percents, change grams to the unit asked (1 g = 1,000 mg = 1,000,000 mcg) and divide by the volume or weight.",
+  burn:"The adult rule of nines splits the body into areas worth 9% or multiples of 9: head 9, each arm 9, front trunk 18, back trunk 18, each leg 18, genital area 1. Add the whole areas burned. Count only partial- and full-thickness (second- and third-degree) burns, not superficial ones.",
   pchg:"A percent of an amount is (percent ÷ 100) × the whole. Percent change divides by the starting amount: (old − new) ÷ old × 100. A fraction of a container is that fraction times the full volume.",
   conv:"Metric units step by 1000 (g ↔ mg ↔ mcg, L ↔ mL). Moving to a smaller unit makes the number bigger (multiply); to a bigger unit, smaller (divide)."};
 
-const PCT_TYPES=["pct","ratio","dilute","pchg"];
+const PCT_TYPES=["pct","ratio","dilute","pchg","io","units","burn"];
 /* A full lesson for percentages and solutions: every rule with a worked example and the mistakes students make most. */
 const PCT_LESSON=`<div class="prose">
 <h3 id="pl1">1. What a percent is</h3>
@@ -5757,41 +5839,45 @@ const QI={
   ab:'<path d="M4 18l4-12 4 12M5.5 14h5M15 6h3a2.5 2.5 0 0 1 0 5h-3zM15 11h3.5a3.5 3.5 0 0 1 0 7H15z"/>',
   calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v3"/>',
   blocks:'<rect x="3" y="9" width="6" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
-  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',play:'<path d="M7 4l12 8-12 8z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',play:'<path d="M7 4l12 8-12 8z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
 const qico=k=>`<span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QI[k]}</svg></span>`;
 const qrow=(attr,icon,title,desc,badge)=>`<button class="qrow" ${attr}>${qico(icon)}<span class="qt"><b>${title}</b><small>${desc}</small></span>${badge?`<span class="qbadge">${badge}</span>`:""}<span class="qchev" aria-hidden="true">›</span></button>`;
 const TERM_MODES=["d2t","t2d","part","spell","abbr","plural"];
-function quizHome(app,focus){const weak=weakArea(),caseOn=CS&&CS.i<CS.c.items.length,R=QZ.run,runOn=R&&R.i<R.qs.length;
-  app.innerHTML=`<div class="qhead"><h2 tabindex="-1">Practice</h2></div><p class="sub">All practice in one place. Pick an activity; you'll choose topics on the next screen.</p>
-  ${weak?`<button class="qbanner" id="q10b">${qico("bolt")}<span class="qt"><b>Quick 10</b><small>${esc(S.qa[weak]&&S.qa[weak].n>=10?"Your weakest area":"An area you haven't practised much")}: ${esc(AREA_NAMES[weak])}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}
-  ${runOn||caseOn||missDue().length?`<div class="qtiles">${runOn?`<button class="qtile" id="qcont">${qico("play")}<b>Continue</b><small>${esc((MODES.find(m=>m[0]===QZ.mode)||["",""])[1])} · ${R.i+1} of ${R.qs.length}</small></button>`:""}${caseOn?`<button class="qtile" id="qcase">${qico("play")}<b>Continue case</b><small>${esc(CS.c.title)}</small></button>`:""}${missDue().length?`<button class="qtile" id="qmiss">${qico("redo")}<b>Missed questions</b><small>${missDue().length} due today</small></button>`:""}</div>`:""}
-  <h3 class="qsec">NCLEX practice</h3><div class="qgroup">
-   ${qrow('data-qm="scen"',"q","Exam-style questions",`${SCEN.length} questions across 8 exam areas`)}
-   ${NGN.length?qrow('data-go="cases"',"doc","Case studies",`${NGN.length} Next Generation NCLEX cases and items`):""}
+function quizHome(app,focus){const weak=weakArea();
+  const nCase=NGN.filter(c=>c.kind==="case").length,nBow=NGN.filter(c=>c.kind!=="case"&&c.items[0].type==="bowtie").length,nTr=NGN.filter(c=>c.trend).length;
+  const lists=savedQ()+savedC()+leeches().filter(x=>!x.susp).length+missDue().length;
+  app.innerHTML=`<div class="qhead"><h2 tabindex="-1">Practice</h2></div><p class="sub">Questions, case studies, dosage math and drills. Guides are in <a href="#glossary" id="toGuides">Look up</a>.</p>
+  ${contHTML(1)}
+  ${weak?`<button class="qbanner${unfinished()?" qsecond":""}" id="q10b">${qico("bolt")}<span class="qt"><b>Quick 10</b><small>${esc(S.qa[weak]&&S.qa[weak].n>=10?"Your weakest area":"An area you haven't practised much")}: ${esc(AREA_NAMES[weak])}</small></span><span class="qchev" aria-hidden="true">›</span></button>`:""}
+  <h3 class="qsec">Exam-style questions</h3><div class="qgroup">
+   ${qrow('data-qm="scen"',"q","Choose your own set",`${SCEN.length} questions: pick areas and how many`)}
    ${qrow('data-qm="exam"',"clock","Practice exam","25 to 85 questions, scored at the end")}
-   ${savedQ()||savedC()||leeches().some(x=>!x.susp)||S.miss.length?qrow('data-go="saved"',"mark","Saved and problem items","Saved questions and cards, problem cards, misses",savedQ()+savedC()+leeches().filter(x=>!x.susp).length||""):""}</div>
-  <h3 class="qsec">Test-taking skills</h3><div class="qgroup">
-   ${STRAT.length?qrow('data-go="strategy"',"doc","Strategy guide","How to pick the priority answer: ABC, Maslow, safety, LPN role, select-all"):""}
-   ${qrow('data-qm="prio"',"bolt","Priority drills",`${PRIOQ().length} "what first" and "who first" questions`)}</div>
-  <h3 class="qsec">Pharmacology and skills</h3><div class="qgroup">
-   ${qrow('data-qm="drugq"',"pill","Drug quiz",`Classes and brand names for ${DRUGS.length} drugs`)}
-   ${PICS.length?qrow('data-qm="picq"',"doc","Skills pictures quiz","Positions, injection sites, pressure injuries, heart rhythms"):""}</div>
-  <h3 class="qsec">Math and labs</h3><div class="qgroup">
-   ${qrow('data-qm="doseG"',"pill","Dosage practice",`${DOSE.length} problem types, guided or on your own`)}
-   ${qrow('data-go="mathguide"',"calc","Dosage math guide","Conversions, formulas, IV rates, percentages and solutions, step by step")}
+   ${qrow('data-qm="prio"',"bolt","Priority and delegation drills",`${PRIOQ().length} "what first" and "who first" questions`)}</div>
+  <h3 class="qsec">Next Generation NCLEX</h3><div class="qgroup">
+   ${NGN.length?qrow('data-go="cases"',"doc","Case studies, bowties and trends",`${nCase} case studies, ${nBow} bowties, ${nTr} trends`):""}</div>
+  <h3 class="qsec">Math, labs and drugs</h3><div class="qgroup">
+   ${qrow('data-qm="doseG"',"calc","Dosage calculation",`${DOSE.length} problem types, with lessons and guided practice`)}
    ${qrow('data-qm="labs"',"flask","Lab values",`${LABS.length} normal ranges`)}
-   ${qrow('data-qm="abg"',"drop","ABG interpretation","Acid-base: pH, PaCO2, HCO3")}</div>
-  <h3 class="qsec">Terminology</h3><div class="qgroup">
+   ${qrow('data-qm="abg"',"drop","ABG interpretation","Acid-base: pH, PaCO2, HCO3")}
+   ${qrow('data-qm="drugq"',"pill","Drug quiz",`Classes and brand names for ${DRUGS.length} drugs`)}
+   ${PICS.length?qrow('data-qm="picq"',"doc","Skills pictures","Positions, injection sites, pressure injuries, heart rhythms"):""}</div>
+  <h3 class="qsec">More</h3><div class="qgroup">
+   ${qrow('data-go="glossary" data-gt="guides"',"book","Study guides","Test-taking strategy, dosage math, percentages and solutions")}
+   ${qrow('data-go="terms"',"ab","Medical terminology","Drills, build words, say it")}
+   ${qrow('data-go="saved"',"list","My lists","Missed questions, saved items, problem cards",lists||"")}</div>`;
+  app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;QZ.view="setup";if(b.dataset.qm==="scen"&&QZ.areasPrev){QZ.areas=QZ.areasPrev;QZ.areasPrev=null}V.quiz("#qback")});
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="cases")CSL=true;if(b.dataset.gt)GL.tab=b.dataset.gt;location.hash="#"+b.dataset.go});
+  if($("#toGuides"))$("#toGuides").onclick=()=>{GL.tab="guides"};
+  if($("#q10b"))$("#q10b").onclick=function(){guardStart(this,()=>{QZ.areasPrev=QZ.areas;QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();V.quiz(".opts button,#sp")})};
+  bindCont();focusOn(focus)}
+/* Terminology hub: the three word-study activities in one place. */
+V.terms=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Medical terminology</h2></div>
+  <p class="sub">Word parts, definitions, spelling, abbreviations and plurals.</p><div class="qgroup">
    ${qrow('data-qm="d2t"',"ab","Terminology drills","Definitions, word parts, spelling, abbreviations, plurals")}
    ${qrow('data-go="build"',"blocks","Build words","Break terms into parts, or build them from parts")}
    ${qrow('data-go="say"',"mic","Say it","Pronunciation with playback and speech checking")}</div>`;
-  app.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;QZ.view="setup";V.quiz("#qback")});
-  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="cases")CSL=true;location.hash="#"+b.dataset.go});
-  if($("#q10b"))$("#q10b").onclick=function(){guardStart(this,()=>{QZ.mode="scen";QZ.areas=[weak];QZ.n=10;QZ.run=newRun();V.quiz(".opts button,#sp")})};
-  if($("#qcase"))$("#qcase").onclick=()=>{CSL=false;location.hash="#cases"};
-  if($("#qcont"))$("#qcont").onclick=()=>{QZ.view="run";try{V.quiz(".opts button,#sp,#calcOpen,h2")}catch(e){dropSession();V.quiz("h2");say("That set couldn't be reopened, so it was cleared. Your progress is safe.")}};
-  if($("#qmiss"))$("#qmiss").onclick=function(){guardStart(this,()=>{QZ.mode="miss";QZ.run=newRun();V.quiz(".opts button,#sp")})};
-  focusOn(focus)}
+  document.querySelectorAll("#app [data-qm]").forEach(b=>b.onclick=()=>{QZ.mode=b.dataset.qm;QZ.view="setup";QZ.run=QZ.run;location.hash="#quiz"});
+  document.querySelectorAll("#app [data-go]").forEach(b=>b.onclick=()=>{location.hash="#"+b.dataset.go});focusOn(focus)};
 const seg=(attr,items,curv)=>`<div class="segb" role="group">${items.map(([v,l,dis])=>`<button ${attr}="${v}" aria-pressed="${v===curv}" ${dis?"disabled":""}>${v===curv?'<span aria-hidden="true">✓ </span>':""}${l}</button>`).join("")}</div>`;
 const checklist=(attr,items,sel,counts)=>`<div class="ckl">${items.map(([k,n])=>`<label class="ckr"><input type="checkbox" ${attr}="${k}" ${sel.includes(k)?"checked":""}><span>${esc(n)}</span>${counts?`<small>${counts(k)}</small>`:""}</label>`).join("")}</div>`;
 function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).includes(m);
@@ -5812,6 +5898,7 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   else if(m==="picq")body=`<p class="note">10 pictures to name: positions, injection sites, pressure injury stages and heart rhythms. The full card explanation shows after each answer.</p>`;
   else if(isDose)body=`<p class="f">How to practise</p>${seg("data-qm",[["doseG","Guided"],["dose","On your own"]],m)}
     <p class="note" style="margin-top:6px">${m==="doseG"?"Each type starts as a worked example, then shows only the setup, then you solve it alone. Two right in a row moves you up a level.":"Problems without help. A built-in calculator and Math help are on every problem."}</p>
+    <a class="qrow" href="#mathguide" style="margin-bottom:10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit">${qico("book")}<span class="qt"><b>Learn the math first</b><small>Dosage math guide and the percentages and solutions lesson</small></span><span class="qchev" aria-hidden="true">›</span></a>
     <div class="ckhd"><span class="f" style="margin:0">Problem types</span>${S.calc.types.length?`<button class="linkb" id="dtAll">Select all</button>`:""}</div>
     <div class="chips">${DOSE.map(g=>`<button class="chip" data-dt="${g[0]}" aria-pressed="${!S.calc.types.length||S.calc.types.includes(g[0])}">${esc(g[1])}</button>`).join("")}</div>
     <details class="mh"><summary>Rounding and method</summary>
@@ -5820,8 +5907,8 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
       <label class="f" for="dr">Round mL/hr to</label><select id="dr"><option value="0" ${S.calc.mlhr===0?"selected":""}>Whole number</option><option value="1" ${S.calc.mlhr===1?"selected":""}>Nearest tenth</option></select>
       <label class="swr"><span>Strict zeros<small>Missing leading zeros and extra trailing zeros count as wrong</small></span><input type="checkbox" id="dz" role="switch" ${S.calc.strict?"checked":""}></label></details>
     <p class="note">Practice problems use made-up orders, not real drug doses. Follow your program's rounding rules.</p>
-    <div class="row"><a class="btn" href="#mathguide">${CALCICON}Read the dosage math guide</a></div>`;
-  else if(m==="labs")body=`<p class="note">Questions use your lab range table (Settings → Lab ranges), which you can edit to match your program. ${esc(LABNOTE.split(".")[0])}.</p>`;
+`;
+  else if(m==="labs")body=`<p class="note">Questions use your lab range table (Settings → Lab value ranges), which you can edit to match your program. ${esc(LABNOTE.split(".")[0])}.</p>`;
   else if(m==="abg")body=`<p class="note">Uses pH 7.35–7.45, PaCO2 35–45 mm Hg and HCO3 22–26 mEq/L. About half the questions include compensation.</p>`;
   else body=`<p class="f">Drill</p><div class="ckl">${TERM_MODES.map(k=>`<label class="ckr"><input type="radio" name="tm" data-qm="${k}" ${m===k?"checked":""}><span>${esc(MODES.find(x=>x[0]===k)[1])}</span></label>`).join("")}</div>
     ${usesSys?`<div class="ckhd"><span class="f" style="margin:0">Body systems</span><button class="linkb" id="qall">Select all</button></div>${checklist("data-qs",QSYS,QZ.sys)}`:""}`;
@@ -5843,11 +5930,12 @@ function quizSetup(app,focus){const m=QZ.mode,usesSys=TERM_MODES.slice(0,4).incl
   if($("#dm")){$("#dm").onchange=e=>{S.calc.method=e.target.value;save()};$("#dp").onchange=e=>{S.calc.pass=+e.target.value;save()};$("#dr").onchange=e=>{S.calc.mlhr=+e.target.value;save()};$("#dz").onchange=e=>{S.calc.strict=e.target.checked;save()}}
   $("#qgo").onclick=function(){guardStart(this,()=>{QZ.run=newRun();V.quiz(".opts button,#sp")})};focusOn(focus)}
 
-V.strategy=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Strategy guide</h2></div>
+V.strategy=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#${GUIDE_FROM}" aria-label="Back" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Strategy guide</h2></div>
   <p class="sub">How to choose the best answer when more than one looks right. Tap a topic to open it.</p>
-  ${STRAT.map(x=>`<details class="sec strat"><summary><b>${esc(x.title)}</b></summary><ul>${x.body.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>${x.example?`<div class="intro" style="margin-top:8px"><b>Example:</b> ${esc(x.example.q)}<br><b>Pick:</b> ${esc(x.example.pick)}<br><span class="note" style="margin:0">${esc(x.example.why)}</span></div>`:""}</details>`).join("")}
+  ${STRAT.map(x=>`<details class="sec strat" id="st-${esc(x.id)}"${STRAT_OPEN===x.id?" open":""}><summary><b>${esc(x.title)}</b></summary><ul>${x.body.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>${x.example?`<div class="intro" style="margin-top:8px"><b>Example:</b> ${esc(x.example.q)}<br><b>Pick:</b> ${esc(x.example.pick)}<br><span class="note" style="margin:0">${esc(x.example.why)}</span></div>`:""}</details>`).join("")}
   <div class="row" style="margin-top:12px"><button class="btn main" id="stGo">Practice with priority drills</button></div><p class="note">General test-taking guidance, not official NCSBN material. Your program's teaching comes first.</p>`;
-  $("#stGo").onclick=function(){guardStart(this,()=>{QZ.mode="prio";QZ.n=10;QZ.run=newRun();location.hash="#quiz"})};focusOn(focus)};
+  $("#stGo").onclick=function(){guardStart(this,()=>{QZ.mode="prio";QZ.n=10;QZ.run=newRun();location.hash="#quiz"})};
+  if(STRAT_OPEN){const el=$("#st-"+STRAT_OPEN);STRAT_OPEN=null;if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),0)}focusOn(focus)};
 V.saved=(focus)=>{const sq=savedQ(),sc=savedC(),pc=leeches().filter(x=>!x.susp).length,ms=missDue().length,mn=missNext();
   $("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Saved and problem items</h2></div>
   <div class="qgroup">${qrow(`data-sv="q" ${sq?"":"disabled"}`,"mark","Saved questions",sq?`${sq} question${sq===1?"":"s"} you saved`:"Tap ☆ Save on a question to add it")}
@@ -5858,15 +5946,16 @@ V.saved=(focus)=>{const sq=savedQ(),sc=savedC(),pc=leeches().filter(x=>!x.susp).
   document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const k=b.dataset.sv;
     if(k==="q"){QZ.mode="marked";QZ.view="setup";QZ.run=null;location.hash="#quiz"}else if(k==="m"){QZ.mode="miss";QZ.view="setup";QZ.run=null;location.hash="#quiz"}
     else{FOCUS=k==="c"?"__saved":"__problem";qid=null;location.hash="#review"}});focusOn(focus)};
-V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#quiz" aria-label="Back to Practice" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Dosage math guide</h2></div>
+V.mathguide=(focus)=>{$("#app").innerHTML=`<div class="qtop"><a class="qbackb" href="#${GUIDE_FROM}" aria-label="Back" style="text-decoration:none;display:flex;align-items:center">‹</a><h2 tabindex="-1">Dosage math guide</h2></div>
   <p class="sub">How each kind of dosage problem works. The same help is under "Math help" on every dosage problem.</p>
   <div class="card">${MATH_HELP}</div>
-  <div class="card" id="pctlesson"><details ${location.hash.includes("pct")?"open":""}><summary class="f" style="margin:0">Percentages and solutions: the full lesson</summary>${PCT_LESSON}
+  <div class="card" id="pctlesson"><details ${MG_PCT?"open":""}><summary class="f" style="margin:0">Percentages and solutions: the full lesson</summary>${PCT_LESSON}
     <div class="row"><button class="btn" id="mgPct">Practise percentages and solutions</button></div></details></div>
   <div class="card"><p class="f" style="margin-top:0">Why each method works</p><div class="prose"><ul>${DOSE.filter(g=>DOSE_WHY[g[0]]).map(g=>`<li><b>${esc(g[1])}:</b> ${esc(DOSE_WHY[g[0]])}</li>`).join("")}</ul></div></div>
   <div class="row stickyb"><button class="btn main" id="mgGo" style="flex:1">Practise: guided dosage</button></div>`;
   $("#mgGo").onclick=()=>{QZ.mode="doseG";QZ.view="setup";QZ.run=null;location.hash="#quiz"};
-  $("#mgPct").onclick=()=>{S.calc.types=["pct","ratio","dilute","pchg"];save();QZ.mode="doseG";QZ.view="setup";QZ.run=null;location.hash="#quiz"};focusOn(focus)};
+  $("#mgPct").onclick=()=>{S.calc.types=["pct","ratio","dilute","pchg","io","units","burn"];save();QZ.mode="doseG";QZ.view="setup";QZ.run=null;location.hash="#quiz"};
+  if(MG_PCT){MG_PCT=false;const el=$("#pctlesson");if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),0)}focusOn(focus)};
 
 /* ---------- Say ---------- */
 let SY={sys:"all",w:null,heard:null,score:0,err:"",listening:false};
@@ -5909,14 +5998,23 @@ V.say=(focus)=>{if(!SY.w||!TBY[SY.w])nextSay();const t=TBY[SY.w],app=$("#app");
 
 /* ---------- Glossary ---------- */
 let GL={q:"",sys:"all",tab:"terms",open:""};
-const GTABS=[["terms","Terms"],["drugs","Drugs"],["abbr","Abbrev."],["labs","Labs"]];
+const GTABS=[["terms","Terms"],["drugs","Drugs"],["abbr","Abbrev."],["labs","Lab values"],["guides","Guides"]];
+const GUIDES_M=()=>[
+  {t:"Dosage math guide",d:"Conversions, formulas, IV and drip rates, rounding",href:"#mathguide",txt:("dosage math guide "+MATH_HELP.replace(/<[^>]+>/g," ")).toLowerCase()},
+  {t:"Percentages and solutions",d:"Lesson: percents, solutions, ratio strength, dilution, intake",href:"#mathguide",pct:1,txt:("percentages and solutions "+PCT_LESSON.replace(/<[^>]+>/g," ")).toLowerCase()}];
+/* Guides searchable from Look up: each strategy section, the dosage math guide and the percentages lesson. */
+const GUIDES=()=>[...GUIDES_M(),...STRAT.map(x=>({t:x.title,d:"Strategy guide",href:"#strategy",sid:x.id,txt:(x.title+" "+(x.body||[]).join(" ")).toLowerCase()}))];
 const gDrug=(d,q)=>!q||[d.g,d.brand,d.cls,d.uses].join(" ").toLowerCase().includes(q),gAbbr=(a,q)=>!q||a.a.toLowerCase().includes(q)||a.m.toLowerCase().includes(q),gLab=(x,q)=>!q||[x.name,x.group,x.unit].join(" ").toLowerCase().includes(q);
 function gTabsHTML(){const cnt=glossCounts();return`<div class="utabs" role="tablist" aria-label="Look up sections">${GTABS.map(([k,n])=>`<button role="tab" data-gtab="${k}" aria-selected="${GL.tab===k}">${n}${GL.q.trim()?` <span class="tcnt">${cnt[k]}</span>`:""}</button>`).join("")}</div>`}
 function bindGTabs(){document.querySelectorAll("[data-gtab]").forEach(b=>b.onclick=()=>{GL.tab=b.dataset.gtab;V.glossary(`[data-gtab="${GL.tab}"]`)})}
-function glossCounts(){const q=GL.q.toLowerCase().trim();return{terms:TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).length,drugs:DRUGS.filter(d=>gDrug(d,q)).length,abbr:ABBR.filter(a=>gAbbr(a,q)).length,labs:LABS.filter(x=>gLab(x,q)).length}}
+function glossCounts(){const q=GL.q.toLowerCase().trim();return{terms:TERMS.filter(t=>(GL.sys==="all"||t.sys===GL.sys)&&matchTerm(t,q)).length,drugs:DRUGS.filter(d=>gDrug(d,q)).length,abbr:ABBR.filter(a=>gAbbr(a,q)).length,labs:LABS.filter(x=>gLab(x,q)).length,guides:GUIDES().filter(g=>!q||g.txt.includes(q)).length}}
 function glossList(){const q=GL.q.toLowerCase().trim();const ul=$("#glist");if(!ul)return;let n=0;
+  if(GL.tab==="guides"){const list=GUIDES().filter(g=>!q||g.txt.includes(q));n=list.length;
+    ul.innerHTML=list.map(g=>`<li style="padding:0"><a class="qrow" href="${g.href}"${g.pct?' data-pct="1"':""}${g.sid?` data-sid="${esc(g.sid)}"`:""} style="border:0;text-decoration:none;color:inherit">${qico("book")}<span class="qt"><b>${esc(g.t)}</b><small>${esc(g.d)}</small></span><span class="qchev" aria-hidden="true">›</span></a></li>`).join("")+(n?"":`<li class="empty">No guide mentions that. Try a shorter word.</li>`);
+    ul.querySelectorAll("[data-pct]").forEach(a=>a.onclick=()=>{MG_PCT=true});ul.querySelectorAll("[data-sid]").forEach(a=>a.onclick=()=>{STRAT_OPEN=a.dataset.sid});
+    const gc=$("#gcount");if(gc)gc.textContent=q?`${n} guide${n===1?"":"s"}`:"";return}
   if(GL.tab==="labs"){const list=LABS.filter(x=>gLab(x,q));n=list.length;
-    ul.innerHTML=list.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.name)}</span>${S.labs[x.id]?' <span class="wa">edited</span>':""}<br><b>${esc(labRange(x))}</b> <span class="dd">· ${esc(x.group)}</span>${x.low!=="—"||x.high!=="—"?`<br><span class="dd">${x.low!=="—"?esc(x.low):""}${x.low!=="—"&&x.high!=="—"?" · ":""}${x.high!=="—"?esc(x.high):""}</span>`:""}</li>`).join("")+`<li class="empty" style="text-align:left">Ranges differ between labs and textbooks. To use your program's ranges, edit them in <a href="#settings" id="labSet">Settings → Lab ranges</a>.</li>`}
+    ul.innerHTML=list.map(x=>`<li style="padding:10px 4px"><span class="nm">${esc(x.name)}</span>${S.labs[x.id]?' <span class="wa">edited</span>':""}<br><b>${esc(labRange(x))}</b> <span class="dd">· ${esc(x.group)}</span>${x.low!=="—"||x.high!=="—"?`<br><span class="dd">${x.low!=="—"?esc(x.low):""}${x.low!=="—"&&x.high!=="—"?" · ":""}${x.high!=="—"?esc(x.high):""}</span>`:""}</li>`).join("")+`<li class="empty" style="text-align:left">Ranges differ between labs and textbooks. To use your program's ranges, edit them in <a href="#settings" id="labSet">Settings → Lab value ranges</a>.</li>`}
   else 
   if(GL.tab==="drugs"){const list=DRUGS.filter(d=>gDrug(d,q)).sort((a,b)=>a.g.localeCompare(b.g));n=list.length;
     const li=s=>s.split("; ").map(x=>`<li>${esc(x)}</li>`).join("");
@@ -5979,7 +6077,7 @@ V.glossary=(focus)=>{const app=$("#app");
   body=`${GL.tab==="terms"?`<label class="f" for="gs">Body system</label><select id="gs"><option value="all">All systems</option>${QSYS.map(([k,n])=>`<option value="${k}" ${GL.sys===k?"selected":""}>${esc(n)}</option>`).join("")}</select><div id="gparts"></div>`:""}
     <p class="note" id="gcount" aria-live="polite"></p><ul class="list" id="glist"></ul>
     ${GL.tab==="terms"?`<details class="sec" id="plurD" style="margin-top:16px"><summary><b>Plural rules</b> <span class="note">(${PLUR.length} examples)</span></summary>${plurHTML()}</details>`:""}`;
-  app.innerHTML=`<h2 tabindex="-1">Look up</h2><label class="sr" for="gq">Search everything</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="Search terms, drugs, abbreviations, labs" autocomplete="off" style="margin-bottom:10px"><div id="gtabs">${tabs}</div><div id="gbody">${body}</div>`;
+  app.innerHTML=`<h2 tabindex="-1">Look up</h2><label class="sr" for="gq">Search everything</label><input type="search" id="gq" value="${esc(GL.q)}" placeholder="Search terms, drugs, labs, guides" autocomplete="off" style="margin-bottom:10px"><div id="gtabs">${tabs}</div><div id="gbody">${body}</div>`;
   bindGTabs();
   if($("#toPlQuiz"))$("#toPlQuiz").onclick=()=>{QZ.mode="plural";QZ.run=null;QZ.view="setup"};
   if($("#toDoseG"))$("#toDoseG").onclick=()=>{QZ.mode="doseG";QZ.run=null;QZ.view="setup"};
@@ -5989,8 +6087,8 @@ V.glossary=(focus)=>{const app=$("#app");
   if($("#gs"))$("#gs").onchange=e=>{GL.sys=e.target.value;glossList()};focusOn(focus)};
 
 /* ======================= ROUTER + KEYS ======================= */
-function route(){setTimeout(saveSession,0);applyLook();const v=cur();if(["review","quiz","glossary","progress"].includes(v))LASTTAB=v;stopListening();if(v!=="review")RV.id=null;
-  const tab={build:"quiz",say:"quiz",cases:"quiz",mathguide:"quiz",saved:"quiz",strategy:"quiz"}[v]||v;
+function route(){setTimeout(saveSession,0);applyLook();const v=cur();if(["review","quiz","glossary","progress"].includes(v))LASTTAB=v;if(!["mathguide","strategy"].includes(v))GUIDE_FROM=["quiz","cases","terms"].includes(v)?"quiz":v==="glossary"?"glossary":GUIDE_FROM;stopListening();if(v!=="review")RV.id=null;
+  const tab={build:"quiz",say:"quiz",cases:"quiz",terms:"quiz",saved:"quiz",mathguide:"glossary",strategy:"glossary"}[v]||v;
   document.querySelectorAll("#nav a,#gear").forEach(a=>{if((a.dataset.v||"settings")===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   try{V[v]()}catch(e){if(!(QZ.run||CS))throw e;dropSession();V[v]()}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href="#quiz"]');if(a){QZ.view="home";if(cur()==="quiz"){e.preventDefault();route();scrollTo(0,0);focusOn("h2")}}},true);
