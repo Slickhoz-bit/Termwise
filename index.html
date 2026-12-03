@@ -5223,7 +5223,7 @@ const fx=(x,d)=>String(rnd(x,d));
 const DEC={0:"Round to a whole number.",1:"Round to the nearest tenth.",2:"Round to the nearest hundredth.",3:"Round to the nearest thousandth."};
 const DOSE=[
  ["tab","Tablets",()=>{const have=pick([5,10,12.5,20,25,40,50,100,250,500]),m=pick([0.5,1,1.5,2,2,3]),ord=have*m;
-   return{q:`Prescribed: ${fx(ord,2)} mg by mouth. Available: ${have} mg tablets${m%1?" (scored)":""}. How many tablets do you give?`,ans:m,d:1,unit:"tablets",
+   return{q:`Prescribed: ${fx(ord,2)} mg by mouth. Available: ${have} mg tablets${m%1?" (scored)":""}. How many tablets do you give?`,ans:m,d:1,unit:m===1?"tablet":"tablets",
    errs:[{v:have/ord,why:`You divided the tablet strength by the order (${have} ÷ ${fx(ord,2)}). Flip it: the ordered dose goes on top, ${fx(ord,2)} mg ÷ ${have} mg.`},{v:ord,why:`${fx(ord,2)} is the dose in mg. The question asks for tablets: divide by the ${have} mg in each tablet.`}],
    da:[`${fx(ord,2)} mg × (1 tablet ÷ ${have} mg) = ${fx(m,1)} tablets`],f:[`Desired ÷ Have × Quantity = ${fx(ord,2)} mg ÷ ${have} mg × 1 tablet = ${fx(m,1)} tablets`],
    sense:m>1?"The order is stronger than one tablet, so more than one tablet makes sense.":m<1?"The order is weaker than one tablet, so half a scored tablet makes sense.":"The order matches one tablet."}}],
@@ -5234,7 +5234,7 @@ const DOSE=[
    sense:ord===c?`${c} mg is in ${v} mL, exactly the dose, so ${v} mL makes sense.`:`${c} mg is in ${v} mL; you need ${ord>c?"more":"less"} than ${c} mg, so ${ord>c?"more":"less"} than ${v} mL makes sense.`}}}],
  ["wt","Weight-based (mg/kg)",()=>{const lb=2*Math.floor(10+Math.random()*110),dose=pick([0.5,1,2,5,10,15,20]),kg=lb/2.2,ans=rnd(kg*dose,1),alt=rnd(rnd(kg,1)*dose,1);
    return{q:`Prescribed: ${dose} mg/kg. The client weighs ${lb} lb. How many mg do you give? (1 kg = 2.2 lb)`,ans,
-   errs:[{v:lb*dose,why:`You multiplied the dose by the weight in pounds. mg/kg needs kilograms: ${lb} lb ÷ 2.2 = ${fx(kg,1)} kg first.`},{v:lb*2.2*dose,why:`You multiplied pounds by 2.2. Going from pounds to kilograms makes the number smaller: divide by 2.2.`},{v:kg,why:`${fx(kg,1)} is the weight in kg. Now multiply it by the ${dose} mg/kg dose.`}],alt:alt!==ans?alt:undefined,altNote:`Accepted: you rounded the weight to ${fx(kg,1)} kg first. Some programs round only at the end, which gives ${fx(ans,1)} mg; follow yours.`,d:1,unit:"mg",
+   errs:[{v:lb*dose,why:`You multiplied the dose by the weight in pounds. mg/kg needs kilograms: ${lb} lb ÷ 2.2 = ${fx(kg,1)} kg first.`},{v:lb*2.2*dose,why:`You multiplied pounds by 2.2. Going from pounds to kilograms makes the number smaller: divide by 2.2.`},{v:kg,why:`${fx(kg,1)} is the weight in kg. Now multiply it by the ${dose} mg/kg dose.`},{v:Math.round(kg)*dose,why:`You rounded the weight to ${Math.round(kg)} kg before multiplying. Keep the decimal (${fx(kg,1)} kg or more), and round only at the end.`}],alt:alt!==ans?alt:undefined,altNote:`Accepted: you rounded the weight to ${fx(kg,1)} kg first. Some programs round only at the end, which gives ${fx(ans,1)} mg; follow yours.`,d:1,unit:"mg",
    da:[`${lb} lb × (1 kg ÷ 2.2 lb) = ${fx(kg,3)} kg (don't round yet)`,`${fx(kg,3)} kg × ${dose} mg/kg = ${fx(ans,1)} mg`],f:[`${lb} lb ÷ 2.2 = ${fx(kg,3)} kg`,`${fx(kg,3)} kg × ${dose} mg/kg = ${fx(ans,1)} mg`],
    sense:`About ${Math.round(kg)} kg × ${dose} mg is roughly ${Math.round(kg*dose)} mg.`}}],
  ["mlhr","IV rate (mL/hr)",()=>{const useMin=Math.random()<.35,vol=useMin?pick([50,100,250]):pick([250,500,1000]),t=useMin?pick([20,30,45,90]):pick([2,3,4,6,8,10,12]),ans=useMin?vol/t*60:vol/t,d=S.calc.mlhr;
@@ -5249,7 +5249,7 @@ const DOSE=[
    sense:df===60?"With 60 gtt/mL (microdrip) tubing, drops per minute equal mL per hour.":`That's about ${Math.round(vol/h)} mL/hr; × ${df} drops per mL ÷ 60 minutes ≈ ${Math.round(ans)} gtt/min.`}}],
  ["time","Infusion time",()=>{const vol=pick([250,500,1000]),rate=pick([50,75,100,125,150]),ans=vol/rate;
    return{q:`${vol} mL is running at ${rate} mL/hr. How many hours will it take?`,ans,d:1,unit:"hours",
-   errs:[{v:rate/vol,why:`You divided the rate by the volume. Time = volume ÷ rate: ${vol} ÷ ${rate}.`},{v:ans*60,why:`That is the time in minutes. The question asks for hours: divide by 60 (or don’t multiply by 60).`}],da:[`${vol} mL × (1 hr ÷ ${rate} mL) = ${fx(ans,1)} hr`],f:[`Volume ÷ rate = ${vol} ÷ ${rate} = ${fx(ans,1)} hr`],
+   errs:[{v:rate/vol,why:`You divided the rate by the volume. Time = volume ÷ rate: ${vol} ÷ ${rate}.`},{v:ans*60,why:`That is the time in minutes. The question asks for hours: divide by 60 (or don’t multiply by 60).`},{v:Number.isInteger(ans)?-1:Math.floor(ans)+Math.round(ans%1*60)/100,why:`It looks like you wrote hours and minutes (${Math.floor(ans)} hr ${Math.round(ans%1*60)} min). The answer is in decimal hours: ${Math.round(ans%1*60)} minutes is ${Math.round(ans%1*60)} ÷ 60 of an hour.`}],da:[`${vol} mL × (1 hr ÷ ${rate} mL) = ${fx(ans,1)} hr`],f:[`Volume ÷ rate = ${vol} ÷ ${rate} = ${fx(ans,1)} hr`],
    sense:`At ${rate} mL each hour, ${vol} mL takes ${Number.isInteger(ans)?"exactly":"between "+Math.floor(ans)+" and"} ${Math.ceil(ans)} hour${Math.ceil(ans)>1?"s":""}.`}}],
  ["conv","Conversions",()=>{const t=pick([
    ()=>{const g=pick([0.25,0.5,1,1.5,2]);return[`${g} g`,"mg",g*1000,0,`${g} g × 1000 mg/g`]},
@@ -5291,7 +5291,7 @@ const DOSE=[
    const tbl=`Under ${sc[0][0]} mg/dL: no insulin; ${sc.map(x=>`${x[0]} to ${x[1]}: ${x[2]} unit${x[2]===1?"":"s"}`).join("; ")}; over ${sc[3][1]}: call the provider`;
    return{q:`Rapid-acting insulin sliding scale before meals: ${tbl}. The client's glucose is ${bg} mg/dL. How many units do you give?`,ans,d:0,unit:ans===1?"unit":"units",
    errs:sc.map(x=>x[2]).filter(x=>x!==ans).map(x=>({v:x,why:`${x} unit${x===1?" is":"s is"} the dose for a different row. ${bg} mg/dL falls ${row?`in the ${row[0]} to ${row[1]} row`:`under ${sc[0][0]}, so no insulin is given`}: read both ends of each range.`})).concat(ans?[{v:0,why:`${bg} mg/dL is not under ${sc[0][0]}, so insulin is due: find the row it falls in.`}]:[]),
-   da:[`Find the row that contains ${bg} mg/dL: ${row?`${row[0]} to ${row[1]}`:`under ${sc[0][0]}`}`,`Dose for that row = ${ans} unit${ans===1?"":"s"}${ans?"":" (give none)"}`],f:null,
+   da:[`Find the row whose range contains ${bg} mg/dL. Read both ends of each range.`,`${bg} mg/dL is ${row?`in the ${row[0]} to ${row[1]} row`:`under ${sc[0][0]}`}, so the dose = ${ans} unit${ans===1?"":"s"}${ans?"":" (give none)"}`],f:null,
    sense:`Higher glucose needs more insulin. Check the client can eat, and if the glucose were over ${sc[3][1]}, you'd call the provider instead.`}}],
  ["peds","Pediatric safe range",()=>{const kg=pick([4,6,8,10,12,15,18,20,25]),lo=pick([5,10,15]),hi=lo+pick([5,10]),k=pick(["in","in","lo","hi"]),
    ord=k==="in"?kg*(lo+Math.round((hi-lo)/2)):k==="lo"?Math.max(1,Math.round(kg*lo*0.6)):Math.round(kg*hi*1.5),
@@ -5303,7 +5303,7 @@ const DOSE=[
    ()=>{const p=pick([5,10]),v=pick([250,500,1000]);return{q:`How many grams of dextrose are in ${v} mL of D${p}W (${p}% dextrose in water)?`,ans:p*v/100,d:1,unit:"g",
    errs:[{v:p*v,why:`You multiplied the percent by the volume but forgot that percent means per 100 mL. Divide by 100.`},{v:v/p,why:`You divided the volume by the percent. Percent is grams per 100 mL: (${p} ÷ 100) × ${v} mL.`},{v:p,why:`${p} g is what each 100 mL holds. ${v} mL holds ${v/100} times that.`}],
      da:[`${p}% means ${p} g in every 100 mL`,`${v} mL × (${p} g ÷ 100 mL) = ${fx(p*v/100,1)} g`],f:[`(Percent ÷ 100) × volume = (${p} ÷ 100) × ${v} mL = ${fx(p*v/100,1)} g`],
-     sense:`${v} mL is ${v/100} hundreds of mL, and each 100 mL holds ${p} g, so ${fx(p*v/100,1)} g makes sense.`}},
+     sense:`${v} mL is ${v/100} × 100 mL, and each 100 mL holds ${p} g: ${v/100} × ${p} = ${fx(p*v/100,1)} g.`}},
    ()=>{const[p,nm]=pick([[0.9,"0.9% sodium chloride (normal saline)"],[0.45,"0.45% sodium chloride (half-normal saline)"]]),v=pick([500,1000]),a=p*v/100;return{q:`How many grams of sodium chloride are in ${v} mL of ${nm}?`,ans:a,d:2,unit:"g",
    errs:[{v:p*v,why:`You multiplied the percent by the volume but forgot that percent means per 100 mL. Divide by 100.`},{v:p,why:`${p} g is what each 100 mL holds. ${v} mL holds ${v/100} times that.`}],
      da:[`${p}% means ${p} g in every 100 mL`,`${v} mL × (${p} g ÷ 100 mL) = ${fx(a,2)} g`],f:[`(Percent ÷ 100) × volume = (${p} ÷ 100) × ${v} mL = ${fx(a,2)} g`],
@@ -5321,36 +5321,38 @@ const DOSE=[
    errs:[{v:1/Number(r.slice(2).replace(/,/g,"")),why:`That is grams per mL. The ratio is 1 gram, which is 1,000 mg: 1,000 mg ÷ ${r.slice(2)} mL.`},{v:c*1000,why:`You multiplied where you should divide. 1,000 mg spread through ${r.slice(2)} mL is ${fx(c,1)} mg in each mL.`}],
      da:[`1 g = 1,000 mg, so ${r} is 1,000 mg in ${r.slice(2)} mL`,`1,000 mg ÷ ${r.slice(2)} mL = ${fx(c,1)} mg/mL`],f:[`1,000 mg ÷ ${r.slice(2)} mL = ${fx(c,1)} mg/mL`],
      sense:r==="1:1,000"?"Labels now print this as 1 mg/mL, the strength used for IM injections.":"Ten times more dilute than 1:1,000, so one tenth of 1 mg in each mL."}},
-   ()=>{const ord=pick([0.15,0.3,0.5]);return{q:`Prescribed: epinephrine ${fx(ord,2)} mg IM. Available: epinephrine 1 mg/mL (1:1,000). How many mL do you give?`,ans:ord,d:2,unit:"mL",
+   ()=>{const ord=pick([0.15,0.3,0.5]);return{q:`Prescribed: epinephrine ${fx(ord,2)} mg IM for ${ord<0.3?"a child who weighs 15 kg and has":"an adult with"} anaphylaxis. Available: epinephrine 1 mg/mL (1:1,000). How many mL do you give?`,ans:ord,d:2,unit:"mL",
    errs:[{v:ord*10,why:`You used 0.1 mg/mL, the 1:10,000 strength. This product is 1 mg in each mL, so the mL equal the mg.`},{v:ord/1000,why:`You treated 1:1,000 as 1,000 mg per mL. It is 1 g (1,000 mg) in 1,000 mL: 1 mg in each mL.`}],
      da:[`1:1,000 = 1 g in 1,000 mL = 1 mg in each mL`,`${fx(ord,2)} mg × (1 mL ÷ 1 mg) = ${fx(ord,2)} mL`],f:[`Desired ÷ Have × Quantity = ${fx(ord,2)} mg ÷ 1 mg × 1 mL = ${fx(ord,2)} mL`],
      sense:"At 1 mg in each mL, the mL equal the mg. Check you have the 1 mg/mL product, not the 0.1 mg/mL one."}},
-   ()=>{const ord=pick([0.5,1]),a=ord*10;return{q:`Prescribed: epinephrine ${fx(ord,1)} mg. Available: epinephrine 0.1 mg/mL (1:10,000). How many mL is that?`,ans:a,d:0,unit:"mL",
-   errs:[{v:ord,why:`You used 1 mg/mL. The 1:10,000 product is ten times weaker, 0.1 mg in each mL, so it takes ten times the volume.`},{v:ord/10,why:`You multiplied by 0.1 mg/mL. To find mL, divide the dose by the mg in each mL: ${fx(ord,1)} ÷ 0.1.`}],
-     da:[`1:10,000 = 1 g in 10,000 mL = 0.1 mg in each mL`,`${fx(ord,1)} mg × (1 mL ÷ 0.1 mg) = ${a} mL`],f:[`Desired ÷ Have × Quantity = ${fx(ord,1)} mg ÷ 0.1 mg × 1 mL = ${a} mL`],
-     sense:"The weaker solution needs 10 times the volume of the 1 mg/mL product for the same dose."}}])();return t}],
+   ()=>{const kg=pick([0,0,10,15,20,25,30]),ord=kg?rnd(kg*0.01,2):1,a=rnd(ord*10,1);return{q:kg?`A child who weighs ${kg} kg is in cardiac arrest. The provider orders epinephrine 0.01 mg/kg IV. Available: epinephrine 0.1 mg/mL (1:10,000). How many mL is that?`:`An adult is in cardiac arrest. The provider orders epinephrine 1 mg IV. Available: a prefilled syringe of epinephrine 0.1 mg/mL (1:10,000). How many mL is that?`,ans:a,d:1,unit:"mL",
+   errs:[{v:ord,why:`You used 1 mg/mL. The 1:10,000 product is ten times weaker, 0.1 mg in each mL, so it takes ten times the volume.`},{v:ord/10,why:`You multiplied by 0.1 mg/mL. To find mL, divide the dose by the mg in each mL: ${fx(ord,2)} ÷ 0.1.`}],
+     da:(kg?[`Dose: ${kg} kg × 0.01 mg/kg = ${fx(ord,2)} mg`]:[]).concat([`1:10,000 = 1 g in 10,000 mL = 0.1 mg in each mL`,`${fx(ord,2)} mg × (1 mL ÷ 0.1 mg) = ${fx(a,1)} mL`]),f:(kg?[`Dose = ${kg} kg × 0.01 mg/kg = ${fx(ord,2)} mg`]:[]).concat([`Desired ÷ Have × Quantity = ${fx(ord,2)} mg ÷ 0.1 mg × 1 mL = ${fx(a,1)} mL`]),
+     sense:`Each mL of the 0.1 mg/mL syringe holds 0.1 mg, so the mL are 10 times the mg: ${fx(ord,2)} mg = ${fx(a,1)} mL. Never give the 1 mg/mL vial by IV push in its place.`}}])();return t}],
  ["dilute","Diluting to a strength",()=>{const t=pick([
-   ()=>{const[s,frac]=pick([["one-quarter",0.25],["half",0.5],["three-quarter",0.75]]),v=pick([240,360,480,500]),sol=v*frac,w=v-sol,askW=Math.random()<.5;
-     return{q:`Prepare ${v} mL of ${s}-strength tube-feeding formula from full-strength formula. How many mL of ${askW?"water":"full-strength formula"} do you use?`,ans:askW?w:sol,d:0,unit:"mL",
-   errs:[{v:askW?sol:w,why:`That is the amount of ${askW?"formula":"water"}. The question asks for ${askW?"water":"full-strength formula"}: ${askW?`${v} − ${fx(sol,0)}`:`${frac} × ${v}`}.`},{v:v/frac,why:`You divided by the strength. ${s} strength means ${fx(frac*100,0)}% of the final ${v} mL is formula: multiply, don’t divide.`}],
-     da:[`${s} strength = ${fx(frac*100,0)}% of the total volume is formula`,`Formula: ${v} mL × ${frac} = ${fx(sol,0)} mL`,`Water: ${v} mL − ${fx(sol,0)} mL = ${fx(w,0)} mL`],f:[`Desired strength × total volume = ${frac} × ${v} mL = ${fx(sol,0)} mL formula; the rest, ${fx(w,0)} mL, is water`],
-     sense:`Formula and water must add up to ${v} mL: ${fx(sol,0)} + ${fx(w,0)} = ${v}.`}},
-   ()=>{const[c1,c2,v2]=pick([[10,2,250],[10,5,500],[20,5,200],[50,10,250],[25,5,100]]),v1=c2*v2/c1,askW=Math.random()<.5;
+   ()=>{const[s,frac,pc]=pick([["half",0.5,"0.25"],["quarter",0.25,"0.125"]]),v=pick([200,400,500,1000]),sol=v*frac,w=v-sol,askW=Math.random()<.5;
+     return{q:`The wound-care order is ${s}-strength Dakin's solution (${pc}% sodium hypochlorite). You have full-strength Dakin's (0.5%) and sterile water. To make ${v} mL, how many mL of ${askW?"sterile water":"full-strength Dakin's"} do you use?`,ans:askW?w:sol,d:0,unit:"mL",
+   errs:[{v:askW?sol:w,why:`That is the amount of ${askW?"full-strength Dakin's":"sterile water"}. The question asks for ${askW?"sterile water":"full-strength Dakin's"}: ${askW?`${v} − ${fx(sol,0)}`:`${frac} × ${v}`}.`},{v:v/frac,why:`You divided by the strength. ${s[0].toUpperCase()+s.slice(1)} strength means ${fx(frac*100,0)}% of the final ${v} mL is full-strength Dakin's: multiply, don’t divide.`},{v:v*Number(pc),why:`You multiplied by ${pc}, the percent on the label. The strength is a fraction of the final volume: ${s} = ${frac}.`}],
+     da:[`${s[0].toUpperCase()+s.slice(1)} strength = ${frac} of the final volume is full-strength Dakin's (0.5% × ${frac} = ${pc}%)`,`Full-strength: ${v} mL × ${frac} = ${fx(sol,0)} mL`].concat(askW?[`Sterile water: ${v} mL − ${fx(sol,0)} mL = ${fx(w,0)} mL`]:[]),
+     f:askW?[`Full-strength = strength × final volume = ${frac} × ${v} mL = ${fx(sol,0)} mL`,`Water = final volume − full-strength = ${v} − ${fx(sol,0)} = ${fx(w,0)} mL`]:[`Full-strength = strength × final volume = ${frac} × ${v} mL = ${fx(sol,0)} mL`],
+     sense:`Full-strength and water must add up to ${v} mL: ${fx(sol,0)} + ${fx(w,0)} = ${v}. If your facility stocks ready-made ${s}-strength, use that instead of mixing.`}},
+   ()=>{const[c1,c2,v2]=pick([[10,2,250],[10,5,500],[20,5,200],[50,10,250],[25,5,100]]),v1=c2*v2/c1,r=c1/c2,askW=Math.random()<.5;
      return{q:`You have a ${c1}% stock solution and need ${v2} mL of a ${c2}% solution. How many mL of ${askW?"diluent":"the stock solution"} do you use?`,ans:askW?v2-v1:v1,d:0,unit:"mL",
    errs:[{v:askW?v1:v2-v1,why:`That is the amount of ${askW?"stock":"diluent"}. The question asks for ${askW?"diluent":"stock"}.`},{v:c1*v2/c2,why:`You flipped the strengths. The stock is stronger, so you need less of it: ${c2} × ${v2} ÷ ${c1}.`}],
-     da:[`Stock needed: ${c2}% × ${v2} mL ÷ ${c1}% = ${fx(v1,0)} mL`,`Diluent: ${v2} mL − ${fx(v1,0)} mL = ${fx(v2-v1,0)} mL`],f:[`C1 × V1 = C2 × V2: ${c1} × V1 = ${c2} × ${v2}, so V1 = ${fx(v1,0)} mL of stock`,`Diluent = ${v2} − ${fx(v1,0)} = ${fx(v2-v1,0)} mL`],
-     sense:`The ${c2}% solution is ${c1/c2} times weaker than the stock, so only 1/${c1/c2} of the final volume is stock.`}}])();return t}],
+     da:[`Stock needed: ${c2}% × ${v2} mL ÷ ${c1}% = ${fx(v1,0)} mL`].concat(askW?[`Diluent: ${v2} mL − ${fx(v1,0)} mL = ${fx(v2-v1,0)} mL`]:[]),
+     f:[`C1 × V1 = C2 × V2: ${c1} × V1 = ${c2} × ${v2}`,`V1 = ${c2} × ${v2} ÷ ${c1} = ${fx(v1,0)} mL of stock`].concat(askW?[`Diluent = ${v2} − ${fx(v1,0)} = ${fx(v2-v1,0)} mL`]:[]),
+     sense:`The ${c2}% solution is 1/${r} as strong as the ${c1}% stock, so 1/${r} of the final ${v2} mL is stock (${fx(v1,0)} mL) and the rest is diluent (${fx(v2-v1,0)} mL).`}}])();return t}],
  ["pchg","Percent and fractions",()=>{const t=pick([
    ()=>{const b=pick([2900,3100,3300,3450,3600,3850]),pc=pick([3,5,6,7,8,9,10,11,12]),c=Math.round(b*(1-pc/100)/5)*5,a=(b-c)/b*100;
-     return{q:`A newborn's birth weight was ${b.toLocaleString("en-US")} g. Today the baby weighs ${c.toLocaleString("en-US")} g. What percent of birth weight has been lost?`,ans:a,d:1,unit:"%",
+     return{q:`A newborn's birth weight was ${b.toLocaleString("en-US")} g. Today, on day 3 of life, the baby weighs ${c.toLocaleString("en-US")} g. What percent of birth weight has been lost?`,ans:a,d:1,unit:"%",
    errs:[{v:(b-c)/c*100,why:`You divided by today’s weight. Percent change divides by the starting weight: ${b-c} ÷ ${b}.`},{v:c/b*100,why:`That is the percent of birth weight the baby still has. Subtract from 100, or divide the grams lost by the birth weight.`},{v:b-c,why:`${b-c} g is the weight lost in grams. Divide by the birth weight and multiply by 100 for the percent.`}],
      da:[`Weight lost: ${b} g − ${c} g = ${b-c} g`,`${b-c} g ÷ ${b} g × 100 = ${fx(a,1)}%`],f:[`(Old − new) ÷ old × 100 = (${b} − ${c}) ÷ ${b} × 100 = ${fx(a,1)}%`],
-     sense:`Always divide by the starting (birth) weight. ${a>10?"More than 10% is a reason to report.":"Up to about 7 to 10% in the first days is commonly seen; report a loss above your facility's limit."}`}},
-   ()=>{const b=pick([60,70,72,80,85,90,96,100]),loss=pick([3,4,5,6,8]),c=b-loss,a=loss/b*100;
+     sense:`Always divide by the starting (birth) weight. ${rnd(a,1)>=10?"A loss of 10% or more needs prompt evaluation: report it to the RN or provider.":rnd(a,1)>=7?"A loss of 7% or more in the first 3 days can signal a feeding problem: report it so feeding can be evaluated.":"A loss under 7% in the first days is expected; keep tracking weights, wet diapers and stools."}`}},
+   ()=>{const b=pick([60,70,72,80,85,90,96,110]),loss=pick([3,4,5,6,8]),c=b-loss,a=loss/b*100;
      return{q:`A resident weighed ${b} kg last month and weighs ${c} kg today. What is the percent weight loss?`,ans:a,d:1,unit:"%",
    errs:[{v:loss/c*100,why:`You divided by today’s weight. Percent change divides by the starting weight: ${loss} ÷ ${b}.`},{v:c/b*100,why:`That is the percent of last month’s weight that remains. Subtract from 100, or divide the kg lost by last month’s weight.`},{v:loss,why:`${loss} kg is the weight lost. Divide by last month’s ${b} kg and multiply by 100.`}],
      da:[`Weight lost: ${b} kg − ${c} kg = ${loss} kg`,`${loss} kg ÷ ${b} kg × 100 = ${fx(a,1)}%`],f:[`(Old − new) ÷ old × 100 = ${loss} ÷ ${b} × 100 = ${fx(a,1)}%`],
-     sense:`Divide by last month's weight, not today's. In long-term care, a loss of 5% in a month is significant and is reported.`}},
+     sense:`Divide by last month's weight, not today's. ${rnd(a,1)>=5?`${fx(a,1)}% meets the long-term-care trigger of 5% or more in a month: report it to the RN or charge nurse.`:`${fx(a,1)}% is under the 5%-in-a-month trigger used in long-term care; keep tracking, since 10% or more in 6 months also counts.`}`}},
    ()=>{const[fr,frac,fs]=pick([["one-quarter",0.25,"1/4"],["half",0.5,"1/2"],["three-quarters",0.75,"3/4"],["one-third",1/3,"1/3"],["two-thirds",2/3,"2/3"]]),v=pick([120,180,240,360]),a=v*frac;
      return{q:`A client drank ${fr} of a ${v} mL cup of juice. How many mL do you record as intake?`,ans:a,d:0,unit:"mL",
    errs:[{v:v-a,why:`That is what was left in the cup. Intake is what the client drank: ${fs} of ${v} mL.`}],
@@ -5376,7 +5378,8 @@ function checkDose(q,raw){const s=String(raw).trim().replace(/,/g,"");if(!s)retu
    general patterns (off by 10, 100 or 1,000; double or half). Returns a plain explanation, or "" if nothing matches. */
 function diagnose(q,raw){const n=Number(String(raw).trim().replace(/,/g,""));if(!isFinite(n))return"";
   const near=(x,y)=>Math.abs(x-y)<=Math.max(0.5*10**-q.d,Math.abs(y)*0.01)+1e-9;
-  for(const e of q.errs||[])if(isFinite(e.v)&&e.v>0&&!near(e.v,q.ans)&&near(n,e.v))return e.why;
+  for(const e of q.errs||[])if(isFinite(e.v)&&e.v>=0&&Math.abs(rnd(e.v,q.d)-rnd(q.ans,q.d))>1e-9&&near(n,e.v))return e.why;
+  if(q.d!==undefined&&Math.abs(n-rnd(q.ans,q.d))>1e-9&&Math.abs(n-q.ans)<10**-q.d-1e-9&&Math.abs(rnd(n,q.d)-n)<1e-9)return`Very close: check your rounding. Look at the digit after the place you're rounding to: 5 or more rounds up; under 5 stays the same. Don't just cut the extra digits off.`;
   if(q.ans>0&&n>0){const r=n/q.ans,pl={10:"one place",100:"two places",1000:"three places"};
     for(const f of[10,100,1000]){if(Math.abs(r/f-1)<0.02)return`Your answer is ${f} times too big. A decimal point moved ${pl[f]}, or a conversion went the wrong way (1 g = 1,000 mg; 1 mg = 1,000 mcg; percent means per 100).`;
       if(Math.abs(r*f-1)<0.02)return`Your answer is ${f} times too small. A decimal point moved ${pl[f]}, or a conversion went the wrong way (1 g = 1,000 mg; 1 mg = 1,000 mcg; percent means per 100).`}
@@ -5430,12 +5433,12 @@ function makeQuiz(){
   if(QZ.mode==="picq")return picQuiz();
   if(QZ.mode==="labs")return Array.from({length:10},labQuestion);
   if(QZ.mode==="abg")return Array.from({length:10},abgQuestion);
-  if(QZ.mode==="dose"){const on=DOSE.filter(g=>!S.calc.types.length||S.calc.types.includes(g[0]));return Array.from({length:10},()=>(()=>{const g=pick(on);return Object.assign({qt:"dose",kind:"num",dtype:g[0]},g[2]())})())}
+  if(QZ.mode==="dose"){const on=DOSE.filter(g=>!S.calc.types.length||S.calc.types.includes(g[0]));return Array.from({length:10},()=>(()=>{const g=pick(on);return Object.assign({qt:"dose",kind:"num",dtype:g[0]},g[0]==="pchg"?{area:"bc"}:{},g[2]())})())}
   if(QZ.mode==="scen")return(QZ.src==="all"?shuf(SCEN.filter(x=>QZ.areas.includes(x.area))):freshFirst(SCEN.filter(x=>QZ.areas.includes(x.area)))).slice(0,QZ.n||10).map(scenItem).sort(()=>Math.random()-.5);
   if(QZ.mode==="marked")return shuf(SCEN.filter(x=>S.marks.includes(x.id))).slice(0,20).map(scenItem);
   if(QZ.mode==="miss"){const due=new Set(missDue());return shuf(SCEN.filter(x=>due.has(x.id))).slice(0,QZ.n||10).map(scenItem)}
   if(QZ.mode==="doseG"){let on=DOSE.filter(g=>g[0]!=="peds"&&(!S.calc.types.length||S.calc.types.includes(g[0])));if(!on.length)on=DOSE.filter(g=>g[0]!=="peds");const out=[];let guard=0;
-    while(out.length<10&&guard++<500){const g=pick(on),q=g[2]();if(q.kind==="opt")continue;out.push(Object.assign({qt:"dose",kind:"num",dt:g[0],dtype:g[0]},q))}return out}
+    while(out.length<10&&guard++<500){const g=pick(on),q=g[2]();if(q.kind==="opt")continue;out.push(Object.assign({qt:"dose",kind:"num",dt:g[0],dtype:g[0]},g[0]==="pchg"?{area:"bc"}:{},q))}return out}
   if(QZ.mode==="exam")return examItems(QZ.examN);
   if(QZ.mode==="abbr"){const QA=ABBR.filter(a=>/[a-z]/i.test(a.a[0]));/* the two decimal-point rules aren't abbreviations to expand */
     return shuf(QA).slice(0,10).map(a=>{const pool=shuf(QA.filter(b=>b.a!==a.a&&!clash(b.m,a.m))).slice(0,3);
@@ -5496,7 +5499,8 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
     :`<p class="note">On your own (level 3 of 3).</p>`):"";
   const okNote=R.ok&&R.msg?`<br>${esc(R.msg)}`:"";
   /* After a wrong try: what went wrong, then a hint that grows. Try 1: the first step (answer hidden). Try 2: every step, last number hidden. */
-  const hintSteps=steps&&R.tries?(R.tries===1?[steps.length>1?steps[0]:hideLast(steps[0])]:steps.map((x,i)=>i===steps.length-1?hideLast(x):x)):[];
+  const hint1=s=>{if(steps.length>1)return s;const p=s.split(" = ");return p.length>2?p.slice(0,-2).join(" = ")+" = ?":`Start with the amount the question gives, then multiply or divide so the units you don't want cancel, leaving ${q.unit}.`},
+    hintSteps=steps&&R.tries?(R.tries===1?[hint1(steps[0])]:steps.map((x,i)=>i===steps.length-1?hideLast(x):x)):[];
   const tutorHTML=q.qt==="dose"&&q.kind==="num"&&!done&&R.tries?`<div class="fb bad tut" role="status" style="margin-top:10px"><span class="vd">Not yet (try ${R.tries+1} of 3).</span> You entered <b>${esc(R.tryVal)}</b>. ${esc(R.tut)}
     <p style="margin:8px 0 2px"><b>${R.tries===1?"Hint: start here":"Hint: the whole setup"}</b></p><ol style="margin:0 0 4px;padding-left:20px">${hintSteps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
     <span class="note">${esc(DOSE_WHY[q.dt||q.dtype]||"")}</span><div class="row" style="margin-top:8px"><button class="btn" id="qgive">Show me the solution</button></div></div>`:"";
@@ -5518,7 +5522,7 @@ V.quiz=(focus)=>{const app=$("#app"),R=QZ.run;if(QZ.mode==="miss"&&!missDue().le
       if(!c.ok&&(R.tries||0)<2){const first=!R.tries;R.tries=(R.tries||0)+1;R.tryVal=a;R.tut=c.msg||diagnose(q,a)||"That doesn’t match a common slip. Compare your work with the step shown below.";
         if(first){R.max++;R.miss.push(q);if(q.dt){const f=S.calc.fade[q.dt]||{l:0,n:0};f.n=0;if(f.l>0)f.l--;S.calc.fade[q.dt]=f}if(!q.dt||q.guide===2)record(q,false,R);else{countDone();markDay()}save();R.hist.push({q,a,ok:false})}
         qsay("Not yet. "+R.tut);V.quiz("#sp");return}
-      if(R.tries){R.ans=a;R.ok=c.ok;R.msg=c.ok?`Right on try ${R.tries+1}. Your first try counts for your score, so this problem type will come back for practice.`:"";if(!c.ok)R.tut=c.msg||diagnose(q,a)||R.tut;
+      if(R.tries){R.ans=a;R.ok=c.ok;R.msg=c.ok?`Right on try ${R.tries+1}. Only your first try counts toward your score${q.dt?", so this type steps back a level for more practice":""}.`:"";if(!c.ok)R.tut=c.msg||diagnose(q,a)||R.tut;
         qsay(c.ok?"Correct":"The answer is "+fx(q.ans,q.d)+" "+q.unit);V.quiz("#qn");return}}
     R.ans=a;R.ok=c.ok;R.msg=c.msg;R.max++;if(R.ok){R.score++;R.pts++}else R.miss.push(q);
     if(q.dt){const f=S.calc.fade[q.dt]||{l:0,n:0};if(R.ok){f.n++;if(f.n>=2&&f.l<2){f.l++;f.n=0;R.msg=(R.msg?R.msg+" ":"")+(f.l===1?"Next time: setup only.":"Next time: on your own.")}}else{f.n=0;if(f.l>0){f.l--;R.msg=(R.msg?R.msg+" ":"")+"Stepping back one level for this type."}}S.calc.fade[q.dt]=f}
@@ -5683,9 +5687,9 @@ const DOSE_WHY={tab:"Desired ÷ have tells you how many times stronger the order
   hep:"Find the concentration first (units ÷ mL). Then units/hr ÷ units/mL gives mL/hr, and mL/hr × units/mL gives units/hr. Heparin is a high-alert drug: an independent double check is common policy.",
   ins:"A sliding scale is a lookup table: find the range that contains the glucose and give that dose. No calculation, but read every boundary carefully.",
   pct:"A percent solution is grams per 100 mL: 5% = 5 g in 100 mL. To find the grams in any volume, multiply the volume by percent ÷ 100. A 1% solution always holds 10 mg in each mL.",
-  ratio:"Ratio strength is grams to mL: 1:1,000 = 1 g in 1,000 mL = 1 mg/mL; 1:10,000 = 0.1 mg/mL. Current labels print mg/mL, but texts and older stock still use ratios.",
+  ratio:"Ratio strength is grams to mL: 1:1,000 = 1 g in 1,000 mL = 1 mg/mL; 1:10,000 = 0.1 mg/mL. Since 2016, single-drug labels print mg/mL; ratios still appear in older texts and on local anesthetics with epinephrine (lidocaine with epinephrine 1:200,000 = 5 mcg/mL).",
   dilute:"The strength is the fraction of the final volume that is the full-strength product; the rest is diluent. For stock solutions, C1 × V1 = C2 × V2.",
-  pchg:"Percent change always divides by the starting amount: (old − new) ÷ old × 100. A fraction of a container is that fraction times the full volume.",
+  pchg:"A percent of an amount is (percent ÷ 100) × the whole. Percent change divides by the starting amount: (old − new) ÷ old × 100. A fraction of a container is that fraction times the full volume.",
   conv:"Metric units step by 1000 (g ↔ mg ↔ mcg, L ↔ mL). Moving to a smaller unit makes the number bigger (multiply); to a bigger unit, smaller (divide)."};
 
 const PCT_TYPES=["pct","ratio","dilute","pchg"];
@@ -5693,7 +5697,7 @@ const PCT_TYPES=["pct","ratio","dilute","pchg"];
 const PCT_LESSON=`<div class="prose">
 <h3 id="pl1">1. What a percent is</h3>
 <p>Percent means <b>per 100</b>. 25% is 25 out of every 100. To use a percent in a calculation, turn it into a decimal by dividing by 100 (move the decimal point two places left):</p>
-<ul><li>25% = 25 ÷ 100 = 0.25 = 1/4</li><li>50% = 0.5 = 1/2</li><li>75% = 0.75 = 3/4</li><li>5% = 0.05</li><li>0.9% = 0.009</li></ul>
+<ul><li>25% = 25 ÷ 100 = 0.25 = 1/4</li><li>50% = 0.5 = 1/2</li><li>75% = 0.75 = 3/4</li><li>5% = 0.05</li><li>0.9% = 0.009</li><li>33.3% ≈ 1/3 and 66.7% ≈ 2/3: for thirds, divide by 3 instead of using the decimal</li></ul>
 <p><b>Check yourself:</b> 100% is the whole thing (1). Anything under 100% gives a smaller number than you started with.</p>
 <h3 id="pl2">2. A percent of an amount</h3>
 <p><b>Part = (percent ÷ 100) × whole.</b></p>
@@ -5701,7 +5705,7 @@ const PCT_LESSON=`<div class="prose">
 <p><b>Fractions work the same way.</b> A client drinks 3/4 of a 240 mL cup: 240 ÷ 4 = 60 mL in each quarter; 60 × 3 = <b>180 mL</b>. Record what was drunk, not what is left.</p>
 <h3 id="pl3">3. Percent change (weight loss and gain)</h3>
 <p><b>Percent change = (old − new) ÷ old × 100.</b> Always divide by the <b>starting</b> value.</p>
-<p><i>Example:</i> a baby weighed 3,400 g at birth and 3,150 g today. Lost: 3,400 − 3,150 = 250 g. 250 ÷ 3,400 = 0.0735. × 100 = <b>7.4%</b>.</p>
+<p><i>Example:</i> a baby weighed 3,400 g at birth and 3,150 g today. Lost: 3,400 − 3,150 = 250 g. 250 ÷ 3,400 = 0.0735. × 100 = <b>7.4%</b>. In the first 3 days, a loss of 7% or more is reported so feeding can be checked; 10% or more needs prompt evaluation.</p>
 <p><i>Example:</i> a resident went from 80 kg to 76 kg in a month. 4 ÷ 80 = 0.05 = <b>5%</b>. In long-term care, 5% in a month is a significant loss that gets reported.</p>
 <p><b>Common mistakes:</b> dividing by today's weight (250 ÷ 3,150 = 7.9%, wrong); stopping at the grams lost (250 is not a percent); giving the percent that remains (92.6% is what the baby still weighs, not what was lost).</p>
 <h3 id="pl4">4. Percent solutions (IV fluids, lidocaine, dextrose)</h3>
@@ -5715,7 +5719,7 @@ const PCT_LESSON=`<div class="prose">
 <h3 id="pl5">5. Ratio strength (epinephrine)</h3>
 <p>A ratio like <b>1:1,000</b> means 1 g of drug in 1,000 mL. Turn the gram into mg: 1 g = 1,000 mg, so 1:1,000 = 1,000 mg in 1,000 mL = <b>1 mg/mL</b>.</p>
 <p>1:10,000 = 1,000 mg in 10,000 mL = <b>0.1 mg/mL</b>, ten times weaker.</p>
-<p>US labels now print the strength as mg/mL (epinephrine 1 mg/mL or 0.1 mg/mL) instead of a ratio, because ratios caused mix-ups. Textbooks and some older stock still use ratios, so know both.</p>
+<p>US labels now print the strength as mg/mL (epinephrine 1 mg/mL or 0.1 mg/mL) instead of a ratio, because ratios caused mix-ups. Older textbooks still use ratios, and local anesthetics with epinephrine keep them on the label (lidocaine with epinephrine 1:200,000 = 5 mcg/mL), so know both.</p>
 <p><i>Example:</i> epinephrine 0.3 mg IM is ordered and you have 1 mg/mL. 0.3 mg ÷ 1 mg/mL = <b>0.3 mL</b>. The same 0.3 mg from the 0.1 mg/mL product would be 3 mL, which is why picking the right product matters.</p>
 <h3 id="pl6">6. Diluting to a strength</h3>
 <p><b>Strength</b> tells you what fraction of the final volume is the full-strength product. Half strength = 1/2 product, 1/2 water. Three-quarter strength = 3/4 product, 1/4 water.</p>
@@ -5734,8 +5738,8 @@ const MATH_HELP=`<div class="prose"><p><b>Common conversions</b></p><ul><li>1 g 
 <p><b>Gravity drip (gtt/min)</b>: mL × drop factor ÷ minutes. Round to a whole drop.</p>
 <p><b>Infusion time</b>: total mL ÷ mL/hr = hours.</p>
 <p><b>Percent solutions</b>: percent means grams per 100 mL. 5% dextrose (D5W) = 5 g in every 100 mL, so 1,000 mL holds 50 g. Grams = volume × percent ÷ 100. A 1% solution holds 10 mg in each mL, so 2% lidocaine is 20 mg/mL.</p>
-<p><b>Ratio strength</b>: grams to mL. 1:1,000 = 1 g in 1,000 mL = 1 mg/mL; 1:10,000 = 0.1 mg/mL. Labels now print mg/mL (epinephrine 1 mg/mL), but you'll still see ratios. Same dose, weaker solution, more mL: always check which one is in your hand.</p>
-<p><b>Diluting to a strength</b>: half strength means half the final volume is the product and half is water. Product = strength × final volume; water = final volume − product. From a stock solution: C1 × V1 = C2 × V2 (stock % × stock mL = wanted % × wanted mL).</p>
+<p><b>Ratio strength</b>: grams to mL. 1:1,000 = 1 g in 1,000 mL = 1 mg/mL; 1:10,000 = 0.1 mg/mL. Since 2016, single-drug labels print mg/mL (epinephrine 1 mg/mL), but you'll still see ratios in older texts and on lidocaine with epinephrine (1:100,000 or 1:200,000). Same dose, weaker solution, more mL: always check which one is in your hand.</p>
+<p><b>Diluting to a strength</b>: half strength means half the final volume is the full-strength product and half is water (half-strength Dakin's, 0.25%, is equal parts 0.5% Dakin's and sterile water). Product = strength × final volume; water = final volume − product. From a stock solution: C1 × V1 = C2 × V2 (stock % × stock mL = wanted % × wanted mL).</p>
 <p><b>Percent change</b>: (old − new) ÷ old × 100. Always divide by the starting value: a newborn's birth weight, last month's weight. A fraction of a container: fraction × volume (3/4 of 240 mL = 180 mL).</p>
 <p><b>Rounding</b>: work with full numbers and round only at the end, to what the question asks. Use a leading zero (0.5 mL) and no trailing zero (5 mL, not 5.0 mL).</p>
 <p><b>Sense check</b>: if the order is bigger than one tablet, the answer is more than one tablet; a liquid volume over about 30 mL or more than 3 tablets is a reason to recheck the math and the order.</p></div>`;
