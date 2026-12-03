@@ -147,8 +147,19 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  const q3={ans:83.333,d:1};check(/round/.test(T.checkDose(q3,'83.33').msg),'unrounded answer gets a rounding hint');
  check(T.checkDose({ans:62.5,d:1},'62.5').ok,'62.5 accepted');
  go(w,'quiz');pickMode(w,'dose');$(w,'#qgo').click();
- const inp=$(w,'#sp');if(inp){inp.value='0';$(w,'#spc').click()}else $(w,'[data-o]').click();
+ const inp=$(w,'#sp');if(inp){inp.value='0';$(w,'#spc').click();
+   check(!!$(w,'.tut')&&/Not yet \(try 2 of 3\)/.test($(w,'.tut').textContent)&&/Hint/.test($(w,'.tut').textContent)&&!$(w,'#sp').disabled,'a wrong practice answer gets a diagnosis, a hint and another try');
+   $(w,'#qgive').click()}else $(w,'[data-o]').click();
  check(/Sense check/.test($(w,'.fb').textContent),'worked steps and a sense check are shown after answering')}
+{// Tutoring: a predicted slip is named; a right second try is praised but scored as a miss
+ const w=load({storage:JSON.stringify({intro:true,updated:1})}),T=w.__TW;T.S=null;const S=T.state();S.calc.types=['tab'];go(w,'quiz');pickMode(w,'dose');
+ T.QZ.mode='dose';T.QZ.run=null;$(w,'#qgo').click();const R=T.QZ.run,q=R.qs[R.i];
+ const flip=String(T.rnd(q.errs[0].v,q.d));if(Math.abs(q.errs[0].v-q.ans)>0.05){$(w,'#sp').value=flip;$(w,'#spc').click();
+   check($(w,'.tut').textContent.includes(q.errs[0].why),'an inverted fraction is named as the mistake');
+   $(w,'#sp').value=String(T.rnd(q.ans,q.d));$(w,'#spc').click();check(/Right on try 2/.test($(w,'.fb').textContent)&&R.score===0&&R.max===1,'a right second try is shown but the first try is what counts');}
+ else check(true,'');}
+{const T=load().__TW;const q={ans:2.5,d:1,errs:[]};check(/10 times too big/.test(T.diagnose(q,'25'))&&/10 times too small/.test(T.diagnose(q,'0.25')),'decimal slips are recognised in general');
+ check(T.diagnose({ans:2.5,d:1,errs:[]},'2.5')==='','a right answer is never diagnosed as a mistake');}
 
 // 14. Lab values and ABG drills
 {const w=load(),T=w.__TW;let bad=[];
@@ -577,6 +588,11 @@ home(w);check(/NCLEX practice/.test($(w,'#app').textContent)&&/Math and labs/.te
  const opt=[...d.querySelectorAll('[data-hp]')];check(!!$(w,'#csNext'),'feedback shows after submit');$(w,'#csNext').click();check(!!$(w,'#csNext'),'a second tap right after Submit does not skip the feedback');
  clk+=1000;$(w,'#csNext').click();
  const before=$(w,'h2').textContent;$(w,'#csList').click();check($(w,'h2').textContent===before&&/results/.test(before),'a double tap on Next does not skip past the results screen');}
+
+// 47. Percentages and solutions problem types
+{const T=load().__TW;for(const k of ["pct","ratio","dilute","pchg"]){const g=T.DOSE.find(x=>x[0]===k);check(!!g,'dosage type '+k+' exists');for(let i=0;i<200;i++){const q=g[2]();if(!(q.ans>0)||!T.checkDose(q,String(T.rnd(q.ans,q.d))).ok||!q.da.length||!q.f.length){check(false,k+' problem is answerable: '+q.q);break}}}
+ const ex=T.examItems(85).filter(q=>q.qt==="dose");check(!ex.some(q=>q.dtype==="pchg"),'percent-change items stay out of the pharmacology share of exams');
+ check(/Percent solutions/.test(html)&&/Ratio strength/.test(html)&&/C1 × V1 = C2 × V2/.test(html),'the math guide teaches percent, ratio and dilution');}
 
 // 32. Home-screen widget numbers
 {const got=[];const nat=w=>({speak(){},stopSpeak(){},ttsReady:()=>true,hasRecognizer:()=>false,pageReady(){},appInfo:()=>'{"versionName":"1.4","versionCode":5,"page":1}',checkUpdates(){},updateWidget:(...a)=>got.push(a)});
