@@ -126,7 +126,7 @@ for(const h of ['#__proto__','#constructor','#toString','#nope']){const w=load({
  $(w,'#show').click();check(/Source:/.test($(w,'.card').textContent),'concept card shows its source');
  go(w,'quiz');check(w.__TW.QZ.mode==='scen'&&/Exam-style/.test($(w,'h2').textContent),'scenarios are the default quiz');
  $(w,'#qgo').click();const q=$(w,'.def').textContent;check(q.length>20,'a scenario question is shown');
- if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'[data-o]').click();check(/Source:/.test($(w,'.fb').textContent),'scenario answer shows rationale and source');
+ if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'[data-o]').click();if($(w,'#whyskip'))$(w,'#whyskip').click();check(/Source:/.test($(w,'.fb').textContent),'scenario answer shows rationale and source');
  const T=w.__TW;T.QZ.mode='scen';let bad=0;for(let i=0;i<100;i++)for(const x of T.makeQuiz())if(!x.opts.includes(x.a)||new Set(x.opts).size!==x.opts.length)bad++;check(bad===0,'scenario quizzes always contain the answer once');
  const wa=T.SCEN.find(x=>x.wa);check(!!wa,'Washington items are flagged')}
 
@@ -386,7 +386,7 @@ home(w);check(/Exam-style questions/.test($(w,'#app').textContent)&&/Math, labs 
 // 28. Student-review fixes
 {const D=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};const t0=D();const T0=load().__TW;
  // resume a quiz after reload
- const w=load({storage:JSON.stringify({intro:true,updated:1})});w.__TW.QZ.mode='scen';w.__TW.QZ.run=null;go(w,'quiz');$(w,'#qgo').click();if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'.opts button').click();$(w,'#qn').click();
+ const w=load({storage:JSON.stringify({intro:true,updated:1})});w.__TW.QZ.mode='scen';w.__TW.QZ.run=null;go(w,'quiz');$(w,'#qgo').click();if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'.opts button').click();if($(w,'#whyskip'))$(w,'#whyskip').click();$(w,'#qn').click();
  const sess=w.localStorage.getItem('termwise.v1.session'),st=w.localStorage.getItem('termwise.v1');
  const w2=load({storage:st});w2.localStorage.setItem('termwise.v1.session',sess);const w3=(()=>{const {JSDOM}=require('jsdom');return null})();
  const T2=load({storage:st});check(sess&&JSON.parse(sess).qz.run.i===1,'an unfinished quiz is saved');
@@ -402,7 +402,7 @@ home(w);check(/Exam-style questions/.test($(w,'#app').textContent)&&/Math, labs 
  for(let i=0;i<30;i++){if($(w6,'.fb'))fbShown=true;if($(w6,'.opts [data-o]')){const q0=w6.__TW.QZ.run.i;$(w6,'.opts [data-o]').click();if(i===0)check(w6.__TW.QZ.run.i===q0&&!!$(w6,'#xsub')&&!$(w6,'#xsub').disabled,'a practice exam answer is selected first, not committed on one tap');$(w6,'#xsub').click()}else if($(w6,'[data-mo]')){$(w6,'[data-mo]').click();$(w6,'#mchk').click()}else if($(w6,'#sp')){$(w6,'#sp').value='1';$(w6,'#spc').click()}else break}
  check(!fbShown,'the practice exam shows no answers until the end');check(/Review every answer/.test($(w6,'#app').textContent),'the practice exam ends with a full answer review');
  // saved questions and cards
- const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();if($(w7,'[data-mo]')){$(w7,'[data-mo]').click();$(w7,'#mchk').click()}else $(w7,'.opts button').click();$(w7,'[data-mark]').click();
+ const w7=load({storage:JSON.stringify({intro:true,updated:1})});w7.__TW.QZ.mode='scen';w7.__TW.QZ.run=null;go(w7,'quiz');$(w7,'#qgo').click();if($(w7,'[data-mo]')){$(w7,'[data-mo]').click();$(w7,'#mchk').click()}else $(w7,'.opts button').click();if($(w7,'#whyskip'))$(w7,'#whyskip').click();$(w7,'[data-mark]').click();
  check(w7.__TW.state().marks.length===1,'a question can be saved for later');home(w7);w7.document.querySelector('[data-go="saved"]').click();w7.dispatchEvent(new w7.HashChangeEvent('hashchange'));check(/Saved and problem items/.test($(w7,'h2').textContent)&&!w7.document.querySelector('[data-sv="q"]').disabled,'saved questions are listed under Saved and problem items');
  w7.document.querySelector('[data-sv="q"]').click();w7.dispatchEvent(new w7.HashChangeEvent('hashchange'));check(/Saved questions/.test($(w7,'h2').textContent),'Saved questions opens its setup');
  // report saved locally without GitHub
@@ -489,7 +489,7 @@ home(w);check(/Exam-style questions/.test($(w,'#app').textContent)&&/Math, labs 
  for(const q of T.SCEN){const m=W[q.id];if(!m){bad.push(q.id+' missing');continue}q.opts.forEach((o,i)=>{const right=q.keys.includes(o);if(right&&m[i])bad.push(q.id+' explains a right answer');if(!right&&!m[i])bad.push(q.id+' option '+i)})}
  check(!bad.length,'every wrong option has a why-not explanation ('+bad.slice(0,3).join('; ')+')');
  pickMode(w,'scen');$(w,'#qgo').click();const q=T.QZ.run.qs[0];const wrong=[...w.document.querySelectorAll('.opts button')].find(b=>!q.keys.includes(b.textContent.trim().replace(/^[☐☑]\s*/,'')));
- if(q.multi){w.document.querySelector('[data-mo]').click();$(w,'#mchk').click()}else wrong.click();check(!!$(w,'.whyn')&&$(w,'.whyn li').textContent.length>10,'after answering, the why-not list appears');}
+ if(q.multi){w.document.querySelector('[data-mo]').click();$(w,'#mchk').click()}else wrong.click();if($(w,'#whyskip'))$(w,'#whyskip').click();check(!!$(w,'.whyn')&&$(w,'.whyn li').textContent.length>10,'after answering, the why-not list appears');}
 
 // 40. Strategy guide and priority drills
 {const w=load({storage:JSON.stringify({intro:true,updated:1})}),W=w.__TW;home(w);check(!!$(w,'[data-gt="guides"]')&&!!$(w,'[data-qm="prio"]'),'Practice links the study guides and lists priority drills');
@@ -601,3 +601,23 @@ home(w);check(/Exam-style questions/.test($(w,'#app').textContent)&&/Math, labs 
  const w=load({native:nat,storage:JSON.stringify({intro:true,updated:1})});setTimeout(()=>{check(got.length>=1&&got[0].length===5,'the app sends due cards, streak and goal to the home-screen widget')},50);}
 
 setTimeout(()=>{console.log(errs.length?errs.join('\n'):'NO ERRORS');process.exit(errs.length?1:0)},1600);
+{ // 48. Self-explanation prompt and recall checks
+ const w=load({storage:JSON.stringify({intro:true,updated:1})});w.__TW.QZ.mode='scen';w.__TW.QZ.run=null;go(w,'quiz');$(w,'#qgo').click();
+ if($(w,'[data-mo]')){$(w,'[data-mo]').click();$(w,'#mchk').click()}else $(w,'.opts button').click();
+ check(!!$(w,'#whyin')&&!$(w,'#qn'),'after an NCLEX-style answer, the app asks why before showing the explanation');
+ $(w,'#whyin').value='Airway comes first';$(w,'#whyshow').click();
+ check(!!$(w,'#qn')&&/You said:/.test($(w,'.fbq').textContent)&&/Airway comes first/.test($(w,'.fbq').textContent),'the explanation then shows with the student\'s own reason above it');
+ const w2=load({storage:JSON.stringify({intro:true,updated:1,set:{why:false}})});w2.__TW.QZ.mode='scen';w2.__TW.QZ.run=null;go(w2,'quiz');$(w2,'#qgo').click();
+ if($(w2,'[data-mo]')){$(w2,'[data-mo]').click();$(w2,'#mchk').click()}else $(w2,'.opts button').click();
+ check(!$(w2,'#whyin')&&!!$(w2,'#qn'),'the why prompt can be turned off in Settings');
+ const w3=load({storage:JSON.stringify({intro:true,updated:1})});go(w3,'strategy');const d=w3.document.querySelector('details.strat');d.open=true;
+ check(!!d.querySelector('[data-rc]'),'each strategy section has a close-it-and-recall check');
+ d.querySelector('[data-rc]').click();const box=w3.document.querySelector('.rcbox');
+ check(!!box&&!!box.querySelector('textarea')&&w3.document.querySelector('details.strat ul').hidden,'starting recall hides the section text');
+ box.querySelector('textarea').value='read the stem';box.querySelector('[data-rcc]').click();
+ const ticks=w3.document.querySelectorAll('.rcbox input[type=checkbox]');check(ticks.length>=4,'comparing lists the key points to tick');
+ ticks[0].click();ticks[1].click();w3.document.querySelector('.rcbox [data-rcs]').click();
+ check(/2 of/.test(w3.document.querySelector('.rcbox').textContent)&&w3.__TW.state().rc.s1&&w3.__TW.state().rc.s1.n===2,'the recall score is shown and saved');
+ go(w3,'mathguide');check(w3.document.querySelectorAll('#app [data-rc]').length>=2,'the math guide and the percentages lesson have recall checks');
+}
+
